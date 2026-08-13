@@ -1,0 +1,148 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:t="sap.ui.table" xmlns:core="sap.ui.core">
+    <Dialog id="idOpenDialogAddProperty" title="Add Property" contentWidth="70%">
+        <content>
+            <VBox>
+                <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="4" adjustLabelSpan="false" emptySpanXL="2" emptySpanL="2" emptySpanM="2" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                    <f:content>
+                        <Label text="Please select state of choice" required="true" />
+                        <ComboBox maxWidth="34%" id="idcomState" change="onSelState" required="true" selectedKey="{BankQtrDetails>/State}" items="{path: '/StatecitySet'}">
+                            <items>
+                                <core:Item text="{State}" key="{State}" />
+                            </items>
+                        </ComboBox>
+                        <Label text="Please select city of choice" required="true" />
+                        <ComboBox maxWidth="69%" id="idcomCity" change="" required="true" selectedKey="{BankQtrDetails>/City}" items="{sCityDetails>/}">
+                            <items>
+                                <core:Item text="{sCityDetails>City}" key="{sCityDetails>City}" />
+                            </items>
+                        </ComboBox>
+                        <Button text="GO" width="20%" press="onGo" type="Emphasized" />
+                    </f:content>
+                </f:SimpleForm>
+                <f:SimpleForm
+                    editable="true"
+                    id="idsmfPropList"
+                    visible="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    labelSpanS="4"
+                    adjustLabelSpan="false"
+                    emptySpanXL="2"
+                    emptySpanL="2"
+                    emptySpanM="2"
+                    emptySpanS="0"
+                    columnsXL="1"
+                    columnsL="1"
+                    columnsM="1"
+                    singleContainerFullSize="false"
+                >
+                    <f:content>
+                        <t:Table id="idTableNew" rowSelectionChange="onSelRowNew" rows="{sPrtyDetailsNew>/}" selectionMode="MultiToggle" visibleRowCount="5" enableSelectAll="false" class="sapUiSizeCompact">
+                            <!-- <t:noData>
+                                <BusyIndicator class="sapUiMediumMargin" />
+                            </t:noData> -->
+                            <t:extension>
+                                <OverflowToolbar>
+                                    <Label text="Property available in society - please make sure your choice through check box" design="Bold" />
+                                </OverflowToolbar>
+                            </t:extension>
+
+                            <t:columns>
+                                <t:Column width="10rem" autoResizable="true">
+                                    <Label text="Society Name" />
+                                    <t:template>
+                                        <Text text="{sPrtyDetailsNew>SocietyName}" wrapping="false" />
+                                    </t:template>
+                                </t:Column>
+                                <t:Column width="8rem" autoResizable="true">
+                                    <Label text="Total Flats" />
+                                    <t:template>
+                                        <Text text="{sPrtyDetailsNew>Counter}" wrapping="false" />
+                                    </t:template>
+                                </t:Column>
+                                <t:Column width="8rem" autoResizable="true">
+                                    <Label text="Occupied Flats" />
+                                    <t:template>
+                                        <Text text="{sPrtyDetailsNew>Occupied}" wrapping="false" />
+                                    </t:template>
+                                </t:Column>
+                                <t:Column width="8rem" autoResizable="true">
+                                    <Label text="Type of Flat" />
+                                    <t:template>
+                                        <Text text="{sPrtyDetailsNew>TypeOfFlat}" wrapping="false" />
+                                    </t:template>
+                                </t:Column>
+                                <t:Column width="8rem" autoResizable="true">
+                                    <Label text="Flat Area in Square feet(carpet Area)" />
+                                    <t:template>
+                                        <Text text="{sPrtyDetailsNew>FlatArea}" wrapping="false" />
+                                    </t:template>
+                                </t:Column>
+                                <t:Column width="10rem" autoResizable="true">
+                                    <Label text="Flat Items" />
+                                    <t:template>
+                                        <Text text="{sPrtyDetailsNew>FlatItems}" wrapping="false" />
+                                    </t:template>
+                                </t:Column>
+
+                                <t:Column width="10rem" autoResizable="true">
+                                    <Label text="Address of Flat" />
+                                    <t:template>
+                                        <Text text="{sPrtyDetailsNew>AddressOfFlat}" wrapping="false" />
+                                    </t:template>
+                                </t:Column>
+
+                                <t:Column width="8rem" autoResizable="true">
+                                    <Label text="With garden" />
+                                    <t:template>
+                                        <Text text="{sPrtyDetailsNew>WithGarden}" wrapping="false" />
+                                    </t:template>
+                                </t:Column>
+
+                                <t:Column width="8rem" autoResizable="true">
+                                    <Label text="With parking Area" />
+                                    <t:template>
+                                        <Text text="{sPrtyDetailsNew>WithParking}" wrapping="false" />
+                                    </t:template>
+                                </t:Column>
+
+                                <t:Column width="8rem" autoResizable="true">
+                                    <Label text="Flat Status" />
+                                    <t:template>
+                                        <Text text="{sPrtyDetailsNew>FlatStatus}" wrapping="false" />
+                                    </t:template>
+                                </t:Column>
+                                <t:Column width="8rem" autoResizable="true">
+                                    <Label text="Property ID" />
+                                    <t:template>
+                                        <Text text="{sPrtyDetailsNew>Property_Id}" wrapping="false" />
+                                    </t:template>
+                                </t:Column>
+                                <t:Column width="8rem" autoResizable="true">
+                                    <Label text="State" />
+                                    <t:template>
+                                        <Text text="{sPrtyDetailsNew>State}" wrapping="false" />
+                                    </t:template>
+                                </t:Column>
+                                <t:Column width="8rem" autoResizable="true">
+                                    <Label text="City" />
+                                    <t:template>
+                                        <Text text="{sPrtyDetailsNew>City}" wrapping="false" />
+                                    </t:template>
+                                </t:Column>
+                            </t:columns>
+                        </t:Table>
+                    </f:content>
+                </f:SimpleForm>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Add" press="onPressOKSwitchUser" />
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press="onPressCancelSwitchUser" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

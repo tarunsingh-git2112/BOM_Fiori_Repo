@@ -1,0 +1,446 @@
+<mvc:View
+    controllerName="zbankqf.controller.RequestEditBankQuarter"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:uploader="sap.ui.unified.FileUploader"
+>
+    <Page title="Modify Banks Quarter" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+            <uxap:headerTitle>
+                <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                    <uxap:actions>
+                        <FlexBox id="FlexBoxSwitchUser">
+                            <!-- <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" /> -->
+                        </FlexBox>
+                    </uxap:actions>
+                    <uxap:expandedHeading>
+                        <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                            <Title id="TitleName" text="Name: {oGlobalModel>/Header/StaffName}" />
+                        </FlexBox>
+                    </uxap:expandedHeading>
+                    <uxap:snappedHeading>
+                        <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
+                            <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                <Title id="TitleName1" text="Name: {oGlobalModel>/Header/StaffName}" />
+                            </FlexBox>
+                        </FlexBox>
+                    </uxap:snappedHeading>
+                    <uxap:expandedContent>
+                        <Title id="TitlePF" text="PF Number: {oGlobalModel>/Header/Pernr}" wrapping="true" />
+                    </uxap:expandedContent>
+                    <uxap:snappedContent>
+                        <Title id="TitlePF1" text="PF Number: {oGlobalModel>/Header/Pernr}" wrapping="true" />
+                    </uxap:snappedContent>
+                </uxap:ObjectPageDynamicHeaderTitle>
+            </uxap:headerTitle>
+
+            <uxap:headerContent>
+                <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                    <ObjectStatus id="ObjectStatus1" text="Cadre: {oGlobalModel>/Header/CadreName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                    <ObjectStatus id="ObjectStatus2" text="Branch: {oGlobalModel>/Header/BranchName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+
+                <FlexBox id="FlexBox22" justifyContent="SpaceBetween">
+                    <!-- <ObjectStatus id="ObjectStatus3" text="Email: {oGlobalModel>/Header/Email}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" /> -->
+                     <ObjectStatus id="ObjectStatus53" text="Physically Challenged: {oGlobalModel>/Header/PhysicallyFit}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                    <ObjectStatus id="ObjectStatus4" text="Zone: {oGlobalModel>/Header/ZoneName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+
+                <FlexBox id="FlexBox23" justifyContent="SpaceBetween">
+                    <!-- <ObjectStatus id="ObjectStatus5" text="Cell No: {oGlobalModel>/Header/CellNo}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                    <ObjectStatus id="ObjectStatus45" text="Physically Challenged: {oGlobalModel>/Header/PhysicallyFit}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" /> -->
+                </FlexBox>
+                <FlexBox id="FlexBox223" justifyContent="SpaceBetween">
+                    <!-- <ObjectStatus id="ObjectStatus35" text="Cell No: {oGlobalModel>/Header/CellNo}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" /> -->
+                    <ObjectStatus id="ObjectStatus532" text="Cast: {oGlobalModel>/Header/Cast}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+            </uxap:headerContent>
+            <uxap:sections>
+                <uxap:ObjectPageSection id="ObjectPageSection">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection id="OjectPageSubSection6" title="Personal Details">
+                            <VBox>
+                                <f:SimpleForm
+                                    editable="true"
+                                    layout="ResponsiveGridLayout"
+                                    labelSpanXL="4"
+                                    labelSpanL="4"
+                                    labelSpanM="4"
+                                    labelSpanS="4"
+                                    adjustLabelSpan="false"
+                                    emptySpanXL="2"
+                                    emptySpanL="2"
+                                    emptySpanM="2"
+                                    emptySpanS="0"
+                                    columnsXL="1"
+                                    columnsL="1"
+                                    columnsM="1"
+                                    singleContainerFullSize="false"
+                                >
+                                    <f:content>
+                                        <Label text="Does employee hold any quarter?" />
+                                        <Input width="50%" value="{oGlobalModel>/Header/QuarterFlag}" editable="false" />
+                                        <!-- <RadioButtonGroup columns="2" width="100%">
+                                            <RadioButton text="YES" />
+                                            <RadioButton text="NO" />
+                                        </RadioButtonGroup> -->
+                                        <Label text="Does employee spouse work in BOM?" />
+                                        <Input width="50%" value="{oGlobalModel>/Header/SpouseFlag}" editable="false" />
+                                        <!-- <RadioButtonGroup columns="2" width="100%">
+                                            <RadioButton text="YES" />
+                                            <RadioButton text="NO" />
+                                        </RadioButtonGroup> -->
+                                        <Label text="Employee Name" />
+                                        <Input width="50%" value="{oGlobalModel>/Header/StaffName}" editable="false" />
+                                        <Label text="Employee Mobile Number" />
+                                        <Input width="50%" value="{oGlobalModel>/Header/CellNo}" editable="false" />
+                                        <Label text="Employee Email ID" />
+                                        <Input width="50%" value="{oGlobalModel>/Header/Email}" editable="false" />
+                                        <!-- <Label text="Please select state of choice" required="true" /> -->
+                                        <!-- <ComboBox maxWidth="34%" id="idcomState" change="onSelState" required="true" items="{path: '/StatecitySet'}">
+                                            <items>
+                                                <core:Item text="{State}" key="{State}" />
+                                            </items>
+                                        </ComboBox> -->
+                                        <!-- <Input width="34%" id="idcomState" value="{BankQtrDetails>/State}" />
+                                        <Label text="Please select city of choice" required="true" /> -->
+                                        <!-- <ComboBox maxWidth="34%" id="idcomCity" change="" required="true" items="{sCityDetails>/}">
+                                            <items>
+                                                <core:Item text="{sCityDetails>City}" key="{sCityDetails>City}" />
+                                            </items>
+                                        </ComboBox> -->
+                                        <!-- <Input width="34%" id="idcomCity" value="{BankQtrDetails>/City}" /> -->
+                                        <!-- <Button text="GO" width="20%" press="onGo" type="Emphasized" /> -->
+                                    </f:content>
+                                </f:SimpleForm>
+                                <f:SimpleForm
+                                    editable="true"
+                                    id="idsmfPropList"
+                                    visible="true"
+                                    layout="ResponsiveGridLayout"
+                                    labelSpanXL="4"
+                                    labelSpanL="4"
+                                    labelSpanM="4"
+                                    labelSpanS="4"
+                                    adjustLabelSpan="false"
+                                    emptySpanXL="2"
+                                    emptySpanL="2"
+                                    emptySpanM="2"
+                                    emptySpanS="0"
+                                    columnsXL="1"
+                                    columnsL="1"
+                                    columnsM="1"
+                                    singleContainerFullSize="false"
+                                >
+                                    <f:content>
+                                        <t:Table id="idTable" rowSelectionChange="onSelRow" selectionMode="Single" rows="{sPrtyDetails>/}" visibleRowCount="5" firstVisibleRowChanged="onScroll" class="sapUiSizeCompact" enableSelectAll="false">
+                                            <t:extension>
+                                                <OverflowToolbar>
+                                                    <Label text="Property available in society - please make sure your choice through check box" design="Bold" />
+                                                    <Button text="Add" width="10%" press="onPressAdd" type="Emphasized" />
+                                                    <!-- <Button text="Remove" width="10%" press="onRemove" type="Emphasized" /> -->
+                                                </OverflowToolbar>
+                                            </t:extension>
+
+                                            <t:columns>
+                                                <t:Column width="10rem" autoResizable="true">
+                                                    <Label text="Society Name" />
+                                                    <t:template>
+                                                        <Text text="{sPrtyDetails>SocietyName}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+                                                <t:Column width="8rem" autoResizable="true">
+                                                    <Label text="Total Flats" />
+                                                    <t:template>
+                                                        <Text text="{sPrtyDetails>Counter}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+                                                 <t:Column width="8rem" autoResizable="true">
+                                                    <Label text="Occupied Flats" />
+                                                    <t:template>
+                                                        <Text text="{sPrtyDetails>Occupied}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+                                                <t:Column width="8rem" autoResizable="true">
+                                                    <Label text="Type of Flat" />
+                                                    <t:template>
+                                                        <Text text="{sPrtyDetails>TypeOfFlat}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+                                                <t:Column width="8rem" autoResizable="true">
+                                                    <Label text="Flat Area in Square feet(carpet Area)" />
+                                                    <t:template>
+                                                        <Text text="{sPrtyDetails>FlatArea}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+                                                <t:Column width="10rem" autoResizable="true">
+                                                    <Label text="Flat Items" />
+                                                    <t:template>
+                                                        <Text text="{sPrtyDetails>FlatItems}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="10rem" autoResizable="true">
+                                                    <Label text="Address of Flat" />
+                                                    <t:template>
+                                                        <Text text="{sPrtyDetails>FlatAddress}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="8rem" autoResizable="true">
+                                                    <Label text="With garden" />
+                                                    <t:template>
+                                                        <Text text="{sPrtyDetails>WithGarden}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="8rem" autoResizable="true">
+                                                    <Label text="With parking Area" />
+                                                    <t:template>
+                                                        <Text text="{sPrtyDetails>WithParking}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="8rem" autoResizable="true">
+                                                    <Label text="Flat Status" />
+                                                    <t:template>
+                                                        <Text text="{sPrtyDetails>FlatStatus}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+                                                <t:Column width="8rem" autoResizable="true">
+                                                    <Label text="Property ID" />
+                                                    <t:template>
+                                                        <Text text="{sPrtyDetails>Property_Id}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+                                                <t:Column width="8rem" autoResizable="true">
+                                                    <Label text="State" />
+                                                    <t:template>
+                                                        <Text text="{sPrtyDetails>State}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+                                                <t:Column width="8rem" autoResizable="true">
+                                                    <Label text="City" />
+                                                    <t:template>
+                                                        <Text text="{sPrtyDetails>City}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+                                                <t:Column width="8rem" autoResizable="true">
+                                                    <Label text="" />
+                                                    <t:template>
+                                                        <Button icon="sap-icon://delete" type="Reject" press="onRemove" />
+                                                    </t:template>
+                                                </t:Column>
+                                            </t:columns>
+                                        </t:Table>
+                                    </f:content>
+                                </f:SimpleForm>
+                                <!-- <l:VerticalLayout> -->
+                                <!-- <Label text="Desclaimer-" design="Standard" visible="true" />
+                                    <l:HorizontalLayout>
+                                        <CheckBox />
+                                        <Label text="I herby declare that I or my spouse do not hold any property in quarter requesting city." design="Standard" visible="true" />
+                                    </l:HorizontalLayout>
+                                    <l:HorizontalLayout>
+                                        <CheckBox />
+                                        <Label text="I need Bank quarter on Medical ground. Upload document" design="Standard" visible="true" />
+                                    </l:HorizontalLayout>
+                                    <l:HorizontalLayout class="">
+                                        <Label text="" design="Standard" visible="true" />
+                                        <Label text="File Attached" design="Standard" visible="true" />
+                                        <l:HorizontalLayout>
+                                            <u:FileUploader id="fileUploader" name="myFileUpload" uploadUrl="upload/" tooltip="Upload your file to the local server" uploadComplete="handleUploadComplete" />
+                                            <Text text="" />
+                                            <Button text="Upload File" press="handleUploadPress" />
+                                        </l:HorizontalLayout>
+                                    </l:HorizontalLayout> -->
+                                <!-- <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" emptySpanL="0" emptySpanM="0">
+                                        <Label text="File Name" />
+                                        <u:FileUploader id="fileUploader" name="myFileUpload" uploadUrl="upload/" tooltip="Upload your file to the local server" uploadComplete="handleUploadComplete" iconOnly="true"/>
+                                        <Button text="Upload" type="Emphasized" press="onNewUpload" />
+                                    </f:SimpleForm> -->
+                                <!-- </l:VerticalLayout> -->
+
+                                <f:SimpleForm
+                                    editable="true"
+                                    id="idsmfdsclmr"
+                                    visible="true"
+                                    layout="ResponsiveGridLayout"
+                                    labelSpanXL="4"
+                                    title="Desclaimer"
+                                    labelSpanL="4"
+                                    labelSpanM="4"
+                                    labelSpanS="4"
+                                    adjustLabelSpan="false"
+                                    emptySpanXL="2"
+                                    emptySpanL="2"
+                                    emptySpanM="2"
+                                    emptySpanS="0"
+                                    columnsXL="1"
+                                    columnsL="1"
+                                    columnsM="1"
+                                    singleContainerFullSize="false"
+                                >
+                                    <f:content>
+                                        <Label text="I hereby declare that I or my spouse do not hold any property in quarter requesting city" design="Standard" visible="true" required="true" />
+                                        <CheckBox id="idChkSel" />
+                                        <Label text="I need Bank quarter on Medical ground. Upload document" design="Standard" />
+                                        <CheckBox id="idChkFileAttach" select="onChangeAttachDeclairation" />
+                                        <Label text="File Attached" id="idLblFileAttach" design="Standard" />
+                                        <u:FileUploader
+                                            id="fileUploader"
+                                            name="myFileUpload"
+                                            tooltip="Upload your file to the local server"
+                                            iconOnly="true"
+                                            icon="sap-icon://attachment"
+                                            change="handleValueChange"
+                                            typeMissmatch="handleTypeMissmatch"
+                                            style="Emphasized"
+                                            fileType="jpeg,pdf,jpg"
+                                            placeholder="Choose a file to upload"
+                                        />
+                                        <Button text="" id="idBtndwnld" icon="sap-icon://download" press="handledownload" type="Emphasized" width="20%" visible="{= ${sAttachDetails>/FileName} === '' ? false : true }" />
+                                        <Label text="Comments" />
+                                        <TextArea id="idTxtAreaCmnt" maxLength="200" value="{BankQtrDetails>/Comment}" />
+                                    </f:content>
+                                </f:SimpleForm>
+                            </VBox>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+                <!-- <uxap:ObjectPageSection id="ObjectPageSection2" title="Request History">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection id="ObjectPageSubSection2">
+                            <uxap:blocks>
+                                <f:SimpleForm
+                                    editable="true"
+                                    id="idsmfHisList"
+                                    layout="ResponsiveGridLayout"
+                                    labelSpanXL="4"
+                                    labelSpanL="4"
+                                    labelSpanM="4"
+                                    labelSpanS="4"
+                                    adjustLabelSpan="false"
+                                    emptySpanXL="2"
+                                    emptySpanL="2"
+                                    emptySpanM="2"
+                                    emptySpanS="0"
+                                    columnsXL="1"
+                                    columnsL="1"
+                                    columnsM="1"
+                                    singleContainerFullSize="false"
+                                >
+                                    <f:content>
+                                        <t:Table id="idHisTable" rowSelectionChange="onSelRow" selectionMode="Single" rows="{sReqDetails>/}" visibleRowCountMode="Auto" minAutoRowCount="5" class="sapUiSizeCompact" enableSelectAll="false">
+                                            <t:extension>
+                                                <OverflowToolbar>
+                                                    <Label text="Your Request for Staff Quarter" design="Bold" />
+                                                </OverflowToolbar>
+                                            </t:extension>
+
+                                            <t:columns>
+                                                <t:Column width="4rem" autoResizable="true">
+                                                    <Label text="Request No" />
+                                                    <t:template>
+                                                        <Text text="{sReqDetails>Reqid}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+                                                <t:Column width="4rem" autoResizable="true">
+                                                    <Label text="Date of Request" />
+                                                    <t:template>
+                                                        <Text text="{sReqDetails>ReqDate}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+                                                <t:Column width="4rem" autoResizable="true">
+                                                    <Label text="Status" />
+                                                    <t:template>
+                                                        <Text text="{sReqDetails>ReqStatus}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="4rem" autoResizable="true">
+                                                    <Label text="Status Changed Date" />
+                                                    <t:template>
+                                                        <Text text="{sReqDetails>PossessionDate}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="4rem" autoResizable="true">
+                                                    <Label text="Download Letter" />
+                                                    <t:template>
+                                                        <Text text="" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="4rem" autoResizable="true">
+                                                    <Label text="Expiry Date" />
+                                                    <t:template>
+                                                        <Text text="{sReqDetails>ExpiryDate}" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="4rem" autoResizable="true">
+                                                    <Label text="Action" />
+                                                    <t:template>
+                                                        <ComboBox>
+                                                            <items>
+                                                                <core:Item text="{= ${sReqDetails>ReqStatus} === 'APPROVED' ? 'Accept' : '' }" key="Accept" />
+                                                                <core:Item text="{= ${sReqDetails>ReqStatus} === 'APPROVED' ? 'Reject' : '' }" key="Reject" />
+                                                            </items>
+                                                        </ComboBox>
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="4rem" autoResizable="true">
+                                                    <Label text="Date of Action" />
+                                                    <t:template>
+                                                        <Text text="" wrapping="false" />
+                                                    </t:template>
+                                                </t:Column>
+
+                                                 <t:Column width="4rem" autoResizable="true">
+                                                    <Label text="Property_Id" visible="true"/>
+                                                    <t:template>
+                                                        <Text text="{sReqDetails>Property_Id}"/> 
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="4rem" autoResizable="true">
+                                                    <Label text="Edit/Update" />
+                                                    <t:template>
+                                                        <Link press="onEditOrSubmit" text="{= ${sReqDetails>ReqStatus} === 'APPROVED' ? 'Submit' : 'Edit' }" />
+                                                    </t:template>
+                                                </t:Column>
+                                                
+                                            </t:columns>
+                                        </t:Table>
+                                    </f:content>
+                                </f:SimpleForm>
+                            </uxap:blocks>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection> -->
+            </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <content />
+        <footer>
+            <OverflowToolbar class="sapUiSizeCompact">
+                <content>
+                    <ToolbarSpacer />
+                    <Button text="Update" id="idBtnsubmit" type="Emphasized" press="_onSubmitBtnPress" enabled="true" />
+                    <Button text="Cancel" type="Ghost" press="_onCancelBtnPress" />
+                </content>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

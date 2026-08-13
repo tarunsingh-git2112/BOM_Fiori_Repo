@@ -1,0 +1,161 @@
+<mvc:View
+    controllerName="zbankqf.controller.MyNotification"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:uploader="sap.ui.unified.FileUploader"
+>
+    <Page title="My Notification" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <uxap:ObjectPageLayout
+            id="ObjectPageLayout"
+            upperCaseAnchorBar="false"
+            showTitleInHeaderContent="true"
+            alwaysShowContentHeader="false"
+            useIconTabBar="true"
+            preserveHeaderStateOnScroll="false"
+            headerContentPinnable="true"
+            isChildPage="true"
+            enableLazyLoading="false"
+            navigate="onPressNavigate"
+        >
+            <uxap:headerTitle>
+                <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                    <uxap:actions>
+                        <FlexBox id="FlexBoxSwitchUser">
+                            <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                            <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                        </FlexBox>
+                    </uxap:actions>
+                    <uxap:expandedHeading>
+                        <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                            <Title id="TitleName" text="Name: {oGlobalModel>/Header/StaffName}" />
+                        </FlexBox>
+                    </uxap:expandedHeading>
+                    <uxap:snappedHeading>
+                        <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
+                            <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                <Title id="TitleName1" text="Name: {oGlobalModel>/Header/StaffName}" />
+                            </FlexBox>
+                        </FlexBox>
+                    </uxap:snappedHeading>
+                    <uxap:expandedContent>
+                        <Title id="TitlePF" text="PF Number: {oGlobalModel>/Header/Pernr}" wrapping="true" />
+                    </uxap:expandedContent>
+                    <uxap:snappedContent>
+                        <Title id="TitlePF1" text="PF Number: {oGlobalModel>/Header/Pernr}" wrapping="true" />
+                    </uxap:snappedContent>
+                </uxap:ObjectPageDynamicHeaderTitle>
+            </uxap:headerTitle>
+
+            <uxap:headerContent>
+                <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                    <ObjectStatus id="ObjectStatus1" text="Cadre: {oGlobalModel>/Header/CadreName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                    <ObjectStatus id="ObjectStatus2" text="Branch: {oGlobalModel>/Header/BranchName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+
+                <FlexBox id="FlexBox22" justifyContent="SpaceBetween">
+                    <!-- <ObjectStatus id="ObjectStatus3" text="Email: {oGlobalModel>/Header/Email}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" /> -->
+                    <ObjectStatus id="ObjectStatus53" text="Physically Challenged: {oGlobalModel>/Header/PhysicallyFit}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                    <ObjectStatus id="ObjectStatus4" text="Zone: {oGlobalModel>/Header/ZoneName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+
+                <FlexBox id="FlexBox23" justifyContent="SpaceBetween">
+                    <!-- <ObjectStatus id="ObjectStatus5" text="Cell No: {oGlobalModel>/Header/CellNo}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" /> -->
+                    <!-- <ObjectStatus id="ObjectStatus53" text="Physically Challenged: {oGlobalModel>/Header/PhysicallyFit}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" /> -->
+                </FlexBox>
+                <FlexBox id="FlexBox223" justifyContent="SpaceBetween">
+                    <!-- <ObjectStatus id="ObjectStatus35" text="Cell No: {oGlobalModel>/Header/CellNo}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" /> -->
+                    <ObjectStatus id="ObjectStatus532" text="Cast: {oGlobalModel>/Header/Cast}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+            </uxap:headerContent>
+            <uxap:sections>
+                <uxap:ObjectPageSection id="ObjectPageSection" title="Notification Details">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection id="OjectPageSubSection6">
+                            <f:SimpleForm
+                                editable="true"
+                                id="idsmfPropList"
+                                visible="true"
+                                layout="ResponsiveGridLayout"
+                                labelSpanXL="4"
+                                labelSpanL="4"
+                                labelSpanM="4"
+                                labelSpanS="4"
+                                adjustLabelSpan="false"
+                                emptySpanXL="2"
+                                emptySpanL="2"
+                                emptySpanM="2"
+                                emptySpanS="0"
+                                columnsXL="1"
+                                columnsL="1"
+                                columnsM="1"
+                                singleContainerFullSize="true"
+                            >
+                                <f:content>
+                                    <t:Table id="idTable" rowSelectionChange="onSelRow" selectionMode="Multi" rows="{sNotifDetails>/}" visibleRowCount="5" class="sapUiSizeCompact" enableSelectAll="false">
+                                        <t:extension>
+                                            <OverflowToolbar>
+                                                <Label text="Please select any one row to acknowledge" design="Bold" />
+                                            </OverflowToolbar>
+                                        </t:extension>
+                                        <t:columns>
+                                            <t:Column width="6rem" autoResizable="true">
+                                                <Label text="Notification" />
+                                                <t:template>
+                                                    <Text text="{sNotifDetails>NotifType}" wrapping="false" />
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column width="6rem" autoResizable="true">
+                                                <Label text="PFA" />
+                                                <t:template>
+                                                    <Link text="{sNotifDetails>FileName}" wrapping="false" press="onDownload" />
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column width="5rem" autoResizable="true">
+                                                <Label text="Date" />
+                                                <t:template>
+                                                    <!-- <Text text="{sNotifDetails>CreatedOn}" wrapping="false" /> -->
+                                                    <Text text="{path: 'sNotifDetails>CreatedOn', formatter: '.f.formatdate'}" wrapping="false" />
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column width="13rem" autoResizable="true">
+                                                <Label text="Comment from Admin" />
+                                                <t:template>
+                                                    <Text text="{sNotifDetails>AdminComments}" wrapping="false" />
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column width="13rem" autoResizable="true">
+                                                <Label text="Acknowledge" />
+                                                <t:template>
+                                                    <TextArea value="{sNotifDetails>Acknowledgement}" enabled="{NotifDetails>/Acknowledgement}" liveChange="onAcknowledge" />
+                                                </t:template>
+                                            </t:Column>
+                                        </t:columns>
+                                    </t:Table>
+                                </f:content>
+                            </f:SimpleForm>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+            </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <footer>
+            <OverflowToolbar class="sapUiSizeCompact">
+                <content>
+                    <ToolbarSpacer />
+                    <Button text="Submit" id="idBtnsubmit" type="Emphasized" press="_onSubmitBtnPress" enabled="{NotifDetails>/Submit}" />
+                    <Button text="Cancel" id="idBtnCancel" type="Ghost" press="_onCancelBtnPress" />
+                </content>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>
