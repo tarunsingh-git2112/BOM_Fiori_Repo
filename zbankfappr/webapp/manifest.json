@@ -1,0 +1,259 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zbankfappr",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "021baaa5-7f8b-43b7-92fe-41815cff9b24"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZSQ_STAFF_QUATERS_APPR_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+				"sap.suite.ui.generic.template": {},
+				"sap.ui.comp": {},
+				"sap.ui.generic.app": {},
+				"sap.ui.table": {},
+				"sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zbankfappr.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "oGlobalModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"preload": false
+			},
+			"sQtrRqListNew": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"preload": false
+			}
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zbankfappr.view",
+        "async": true,
+        "viewPath": "zbankfappr.view"
+      },
+      "routes": [
+        {
+					"name": "AdminHomeBankQuarter",
+					"pattern": "",
+					"target": [
+						"TargetAdminHomeBankQuarter"
+					]
+				},
+				{
+					"name": "AdminNotification",
+					"pattern": "AdminNotification/{sPernr}",
+					"target": [
+						"TargetAdminNotification"
+					]
+				},
+				{
+					"name": "AdminRevertNotification",
+					"pattern": "AdminRevertNotification/{sPernr}",
+					"target": [
+						"TargetAdminRevertNotification"
+					]
+				},
+				{
+					"name": "AdminRequestBankQuarter",
+					"pattern": "AdminRequestBankQuarterView/{sPernr}",
+					"target": [
+						"TargetAdminRequestBankQuarter"
+					]
+				},
+				{
+					"name": "AdminVacateBankQuarter",
+					"pattern": "AdminVacateBankQuarter/{sPernr}",
+					"target": [
+						"TargetAdminVacateBankQuarter"
+					]
+				},
+				{
+					"name": "AdminApproveBankQuarter",
+					"pattern": "AdminApproveBankQuarterView/{ReqId}/{reqLevel}/{sPernr}/{rPernr}",
+					"target": [
+						"TargetAdminApproveBankQuarter"
+					]
+				},
+				{
+					"name": "AdminApproveBankView",
+					"pattern": "AdminApproveBankView/{ReqId}/{reqLevel}/{sPernr}/{rPernr}",
+					"target": [
+						"TargetAdminApproveBankView"
+					]
+				},
+				{
+					"name": "AdminApproveVacantBankQuarter",
+					"pattern": "AdminApproveVacantBankQuarter/{ReqId}/{reqLevel}/{sPernr}",
+					"target": [
+						"TargetAdminApproveVacantBankQuarter"
+					]
+				},
+				{
+					"name": "Recovery",
+					"pattern": "Recovery",
+					"target": [
+						"Recovery"
+					]
+				},
+				{
+					"name": "RecoveryU",
+					"pattern": "RecoveryU",
+					"target": [
+						"RecoveryU"
+					]
+				}
+      ],
+      "targets": {
+       "TargetAdminHomeBankQuarter": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "AdminHomeBankQuarter",
+					"viewName": "AdminHomeBankQuarter"
+				},
+				"TargetAdminNotification": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "AdminNotification",
+					"viewName": "AdminNotification"
+				},
+				"TargetAdminRevertNotification": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "AdminRevertNotification",
+					"viewName": "AdminRevertNotification"
+				},
+				"TargetAdminRequestBankQuarter": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "AdminRequestBankQuarter",
+					"viewName": "AdminRequestBankQuarter"
+				},
+				"TargetAdminVacateBankQuarter": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "AdminVacateBankQuarter",
+					"viewName": "AdminVacateBankQuarter"
+				},
+				"TargetAdminApproveBankQuarter": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "AdminApproveBankQuarter",
+					"viewName": "AdminApproveBankQuarter"
+				},
+				"TargetAdminApproveBankView": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "AdminApproveBankView",
+					"viewName": "AdminApproveBankView"
+				},
+				"TargetAdminApproveVacantBankQuarter": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "AdminApproveVacantBankQuarter",
+					"viewName": "AdminApproveVacantBankQuarter"
+				},
+				"Recovery": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Recovery",
+					"viewName": "Recovery"
+				},
+				"RecoveryU": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "RecoveryU",
+					"viewName": "RecoveryU"
+				}
+			}
+    },
+    "rootView": {
+      "viewName": "zbankfappr.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

@@ -1,0 +1,63 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog contentWidth="80rem" title="Select Flat Number">
+        <!-- <Label text="PF No." class="sapUiSmallMarginBegin" />
+        <Input id="idSearchPf" class="sapUiTinyMargin" width="20rem" change="onSearchPernr" />
+        <Label />
+        <Label text="Employee Name" class="sapUiSmallMarginBegin" />
+        <Input id="idEmpName" class="sapUiTinyMargin " width="20rem" change="onSearchPernr" /> -->
+        <Table noDataText="No Data" growing="true" growingThreshold="20" class="sapUiMediumMarginTop" growingScrollToLoad="true" id="idtable" items="{oModelFlat>/}">
+            <ColumnListItem id="template" press="onConfirmFlat" type="Active">
+                <cells>
+                    <Text text="{oModelFlat>PropertyId}" />
+                    <Text text="{oModelFlat>FlatNumber}" />
+                    <Text text="{oModelFlat>TypeOfFlat}" />
+                    <Text text="{oModelFlat>FlatArea}" />
+                    <Text text="{oModelFlat>FlatItems}" />
+                    <Text text="{oModelFlat>AddressOfFlat}" /> 
+                    <Text text="{oModelFlat>WithParkingArea}" />                    
+                   
+                </cells>
+            </ColumnListItem>
+            <columns>
+                <Column width="5rem">
+                    <header>
+                        <Text text="Property ID" />
+                    </header>
+                </Column>
+                <Column width="6rem">
+                    <header>
+                        <Text text="Flat Number" />
+                    </header>
+                </Column>
+                <Column width="6rem">
+                    <header>
+                        <Text text="Type of Flat" />
+                    </header>
+                </Column>
+                <Column width="6rem">
+                    <header>
+                        <Text text="Flat Area" />
+                    </header>
+                </Column>
+                <Column width="6rem">
+                    <header>
+                        <Text text="Flat Items" />
+                    </header>
+                </Column>
+                <Column width="6rem">
+                    <header>
+                        <Text text="Address of Flat" />
+                    </header>
+                </Column>
+                <Column width="6rem">
+                    <header>
+                        <Text text="Parking Availability" />
+                    </header>
+                </Column>
+            </columns>
+        </Table>
+        <endButton>
+            <Button text="Cancel" type="Emphasized" press="fnCancelFlat" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

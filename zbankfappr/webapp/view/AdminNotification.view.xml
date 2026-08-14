@@ -1,0 +1,206 @@
+<mvc:View
+    controllerName="zbankfappr.controller.AdminNotification"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:uploader="sap.ui.unified.FileUploader"
+>
+
+    <Page title="Notification List" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <uxap:ObjectPageLayout
+            id="ObjectPageLayout"
+            upperCaseAnchorBar="false"
+            showTitleInHeaderContent="true"
+            alwaysShowContentHeader="false"
+            useIconTabBar="true"
+            preserveHeaderStateOnScroll="false"
+            headerContentPinnable="true"
+            isChildPage="true"
+            enableLazyLoading="false"
+            navigate="onPressNavigate"
+        >
+            <uxap:headerTitle>
+                <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                    <uxap:actions>
+                        <!-- <FlexBox id="FlexBoxSwitchUser">
+                            <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                            <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                        </FlexBox> -->
+                    </uxap:actions>
+                    <uxap:expandedHeading>
+                        <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                            <Title id="TitleName" text="Name: {oGlobalModel>/Header/Name}" />
+                        </FlexBox>
+                    </uxap:expandedHeading>
+                    <uxap:snappedHeading>
+                        <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
+                            <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                <Title id="TitleName1" text="Name: {oGlobalModel>/Header/Name}" />
+                            </FlexBox>
+                        </FlexBox>
+                    </uxap:snappedHeading>
+                    <uxap:expandedContent>
+                        <Title id="TitlePF" text="PF Number: {oGlobalModel>/Header/Pernr}" wrapping="true" />
+                    </uxap:expandedContent>
+                    <uxap:snappedContent>
+                        <Title id="TitlePF1" text="PF Number: {oGlobalModel>/Header/Pernr}" wrapping="true" />
+                    </uxap:snappedContent>
+                </uxap:ObjectPageDynamicHeaderTitle>
+            </uxap:headerTitle>
+
+            <uxap:headerContent>
+                <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                    <ObjectStatus id="ObjectStatus1" text="Cadre: {oGlobalModel>/Header/CadreText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                    <ObjectStatus id="ObjectStatus2" text="Branch: {oGlobalModel>/Header/BranchText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+
+                <FlexBox id="FlexBox22" justifyContent="SpaceBetween">
+                    <ObjectStatus id="ObjectStatus3" text="Department: {oGlobalModel>/Header/ZoneName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                    <ObjectStatus id="ObjectStatus4" text="Designation: {oGlobalModel>/Header/Designation}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+
+                <FlexBox id="FlexBox23" justifyContent="SpaceBetween">
+                    <ObjectStatus id="ObjectStatus5" text="Home Town: {oGlobalModel>/Header/Hometown}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                    <ObjectStatus id="ObjectStatus45" text="Physically Challenged: {oGlobalModel>/Header/IsHandicapped}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+            </uxap:headerContent>
+            <uxap:sections>
+                <uxap:ObjectPageSection id="ObjectPageSection" title="Notification Request">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection id="OjectPageSubSection6">
+                            <VBox>
+                                <t:Table id="idTableAppr" rowSelectionChange="onSelRow" selectionMode="Single" rows="{sNotifDetails>/}" visibleRowCountMode="Auto" minAutoRowCount="5" class="sapUiSizeCompact" enableSelectAll="false">
+                                    <t:extension>
+                                        <OverflowToolbar>
+                                            <Button text="Revert of Notification" type="Emphasized" press="onRevert" />
+                                        </OverflowToolbar>
+                                    </t:extension>
+
+                                    <t:columns>
+                                        <t:Column width="8rem" autoResizable="true">
+                                            <Label text="Notification ID" />
+                                            <t:template>
+                                                <Text text="{sNotifDetails>NotifId}" wrapping="false" />
+                                            </t:template>
+                                        </t:Column>
+                                        <t:Column width="15rem" autoResizable="true" sortProperty="ReqId" filterProperty="ReqId" defaultFilterOperator="Contains">
+                                            <Label text="Employee ID" />
+                                            <t:template>
+                                                <Text text="{sNotifDetails>Pernr}" wrapping="false" />
+                                            </t:template>
+                                        </t:Column>
+                                        <t:Column width="8rem" autoResizable="true" sortProperty="ReqDate" filterProperty="ReqDate" filterOperator="EQ">
+                                            <Label text="Notification" />
+                                            <t:template>
+                                                <Text text="{sNotifDetails>NotifType}" wrapping="false" />
+                                            </t:template>
+                                        </t:Column>
+                                        <t:Column width="8rem" autoResizable="true">
+                                            <Label text="PFA" />
+                                            <t:template>
+                                                <Text text="{sNotifDetails>FileName}" wrapping="false" />
+                                            </t:template>
+                                        </t:Column>
+                                        <t:Column width="8rem" autoResizable="true" sortProperty="ReqStatus" filterProperty="ReqStatus" defaultFilterOperator="Contains">
+                                            <Label text="Date" />
+                                            <t:template>
+                                                <Text text="{path: 'sNotifDetails>CreatedOn', formatter: '.f.formatdate'}" wrapping="false" />
+                                            </t:template>
+                                        </t:Column>
+                                        <t:Column width="8rem" autoResizable="true" sortProperty="SocietyName" filterProperty="SocietyName" filterOperator="Contains">
+                                            <Label text="Comment from Admin" />
+                                            <t:template>
+                                                <Text text="{sNotifDetails>AdminComments}" wrapping="false" />
+                                            </t:template>
+                                        </t:Column>
+                                        <t:Column width="8rem" autoResizable="true">
+                                            <Label text="Acknowledge" />
+                                            <t:template>
+                                                <Text text="{sNotifDetails>Acknowledgement}" wrapping="false" />
+                                            </t:template>
+                                        </t:Column>
+                                    </t:columns>
+                                </t:Table>
+                            </VBox>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+                <uxap:ObjectPageSection id="ObjectPageSection2" title="Alert">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection id="ObjectPageSubSection2">
+                            <uxap:blocks>
+                                <VBox>
+                                    <t:Table id="idTableApprAlert" selectionMode="Single" rows="{sAlrtDetails>/}" visibleRowCountMode="Auto" minAutoRowCount="5" class="sapUiSizeCompact" enableSelectAll="false">
+                                        <!-- <t:extension>
+                                            <OverflowToolbar>
+                                                <Button text="Revert of Notification" type="Emphasized" press="onRevert" />
+                                            </OverflowToolbar>
+                                        </t:extension> -->
+
+                                        <t:columns>
+                                            <t:Column width="8rem" autoResizable="true">
+                                                <Label text="S.No" />
+                                                <t:template>
+                                                    <Text text="{sAlrtDetails>SNo}" wrapping="false" />
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column width="15rem" autoResizable="true" sortProperty="ReqId" filterProperty="ReqId" defaultFilterOperator="Contains">
+                                                <Label text="Pernr" />
+                                                <t:template>
+                                                    <Text text="{sAlrtDetails>Pernr}" wrapping="false" />
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column width="8rem" autoResizable="true" sortProperty="ReqDate" filterProperty="ReqDate" filterOperator="EQ">
+                                                <Label text="Name" />
+                                                <t:template>
+                                                    <Text text="{sAlrtDetails>Name}" wrapping="false" />
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column width="8rem" autoResizable="true">
+                                                <Label text="Alert Type" />
+                                                <t:template>
+                                                    <Text text="{sAlrtDetails>AlertType}" wrapping="false" />
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column width="8rem" autoResizable="true" sortProperty="ReqStatus" filterProperty="ReqStatus" defaultFilterOperator="Contains">
+                                                <Label text="Alert Date" />
+                                                <t:template>
+                                                    <Text text="{path: 'sAlrtDetails>AlertDate', formatter: '.f.formatdate'}" wrapping="false" />
+                                                </t:template>
+                                            </t:Column>
+                                            <!-- <t:Column width="8rem" autoResizable="true" sortProperty="SocietyName" filterProperty="SocietyName" filterOperator="Contains">
+                                                <Label text="Remarks" />
+                                                <t:template>
+                                                    <Text text="{sAlrtDetails>Remarks}" wrapping="false" />
+                                                </t:template>
+                                            </t:Column> -->
+                                        </t:columns>
+                                    </t:Table>
+                                </VBox>
+                            </uxap:blocks>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+            </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <content />
+        <footer>
+            <OverflowToolbar class="sapUiSizeCompact">
+                <content>
+                    <ToolbarSpacer />
+
+                    <Button text="Cancel" type="Ghost" press="_onCancelBtnPress" />
+                </content>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>
