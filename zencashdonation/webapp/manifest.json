@@ -1,0 +1,176 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zencashdonation",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "b0af9e9e-3518-44ac-8dc3-298d5ae89313"
+    },
+    "dataSources": {
+			"mainService": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_PL_ODS_DONATION_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"EncashoData": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_PL_ENCASHMENT_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"ValueHelpData": {
+				"uri": "/sap/opu/odata/sap/ZCDS_C_HR_PERNR_F4_CDS",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			}
+		}
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+				"sap.ui.core": {},
+				"sap.f": {},
+				"sap.suite.ui.generic.template": {},
+				"sap.ui.comp": {},
+				"sap.ui.generic.app": {},
+				"sap.ui.table": {},
+				"sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zencashdonation.i18n.i18n"
+        }
+      },
+      "oGlobalModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"preload": false
+			},
+			"": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {}
+			},
+			"EncashoData": {
+				"dataSource": "EncashoData",
+				"preload": true
+			},
+			"ValueHelpData": {
+				"dataSource": "ValueHelpData",
+				"preload": true
+			}
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+				"async": true,
+				"viewPath": "zencashdonation.view",
+				"controlAggregation": "beginColumnPages",
+				"controlId": "layout",
+        "viewType": "XML",
+        "bypassed": {
+					"target": "Main"
+				}
+      },
+      "routes": [
+        {
+					"name": "Main",
+					"pattern": "",
+					"target": "Main"
+				},
+				{
+					"pattern": "Encashment",
+					"name": "Encashment",
+					"target": [
+						"Main",
+						"Encashment"
+					]
+				},
+				{
+					"pattern": "Donation",
+					"name": "Donation",
+					"target": [
+						"Main",
+						"Donation"
+          ]
+        }
+      ],
+      "targets": {
+        "Main": {
+					"viewLevel": 0,
+					"viewId": "Main",
+					"viewName": "Main"
+				},
+				"Encashment": {
+					"viewName": "Encashment",
+					"viewId": "Encashment",
+					"controlAggregation": "midColumnPages"
+				},
+				"Donation": {
+					"viewName": "Donation",
+					"viewId": "Donation",
+					"controlAggregation": "midColumnPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zencashdonation.view.View1",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    },
+    "flexBundle": false
+  }
+}

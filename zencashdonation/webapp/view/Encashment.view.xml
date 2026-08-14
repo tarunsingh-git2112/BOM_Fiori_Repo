@@ -1,0 +1,206 @@
+<mvc:View controllerName="zencashdonation.controller.Encashment"
+  xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:uxap="sap.uxap"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:semantic="sap.f.semantic">
+  <App id="app">
+    <pages>
+      <Page id="page" title="PL Encashment" class="sapUiSizeCozy">
+        <headerContent>
+          <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+        </headerContent>
+        <uxap:ObjectPageLayout useIconTabBar="true" id="ObjectPageLayout" navigate="onChangeSection" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+          <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+              <uxap:actions>
+                <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+              </uxap:actions>
+              <uxap:expandedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <Title text="Name: {oEncashmentMDL>/Name}" wrapping="true"/>
+                </FlexBox>
+              </uxap:expandedHeading>
+              <uxap:snappedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                    <Title text="Name: {oEncashmentMDL>/Name}" class="color" wrapping="true"/>
+                  </FlexBox>
+                </FlexBox>
+              </uxap:snappedHeading>
+              <uxap:expandedContent>
+                <Title text="PF NUMBER: {oEncashmentMDL>/Pernr}" wrapping="true"/>
+              </uxap:expandedContent>
+              <uxap:snappedContent>
+                <Title text="PF NUMBER: {oEncashmentMDL>/Pernr}" wrapping="true"/>
+              </uxap:snappedContent>
+              <uxap:actions>
+              </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+          </uxap:headerTitle>
+          <uxap:headerContent>
+            <HBox justifyContent="SpaceBetween">
+              <FlexBox justifyContent="SpaceBetween">
+                <VBox >
+                  <HBox >
+                    <Text text="Designation: {oEncashmentMDL>/CadreText}" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Branch: {oEncashmentMDL>/ZbranchText}" />
+                  </HBox>
+                </VBox>
+              </FlexBox>
+              <FlexBox justifyContent="End" alignItems="End">
+                <VBox >
+
+                  <HBox >
+                    <Text text="Zone: {oEncashmentMDL>/ZzoneText}" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Account No: {oEncashmentMDL>/Accountno}" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Account Type: {oEncashmentMDL>/Accounttype}" />
+                  </HBox>
+                </VBox>
+              </FlexBox>
+            </HBox>
+          </uxap:headerContent>
+          <uxap:sections>
+            <uxap:ObjectPageSection id="idRequest" showTitle="true" title="Create Request">
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection id="idSub1">
+                  <f:SimpleForm editable="true" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" adjustLabelSpan="true" singleContainerFullSize="true" class="sapUiSizeCozy">
+                    <f:content>
+                      <Label text="Encashment type" required="true"></Label>
+                      <ComboBox id="idEncashmentType" enabled="true" selectedKey="{oEncashmentMDL>/EncashType}" change="onActionEncashmentType">
+												<core:Item key="Annual" text="Annual PL Encashment"/>
+												<!-- <core:Item key="LFC" text="LFC PL Encashment"/> -->
+											</ComboBox>
+                      <Label text="Festival" required="true"></Label>
+                       <Select id="idFestival" items="{oFestivalMDL>/}" width="100%" change="onChangeFestival">
+                          <core:Item key="{oFestivalMDL>Fdate}" text="{oFestivalMDL>Festival}"/>
+                        </Select>                      
+                      <Label text="Application Date" id="idApplDate_Label"/>
+                      <DatePicker id="idAplDate" displayFormat="dd/MM/yyyy" valueFormat="dd/MM/yyyy" dateValue="{oEncashmentMDL>/ApplMonYear}"></DatePicker>
+                      <!-- <Label text="Application Month-Year" required="true"/>
+                      <DatePicker id="idLFCReqDate" valueFormat="MM-yyyy" value="{oEncashmentMDL>/MonthYearEnd}" displayFormat="MM-y" class="disabledInput" change="onActionLFCReqDate"/> -->
+                      <Label text="Number of PL" id="idPL" required="true"/>
+                       <Select id="idPLNo" items="{oPLMDL>/Days}" selectedKey="{oEncashmentMDL>/NoOfPl}" width="100%" change="onChangeDays">
+                          <core:Item key="{oPLMDL>Days}" text="{oPLMDL>Days}"/>
+                        </Select>
+                      <Label text="Gross Amount" id="idGross"/>
+                      <!-- <Input editable="false" value="{path:'oEncashmentMDL>/GrossAmt', type:'sap.ui.model.type.Currency'}"/> -->
+                      	<!-- <Input value="{path:'oEncashmentMDL>/GrossAmt', type:'sap.ui.model.type.Currency'}"/> -->
+                      <Input value="{oEncashmentMDL>/GrossAmt}" editable="false" type="Number" id="idInputGross" required="true"/>
+                      <Label text="Net Amount Credited" id="idNetAmount" />
+                      <Input value="{oEncashmentMDL>/NetCrdAmt}" editable="false" type="Number" id="idInputNet" required="true"/>
+                      <Label text="Encashment Amount" id="idEncash" />
+                      <Input value="{oEncashmentMDL>/EncashAmt}" editable="false" type="Number" id="idEncashAmount" required="true"/>
+                      <Label text="Tax on Encashment Amount" id="idTaxAmt" />
+                      <Input value="{oEncashmentMDL>/TaxAmt}" editable="false" type="Number" id="idTaxAmount" required="true"/>
+                      <Label text="Net PL Encashment Amount" id="idNetPlAmt" />
+                      <Input value="{oEncashmentMDL>/NetPlAmt}" editable="false" type="Number" id="idNetPlAmount" required="true"/>
+                      <Label text="Comments" />
+                      <TextArea id="idReason" value="{oEncashmentMDL>/Reason}"></TextArea>
+                    </f:content>
+                  </f:SimpleForm>
+                </uxap:ObjectPageSubSection>
+                <uxap:ObjectPageSubSection id="idSub2">
+                  <UploadCollection id="UploadCollection" maximumFilenameLength="55" maximumFileSize="10" multiple="false" sameFilenameAllowed="true" instantUpload="false" fileType="pdf,jpg,docx" noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload" change="onChange" fileDeleted="onFileDeleted" filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch" uploadComplete="onUploadComplete" beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="true" items="{FestAdvModel>/AttachmentSet}">
+                    <items>
+                      <UploadCollectionItem documentId="" fileName="" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" press="onAttachmentPress"/>
+                    </items>
+                  </UploadCollection>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+            <uxap:ObjectPageSection id="idHistory" titleUppercase="false" title="Request History">
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection >
+                  <uxap:blocks>
+                    <VBox >
+                      <Panel>
+                        <ScrollContainer vertical="true">
+                          <Table id="idHistoryTable" inset="false" mode="SingleSelectLeft" class="sapUiSizeCompact" items="{oHistoryModel>/}">
+                            <columns>
+                              <Column minScreenWidth="Phone" demandPopin="true" width="16rem">
+                                <Text text="Request ID" />
+                              </Column>
+                              <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                <Text text="No of PL Encashed" wrapping="true" />
+                              </Column>
+                              <Column minScreenWidth="Phone" demandPopin="true"  width="8rem">
+                                <Text text="Encash Amount" wrapping="true" />
+                              </Column>
+                              <Column minScreenWidth="Phone" demandPopin="true"  width="8rem"> 
+                                <Text text="Festival" wrapping="true" />
+                              </Column>
+                              <Column minScreenWidth="Phone" demandPopin="true"  width="8rem">
+                                <Text text="Tax on Encash Amount" wrapping="true" />
+                              </Column>
+                              <Column minScreenWidth="Phone" demandPopin="true"  width="8rem">
+                                <Text text="Net PL Encash Amount" wrapping="true" />
+                              </Column>
+                              <Column minScreenWidth="Phone" demandPopin="true"  width="8rem">
+                                <Text text="Request Status" wrapping="true" />
+                              </Column>
+                              <Column minScreenWidth="Phone" demandPopin="true"  width="8rem">
+                                <Text text="CBS Status" wrapping="true"/>
+                              </Column>
+                              <Column minScreenWidth="Phone" demandPopin="true"  width="8rem">
+                                <Text text="Remarks" wrapping="true" />
+                              </Column>
+                            </columns>
+                            <items>
+                              <ColumnListItem>
+                                <cells>
+                                  <Text text="{oHistoryModel>Reqid}" wrapping="true"></Text>
+                                  <Text text="{oHistoryModel>NoOfPl}" wrapping="true"></Text>
+                                  <Text text="{oHistoryModel>EncashAmt}" wrapping="true"></Text>
+                                  <Text text="{oHistoryModel>Festival}" wrapping="true"></Text>
+                                  <Text text="{oHistoryModel>TaxAmt}" wrapping="true"></Text>
+                                  <Text text="{oHistoryModel>NetPlAmt}" wrapping="true"></Text>
+                                  <Text text="{path: 'oHistoryModel>ClaimStatus', formatter: 'zencashdonation.model.formatter.fnStatus'}" wrapping="true" ></Text>
+                                  <Text text="{path: 'oHistoryModel>CbsStatus', formatter: 'zencashdonation.model.formatter.fnStatus'}" wrapping="true" ></Text>
+                                  <Text text="{oHistoryModel>Reason}" wrapping="true"></Text>
+                                </cells>
+                              </ColumnListItem>
+                            </items>
+                          </Table>
+                        </ScrollContainer>  
+                      </Panel>
+                    </VBox>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+          </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <!-- <footer>
+          <Bar design="Auto">
+            <contentRight>
+              <Button id="idSubmit" text="{i18n>Submit}" type="Emphasized" press="onPressSubmit" />
+              <Button id="idCancel" text="{i18n>Cancel}" type="Emphasized" press="onPressCancel" />
+            </contentRight>
+          </Bar>
+        </footer> -->
+        
+        <footer>
+            <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                <content>
+                    <ToolbarSpacer />
+                    <Button visible="{oGlobalModel>/Submit}" id="idSubmit" text="{i18n>Submit}" type="Emphasized" press="onPressSubmit" />
+                    <Button visible="{oGlobalModel>/Submit}" id="idCancel" text="{i18n>Cancel}" type="Emphasized" press="onPressCancel" />
+                </content>
+            </OverflowToolbar>
+        </footer>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>
