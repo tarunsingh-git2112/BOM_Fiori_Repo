@@ -1,0 +1,161 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zfurnireimappr",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "72fc6bb0-93c6-4e05-ae5b-cf9f1c76097c"
+    },
+    "dataSources": {
+			"mainService": {
+				"uri": "/sap/opu/odata/sap/ZFN_GW_APPROVER_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			}
+		}
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+				"sap.ui.core": {},
+				"sap.f": {},
+				"sap.suite.ui.generic.template": {},
+				"sap.ui.comp": {},
+				"sap.ui.generic.app": {},
+				"sap.ui.table": {},
+				"sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zfurnireimappr.i18n.i18n"
+        }
+      },
+      "": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {}
+			},
+			"oGlobalModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"preload": false
+			},
+			"oLocalMDL": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"preload": false
+			}
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zfurnireimappr.view",
+        "async": true,
+        "viewPath": "zfurnireimappr.view"
+      },
+      "routes": [
+        {
+					"name": "overView",
+					"pattern": "",
+					"target": [
+						"overView"
+					]
+				},
+				{
+					"name": "commonView",
+					"pattern": "commonView/:RequestText:/:Reqid:/:Pernr:/:GetCall:",
+					"target": [
+						"commonView"
+					]
+				},
+				{
+					"name": "requestView",
+					"pattern": "requestView/:RequestText:/:Pernr:/:Reqid:",
+					"target": [
+						"requestView"
+          ]
+        }
+      ],
+      "targets": {
+        "overView": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "overView",
+					"viewName": "overView"
+				},
+				"commonView": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "commonView",
+					"viewName": "commonView"
+				},
+				"requestView": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "requestView",
+					"viewName": "requestView"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zfurnireimappr.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
