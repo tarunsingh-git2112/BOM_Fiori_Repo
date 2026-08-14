@@ -1,0 +1,46 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core">
+    <Dialog id="idOpenDialogAttachment" title="Upload Attachment" contentWidth="30%">
+        <content>
+            <UploadCollection
+                id="UploadCollection"
+                maximumFilenameLength="50"
+                maximumFileSize="10"
+                multiple="false"
+                sameFilenameAllowed="false"
+                instantUpload="false"
+                fileType="pdf,jpg,jpeg,png"
+                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                change="onAttachmentPress"
+                fileDeleted="onFileDeleted"
+                filenameLengthExceed="onFilenameLengthExceed"
+                fileSizeExceed="onFileSizeExceed"
+                typeMissmatch="onTypeMissmatch"
+                uploadComplete="onUploadComplete"
+                beforeUploadStarts="onBeforeUploadStarts"
+                uploadEnabled="true"
+                uploadButtonInvisible="{oGlobalModel>/InVisible}" 
+                items="{AttachData>/}"
+            >
+                <items>
+                    <UploadCollectionItem
+                        documentId="UploadCollection"
+                        fileName="{AttachData>Fname}"
+                        enableEdit="{oGlobalModel>/Editable}"
+                        enableDelete="true"
+                        visibleDelete="{oGlobalModel>/Editable}"
+                        deletePress="onDeleteFileItem"
+                        visibleEdit="{oGlobalModel>/Editable}"
+                        selected="false"
+                    />
+                </items>
+            </UploadCollection>
+        </content>
+
+        <beginButton>
+            <Button id="idokbutton" text="Attach" press="onPressOKAttachment" visible="{oGlobalModel>/Editable}" enabled="{oGlobalModel>/OkEnable}"/>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press="onPressCancelAttachment" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

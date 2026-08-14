@@ -1,0 +1,22 @@
+<core:FragmentDefinition 
+        xmlns="sap.m" 
+		xmlns:core="sap.ui.core"
+		xmlns:mvc="sap.ui.core.mvc"
+		>
+    <Dialog id="idCreateReqDia" contentWidth="25%" title="REQUESTS">
+
+        <List id="idCreReq" itemPress="onPressReq">
+			<ActionListItem text="Historical Data"/>
+			<ActionListItem text="Bill Reimbursement"/>
+			<ActionListItem text="Quotation"/>
+			<ActionListItem text="Declare Restoration"/>
+			<!-- <ActionListItem text="Declare Previously Availed Furniture"/> -->
+			<!-- <ActionListItem text="VRS/Resignation"/> -->
+			<ActionListItem text="Settlement During Exit"/>
+		</List>
+
+        <endButton>
+            <Button text="Cancel" type="Emphasized" press="fnCancelReq"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
