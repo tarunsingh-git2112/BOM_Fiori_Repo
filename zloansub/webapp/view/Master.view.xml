@@ -1,0 +1,15 @@
+<mvc:View
+	controllerName="zloansub.controller.Master"
+	xmlns="sap.m"
+	xmlns:semantic="sap.m.semantic"
+	xmlns:mvc="sap.ui.core.mvc">
+
+    <semantic:MasterPage id="page" title="Subscription Types" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+		<semantic:content>
+            <Button visible="{oGlobalModel>/visible}" id="vpf" type="{MasterLocalMDL>/vpfBtnType}" width="100%" press="_onvpfPress" text="{i18n>vpf}"></Button>
+            <Button visible="{oGlobalModel>/visible}" id="society" type="{MasterLocalMDL>/societyBtnType}" width="100%" press="_onsocietyPress" text="{i18n>society}"></Button>
+            <Button visible="{oGlobalModel>/visible}" id="union" type="{MasterLocalMDL>/unionBtnType}" width="100%" press="_onunionPress" text="{i18n>union}"></Button>
+            <Button visible="{oGlobalModel>/visible}" id="loan" type="{MasterLocalMDL>/loanBtnType}" width="100%" press="_onloanPress" text="{i18n>loan}"></Button>
+        </semantic:content>
+	</semantic:MasterPage>
+</mvc:View>

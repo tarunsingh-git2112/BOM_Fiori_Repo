@@ -1,0 +1,86 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <Dialog contentWidth="80%" contentHeight="100%" title="{=${loanLocalMDL>/tableType}==='A'?'Create New Loan':'Declared Loan'}">
+        <content>
+        	<l:Grid class="sapUiSmallMarginTop"
+					containerQuery="true"
+					defaultIndent="L0 M0 S0"
+					defaultSpan="L6 M6 S12">
+			<VBox >
+            		<!-- <MessageStrip
+				text="Closure will be effective from next month"
+				type="Information"
+				showCloseButton="true"
+                showIcon="true"
+				class="sapUiMediumMarginBottom"
+                visible="{loanLocalMDL>/nMsgVissible}">
+			</MessageStrip> -->
+
+            <Label text="Loan type" required="{=${loanLocalMDL>/tableType}==='A'?true:false}"/>
+            <ComboBox id="loanTypeID" items="{LoanHeaderModel>/DeductionListnav/results}" visible="{=${loanLocalMDL>/tableType}==='A'?true:false}" width="250PX" change="onLoanTypeChange"
+            valueStateText="Select the loan type from the list" selectedKey="{loanDialogModel>/Lgart}">
+            <core:Item key="{LoanHeaderModel>Lgart}" text="{LoanHeaderModel>Lgtxt}"></core:Item>
+            </ComboBox>
+             <Label design="Bold" text="{loanDialogModel>/Lgtxt}" visible="{=${loanLocalMDL>/tableType}==='E'?true:false}"/>
+            </VBox>
+            <VBox >
+            <Label class="sapUiSmallMarginBegin" text="EMI Start Date" required="true"/>
+             <DatePicker class="sapUiSmallMarginBegin" id="startDateId" minDate="{loanLocalMDL>/LoanMinDate}"
+            dateValue="{path: 'loanDialogModel>/Begda', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}" valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy" editable="false" change="onStartDateChange"
+             valueStateText="Enter the Date in format dd-MM-yyyy" width="250PX" />
+            </VBox>
+             <VBox >
+            <Label text="EMI End Date" required="true"/>
+             <!-- <DatePicker id= "endDateId" minDate="{loanLocalMDL>/LoanMinDate}" editable="false" displayFormat="dd-MM-yyyy" valueFormat="dd-MM-YYYY" displayFormat="MM-y" valueFormat="MM-YYYY" value="{path:'loanDialogModel>/Endda',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true,pattern: 'MM-yyyy'} }"  width="250PX" change="onEndDateChange"
+            valueStateText="Enter the Date in format MM-yyyy" minDate="{loanLocalMDL>/LoanMinDate}"/> -->
+            <HBox>
+             <DatePicker id= "endDateId" 
+              dateValue="{path: 'loanDialogModel>/Endda', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}"
+               valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy"   
+            width="250PX" change="onEndDateChange"
+            valueStateText="Enter the Date in format dd-MM-yyyy" editable="false" minDate="{loanLocalMDL>/LoanMinDate}" class="sapUiTinyMarginEnd"/>
+            <Label text="Closure will be effective from next month" visible="{=${loanLocalMDL>/tableType}==='D'?true:false}" class="sapUiTinyMarginTop" />      
+            </HBox>
+            </VBox>
+             <VBox >
+            <Label class="sapUiSmallMarginBegin" text="Account Number" required="{=${loanLocalMDL>/tableType}==='A'?true:false}"/>
+             <Input class="sapUiSmallMarginBegin" id="accountNumId" maxLength="11" value="{loanDialogModel>/Zuord}" editable="{=${loanLocalMDL>/tableType}==='A'?true:false}" liveChange="onAccnChange" width="250PX"/>
+            </VBox>
+             <VBox >
+            <Label text="EMI" required="true"/>
+             <Input id="emiId" value="{loanDialogModel>/Betrg}"  width="250PX" liveChange="onEmiChange" type="Number"
+             />
+            </VBox>
+            <VBox >
+             <Label class="sapUiSmallMarginBegin" text="Reason" required="true"/>
+            <TextArea class="sapUiSmallMarginBegin" id="reasonId" placeholder="Enter Text"  value="" maxLength="20" showExceededText="true" liveChange="onTextAreaChange"  width="250PX" />
+            </VBox>
+            <UploadCollection
+                                                id="UploadCollection"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg"
+                                                uploadUrl="/sap/opu/odata/sap/ZPY_GW_LOAN_DEDUCTION_SRV/AttachmentSet"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onAttachmentPress"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts" 
+                                                uploadEnabled="true"/>   
+			</l:Grid>
+            
+          </content> 
+          <buttons>
+          <Button type="Accept" text="{i18n>Submit}" press="onPressSubmit" />
+          <Button type="Reject" text="{i18n>Cancel}" press="onPressCancel" />
+          </buttons> 
+    </Dialog>
+</core:FragmentDefinition>
