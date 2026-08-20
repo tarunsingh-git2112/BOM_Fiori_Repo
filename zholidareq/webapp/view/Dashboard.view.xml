@@ -1,0 +1,518 @@
+<mvc:View
+    controllerName="zholidareq.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+    xmlns:a="sap.f"
+>
+    <App id="App">
+        <pages>
+            <Page id="Page" title="Holiday Homes" showHeader="true" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <!-- <FlexBox id="FlexBoxSwitchUser"> -->
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name:  {HeaderMDL>/Name}"  wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox2" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBox3" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name:  {HeaderMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox" justifyContent="SpaceAround">
+                            <FlexBox id="FlexBox4" justifyContent="Start">
+                                <VBox>
+                                    <ObjectStatus id="ObjectStatus1" text="Cadre:  {HeaderMDL>/CadreText} ({HeaderMDL>/Cadre}) " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                                    <ObjectStatus id="ObjectStatus2" text="Branch:  {HeaderMDL>/BranchText} ({HeaderMDL>/Branch}) " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                                    <ObjectStatus id="ObjectStatus7" text="Bank Account Number:  {HeaderMDL>/BankAccountNum} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+
+                                </VBox>
+                            </FlexBox>
+                            <FlexBox id="FlexBox6" justifyContent="Center">
+                                <VBox>
+                                    <ObjectStatus id="ObjectStatus3" text="Department:  {HeaderMDL>/DepartmentText} ({HeaderMDL>/Department})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                                    <ObjectStatus id="ObjectStatus4" text="Zone:  {HeaderMDL>/ZoneText} ({HeaderMDL>/Zone}) " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                                </VBox>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox5" justifyContent="End">
+                                <VBox>
+                                    <ObjectStatus id="ObjectStatus5" text="Total Attempts:  {HeaderMDL>/TotalAttempt} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                                    <ObjectStatus id="ObjectStatus6" text="Remaining Attempts:  {HeaderMDL>/RemainingAttempt} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                                </VBox>
+                            </FlexBox>
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection1" title="Dashboard" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection1" title="Dashboard">
+                                    <uxap:blocks>
+                                        <f:SimpleForm
+                                            id="idTerms"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="4"
+                                            labelSpanL="4"
+                                            labelSpanM="12"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="4"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                        >
+                                            <f:content>
+                                                <VBox>
+                                                    <Title text="Please understand the terms and conditions below :" />
+                                                    <Label/>
+                                                    <Title/>
+                                                    <Text text="a.	An employee can avail the Holiday Home services upto prescribed limit in a calendar year." />
+                                                    <Text text="b.	Requests made for a reserved room will be treated through Waiting list." />
+                                                </VBox>
+                                            </f:content>
+                                        </f:SimpleForm>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" title="Check Availability" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Check Availability">
+                                    <uxap:blocks>
+                                        <Panel>
+                                            <f:SimpleForm
+                                                id="idTerm"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="4"
+                                                emptySpanL="4"
+                                                emptySpanM="4"
+                                                emptySpanS="0"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <VBox>
+                                                    <Label />
+
+                                                    <Label text="Hotel Name" />
+                                                    <ComboBox id="idHotelName" items="{HotelListMDL>/}" selectedKey="{HolidayHomes>/HotelId}" change="onChangeHotelName" width="100%" placeholder="Hotel Name">
+                                                        <items>
+                                                            <core:Item text="{HotelListMDL>HotelName} - {HotelListMDL>HotelCity}" key="{HotelListMDL>HotelId}" />
+                                                        </items>
+                                                    </ComboBox>
+
+                                                    <Label />
+                                                    <Label text="Room" />
+                                                    <ComboBox id="idHotelRoom" items="{RoomListMDL>/}" selectedKey="{HolidayHomes>/Room}" width="100%" placeholder="Room Number">
+                                                        <items>
+                                                            <core:Item text="{RoomListMDL>RoomId}" key="{RoomListMDL>RoomId}" />
+                                                        </items>
+                                                    </ComboBox>
+                                                    <Label />
+                                                    <Label text="Month-Year" />
+                                                    <DatePicker displayFormat="MM-yyyy" valueFormat="MM-yyyy" dateValue="{HolidayHomes>/MonthYear}" minDate="{HolidayHomes>/minDate}" placeholder="Month - Year"/>
+                                                    <Label />
+                                                    <Button text="Check Availability" type="Emphasized" press="onPressCheck" />
+                                                </VBox>
+                                            </f:SimpleForm>
+                                        </Panel>
+                                       <Panel>
+                                            <FlexBox justifyContent="Start" class="active">
+                                                <u:Calendar id="idcalendar" disabledDates="{CalMDL>/results}" specialDates="{CalMDL>/results}">
+                                                    <u:disabledDates>
+                                                    
+                                                        <u:DateRange startDate="{CalMDL>start}" endDate="{CalMDL>end}"/>
+
+                                                        <!-- <u:DateRange startDate="{path: 'CalMDL>start', formatter: 'zholidayhomesreq.model.formatter.statusColorChange'}"  endDate="{path: 'CalMDL>end', formatter: 'zholidayhomesreq.model.formatter.statusColorChange1'}"/> -->
+ 
+                                                    </u:disabledDates>
+                                                    <u:specialDates>
+                                                        <u:DateTypeRange startDate="{CalMDL>start}" endDate="{CalMDL>end}" />
+                                                    </u:specialDates>
+                                                </u:Calendar>
+                                            </FlexBox>
+                                            
+                                        <MessageStrip id="availabilityMessage" text="" type="Warning" visible="false" showIcon="true" class="sapUiSmallMarginTop" />
+
+                                        </Panel>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection2" title="Our Holiday Homes" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection2" title="Our Holiday Homes">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel>
+                                                <!-- <Bar> -->
+                                                    <!-- <contentLeft> -->
+                                                        <Label />
+                                                        <Label text="City" />
+                                                        <ComboBox id="idCity" items="{CityMDL>/}" selectedKey="{HolidayHomes>/City}">
+                                                            <items>
+                                                                <core:Item text="{CityMDL>Key}" key="{CityMDL>Key}"/>
+                                                            </items>
+                                                        </ComboBox>
+                                                        <Label/>
+                                                        <Button id="idBtnSearch" text="Search" icon="sap-icon://search" press="onPressSearch" type="Accept" class="sapUiSizeCozy" />
+                                                    <!-- </contentLeft>
+                                                    <contentRight/>
+                                                </Bar> -->
+
+                                                <t:Table id="idHotelList" class="sapUiSizeCompact" rows="{HotelListMDL>/}" selectionMode="None" visibleRowCount="Auto" visibleRowCountMode="Fixed" >
+                                                    <t:extension>
+                                                        <OverflowToolbar />
+                                                    </t:extension>
+
+                                                    <t:columns>
+                                                        <t:Column width="12rem" autoResizable="true" hAlign="Center">
+                                                            <Label text="Hotel Image" wrapping="true"/>
+                                                            <t:template>
+                                                                <a:Avatar src="{HotelListMDL>HotelUrl}" displaySize="XL" displayShape="Circle" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="8rem" autoResizable="true" visible="false">
+                                                            <Label text="Hotel ID" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{HotelListMDL>HotelId}" wrapping="true" visible="false"/>
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="17rem" autoResizable="true">
+                                                            <Label text="Hotel Name" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{HotelListMDL>HotelName}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="20rem" autoResizable="true">
+                                                            <Label text="Hotel Address" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{HotelListMDL>HotelAddress}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="15rem" autoResizable="true">
+                                                            <Label text="Hotel City" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{HotelListMDL>HotelCity}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="15rem" autoResizable="true" hAlign="Center">
+                                                            <Label text="Hotel Booking" wrapping="true"/>
+                                                            <t:template>
+                                                                <Button text="Book Now" type="Emphasized" press="onPressBookNow" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                    </t:columns>
+                                                </t:Table>
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection3" title="List of Trip Requests" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection3" title="List of Trip Requests">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel>
+                                                <Bar />
+                                                <t:Table id="idTripList" rows="{TripListMDL>/}" class="sapUiSizeCompact" enableCellFilter="true" selectionMode="None">
+                                                    <!-- <t:extension>
+                                                        <OverflowToolbar />
+                                                    </t:extension> -->
+
+                                                    <t:columns>
+                                                        <t:Column width="3.2rem">
+                                                            <Text text="" />
+                                                            <t:template>
+                                                                <RadioButton select="onPress" />
+                                                            </t:template>
+                                                        </t:Column>
+
+                                                        <t:Column width="12rem" autoResizable="true">
+                                                            <Label text="Trip ID" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{TripListMDL>TripId}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="9rem" autoResizable="true">
+                                                            <Label text="Request Date" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{path: 'TripListMDL>ReqDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="9rem" autoResizable="true">
+                                                            <Label text="Check-In Date" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{path: 'TripListMDL>CheckinDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="9rem" autoResizable="true">
+                                                            <Label text="Check-Out Date" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{path: 'TripListMDL>CheckoutDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="9rem" autoResizable="true">
+                                                            <Label text="Hotel Name" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{TripListMDL>HotelName}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="9rem" autoResizable="true">
+                                                            <Label text="Hotel City" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{TripListMDL>HotelCity}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="9rem" autoResizable="true">
+                                                            <Label text="Room ID" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{TripListMDL>RoomId}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="9rem" autoResizable="true">
+                                                            <Label text="Status" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{TripListMDL>ReqStatus}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                    </t:columns>
+                                                </t:Table>
+                                                <!-- <OverflowToolbar class="sapUiSmallMarginTop">
+                                                    <ToolbarSpacer />
+                                                    <ToolbarSpacer />
+                                                    <Button id="idEdit" text="Edit" visible="false" />
+                                                    <Button id="idCancel" text="Cancel" visible="false" />
+                                                </OverflowToolbar> -->
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection4" title="Your Upcoming Trips" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection4" title="Your Upcoming Trips">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel>
+                                                <Bar />
+                                                <t:Table id="idUpcomingTrips" rowSelectionChange="onSelRow" selectionMode="Single" rows="{UpcomingTripMDL>/}" class="sapUiSizeCompact" enableSelectAll="false">
+                                                    <t:extension>
+                                                        <OverflowToolbar />
+                                                    </t:extension>
+
+                                                    <t:columns>
+                                                        <t:Column width="12rem" autoResizable="true">
+                                                            <Label text="Trip ID" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{UpcomingTripMDL>TripId}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Request Date" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{path: 'UpcomingTripMDL>ReqDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Check-In Date" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{path: 'UpcomingTripMDL>CheckinDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Check-Out Date" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{path: 'UpcomingTripMDL>CheckoutDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Hotel Name" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{UpcomingTripMDL>HotelName}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Hotel City" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{UpcomingTripMDL>HotelCity}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Room ID" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{UpcomingTripMDL>RoomId}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                    </t:columns>
+                                                </t:Table>
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection5" title="Trips Completed" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection5" title="Trips Completed">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel>
+                                                <Bar />
+                                                <t:Table id="idCompletedTrips" rowSelectionChange="onSelRow" selectionMode="Single" rows="{CompletedTripMDL>/}" class="sapUiSizeCompact" enableSelectAll="false">
+                                                    <t:extension>
+                                                        <OverflowToolbar />
+                                                    </t:extension>
+
+                                                    <t:columns>
+                                                        <t:Column width="12rem" autoResizable="true">
+                                                            <Label text="Trip ID" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{CompletedTripMDL>TripId}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="6rem" autoResizable="true">
+                                                            <Label text="Request Date" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{path: 'CompletedTripMDL>ReqDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="6rem" autoResizable="true">
+                                                            <Label text="Check-In Date" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{path: 'CompletedTripMDL>CheckinDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="6rem" autoResizable="true">
+                                                            <Label text="Check-Out Date" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{path: 'CompletedTripMDL>CheckoutDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="8rem" autoResizable="true">
+                                                            <Label text="Hotel Name" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{CompletedTripMDL>HotelName}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="6rem" autoResizable="true">
+                                                            <Label text="Hotel City" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{CompletedTripMDL>HotelCity}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="6rem" autoResizable="true">
+                                                            <Label text="Room ID" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{CompletedTripMDL>RoomId}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="8rem" autoResizable="true">
+                                                            <Label text="FeedBack Rating" wrapping="true"/>
+                                                            <t:template>
+                                                                <RatingIndicator id="RI_S" maxValue="5" class="sapUiSmallMarginBottom" editable="false" value="{CompletedTripMDL>FeedbackRating}" iconSize="16px" />
+                                                                <!-- <Text text="{CompletedTripMDL>RoomId}" wrapping="false" /> -->
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="8rem" autoResizable="true">
+                                                            <Label text="FeedBack Comments" wrapping="true"/>
+                                                            <t:template>
+                                                                <Text text="{CompletedTripMDL>FeedbackComment}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="8rem" autoResizable="true">
+                                                            <Label text="FeedBack" wrapping="true"/>
+                                                            <t:template>
+                                                                <Button id="idFeedBack" text="Give FeedBack" type="Emphasized" press="onFeedBack" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                    </t:columns>
+                                                </t:Table>
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <!-- <footer>
+                    <OverflowToolbar class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button text="Cancel Request" id="idCancel" type="Emphasized" press="onPressCancel" visible="false" />
+                            <Button text="View Request" id="idView" type="Emphasized" press="onPressView" visible="false" />
+                            <Button text="Downlaod Allotment Letter" id="idDownload" type="Emphasized" press="onPressDownload" visible="false" />
+                        </content>
+                    </OverflowToolbar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button text="Cancel Request" id="idCancel" type="Emphasized" press="onPressCancel" visible="{oGlobalModel>/Cancel}" />
+                            <Button text="View Request" id="idView" type="Emphasized" press="onPressView" visible="{oGlobalModel>/View}" />
+                            <Button text="Downlaod Allotment Letter" id="idDownload" type="Emphasized" press="onPressDownload" visible="{oGlobalModel>/Download}" />
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
