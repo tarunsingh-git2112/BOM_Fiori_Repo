@@ -1,0 +1,284 @@
+<mvc:View
+    xmlns:uxap="sap.uxap"
+    controllerName="zstrikeappnew.controller.StrikeTable"
+    xmlns:smartForm="sap.ui.comp.smartform"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:ui="sap.ui.table"
+    xmlns:smartField="sap.ui.comp.smartfield"
+    displayBlock="true"
+    xmlns="sap.m"
+>
+    <Shell id="shell">
+        <App>
+            <pages>
+                <Page showHeader="false">
+                    <uxap:ObjectPageLayout upperCaseAnchorBar="false" showTitleInHeaderContent="true">
+                        <uxap:headerTitle>
+                            <uxap:ObjectPageDynamicHeaderTitle>
+                                <uxap:expandedHeading>
+                                    <Title id="idEmpApptext" text="{i18n>EmployeeName}" class="sapMTextBold" />
+                                </uxap:expandedHeading>
+                                <uxap:expandedContent>
+                                    <HBox>
+                                        <Text text="{i18n>PFNumber}" />
+                                        <Text id="idempAppId" />
+                                    </HBox>
+                                </uxap:expandedContent>
+                                <uxap:snappedContent>
+                                    <VBox>
+                                        <HBox>
+                                            <!-- <Text text ="{i18n>EmployeeName}" class="sapMTextBold" /> -->
+                                            <Text text="{i18n>EmployeeName}" id="idEmpApptextsnapped" class="sapMTextBold" />
+                                        </HBox>
+                                        <HBox>
+                                            <Text text="{i18n>PFNumber}" />
+                                            <Text id="idempAppIdsnapped" />
+                                        </HBox>
+                                    </VBox>
+                                </uxap:snappedContent>
+
+                                <uxap:actions>
+                                    <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser" />
+                                    <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser" />
+                                </uxap:actions>
+                            </uxap:ObjectPageDynamicHeaderTitle>
+                        </uxap:headerTitle>
+                        <uxap:headerContent>
+                            <FlexBox fitContainer="true" alignItems="Center">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="{i18n>Designation}" />
+                                        <Text id="idDesignation" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="{i18n>BankBranchCode}" />
+                                        <Text id="idBankBranchCode" />
+                                        <Text id="idbranch" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </uxap:headerContent>
+
+                        <uxap:sections>
+                            <uxap:ObjectPageSection titleUppercase="false" showTitle="false">
+                                <uxap:subSections>
+                                    <uxap:ObjectPageSubSection>
+                                        <uxap:blocks>
+                                            <VBox>
+                                                <Panel>
+                                                    <!-- <Table id="idStrikeTable" inset="false" itemPress="onStrikeLisItempress" items="{oStrikeModel>/}" growing="true">
+                                                        <headerToolbar>
+                                                            <OverflowToolbar>
+                                                                <content>
+                                                                    <Title text="{i18n>SrikePlan}" level="H2" />
+                                                                </content>
+                                                            </OverflowToolbar>
+                                                        </headerToolbar>
+                                                        <columns>
+                                                            <Column demandPopin="true" minScreenWidth="Small" width="12em">
+                                                                <Text text="{i18n>StrikeName}" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                                                <Text text="{i18n>StartDate}" />
+                                                            </Column>
+                                                            <Column demandPopin="true" minScreenWidth="Tablet">
+                                                                <Text text="{i18n>EndDate}" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                                                <Text text="{i18n>UnionName}" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                                                <Text text="{i18n>Status}" />
+                                                            </Column>
+                                                        </columns>
+                                                        <items>
+                                                            <ColumnListItem type="Navigation" press=".onPress">
+                                                                <cells>
+                                                                    <Text text="{oStrikeModel>Strikename}" />
+                                                                    <Text text="{oStrikeModel>FromDate}" />
+                                                                    <Text text="{oStrikeModel>ToDate}" />
+                                                                    <Text text="{oStrikeModel>UnionName}" />
+                                                                    <Text text="{oStrikeModel>Status}" />
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                        </items>
+                                                    </Table> -->
+                                                    <ui:Table id="idStrikeTable" rows="{oStrikeModel>/}" selectionMode="Single" visibleRowCountMode="Auto" rowHeight="60" rowSelectionChange="onPress" selectionBehavior="Row">
+                                                    <!-- <ui:Table id="idStrikeTable" rows="{oStrikeModel>/}" selectionMode="Single" visibleRowCountMode="Auto" rowHeight="60"  selectionBehavior="Row"> -->
+                                                        <ui:extension>
+                                                            <OverflowToolbar>
+                                                                <content>
+                                                                    <Title text="{i18n>SrikePlan}" level="H2" />
+                                                                    <ToolbarSpacer />
+                                                                    <SearchField width="30%" liveChange="onLiveSearchTable1" />
+                                                                </content>
+                                                            </OverflowToolbar>
+                                                        </ui:extension>
+                                                        <ui:columns>
+                                                            <ui:Column width="15rem" sortProperty="StrikeName">
+                                                                <!-- <ui:customData>
+                                                                    <core:CustomData key="p13nData" value='\{"columnKey": "oStrikeparticipateModel>Strikename", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>RequestId"}' />
+                                                                </ui:customData> -->
+                                                                <Text text="{i18n>StrikeName}" />
+                                                                <ui:template>
+                                                                <Text text="{oStrikeModel>Strikename}" />
+                                                                </ui:template>
+                                                            </ui:Column>
+
+                                                            <ui:Column width="12rem" sortProperty="FromDate">
+                                                                <!-- <ui:customData>
+                                                                    <core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>Reqid", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>RequestorPfNo"}' />
+                                                                </ui:customData> -->
+                                                                <Text text="{i18n>StartDate}" />
+                                                                <ui:template>
+                                                                    <Text text="{oStrikeModel>FromDate}" />
+                                                                </ui:template>
+                                                            </ui:Column>
+
+                                                            <ui:Column width="12rem" sortProperty="ToDate">
+                                                                <!-- <ui:customData>
+                                                                    <core:CustomData key="p13nData" value='\{"columnKey": "RotationModel>ClaimDate", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>Pernr"}' />
+                                                                </ui:customData> -->
+                                                                <Text text="{i18n>EndDate}" />
+                                                                <ui:template>
+                                                                    <Text text="{oStrikeModel>ToDate}" />
+                                                                </ui:template>
+                                                            </ui:Column>
+                                                            <ui:Column width="15rem" sortProperty="UnionName">
+                                                                <!-- <ui:customData>
+                                                                    <core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>ExitDate", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>AllowType"}' />
+                                                                </ui:customData> -->
+                                                                <Text text="{i18n>UnionName}" />
+                                                                <ui:template>
+                                                                    <Text text="{oStrikeModel>UnionName}" />
+                                                                </ui:template>
+                                                            </ui:Column>
+                                                            <ui:Column width="15rem" sortProperty="Status">
+                                                                <!-- <ui:customData>
+                                                                    <core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>ExistCboRegNo", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>ZzoneText"}' />
+                                                                </ui:customData> -->
+                                                                <Text text="{i18n>Status}" />
+                                                                <ui:template>
+                                                                    <Text text="{path:'oStrikeModel>Status'}" />
+                                                                </ui:template>
+                                                            </ui:Column>
+                                                        </ui:columns>
+                                                    </ui:Table>
+                                                </Panel>
+                                                <Panel>
+                                                    <!-- <Table id="idStrikeParTable" inset="false" itemPress="onStrikepaLisItempress" items="{oStrikeparticipateModel>/}" growing="true">
+                                                        <headerToolbar>
+                                                            <OverflowToolbar>
+                                                                <content>
+                                                                    <Title text="{i18n>StrikeParticipation}" level="H2" />
+                                                                </content>
+                                                            </OverflowToolbar>
+                                                        </headerToolbar>
+                                                        <columns>
+                                                            <Column demandPopin="true" minScreenWidth="Small" width="12em">
+                                                                <Text text="{i18n>StrikeName}" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                                                <Text text="{i18n>StartDate}" />
+                                                            </Column>
+                                                            <Column demandPopin="true" minScreenWidth="Tablet">
+                                                                <Text text="{i18n>EndDate}" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                                                <Text text="{i18n>UnionName}" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                                                <Text text="{i18n>Status}" />
+                                                            </Column>
+                                                        </columns>
+                                                        <items>
+                                                            <ColumnListItem type="Navigation" press=".onPresspart">
+                                                                <cells>
+                                                                    <Text text="{oStrikeparticipateModel>Strikename}" />
+                                                                    <Text text="{oStrikeparticipateModel>FromDate}" />
+                                                                    <Text text="{oStrikeparticipateModel>ToDate}" />
+                                                                    <Text text="{oStrikeparticipateModel>UnionName}" />
+                                                                    <Text text="{oStrikeparticipateModel>Status}" />
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                        </items>
+                                                    </Table> -->
+
+                                                    <ui:Table id="idStrikeParTable" rows="{oStrikeparticipateModel>/}" selectionMode="Single" visibleRowCountMode="Auto" rowHeight="60" rowSelectionChange="onPresspart" selectionBehavior="Row">
+                                                        <!-- <ui:Table id="idStrikeParTable" rows="{oStrikeparticipateModel>/}" selectionMode="Single" visibleRowCountMode="Auto" rowHeight="60"  selectionBehavior="Row"> -->
+
+                                                        <ui:extension>
+                                                            <OverflowToolbar>
+                                                                <content>
+                                                                    <Title text="{i18n>StrikeParticipation}" level="H2" />
+                                                                    <ToolbarSpacer />
+                                                                    <SearchField width="30%" liveChange="onLiveSearchTable2" />
+                                                                </content>
+                                                            </OverflowToolbar>
+                                                        </ui:extension>
+                                                        <ui:columns>
+                                                            <ui:Column width="15rem" sortProperty="StrikeName">
+                                                                <!-- <ui:customData>
+                                                                    <core:CustomData key="p13nData" value='\{"columnKey": "oStrikeparticipateModel>Strikename", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>RequestId"}' />
+                                                                </ui:customData> -->
+                                                                <Text text="{i18n>StrikeName}" />
+                                                                <ui:template>
+                                                                <Text text="{oStrikeparticipateModel>Strikename}" />
+                                                                </ui:template>
+                                                            </ui:Column>
+
+                                                            <ui:Column width="12rem" sortProperty="FromDate">
+                                                                <!-- <ui:customData>
+                                                                    <core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>Reqid", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>RequestorPfNo"}' />
+                                                                </ui:customData> -->
+                                                                <Text text="{i18n>StartDate}" />
+                                                                <ui:template>
+                                                                    <Text text="{oStrikeparticipateModel>FromDate}" />
+                                                                </ui:template>
+                                                            </ui:Column>
+
+                                                            <ui:Column width="12rem" sortProperty="ToDate">
+                                                                <!-- <ui:customData>
+                                                                    <core:CustomData key="p13nData" value='\{"columnKey": "RotationModel>ClaimDate", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>Pernr"}' />
+                                                                </ui:customData> -->
+                                                                <Text text="{i18n>EndDate}" />
+                                                                <ui:template>
+                                                                    <Text text="{oStrikeparticipateModel>ToDate}" />
+                                                                </ui:template>
+                                                            </ui:Column>
+                                                            <ui:Column width="15rem" sortProperty="UnionName">
+                                                                <!-- <ui:customData>
+                                                                    <core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>ExitDate", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>AllowType"}' />
+                                                                </ui:customData> -->
+                                                                <Text text="{i18n>UnionName}" />
+                                                                <ui:template>
+                                                                    <Text text="{oStrikeparticipateModel>UnionName}" />
+                                                                </ui:template>
+                                                            </ui:Column>
+                                                            <ui:Column width="15rem" sortProperty="Status">
+                                                                <!-- <ui:customData>
+                                                                    <core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>ExistCboRegNo", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>ZzoneText"}' />
+                                                                </ui:customData> -->
+                                                                <Text text="{i18n>Status}" />
+                                                                <ui:template>
+                                                                    <Text text="{path:'oStrikeparticipateModel>Status'}" />
+                                                                </ui:template>
+                                                            </ui:Column>
+                                                        </ui:columns>
+                                                    </ui:Table>
+                                                </Panel>
+                                            </VBox>
+                                        </uxap:blocks>
+                                    </uxap:ObjectPageSubSection>
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+                        </uxap:sections>
+                    </uxap:ObjectPageLayout>
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>
