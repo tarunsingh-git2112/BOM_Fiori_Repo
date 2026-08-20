@@ -1,0 +1,17 @@
+<core:FragmentDefinition
+   xmlns="sap.m"
+   xmlns:core="sap.ui.core" >
+   
+  <SelectDialog title="Select Employee"  liveChange="_onLiveSuggest" confirm="_onDialogConfirm" items="{PernrDetails>/results}">
+	 <ObjectListItem title="{PernrDetails>Pernr}" type="Active" number="{PernrDetails>EmployeeName}">
+
+            <firstStatus>
+
+                <ObjectStatus text="{PernrDetails>Designation}" state="Success"></ObjectStatus>
+
+            </firstStatus>         
+
+        </ObjectListItem>
+  </SelectDialog>
+  
+  </core:FragmentDefinition>

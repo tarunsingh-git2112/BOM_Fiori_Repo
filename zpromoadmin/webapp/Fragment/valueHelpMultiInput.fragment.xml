@@ -1,0 +1,20 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	
+	<SelectDialog
+		
+		title=""
+		items="{PromotionMultiInputMDL>/results}"
+		search="_handleValueHelpSearch"
+		confirm="_handleValueHelpClose"
+		cancel="_handleValueHelpClose"
+		multiSelect="true">
+		<StandardListItem
+			
+			iconDensityAware="false"
+			iconInset="false"
+			title="{PromotionMultiInputMDL>Key}"
+			description="{PromotionMultiInputMDL>Value}" />
+	</SelectDialog>
+</core:FragmentDefinition>

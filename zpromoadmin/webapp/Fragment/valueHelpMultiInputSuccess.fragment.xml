@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+	
+    
+    	<TableSelectDialog
+		noDataText="No Products Found"
+		title="Success"
+		search=".handleSearch"
+		confirm=".handleValueHelpClose"
+		cancel=".handleValueHelpClose"
+		showClearButton="false"
+		items="{PanelMDLAfterSuc>/results}">
+		<ColumnListItem >
+			<cells>
+				<Text text="{PanelMDLAfterSuc>Pernr} / {PanelMDLAfterSuc>PanelEmail}" />
+				<Text text="{PanelMDLAfterSuc>Message}" />
+				
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column >
+				<header>
+					<Text text="PF number/Email " />
+				</header>
+			</Column>
+			<Column minScreenWidth="Tablet" demandPopin="true">
+				<header>
+					<Text text="Message" />
+				</header>
+			</Column>
+			
+		</columns>
+	</TableSelectDialog>
+   
+
+</core:FragmentDefinition>
