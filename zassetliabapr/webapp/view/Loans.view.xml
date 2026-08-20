@@ -1,0 +1,184 @@
+<mvc:View
+    controllerName="zassetliabapr.controller.Loans"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <Shell id="shell">
+        <App >
+            <pages>
+                <Page  showHeader="true" title="Loans Liabilities" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <!-- <headerContent>
+          <Button visible="false"  type="Emphasized" text="Same as Last year" press="onSameLastYearPressed"  class="sapUiSizeCompact"/>
+         </headerContent> -->
+                         <headerContent>
+                        <Toolbar>
+                        <!-- <ToolbarSpacer/> -->
+       	                    <MenuButton text="Navigation">
+			                    <menu>
+				                    <Menu>
+                                        <MenuItem text="Land and Building"  press="onPressLand" />
+                                        <MenuItem text="Loans"  press="onPressLoans"/>
+                                        <MenuItem text="Vehicle"  press="onPressVeh" />
+                                        <MenuItem text="Insurance"  press="onPressIns" />
+                                        <MenuItem text="Jewellery"  press="onPressJew"/>
+                                        <MenuItem text="Shares"  press="onPressShares" />
+                                        <MenuItem text="Deposits"  press="onPressDep" />
+                                        <MenuItem text="Articles"  press="onPressArt"/>
+                                        <MenuItem text="Credit Card"  press="onPressCredit" />
+                                        <MenuItem text="Loans"  press="onPressLoans" />
+                                        <MenuItem text="Family"  press="onPressFamily"/>
+                                        <MenuItem text="Spouse Earning"  press="onPressEar" />
+                                        <MenuItem text="Sources"  press="onPressSources" />
+                                        <MenuItem text="Summary"  press="onPressSumm"/>			
+				                    </Menu>
+			                    </menu>
+		                    </MenuButton>
+                                    <!-- <Button visible="true"  type="Emphasized" press="onInstructionPopup" icon="sap-icon://message-information" class="sapUiSizeCompact"/> -->
+                                    <!-- <Button visible="true" type="Emphasized" text="Same as Last year" press="onSameLastYearPressed" class="sapUiSizeCompact" /> --> 
+                        </Toolbar>
+		        </headerContent>
+
+         <VBox >
+          <f:SimpleForm visible="false" editable="true"  layout="ColumnLayout" 
+           labelSpanXL="4"
+			labelSpanL="4"
+			labelSpanM="12"
+			labelSpanS="12"
+			emptySpanXL="0"
+			emptySpanL="0"
+			emptySpanM="0"
+			emptySpanS="0"
+			columnsXL="2"
+			columnsL="2"
+			columnsM="2"
+		 adjustLabelSpan="true" 
+         singleContainerFullSize="true" class="sapUiSizeCompact">
+         <f:content>
+         
+                 
+                
+                	<core:Title text="{i18n>LoansLiabilities}" />
+                    <Label text="{i18n>LoanLibility}" />
+                         <ComboBox id="idLoanLiability" items="" >
+                      <core:Item key="" text=""/>
+                      </ComboBox>
+                    <Label text="Type of Loan" />
+                        <ComboBox id="idtypeLoan"  items="" >
+                    <core:Item key="" text=""/>
+                       </ComboBox>  
+                         <Label text="Account No" />
+                         <Input id="idAccno" maxLength="30"></Input> 
+                          <Label text="Description" />
+                         <TextArea id="iddesc" maxLength="30"></TextArea> 
+                         
+                          <core:Title />
+                           <Label text="Amount Sanctioned" />
+                         <Input id="idSanctAmt" maxLength="12"></Input> 
+                          <Label text="Balance Outstanding" />
+                         <Input id="idOutbal"></Input> 
+                          <Label text="Type" />
+                           <ComboBox id="idtype"  items="" >
+                    <core:Item key="" text=""/>
+                       </ComboBox> 
+                          <Label text="Amount Paid" />
+                         <Input id="idAmtPaid" maxLength="12"></Input> 
+                         <Label text="Loan relationship Lender Name" />
+                         <Input id="idRelName" maxLength="30"></Input>
+                          <Label />
+                          <Text />
+                           <Label />
+                          <Text ></Text>
+                         
+                        <Button text="Add" id="idAddBtn" visible="true" type="Default" press="onPressAdd" ></Button> 
+                             <Button text="Update" id="idUpdateBtn" visible="false" type="Default" press="onPressUpdate" ></Button> 
+                                <Button text="Cancel" id="idCancelBtn" visible="false" type="Default" press="OnPressCancel" ></Button> 
+                             </f:content>
+                    </f:SimpleForm>
+                <core:Fragment fragmentName="zassetliabapr.fragments.Loan" type="XML"/>      
+         </VBox>
+
+                <Panel id="idAttachpanel" headerText="Attachments" visible="true">
+                                    <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                                       <columns>
+                                          <Column demandPopin="true">
+                                             <Text text="{i18n>FileName}" />
+                                          </Column>
+                                       </columns>
+                                       <items>
+                                          <ColumnListItem type="Inactive">
+                                             <cells>
+                                                <Link text="{AttachModel>FileName}" press="handleLinkPress" />
+                                             </cells>
+                                          </ColumnListItem>
+                                       </items>
+                                    </Table>
+                                </Panel>
+                  <footer>
+                     <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <Button visible="true" id="idLOBack"  type="Accept" text="Back" press="onPressBack" icon="sap-icon://sys-back" class="sapUiSizeCompact"/>
+                        <ToolbarSpacer/>
+                        <Button id="idLoaRejRe" visible="false" type="Reject" text="Reject Reason" press="onPressRejectReason" class="sapUiSizeCompact" />
+                        <Button visible="true"  id="bLoaApp" type="Accept" text="Approve" press="onApprove"  icon="sap-icon://employee-approvals" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="bLoaRej" type="Reject" text="Reject" press="onReject" icon="sap-icon://employee-rejections"  class="sapUiSizeCompact"/>            	
+                        <Button visible="true" id="idLOBtnNext" type="Accept" text="Next" press="onPressNext" icon="sap-icon://open-command-field" class="sapUiSizeCompact"/>
+                     </OverflowToolbar>
+                  </footer>
+             </Page>
+             
+<Page visible="false">
+
+             	<Dialog id="diaNotesLoan" 
+			title="{i18n>bNotesT}">
+			<content>
+				<f:Form>
+					<f:layout>
+						<f:ResponsiveGridLayout columnsL="1"
+							columnsM="1">
+						</f:ResponsiveGridLayout>
+					</f:layout>
+
+					<f:formContainers>
+						<f:FormContainer>
+							<f:FormElement>
+								<TextArea id="taAttNotesLoan" 
+									maxLength="100" visible="true" liveChange="fnlivechange"
+									enabled="true">
+								</TextArea>
+								<!-- <TextArea id="taAttNotesLoan" 
+									maxLength="400" visible="true" liveChange="fnlivechange"
+									enabled="true">
+								</TextArea> -->
+
+
+
+							</f:FormElement>
+						</f:FormContainer>
+					</f:formContainers>
+				</f:Form>
+			</content>
+
+			<buttons>
+				<Button id="bSaveNoteLoan" text="{i18N>SaveAtt}"
+					icon="sap-icon://save" visible="true" press="bSaveNoteAtt"
+					class="agreebtn">
+				</Button>
+
+				<Button id="bCloseNoteLoan" text="{i18N>CloseAtt}"
+					icon="sap-icon://sys-cancel" visible="true" press="bCloseNoteAtt"
+					class="closebtn">
+				</Button>
+			</buttons>
+		</Dialog>
+	</Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

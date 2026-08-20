@@ -1,0 +1,171 @@
+<mvc:View
+    controllerName="zassetliabapr.controller.Earnings"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <Shell id="shell">
+        <App >
+            <pages>
+                <Page  showHeader="true" title="Earnings of Spouse Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+       <!-- <headerContent>
+          <Button visible="false"  type="Emphasized" text="Same as Last year" press="onSameLastYearPressed"  class="sapUiSizeCompact"/>
+         </headerContent> -->
+                         <headerContent>
+                        <Toolbar>
+                        <!-- <ToolbarSpacer/> -->
+       	                    <MenuButton text="Navigation">
+			                    <menu>
+				                    <Menu>
+                                        <MenuItem text="Land and Building"  press="onPressLand" />
+                                        <MenuItem text="Loans"  press="onPressLoans"/>
+                                        <MenuItem text="Vehicle"  press="onPressVeh" />
+                                        <MenuItem text="Insurance"  press="onPressIns" />
+                                        <MenuItem text="Jewellery"  press="onPressJew"/>
+                                        <MenuItem text="Shares"  press="onPressShares" />
+                                        <MenuItem text="Deposits"  press="onPressDep" />
+                                        <MenuItem text="Articles"  press="onPressArt"/>
+                                        <MenuItem text="Credit Card"  press="onPressCredit" />
+                                        <MenuItem text="Loans"  press="onPressLoans" />
+                                        <MenuItem text="Family"  press="onPressFamily"/>
+                                        <MenuItem text="Spouse Earning"  press="onPressEar" />
+                                        <MenuItem text="Sources"  press="onPressSources" />
+                                        <MenuItem text="Summary"  press="onPressSumm"/>			
+				                    </Menu>
+			                    </menu>
+		                    </MenuButton>
+                                    <!-- <Button visible="true"  type="Emphasized" press="onInstructionPopup" icon="sap-icon://message-information" class="sapUiSizeCompact"/> -->
+                                    <!-- <Button visible="true" type="Emphasized" text="Same as Last year" press="onSameLastYearPressed" class="sapUiSizeCompact" /> --> 
+                        </Toolbar>
+		        </headerContent>
+
+         <VBox >
+          <f:SimpleForm visible="false" editable="true"  layout="ColumnLayout" 
+           labelSpanXL="4"
+			labelSpanL="4"
+			labelSpanM="12"
+			labelSpanS="12"
+			emptySpanXL="4"
+			emptySpanL="2"
+			emptySpanM="0"
+			emptySpanS="0"
+			columnsXL="2"
+			columnsL="2"
+			columnsM="2"
+		 adjustLabelSpan="true" 
+         singleContainerFullSize="true" class="sapUiSizeCompact">
+         <f:content>
+         
+                	<core:Title text="Earnings of Spouse Details" />
+                    <Label text="Does Spouse is in Employement" />
+                 <ComboBox id="idspouseemp" items="" >
+               <core:Item key="" text=""/>
+                   </ComboBox>                         
+                <Label text="Type Of Earning" />
+                  <ComboBox id="idtypeoferning" items="" >
+               <core:Item key="" text=""/>
+                   </ComboBox>                         
+                <Label text="Nature of Professional" />
+                 <Input id="IdNature" maxLength="12"></Input>
+                
+                                  
+                  <core:Title />
+                   <Label text="Nature of Employment"></Label>
+                  <ComboBox id="idNatureofemp" items="" >
+               <core:Item key="" text=""/>
+                   </ComboBox>  
+                 <Label text="Nature Of Business"></Label>
+                 <Input id="IdNatureBus" maxLength="12"></Input> 
+
+                   <Label text="Annual Earning"></Label>
+                 <Input id="IdAnnualEar" maxLength="8"></Input>  
+                  <Label text="Name of the Employer"></Label>
+                 <Input id="IdNameemp" maxLength="20"></Input>
+                   <Label />
+                         
+                          
+                         <Button text="Add" id="idAddBtn" visible="true" type="Default" press="onPressAdd" ></Button> 
+                             <Button text="Update" id="idUpdateBtn" visible="false" type="Default" press="onPressUpdate" ></Button> 
+                                <Button text="Cancel" id="idCancelBtn" visible="false" type="Default" press="OnPressCancel" ></Button> 
+            </f:content>
+             </f:SimpleForm>
+             <core:Fragment fragmentName="zassetliabapr.fragments.Earnings" type="XML"/> 
+         </VBox>
+
+                                <Panel id="idAttachpanel" headerText="Attachments" visible="true">
+                                    <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                                       <columns>
+                                          <Column demandPopin="true">
+                                             <Text text="{i18n>FileName}" />
+                                          </Column>
+                                       </columns>
+                                       <items>
+                                          <ColumnListItem type="Inactive">
+                                             <cells>
+                                                <Link text="{AttachModel>FileName}" press="handleLinkPress" />
+                                             </cells>
+                                          </ColumnListItem>
+                                       </items>
+                                    </Table>
+                                </Panel>
+               <footer>
+                  <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                     <Button visible="true" id="idEBack" type="Accept" text="Back" press="onPressBack" icon="sap-icon://sys-back" class="sapUiSizeCompact"/>
+                     <ToolbarSpacer/>
+                     <Button id="idEarRejRe" visible="false" type="Reject" text="Reject Reason" press="onPressRejectReason" class="sapUiSizeCompact" />
+                     <Button visible="true"  id="bEarApp" type="Accept" text="Approve" press="onApprove"  icon="sap-icon://employee-approvals" class="sapUiSizeCompact"/>
+                     <Button visible="true"  id="bEarRej" type="Reject" text="Reject" press="onReject" icon="sap-icon://employee-rejections"  class="sapUiSizeCompact"/>             	
+                     <Button visible="true" id="idEBtnNext" type="Accept" text="Next" press="onPressNext" icon="sap-icon://open-command-field" class="sapUiSizeCompact"/>
+                  </OverflowToolbar>
+               </footer>                  
+               </Page>
+               <Page visible="false">
+                  <Dialog id="diaNotesAttEar" title="{i18n>bNotesT}">
+                     <content>
+                        <f:Form>
+                           <f:layout>
+                              <f:ResponsiveGridLayout columnsL="1"
+                                 columnsM="1">
+                              </f:ResponsiveGridLayout>
+                           </f:layout>
+
+                           <f:formContainers>
+                              <f:FormContainer>
+                                 <f:FormElement>
+                                    <TextArea id="taAttNotesEar" 
+                                       maxLength="100" visible="true" liveChange="fnlivechange"
+                                       enabled="true">
+                                    </TextArea>
+                                    <!-- <TextArea id="taAttNotesEar" 
+                                       maxLength="400" visible="true" liveChange="fnlivechange"
+                                       enabled="true">
+                                    </TextArea> -->
+                                 </f:FormElement>
+                              </f:FormContainer>
+                           </f:formContainers>
+                        </f:Form>
+                     </content>
+                     <buttons>
+                        <Button id="bSaveNEar" text="{i18N>SaveAtt}"
+                           icon="sap-icon://save" visible="true" press="bSaveNoteAtt"
+                           class="agreebtn">
+                        </Button>
+
+                        <Button id="bCloseNEar" text="{i18N>CloseAtt}"
+                           icon="sap-icon://sys-cancel" visible="true" press="bCloseNoteAtt"
+                           class="closebtn">
+                        </Button>
+                     </buttons>
+                  </Dialog>
+	            </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

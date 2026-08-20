@@ -1,0 +1,139 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+                              
+                                                    
+    <Panel id="idLandpanel" >
+        <ScrollContainer vertical="true">           
+            <Table id="idLandTable" inset="true"  items="{MainAppModel>/LandBuilding/results}" mode="None" selectionChange="onTableRowSelect">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <content>
+                            <Title text="Land and Building" level="H2"/>
+                                </content>
+                                <ToolbarSpacer />
+                                <!-- <Button id="idModifyBtn" enabled="false" text="Modify"  press="onModifyLandTable" icon="sap-icon://edit" type="Accept"/>
+                            <Button id="idDeleteItem" enabled="false" text="Delete" press="onDeleteLandItem" visible="true" icon="sap-icon://delete" type="Reject"/> -->
+                                                                                            
+                    </OverflowToolbar>
+                </headerToolbar>
+                    <columns>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Entry Type" />
+                    </Column>
+
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Type of Property" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Location of Land and Building" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Pincode" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Municipal No/Receipt/Street and Number of House" />
+                    </Column>
+
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Registeredd Owner of Property" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Other Owner of the Property" />
+                    </Column>
+
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Extent of Owenership %" />
+                    </Column>
+
+                    <!-- <Column demandPopin="true" width="8em">
+                    <Text text = "Source of Fund if Purchase" ></Text>
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                    <Text text = "Other Source for Funds " ></Text>
+                    </Column> -->
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Total Area of Land" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Area of Land to be sold" />
+                    </Column>
+
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Measurement Unit" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Own Fund/Salary contribution" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Other sources contribution" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Other sources name/Loan Amount Disbursed + Margin Amount Paid" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Classification" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Date of Acquting / Purchase" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Sources of Aquisition" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Other Source for Aquisition " />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Price/Market Value" />
+                    </Column>
+
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Selling Price of the property" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Profit/loss" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Inactive">
+                        <cells>
+                            <Input editable="false" value="{MainAppModel>PropertyStatus}" />
+
+                            <Input editable="false" value="{MainAppModel>PropertyType}" />
+                            <Input editable="false" value="{MainAppModel>Location}" />
+                            <Input editable="false" value="{MainAppModel>Pincode}" />
+                            <Input editable="false" value="{MainAppModel>ReceipteNo}" />
+                            <Input editable="false" value="{MainAppModel>OwnerName}" />
+                            <Input editable="false" value="{MainAppModel>otherOwner}" />
+                            <Input editable="false" value="{MainAppModel>PropertyPergentage}" />
+                            <!-- <Input editable="false" value="{MainAppModel>SourceFunding}"></Input>
+                            <Input editable="false" value="{MainAppModel>OtherSource}"></Input> -->
+                            <Input editable="false" value="{MainAppModel>AreaOfLand}" />
+                            <Input editable="false" value="{MainAppModel>Landsaleunit}" />
+                            <Input editable="false" value="{MainAppModel>LandUnits}" />
+                            <Input editable="false" value="{MainAppModel>SalaryContribution}" />
+                            <Input editable="false" value="{MainAppModel>OtherContribution}" />
+                            <Input editable="false" value="{MainAppModel>OtherContributionName}" />
+                            <Input editable="false" value="{MainAppModel>LandClasification}" />
+                            <DatePicker value="{path: 'MainAppModel>PurchaseDate',type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" displayFormat="dd/MM/yyyy" editable="false" />
+                            <Input editable="false" value="{MainAppModel>Aquired}" />
+                            <Input editable="false" value="{MainAppModel>OtherSource}" />
+                            <Input editable="false" value="{MainAppModel>MarketValue}" />
+                            <Input editable="false" value="{MainAppModel>SellingPrice}" />
+                            <Input editable="false" value="{MainAppModel>SaleProfitLoss}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </ScrollContainer>			                
+    </Panel>
+
+</core:FragmentDefinition>

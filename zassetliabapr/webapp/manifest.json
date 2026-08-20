@@ -1,0 +1,335 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zassetliabapr",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "87db273d-6413-49e2-9bea-cb81dbe8a4cd"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZAL_GW_ASSETS_LIABILITIES_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+				"sap.f": {},
+				"sap.suite.ui.generic.template": {},
+				"sap.ui.comp": {},
+				"sap.ui.generic.app": {},
+				"sap.ui.table": {},
+				"sap.ushell": {}
+        
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zassetliabapr.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+					"operationMode": "Server",
+					"autoExpandSelect": true,
+					"earlyRequests": true,
+					"groupId": "$direct"
+        }
+      },
+      "oGlobalModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"preload": false
+			}
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zassetliabapr.view",
+        "async": true,
+        "viewPath": "zassetliabapr.view"
+      },
+      "routes": 
+    [
+				{
+					"name": "View1",
+					"pattern": "",
+					"target": [
+						"View1"
+					]
+				},
+				{
+					"name": "Mainview",
+					"pattern": "Mainview/{Reqid}",
+					"target": [
+						"Mainview"
+					]
+				},
+				{
+					"name": "Land",
+					"pattern": "Land/{Reqid}",
+					"target": [
+						"Land"
+					]
+				},
+				{
+					"name": "Sources",
+					"pattern": "Sources/{Reqid}",
+					"target": [
+						"Sources"
+					]
+				},
+				{
+					"name": "Vehical",
+					"pattern": "Vehical/{Reqid}",
+					"target": [
+						"Vehical"
+					]
+				},
+				{
+					"name": "Insurence",
+					"pattern": "Insurence/{Reqid}",
+					"target": [
+						"Insurence"
+					]
+				},
+				{
+					"name": "Jewellery",
+					"pattern": "Jewellery/{Reqid}",
+					"target": [
+						"Jewellery"
+					]
+				},
+				{
+					"name": "Shares",
+					"pattern": "Shares/{Reqid}",
+					"target": [
+						"Shares"
+					]
+				},
+				{
+					"name": "Deposit",
+					"pattern": "Deposit/{Reqid}",
+					"target": [
+						"Deposit"
+					]
+				},
+				{
+					"name": "Articles",
+					"pattern": "Articles/{Reqid}",
+					"target": [
+						"Articles"
+					]
+				},
+				{
+					"name": "Credit",
+					"pattern": "Credit/{Reqid}",
+					"target": [
+						"Credit"
+					]
+				},
+				{
+					"name": "Loans",
+					"pattern": "Loans/{Reqid}",
+					"target": [
+						"Loans"
+					]
+				},
+				{
+					"name": "Family",
+					"pattern": "Family/{Reqid}",
+					"target": [
+						"Family"
+					]
+				},
+				{
+					"name": "Earnings",
+					"pattern": "Earnings/{Reqid}",
+					"target": [
+						"Earnings"
+					]
+				},
+				{
+					"name": "Summary",
+					"pattern": "Summary/{Reqid}",
+					"target": [
+						"Summary"
+					]
+				}
+			],
+      "targets": 
+     	{
+				"View1": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "View1",
+					"viewName": "View1"
+				},
+				"Mainview": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Mainview",
+					"viewLevel": 2,
+					"viewName": "Mainview"
+				},
+				"Land": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Land",
+					"viewName": "Land"
+				},
+				"Sources": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Sources",
+					"viewName": "Sources"
+				},
+				"Vehical": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Vehical",
+					"viewName": "Vehical"
+				},
+				"Insurence": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Insurence",
+					"viewName": "Insurence"
+				},
+				"Jewellery": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Jewellery",
+					"viewName": "Jewellery"
+				},
+				"Shares": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Shares",
+					"viewName": "Shares"
+				},
+				"Deposit": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Deposit",
+					"viewName": "Deposit"
+				},
+				"Articles": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Articles",
+					"viewName": "Articles"
+				},
+				"Credit": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Credit",
+					"viewName": "Credit"
+				},
+				"Loans": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Loans",
+					"viewName": "Loans"
+				},
+				"Family": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Family",
+					"viewName": "Family"
+				},
+				"Earnings": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Earnings",
+					"viewName": "Earnings"
+				},
+				"Summary": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Summary",
+					"viewName": "Summary"
+				}
+			}
+    },
+    "rootView": {
+      "viewName": "zassetliabapr.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    },
+    "flexBundle": false
+  }
+}
