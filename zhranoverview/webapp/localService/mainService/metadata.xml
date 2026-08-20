@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZHR_C_GENDER_COUNT_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ZHR_C_GENDER_COUNTResult" sap:label="Gender wise Employee Count" sap:semantics="aggregate" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" Nullable="false" sap:filterable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="TotaledProperties" Type="Edm.String" sap:aggregation-role="totaled-properties-list" sap:is-annotation="true" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="EmployeeSubgroup" Type="Edm.String" MaxLength="2" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Employee subgroup"/>
+                <Property Name="GenderText" Type="Edm.String" MaxLength="80" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Gender"/>
+                <Property Name="EmployeeName" Type="Edm.String" MaxLength="40" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Employee/app.name"/>
+                <Property Name="EmployeeGroup" Type="Edm.String" MaxLength="1" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Employee group"/>
+                <Property Name="BranchCode" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Bank Branch Code"/>
+                <Property Name="Begda" Type="Edm.String" MaxLength="10" sap:aggregation-role="dimension" sap:creatable="false" sap:text="Begda_T" sap:updatable="false" sap:label="Start Date" sap:semantics="yearmonthday"/>
+                <Property Name="Begda_T" Type="Edm.String" MaxLength="10" sap:creatable="false" sap:filterable="false" sap:updatable="false" sap:label="Start Date (Description)"/>
+                <Property Name="Cadre" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Cadre Code"/>
+                <Property Name="Gender" Type="Edm.String" MaxLength="1" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Gender"/>
+                <Property Name="Pernr" Type="Edm.String" MaxLength="8" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Personnel Number"/>
+                <Property Name="ZoneCode" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Zonal Branch"/>
+                <Property Name="ScaleCount" Type="Edm.Decimal" Precision="42" Scale="0" sap:aggregation-role="measure" sap:creatable="false" sap:filterable="false" sap:text="ScaleCount_F" sap:updatable="false" sap:label="SCALECOUNT"/>
+                <Property Name="ScaleCount_F" Type="Edm.String" MaxLength="60" sap:creatable="false" sap:filterable="false" sap:updatable="false" sap:label="SCALECOUNT (Formatted)"/>
+                <NavigationProperty Name="Parameters" Relationship="ZHR_C_GENDER_COUNT_CDS.ZHRCGENDERCOUNTParametersToResult" FromRole="ToRole_ZHRCGENDERCOUNTParametersToResult" ToRole="FromRole_ZHRCGENDERCOUNTParametersToResult"/>
+            </EntityType>
+            <EntityType Name="ZHR_C_GENDER_COUNTParameters" sap:semantics="parameters" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="p_date"/>
+                </Key>
+                <Property Name="p_date" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:parameter="mandatory" sap:text="p_dateText" sap:label="From Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="p_dateText" Type="Edm.String" MaxLength="60" sap:label="From Date (Description) " sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="Results" Relationship="ZHR_C_GENDER_COUNT_CDS.ZHRCGENDERCOUNTParametersToResult" FromRole="FromRole_ZHRCGENDERCOUNTParametersToResult" ToRole="ToRole_ZHRCGENDERCOUNTParametersToResult"/>
+            </EntityType>
+            <EntityType Name="ODataQueryAdditionalMetadata" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ODataQueryMetadata"/>
+                </Key>
+                <Property Name="ODataQueryMetadata" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ODataQueryMetadataValue_Current" Type="Edm.String" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ODataQueryMetadataValueAtDefine" Type="Edm.String" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="ZHRCGENDERCOUNTParametersToResult" sap:content-version="1">
+                <End Type="ZHR_C_GENDER_COUNT_CDS.ZHR_C_GENDER_COUNTParameters" Multiplicity="1" Role="FromRole_ZHRCGENDERCOUNTParametersToResult"/>
+                <End Type="ZHR_C_GENDER_COUNT_CDS.ZHR_C_GENDER_COUNTResult" Multiplicity="*" Role="ToRole_ZHRCGENDERCOUNTParametersToResult"/>
+            </Association>
+            <EntityContainer Name="ZHR_C_GENDER_COUNT_CDS_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="AdditionalMetadata" EntityType="ZHR_C_GENDER_COUNT_CDS.ODataQueryAdditionalMetadata" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZHR_C_GENDER_COUNTResults" EntityType="ZHR_C_GENDER_COUNT_CDS.ZHR_C_GENDER_COUNTResult" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ZHR_C_GENDER_COUNT" EntityType="ZHR_C_GENDER_COUNT_CDS.ZHR_C_GENDER_COUNTParameters" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <AssociationSet Name="ZHRCGENDERCOUNTParametersToResult_AssocS" Association="ZHR_C_GENDER_COUNT_CDS.ZHRCGENDERCOUNTParametersToResult" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZHR_C_GENDER_COUNT" Role="FromRole_ZHRCGENDERCOUNTParametersToResult"/>
+                    <End EntitySet="ZHR_C_GENDER_COUNTResults" Role="ToRole_ZHRCGENDERCOUNTParametersToResult"/>
+                </AssociationSet>
+            </EntityContainer>
+            <atom:link rel="self" href="http://sapbomdev:8000/sap/opu/odata/sap/ZHR_C_GENDER_COUNT_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://sapbomdev:8000/sap/opu/odata/sap/ZHR_C_GENDER_COUNT_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

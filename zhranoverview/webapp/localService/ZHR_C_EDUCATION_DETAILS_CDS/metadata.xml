@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="http://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZHR_C_EDUCATION_DETAILS_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ZHR_C_EDUCATION_DETAILSResult" sap:semantics="aggregate" sap:label="Education/Qualification Details" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" Nullable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.String" MaxLength="8" sap:aggregation-role="dimension" sap:display-format="NonNegative" sap:label="Personnel Number"/>
+                <Property Name="Subty" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:label="Subtype"/>
+                <Property Name="Endda" Type="Edm.DateTime" Precision="0" sap:aggregation-role="dimension" sap:display-format="Date" sap:label="End Date"/>
+                <Property Name="Begda" Type="Edm.DateTime" Precision="0" sap:aggregation-role="dimension" sap:display-format="Date" sap:label="Start Date"/>
+                <Property Name="EducationalEstablishment" Type="Edm.String" MaxLength="2" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:label="Educational est." sap:quickinfo="Educational establishment"/>
+                <Property Name="EducationEstablishmentText" Type="Edm.String" MaxLength="20" sap:aggregation-role="dimension" sap:label="Educ. est. text" sap:quickinfo="Education establishment text"/>
+                <Property Name="Insti" Type="Edm.String" MaxLength="80" sap:aggregation-role="dimension" sap:label="Institute/location" sap:quickinfo="Institute/location of training"/>
+                <Property Name="Sland" Type="Edm.String" MaxLength="3" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:label="Country Key"/>
+                <Property Name="QualificationType" Type="Edm.String" MaxLength="40" sap:aggregation-role="dimension" sap:label="Educ./train. text"/>
+                <Property Name="Slabs" Type="Edm.String" MaxLength="2" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:label="Certificate"/>
+                <Property Name="Anzkl" Type="Edm.Decimal" Precision="3" Scale="0" sap:aggregation-role="dimension" sap:label="Duration of course" sap:quickinfo="Duration of training course"/>
+                <Property Name="Anzeh" Type="Edm.String" MaxLength="3" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:label="Unit of time/meas." sap:quickinfo="Time/Measurement Unit"/>
+                <Property Name="Sltp1" Type="Edm.String" MaxLength="5" sap:aggregation-role="dimension" sap:display-format="NonNegative" sap:label="Branch of Study 1" sap:quickinfo="Branch of study"/>
+                <Property Name="Sltp2" Type="Edm.String" MaxLength="5" sap:aggregation-role="dimension" sap:display-format="NonNegative" sap:label="Branch of Study 2" sap:quickinfo="Branch of study"/>
+                <Property Name="Jbez1" Type="Edm.Decimal" Precision="12" Scale="3" sap:aggregation-role="dimension" sap:label="Course fees"/>
+                <Property Name="Waers" Type="Edm.String" MaxLength="5" sap:aggregation-role="dimension" sap:label="Currency" sap:quickinfo="Currency Key" sap:semantics="currency-code"/>
+                <Property Name="Slpln" Type="Edm.Boolean" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:label="Plan indicator" sap:quickinfo="Planned course (unused)"/>
+                <Property Name="Slktr" Type="Edm.String" MaxLength="2" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:label="Cost object" sap:quickinfo="Cost object (unused)"/>
+                <Property Name="Slrzg" Type="Edm.Boolean" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:label="Repayment obligation"/>
+                <Property Name="Ksbez" Type="Edm.String" MaxLength="25" sap:aggregation-role="dimension" sap:label="Course name"/>
+                <Property Name="Tx122" Type="Edm.String" MaxLength="40" sap:aggregation-role="dimension" sap:label="Course appraisal"/>
+                <Property Name="Schcd" Type="Edm.String" MaxLength="10" sap:aggregation-role="dimension" sap:display-format="NonNegative" sap:label="Ins./School code" sap:quickinfo="Institute/school code"/>
+                <Property Name="Faccd" Type="Edm.String" MaxLength="3" sap:aggregation-role="dimension" sap:display-format="NonNegative" sap:label="Faculty code"/>
+                <Property Name="Dptmt" Type="Edm.String" MaxLength="40" sap:aggregation-role="dimension" sap:label="Department"/>
+                <Property Name="Emark" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:label="Final Grade"/>
+                <Property Name="EmployeeCount" Type="Edm.Int32" sap:aggregation-role="measure" sap:filterable="false"/>
+                <NavigationProperty Name="Parameters" Relationship="ZHR_C_EDUCATION_DETAILS_CDS.assoc_65537D68A7A512C141FEE129C7E41904" FromRole="ToRole_assoc_65537D68A7A512C141FEE129C7E41904" ToRole="FromRole_assoc_65537D68A7A512C141FEE129C7E41904" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ZHR_C_EDUCATION_DETAILSParameters" sap:semantics="parameters" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="p_date"/>
+                </Key>
+                <Property Name="p_date" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:parameter="mandatory" sap:label="Selection Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="Results" Relationship="ZHR_C_EDUCATION_DETAILS_CDS.assoc_65537D68A7A512C141FEE129C7E41904" FromRole="FromRole_assoc_65537D68A7A512C141FEE129C7E41904" ToRole="ToRole_assoc_65537D68A7A512C141FEE129C7E41904"/>
+            </EntityType>
+            <Association Name="assoc_65537D68A7A512C141FEE129C7E41904" sap:content-version="1">
+                <End Type="ZHR_C_EDUCATION_DETAILS_CDS.ZHR_C_EDUCATION_DETAILSParameters" Multiplicity="1" Role="FromRole_assoc_65537D68A7A512C141FEE129C7E41904"/>
+                <End Type="ZHR_C_EDUCATION_DETAILS_CDS.ZHR_C_EDUCATION_DETAILSResult" Multiplicity="*" Role="ToRole_assoc_65537D68A7A512C141FEE129C7E41904"/>
+            </Association>
+            <EntityContainer Name="ZHR_C_EDUCATION_DETAILS_CDS_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ZHR_C_EDUCATION_DETAILSResults" EntityType="ZHR_C_EDUCATION_DETAILS_CDS.ZHR_C_EDUCATION_DETAILSResult" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ZHR_C_EDUCATION_DETAILS" EntityType="ZHR_C_EDUCATION_DETAILS_CDS.ZHR_C_EDUCATION_DETAILSParameters" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="assoc_65537D68A7A512C141FEE129C7E41904" Association="ZHR_C_EDUCATION_DETAILS_CDS.assoc_65537D68A7A512C141FEE129C7E41904" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZHR_C_EDUCATION_DETAILS" Role="FromRole_assoc_65537D68A7A512C141FEE129C7E41904"/>
+                    <End EntitySet="ZHR_C_EDUCATION_DETAILSResults" Role="ToRole_assoc_65537D68A7A512C141FEE129C7E41904"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotations Target="ZHR_C_EDUCATION_DETAILS_CDS.ZHR_C_EDUCATION_DETAILS_CDS_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="None"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZHR_C_EDUCATION_DETAILS_CDS.ZHR_C_EDUCATION_DETAILS_CDS_Entities/ZHR_C_EDUCATION_DETAILS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>p_date</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="Parameters"/>
+                                    <PropertyValue Property="FilterRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Filterable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>p_date</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZHR_C_EDUCATION_DETAILS_CDS.ZHR_C_EDUCATION_DETAILS_CDS_Entities/ZHR_C_EDUCATION_DETAILSResults" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>ID</PropertyPath>
+                                <PropertyPath>EmployeeCount</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>ID</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="http://sapbomdev:8000/sap/opu/odata/sap/ZHR_C_EDUCATION_DETAILS_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://sapbomdev:8000/sap/opu/odata/sap/ZHR_C_EDUCATION_DETAILS_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

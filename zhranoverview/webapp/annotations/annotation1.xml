@@ -1,0 +1,79 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/sap/ZHR_C_CAT_GENDER_COUNT_CDS$metadata">
+        <edmx:Include Namespace="ZHR_C_CAT_GENDER_COUNT_CDS" Alias="SAP"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local1">
+            <Annotations Target="SAP.ZHR_C_CAT_GENDER_COUNTResult">
+                <Annotation Term="UI.Identification" Qualifier="ZIGENCAT">
+                    <Collection>
+                        <Record Type="UI.DataFieldForIntentBasedNavigation">
+                            <PropertyValue Property="SemanticObject" String="ZHRAnalytics" />
+                            <PropertyValue Property="Action" String="ALPGenCategory" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.SelectionVariant" Qualifier="ZSGENCAT">
+                        <Record Type="UI.SelectionVariantType">
+                            <PropertyValue Property="Parameters">
+                                <Collection>
+                                    <Record Type="com.sap.vocabularies.UI.v1.Parameter">
+                                        <PropertyValue Property="PropertyName" PropertyPath="Parameters/p_date"/>
+                                        <PropertyValue Property="PropertyValue" String="Apr 5, 2023"/>
+                                    </Record>
+                                </Collection>
+                            </PropertyValue>
+                        </Record>
+                </Annotation>
+
+                <Annotation Term="UI.Chart" Qualifier="ZGENCAT">
+                    <Record Type="UI.ChartDefinitionType">
+                        <PropertyValue Property="ChartType" EnumMember="UI.ChartType/ColumnStacked"/>
+                        <PropertyValue Property="Description" String="Employees Gender Category"/>
+
+                        <PropertyValue Property="Title" String="Gender Category Count"/>
+                        <PropertyValue Property="Measures">
+                            <Collection>
+                                <PropertyPath>ScaleCount</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="MeasureAttributes">
+                            <Collection>
+                                <Record Type="UI.ChartMeasureAttributeType">
+                                    <PropertyValue Property="Measure" PropertyPath="ScaleCount"/>
+                                    <PropertyValue Property="Role" EnumMember="UI.ChartMeasureRoleType/Axis1"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                         <PropertyValue Property="Dimensions">
+                            <Collection>
+                                <PropertyPath>GenderText</PropertyPath>
+                                <PropertyPath>EmployeeSubgroup</PropertyPath>
+                                <PropertyPath>Category</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="DimensionAttributes">
+                            <Collection>
+                                <Record Type="UI.ChartDimensionAttributeType">
+                                    <PropertyValue Property="Dimension" PropertyPath="GenderText"/>
+                                    <PropertyValue Property="Role" EnumMember="UI.ChartDimensionRoleType/Series"/>
+                                </Record>
+                                <Record Type="UI.ChartDimensionAttributeType">
+                                    <PropertyValue Property="Dimension" PropertyPath="EmployeeSubgroup"/>
+                                    <PropertyValue Property="Role" EnumMember="UI.ChartDimensionRoleType/Category"/>
+                                </Record>
+                                <Record Type="UI.ChartDimensionAttributeType">
+                                    <PropertyValue Property="Dimension" PropertyPath="Category"/>
+                                    <PropertyValue Property="Role" EnumMember="UI.ChartDimensionRoleType/Category"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

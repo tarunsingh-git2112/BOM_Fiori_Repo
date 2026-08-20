@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="http://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZHR_C_AREAWISE_COUNT_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ZHR_C_AREAWISE_COUNTResult" sap:label="Branch&amp; Area wiseCount Query" sap:semantics="aggregate" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" Nullable="false" sap:filterable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="TotaledProperties" Type="Edm.String" sap:aggregation-role="totaled-properties-list" sap:is-annotation="true" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Branch_Category" Type="Edm.String" MaxLength="10" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Branch Category" sap:value-list="standard"/>
+                <Property Name="Emloyee_Category" Type="Edm.String" MaxLength="9" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="EMP_CATEGORY"/>
+                <Property Name="Gender" Type="Edm.String" MaxLength="1" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Gender"/>
+                <Property Name="Gender_Text" Type="Edm.String" MaxLength="80" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Gender"/>
+                <Property Name="Branch" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Bank Branch Code"/>
+                <Property Name="ZoneCode" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:creatable="false" sap:updatable="false" sap:label="Zonal Branch"/>
+                <Property Name="Emp_Count" Type="Edm.Decimal" Precision="42" Scale="0" sap:aggregation-role="measure" sap:creatable="false" sap:filterable="false" sap:text="Emp_Count_F" sap:updatable="false" sap:label="EMP_COUNT"/>
+                <Property Name="Emp_Count_F" Type="Edm.String" MaxLength="60" sap:creatable="false" sap:filterable="false" sap:updatable="false" sap:label="EMP_COUNT (Formatted)"/>
+                <NavigationProperty Name="Parameters" Relationship="ZHR_C_AREAWISE_COUNT_CDS.ZHRCAREACOUNTParametersToResult" FromRole="ToRole_ZHRCAREACOUNTParametersToResult" ToRole="FromRole_ZHRCAREACOUNTParametersToResult"/>
+            </EntityType>
+            <EntityType Name="ZHR_C_AREAWISE_COUNTParameters" sap:semantics="parameters" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="p_date"/>
+                </Key>
+                <Property Name="p_date" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:parameter="mandatory" sap:text="p_dateText" sap:label="From Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="p_dateText" Type="Edm.String" MaxLength="60" sap:label="From Date (Description) " sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="Results" Relationship="ZHR_C_AREAWISE_COUNT_CDS.ZHRCAREACOUNTParametersToResult" FromRole="FromRole_ZHRCAREACOUNTParametersToResult" ToRole="ToRole_ZHRCAREACOUNTParametersToResult"/>
+            </EntityType>
+            <EntityType Name="Branch_Category" sap:label="Branch Category (Master Data)" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Branch_Category_ID"/>
+                </Key>
+                <Property Name="Branch_Category_ID" Type="Edm.String" Nullable="false" MaxLength="10" sap:text="Branch_CategoryText" sap:label="Branch Category" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Branch_CategoryText" Type="Edm.String" sap:label="Branch Category (Description)" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+            </EntityType>
+            <EntityType Name="ODataQueryAdditionalMetadata" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ODataQueryMetadata"/>
+                </Key>
+                <Property Name="ODataQueryMetadata" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ODataQueryMetadataValue_Current" Type="Edm.String" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ODataQueryMetadataValueAtDefine" Type="Edm.String" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="ZHRCAREACOUNTParametersToResult" sap:content-version="1">
+                <End Type="ZHR_C_AREAWISE_COUNT_CDS.ZHR_C_AREAWISE_COUNTParameters" Multiplicity="1" Role="FromRole_ZHRCAREACOUNTParametersToResult"/>
+                <End Type="ZHR_C_AREAWISE_COUNT_CDS.ZHR_C_AREAWISE_COUNTResult" Multiplicity="*" Role="ToRole_ZHRCAREACOUNTParametersToResult"/>
+            </Association>
+            <EntityContainer Name="ZHR_C_AREAWISE_COUNT_CDS_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="Branch_Category" EntityType="ZHR_C_AREAWISE_COUNT_CDS.Branch_Category" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="AdditionalMetadata" EntityType="ZHR_C_AREAWISE_COUNT_CDS.ODataQueryAdditionalMetadata" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZHR_C_AREAWISE_COUNTResults" EntityType="ZHR_C_AREAWISE_COUNT_CDS.ZHR_C_AREAWISE_COUNTResult" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ZHR_C_AREAWISE_COUNT" EntityType="ZHR_C_AREAWISE_COUNT_CDS.ZHR_C_AREAWISE_COUNTParameters" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <AssociationSet Name="ZHRCAREACOUNTParametersToResult_AssocSet" Association="ZHR_C_AREAWISE_COUNT_CDS.ZHRCAREACOUNTParametersToResult" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZHR_C_AREAWISE_COUNT" Role="FromRole_ZHRCAREACOUNTParametersToResult"/>
+                    <End EntitySet="ZHR_C_AREAWISE_COUNTResults" Role="ToRole_ZHRCAREACOUNTParametersToResult"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotations Target="ZHR_C_AREAWISE_COUNT_CDS.ZHR_C_AREAWISE_COUNTResult/Branch_Category" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Branch Category ( Master Data )"/>
+                        <PropertyValue Property="CollectionPath" String="Branch_Category"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Branch_Category"/>
+                                    <PropertyValue Property="ValueListProperty" String="Branch_Category_ID"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="http://sapbomdev:8000/sap/opu/odata/sap/ZHR_C_AREAWISE_COUNT_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://sapbomdev:8000/sap/opu/odata/sap/ZHR_C_AREAWISE_COUNT_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
