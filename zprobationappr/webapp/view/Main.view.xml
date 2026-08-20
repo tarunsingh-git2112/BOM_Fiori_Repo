@@ -1,0 +1,284 @@
+<mvc:View 
+    controllerName="zprobationappr.controller.Main"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:toolbar="sap.ui.core.Toolbar"
+    xmlns:core="sap.ui.core"
+    xmlns:uxap="sap.uxap"
+    xmlns:table="sap.ui.table" 
+    xmlns:unified="sap.ui.unified"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:commons="sap.suite.ui.commons"
+    xmlns:footerbar="sap.ushell.ui.footerbar" >
+    <Page 
+        id="page" 
+        title="{i18n>title}"
+        busy="{mainView>/busyPage}"
+        busyIndicatorDelay="{mainView>/delayPage}">
+        <uxap:ObjectPageLayout
+            id="ObjectPageLayout"
+            showTitleInHeaderContent="true"
+            alwaysShowContentHeader="false"
+            useIconTabBar="true"
+            preserveHeaderStateOnScroll="false"
+            headerContentPinnable="true"
+            isChildPage="true"
+            enableLazyLoading="false"
+            navigate="onChangeSection"
+            upperCaseAnchorBar="false">
+            <uxap:headerTitle>
+                <uxap:ObjectPageDynamicHeaderTitle 
+                    id="ObjectPageDynamicHeaderTitle">
+                    <uxap:expandedHeading>
+                        <FlexBox 
+                            id="FlexBoxExpandedHeading" 
+                            wrap="Wrap" 
+                            fitContainer="true" 
+                            alignItems="Center">
+                            <Title 
+                                id="TitleExapandedHeading" 
+                                text="{headerData>/Name}" 
+                                wrapping="true" 
+                                class="sapUiTinyMarginEnd sapUiTinyMarginTop"/>
+                        </FlexBox>
+                    </uxap:expandedHeading>
+
+                    <uxap:snappedHeading>
+                        <FlexBox 
+                            id="FlexBoxSnappedHeading"
+                            wrap="Wrap" 
+                            fitContainer="true" 
+                            alignItems="Center">
+                            <FlexBox 
+                                id="FlexBoxSnappedHeadingConent"
+                                wrap="NoWrap" 
+                                fitContainer="true" 
+                                alignItems="Center" 
+                                class="sapUiTinyMarginEnd">
+                                <!-- <f:Avatar id="AvatarSnappedHeading" 
+                                    initials="DK"
+                                    displaySize="S"
+                                    class="sapUiTinyMarginEnd"/> -->
+                                <layout:VerticalLayout 
+                                    id="headingVerticalLayout">
+                                    <Title
+                                        id="TitleSnappedHeading" 
+                                        text="{headerData>/Name}" 
+                                        wrapping="true" 
+                                        class="sapUiTinyMarginEnd"/>
+                                    <ObjectStatus 
+                                        id="snappedHeadingPernr"
+                                        title="Personnel Number"
+                                        text="{headerData>/Pernr}" />
+                                </layout:VerticalLayout>
+                            </FlexBox>
+                        </FlexBox>
+                    </uxap:snappedHeading>
+
+                    <uxap:expandedContent>
+                        <ObjectStatus 
+                            id="expandedContentPernr"
+                            title="Personnel Number"
+                            text="{headerData>/Pernr}" />
+                    </uxap:expandedContent>
+
+                </uxap:ObjectPageDynamicHeaderTitle>
+            </uxap:headerTitle>
+            <uxap:headerContent>
+                <FlexBox 
+                    id="FlexBoxHeaderContent" 
+                    wrap="Wrap" 
+                    fitContainer="true" 
+                    alignItems="Stretch">
+                    <!-- <f:Avatar
+                        id="AvatarHeaderContent" 
+                        class="sapUiSmallMarginEnd sapUiSmallMarginTop"
+                        initials="DK"
+                        displaySize="L"/> -->
+                    <layout:VerticalLayout 
+                        id="vertivalLayoutZone"
+                        class="sapUiSmallMarginEnd">
+                        <ObjectStatus 
+                            id="objectStatusZone"
+                            title="Zone"
+                            text="{headerData>/ZoneText} ({headerData>/ZoneCode})" />
+                        <ObjectStatus 
+                            id="objectStatusBranch"
+                            title="Branch"
+                            text="{headerData>/BranchText} ({headerData>/BranchCode})"  />
+                    </layout:VerticalLayout>
+                    <layout:VerticalLayout 
+                        id="verticalLayoutCadre"
+                        class="sapUiSmallMarginEnd">
+                        <ObjectStatus 
+                            id="objectStatusCadre"
+                            title="Cadre"
+                            text="{headerData>/CadreText} ({headerData>/CadreCode})" />    
+                        <ObjectStatus 
+                            id="objectStatusPosition"
+                            title="Position"
+                            text="{headerData>/PositionText} ({headerData>/PositionCode})" />
+                    </layout:VerticalLayout>
+                </FlexBox>
+            </uxap:headerContent>
+            <uxap:sections>
+                 <uxap:ObjectPageSection 
+                    id="objectPageSectionProbationRequests" 
+                    title="Pending Requests" 
+                    titleUppercase="false">
+                     <uxap:subSections>
+                         <uxap:ObjectPageSubSection 
+                            id="objectPageSubSectionProbationRequests" 
+                            title="Probation Requests"
+                            class="sapUxAPObjectPageSubSectionFitContainer">
+                           <uxap:blocks>
+                                <table:Table 
+                                    id="tableProbationRequest"
+                                    busy="{mainView>/busyRequestsList}"
+                                    busyIndicatorDelay="{mainView>/delayRequestsList}"
+                                    alternateRowColors="false"
+                                    editable="false"
+                                    enableBusyIndicator="{mainView>/busyProbationRequestsTable}"
+                                    enableSelectAll="false"
+                                    selectionMode="None"
+                                    selectionBehavior="RowOnly"
+                                    minAutoRowCount="10"
+                                    visibleRowCountMode="Auto"
+                                    rowActionCount="1"
+                                    rows="{probationRequestsData>/}"
+                                    ariaLabelledBy="title">
+                                    <!-- <table:toolbar>
+                                        <OverflowToolbar>
+                                            <ToolbarSpacer/>
+                                            <Button 
+                                                icon="sap-icon://message-popup" 
+                                                type="Emphasized"
+                                                press="handleMessagePopoverPress"/>
+                                        </OverflowToolbar>
+                                    </table:toolbar> -->
+                                    <table:rowSettingsTemplate>
+                                        <table:RowSettings 
+                                            highlight="{probationRequestsData>RowHighlight}" />
+                                    </table:rowSettingsTemplate>
+                                    <table:columns>
+                                        <table:Column 
+                                            width="15rem"
+                                            filterProperty="RequestId"
+                                            resizable="true"
+                                            autoResizable="true">
+                                            <Label text="Request ID" />
+                                            <table:template>
+                                                <Text 
+                                                    text="{probationRequestsData>RequestId}" 
+                                                    wrapping="true" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column 
+                                            width="10rem"
+                                            filterProperty="Pernr"
+                                            resizable="true"
+                                            autoResizable="true">
+                                            <Label text="Personnel Number" />
+                                            <table:template>
+                                                <Text 
+                                                    text="{probationRequestsData>Pernr}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column 
+                                            width="17rem"
+                                            filterProperty="Name"
+                                            resizable="true"
+                                            autoResizable="true">
+                                            <Label text="Employee Name" />
+                                            <table:template>
+                                                <Text 
+                                                    text="{probationRequestsData>Name}" 
+                                                    wrapping="true" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column 
+                                            width="11rem"
+                                            filterProperty="RequesterScale"
+                                            resizable="true"
+                                            autoResizable="true">
+                                            <Label text="Scale" />
+                                            <table:template>
+                                                <Text 
+                                                    text="{probationRequestsData>RequesterScale}" 
+                                                    wrapping="true" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column 
+                                            width="13rem"
+                                            filterProperty="ConfirmationStatus"
+                                            resizable="true"
+                                            autoResizable="true">
+                                            <Label text="Confirmation Status" />
+                                            <table:template>
+                                                <Text 
+                                                    text="{probationRequestsData>ConfirmationStatus}" 
+                                                    wrapping="true" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column 
+                                            width="12rem"
+                                            filterProperty="ReportingStatus"
+                                            resizable="true"
+                                            autoResizable="true"
+                                           >
+                                            <Label text="Reporting Authority Status" />
+                                            <table:template>
+                                                <Text 
+                                                    text="{probationRequestsData>ReportingStatus} ({probationRequestsData>ReportingPernr})" 
+                                                    wrapping="true" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column 
+                                            width="12rem"
+                                            filterProperty="ReviewingStatus"
+                                            resizable="true"
+                                            autoResizable="true">
+                                            <Label text="Reviewing Authority Status" />
+                                            <table:template>
+                                                <Text 
+                                                    text="{probationRequestsData>ReviewingStatus} ({probationRequestsData>ReviewingPernr})" 
+                                                    wrapping="true" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column 
+                                            width="12rem"
+                                            filterProperty="AcceptingStatus"
+                                            resizable="true"
+                                            autoResizable="true">
+                                            <Label text="Accepting Authority Status (Pernr)" />
+                                            <table:template>
+                                                <Text 
+                                                    text="{probationRequestsData>AcceptingStatus} ({probationRequestsData>AcceptingPernr})" 
+                                                    wrapping="true" />
+                                            </table:template>
+                                        </table:Column>
+                                    </table:columns>
+                                    <table:rowActionTemplate>
+                                        <table:RowAction >
+                                            <table:items>
+                                                <table:RowActionItem 
+                                                    type="Navigation"
+                                                    text= 'Details'
+                                                    icon= 'sap-icon://slim-arrow-right'
+                                                    press= 'onNavRequestDetails'>
+                                                </table:RowActionItem>
+                                            </table:items>
+                                        </table:RowAction>
+                                    </table:rowActionTemplate>
+                                </table:Table>
+                            </uxap:blocks>
+                        </uxap:ObjectPageSubSection> 
+                    </uxap:subSections> 
+                </uxap:ObjectPageSection> 
+            </uxap:sections>
+        </uxap:ObjectPageLayout>
+    </Page>
+</mvc:View>
