@@ -1,0 +1,77 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+>
+    <Dialog id="RepDialog" title="Representation Form" contentWidth="50%" busy="{ViewModel>/BusyRepresentation}" busyIndicatorDelay="{ViewModel>/BusyDelayRepresentation}">
+        <content>
+            <f:SimpleForm
+                id="idComment"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="3"
+                labelSpanM="3"
+                labelSpanS="12"
+                adjustLabelSpan="true"
+                emptySpanXL="0"
+                emptySpanL="4"
+                emptySpanM="0"
+                emptySpanS="0"
+                columnsXL="2"
+                columnsL="2"
+                columnsM="2"
+                singleContainerFullSize="true"
+            >
+                <f:content>
+                    <Label text="Comments" required="true"/>
+                    <TextArea id="idRepComments" value="{AppraisalDetailsMDL>/RepresentationComment}" maxLength="500" growing="true" showExceededText="true" valueLiveUpdate="true" editable="{ViewModel>/RepresentationEditFlag}" valueState="{= ${AppraisalDetailsMDL>/RepresentationComment}.length > 500 ? 'Error' : 'None' }"/>
+                </f:content>
+            </f:SimpleForm>
+
+            <UploadCollection
+                id="RepUploadCollection"
+                busy="{ViewModel>/BusyRepAttachment}"
+                busyIndicatorDelay="{ViewModel>/BusyDelayRepAttachment}"
+                fileType="pdf"
+                instantUpload="true"
+                maximumFileSize="10"
+                maximumFilenameLength="50"
+                multiple="false"
+                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                numberOfAttachmentsText="Supporting Documents ({ViewModel>/RepAttachmentLength})"
+                sameFilenameAllowed="false"
+                uploadButtonInvisible="{ViewModel>/RepattachBtnInvisible}"
+                uploadEnabled="true"
+                items="{RepresentationAttachmentMDL>/}"
+                beforeUploadStarts="onBeforeRepUploadStarts"
+                change="onAddRepAttachment"
+                fileDeleted="onRepFileDeleted"
+                filenameLengthExceed="onRepFilenameLengthExceed"
+                fileSizeExceed="onRepFileSizeExceed"
+                typeMissmatch="onRepTypeMissmatch"
+                uploadComplete="onRepUploadComplete"
+            >
+                <items>
+                    <UploadCollectionItem 
+                        id="idRepUploadCollectionItem"
+                        documentId="RepUploadCollection" 
+                        press="onRepAttachmentItemOpen" 
+                        fileName="{RepresentationAttachmentMDL>FileName}" 
+                        enableEdit="false" 
+                        enableDelete="{ViewModel>/RepresentationEditFlag}" 
+                        visibleDelete="{ViewModel>/RepresentationEditFlag}" 
+                        deletePress="onRepDeleteFileItem" 
+                        visibleEdit="false"
+                    />
+                </items>
+            </UploadCollection>
+        </content>
+        <beginButton>
+            <Button id="idRepSubmit" type="Accept" text="Submit" press="onPressRepSubmit" class="sapUiSizeCompact" visible="{ViewModel>/RepresentationEditFlag}"></Button>
+        </beginButton>
+        <endButton>
+            <Button id="idRepClose" type="Default" text="Close" press="onPressRepClose" class="sapUiSizeCompact" ></Button>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

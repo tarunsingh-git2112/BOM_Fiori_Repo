@@ -1,0 +1,54 @@
+<core:FragmentDefinition 
+xmlns="sap.m"
+ xmlns:core="sap.ui.core"
+>	
+	<Dialog contentWidth="60%" title="Employee PF No">
+		<SearchField id="idSearchPf" class="sapUiResponsiveMargin" width="30%"  search="onSearchValueHelp"></SearchField>
+		<HBox >
+			<CheckBox id="idBranchchk" select="onSelectBranchCheckBox" text="Branch" class="sapUiTinyMargin sapUiResponsiveMargin"/>
+			<CheckBox id="idZonechk" select="onSelectZoneCheckBox" text="Zone" class="sapUiTinyMargin sapUiResponsiveMargin"/>     
+		</HBox>
+
+		<Table 
+			id="idtable" 
+			noDataText="No Data" 
+			growing="true" 
+			growingThreshold="20" 
+			growingScrollToLoad="true" 
+			items="{PernrValueHelpMDL>/}" 
+			busy="{ViewModel>/BusyPernrList}" 
+			busyIndicatorDelay="{ViewModel>/BusyDelayPernrList}" 
+			enableBusyIndicator="{ViewModel>/BusyPernrList}"
+		>
+			<columns>
+				<Column width="6rem">
+					<Label text="Employee PF No."/>
+				</Column>
+				<Column width="6rem">
+					<Label text="Employee Name"/>
+				</Column>
+				<Column width="5rem">
+					<Label text="Branch"/>
+				</Column>
+				<Column width="5rem">
+					<Label text="Zone"/>
+				</Column>
+				<Column width="5rem">
+					<Label text="Cadre"/>
+				</Column>
+			</columns>
+			<ColumnListItem id="template" press="onPressPernr" type="Active"> 
+			<cells>
+					<Text text="{PernrValueHelpMDL>Key}"/>
+					<Text text="{PernrValueHelpMDL>Value}"/>
+					<Text text="{PernrValueHelpMDL>Value1}"/>
+					<Text text="{PernrValueHelpMDL>Value2}"/>
+					<Text text="{PernrValueHelpMDL>Value3}"/>
+				</cells>
+			</ColumnListItem>
+		</Table>
+		<endButton>
+			<Button text="Cancel" type="Emphasized" press="onValueHelpCancel"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>
