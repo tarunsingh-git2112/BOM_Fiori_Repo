@@ -1,0 +1,68 @@
+<mvc:View controllerName="zlabanneappr.controller.Annexure19"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" title="Annexure19" showHeader="true">
+                <content>
+                    <Title textAlign="Center" width="100%" text="(Zonal Office to forward compliance report to H.O., HRM Dept. as regards Payment of Bonus Act, 1965 in this format )" />
+                    <Text text="" width="30%" />
+                    <VBox>
+                        <Text textAlign="Center" width="100%" text="BANK OF MAHARASHTRA" class="sapUiTinyMarginBegin" />
+                    </VBox>
+                    <Text textAlign="Center" text="{Annexure19>/ZoneText}" id="idZone" width="100%" class=" sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+                </content>
+                <FlexBox justifyContent="SpaceBetween">
+                    <Text text="The Dy. General Manager," class="SpaceBetween" />
+                    <ObjectStatus id="idDate" text="Date: {path:'Annexure19>/LetterDate',type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" class="sapUiNoMarginBottom sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+                <VBox>
+                    <Text text="Bank of Maharashtra," />
+                    <Text text="Head Office,'Lokmangal' " />
+                    <Text text="1501, Shivajinagar, Pune 411005." />
+                    <Text text="Sir/Madam," class="sapUiSmallMarginTop sapUiTinyMarginBottom" />
+                </VBox>
+                <HBox>
+                    <Label text="Sub:- Compliance of various provisions of Payment of Gratuity Act,1972, as " wrapping="true" wrappingType="Hyphenated" class="sapUiTinyMarginTop" />
+                    <DatePicker id="idDate4" editable="false" width="70%" class="sapUiTinyMarginBegin" value="{path: 'Annexure19>/CompliDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                </HBox>
+                <HBox>
+                    <Text text="Ref:- (1)Circular No." class="sapUiTinyMarginTop" />
+                    <Input id="idCirNo3"  value="{Annexure19>/CircularNum1}" width="11rem" editable="false" class="sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                    <Text text="dated" class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                    <DatePicker id="idDate7" value="{path: 'Annexure19>/CircularDate1', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="8rem" editable="false" class="sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                    <Text text="of HO, HRM Dept., Pune. " class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                </HBox>
+                <Text text="   (2) Circular of Financial Management Accounts Dept., H.O., Pune" class="sapUiTinyMarginBegin "/>
+                <Text text="In accordance with the above referred two circulars of Head Office, Pune, we hereby confirm the compliance made by all the Branches / Offices under our control, in respect of the provisions of Payment of Bonus Act, 1965, as under :" class="sapUiTinyMarginBegin"/>
+                
+                <Text text="(a) All the Branches / Offices under our control have maintained and updated the register in �Form C� under the Payment of Bonus Act, 1965, for the bonus paid / payable, for the financial year 2019 - 2020." class="sapUiTinyMarginBegin"/>
+                <Text text="(b) All the Branches / Offices under our control have submitted �Form D� under the Payment of Bonus Act, 1965, to the controlling authority within 30 days and the Branches / Offices concerned are holding acknowledged copy of the same in their record for the bonus paid / payable for the financial year 2019 - 2020." class="sapUiTinyMarginBegin sapUiTinyMarginBottom" />
+                <VBox>
+                    <Text textAlign="Right" width="100%" text="Yours faithfully," />
+                    <Text textAlign="Right" width="100%" text="Zonal Head" />
+                    <Text textAlign="Right" width="100%" text="{Annexure19>/ZoneText}" />
+                </VBox>
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="{oGlobalModel>/PreviewStatus}" id="idPreview"  type="Ghost" text="Preview" press="onPressPreview" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/ApproverStatus}" id="idBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/rejectedStatus}" id="idBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

@@ -1,0 +1,57 @@
+<mvc:View controllerName="zlabanneappr.controller.Main" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns="sap.m" xmlns:uxap="sap.uxap" xmlns:u="sap.ui.unified" xmlns:h="sap.ui.commons">
+    <App id="app">
+        <pages>
+            <Page id="page" title="Labour Laws Half yearly Compliance Report Approver">
+                <Toolbar ariaLabelledBy="Title2">
+                    <SearchField id="idlivesearch" placeholder="Reference No" showSearchButton="false" search="onLiveSearchTable" width="17rem" />
+                    <ToolbarSpacer />
+                    <ComboBox id="idYearType" width="20%" change="onyeartype" placeholder="Year Type">
+                        <items>
+                            <core:Item key="1" text="April - September" />
+                            <core:Item key="2" text="October - March" />
+                        </items>
+                    </ComboBox>
+                </Toolbar>
+
+                <Table id="idApprTable" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="None" items="{MainLocalMDL>/}" sticky="ColumnHeaders">
+                    <columns>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Reference No." wrapping="true" width="10rem" />
+                        </Column>
+                        <Column demandPopin="true">
+                            <Text text="Zonal Manager PF" wrapping="true" width="8rem" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="From Zone" wrapping="true" width="6rem" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Letter Date" wrapping="true" width="6rem" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Annexture" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Status" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Comments" wrapping="true" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem type="Navigation" press="onDisplayForm">
+                            <cells>
+                                <Text text="{MainLocalMDL>RefNum}" width="10rem" />
+                                <Text text="{MainLocalMDL>ApproverId}" width="10rem" />
+                                <Text text="{MainLocalMDL>ZoneText}" width="10rem" />
+                                <Text width="6rem" text="{path: 'MainLocalMDL>LetterDate', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                <Text text="{MainLocalMDL>AnnextureCode}" />
+                                <Text text="{MainLocalMDL>Status}" />
+                                <Text text="{MainLocalMDL>ApproverComments}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
