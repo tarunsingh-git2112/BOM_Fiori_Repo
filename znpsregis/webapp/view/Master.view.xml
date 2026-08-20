@@ -1,0 +1,11 @@
+<mvc:View controllerName="znpsregis.controller.Master"
+  xmlns="sap.m"
+  xmlns:semantic="sap.m.semantic"
+  xmlns:mvc="sap.ui.core.mvc">
+  <semantic:MasterPage id="page" title="NPS Requestor" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+    <semantic:content>
+      <Button id="idPension" type="{MainLocalMDL>/PensionBtnType}" width="100%" press="onPressRegistration" text="{i18n>Nps Subscriber Registartion}"></Button>
+      <Button visible="{oGlobalModel>/visible}" id="idPF" type="{MainLocalMDL>/PfBtnType}" width="100%" press="onPressExitEmpl" text="{i18n>Exit Employee Form}"></Button>
+    </semantic:content>
+  </semantic:MasterPage>
+</mvc:View>
