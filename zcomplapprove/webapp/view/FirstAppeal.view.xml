@@ -1,0 +1,173 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns="sap.m" controllerName="zcomplapprove.controller.FirstAppeal" displayBlock="true">
+    <Page id="page" navButtonTooltip="Back to Home screen" navButtonPress="OnPressNavBack" showNavButton="true" title="Complaint First Appeal">
+        <content>
+            <Panel id="idPanelReq" expandable="true" expanded="true" visible="true" headerText="Application Details">
+                <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3" emptySpanS="3" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                    <f:content>
+                        <Label text="Complaint Number" />
+                        <Input editable="false" placeholder="ignore if not exists.." id="rtiNo" value="{oMainModel>/Cmpno}" change="fnSetValueState" />
+                        <Label text="Mode of Filing" />
+                        <Select editable="false" id="idSelMode" forceSelection="false" selectedKey="{oMainModel>/Zmode}">
+                            <!-- <core:Item key="" text="" /> -->
+                            <core:Item key="1" text="Online" />
+                            <core:Item key="2" text="Offline" />
+                        </Select>
+                        <Label text="Registration number" />
+                        <Input editable="false" id="idRegNum" visible="false" value="{oMainModel>/Regno}" />
+
+                        <Label text="Name of the Applicant" />
+                        <Input editable="false" id="idName" value="{oMainModel>/ApplName}" />
+
+                        <Label text="Date of Application" />
+                        <DatePicker editable="false" id="idAppDate" dateValue="{oMainModel>/DateAppl}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+
+                        <Label text="Date of receipt by bank" />
+                        <DatePicker editable="false" id="idReceivedDate" dateValue="{oMainModel>/RecptBnkdate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+
+                        <Label text="Last Date for Disposal of Complaint" />
+                        <DatePicker id="idDisposalDate" editable="false" dateValue="{oMainModel>/DispDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                        <Label text="Date of receipt by HO HRM Legal" />
+                        <DatePicker editable="false" id="idHOReceiptDate" dateValue="{oMainModel>/HrmLgldate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                    </f:content>
+                </f:SimpleForm>
+            </Panel>
+        </content>
+
+        <Panel id="idHRMSec" visible="true">
+            <Toolbar ariaLabelledBy="Title2">
+                <Title text="Desk Owner Section" />
+                <ToolbarSpacer />
+                <!-- <Button id="idaddrow" text="Add Row" press="onPressAddRow" /> -->
+            </Toolbar>
+
+            <Table id="idSectionTable" inset="true" items="{oMainModel>/HRMSectSet/results}" visible="true">
+                <columns>
+                    <Column width="5rem" demandPopin="true">
+                        <Text text="HRM Section" />
+                    </Column>
+                    <Column width="5rem" demandPopin="true">
+                        <Text text="PF Id" />
+                    </Column>
+                    <Column width="10rem" demandPopin="true">
+                        <Text text="Name" />
+                    </Column>
+                    <Column width="10rem" demandPopin="true">
+                        <Text text="Status" />
+                    </Column>
+
+                    <Column width="20rem" demandPopin="true">
+                        <Text text="Comments" />
+                    </Column>
+                    <Column demandPopin="true" width="15rem" />
+
+                    <!-- <Column width="10rem" demandPopin="true" /> -->
+                    <!-- <Column width="10rem" demandPopin="true" />
+                    <Column width="5rem" demandPopin="true" />
+                    <Column width="5rem" demandPopin="true" />
+                    <Column width="2rem" demandPopin="true" /> -->
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Select id="iCol1" editable="false" items="{path: 'dropdownModel>/results',templateShareable:false}" forceSelection="false" selectedKey="{oMainModel>HrmSect}" change="fnSetValueState">
+                                <items>
+                                    <core:Item text="{dropdownModel>HRMDeptdesc}" key="{dropdownModel>HRMDeptvalue}" />
+                                </items>
+                            </Select>
+                            <Input editable="false" id="iCol2" value="{oMainModel>DeskPernr}" />
+                            <Input editable="false" id="iCol5" value="{oMainModel>DeskPernrName}" />
+                            <Input id="iCol10" editable="false" value="{oMainModel>SectStatusText}" />
+                            <TextArea editable="false" id="iCol3" width="60%" change="fnSetValueState" value="{oMainModel>Comments}" />
+                            <Button id="bCol4" icon="sap-icon://comment" text="Comment History" press="onShowDetials" />
+                            <!-- <Button id="iCol4" icon="sap-icon://comment" text="Comment History" press="onShowDetials" /> -->
+                            <!-- <Button id="iCol5" icon="sap-icon://attachment" text="Attachments" press="onPressAttachments" />
+                            <Button id="iCol6" type="Accept" text="Approve" press="onAcceptRow" />
+                            <Button id="iCol7" text="Reject" type="Reject" press="onRejectRow" />
+                            <Button id="iCol8" icon="sap-icon://delete" press="fnDelRow" /> -->
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </Panel>
+        <Panel id="idPanelFAppeal" expandable="true" expanded="true" visible="true" headerText="First Appeal Details">
+            <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3" emptySpanS="3" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                <f:content>
+                    <Label required="true" text="Date of First Complaint Appeal" />
+                    <DatePicker editable="false" id="idFirstApp" change="fnSetValueState" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oMainModel>/Appl1Date}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+
+                    <Label required="true" text="Date of First Complaint received by bank" />
+                    <DatePicker editable="false" id="idFAppRcvdDate" change="fnSetValueState" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oMainModel>/Appl1RcptDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+
+                    <Label required="true" text="Date of First Appeal received by HO HRM" />
+                    <DatePicker editable="false" id="idFAppRecvdHO" change="fnSetValueState" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oMainModel>/Appl1HRMDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                </f:content>
+            </f:SimpleForm>
+        </Panel>
+
+        <Panel id="idAGMSec" visible="true">
+            <Toolbar ariaLabelledBy="Title2">
+                <Title text="AGM/DGM Approval Section" />
+                <ToolbarSpacer />
+                <!-- <Button id="idaddrow" text="Add Row" press="fnAddRow" /> -->
+            </Toolbar>
+
+            <f:SimpleForm layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3" emptySpanS="3" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                <f:content>
+                    <Label text="Request Status" />
+                    <Input id="col2" value="{oMainModel>/StatusText}" editable="false" width="auto" />
+                    <Label required="true" text="Comments" />
+                    <TextArea id="col5" width="100%" change="fnSetValueState" value="{oMainModel>/Comments}" editable="true" />
+                    <Label />
+                    <Button id="col3" text="Comment History" icon="sap-icon://comment" press="onShowDetialsAGM" />
+                    <!-- <Button id="col4" text="Attachments" icon="sap-icon://attachment" press="onPressAttachments" /> -->
+                </f:content>
+            </f:SimpleForm>
+        </Panel>
+        <!-- Uploaded Attachments -->
+
+        <Panel id="idAttPanel" visible="true">
+            <Toolbar ariaLabelledBy="Title2">
+                <Title text="Attached Documents" />
+                <ToolbarSpacer />
+                <!-- <Button id="idaddrow" text="Add Row" press="fnAddRow" /> -->
+            </Toolbar>
+            <Table id="idAttTable" inset="true" items="{AttachModel>/}" visible="true">
+                <columns>
+                    <!-- <Column demandPopin="true" width="5rem">
+                        <Text text="Sequence No." />
+                    </Column> -->
+
+                    <Column demandPopin="true" width="20rem">
+                        <Text text="Attachment Section" />
+                    </Column>
+                    <Column demandPopin="true" width="20rem">
+                        <Text text="Attached File" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <!-- <Text id="idSeqNo" text="{AttachModel>SeqNo}" /> -->
+                            <Text id="Atttype" text="" />
+                            <Link id="AttLink" text="{AttachModel>FileName}" press="onAttachItemOpen" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </Panel>
+
+        <footer>
+            <Bar design="Auto">
+                <contentLeft>
+                    <Label id="lReqId" text="{}" />
+                </contentLeft>
+                <contentMiddle />
+                <contentRight>
+                    <!-- <Button id="btnModify" type="Emphasized" text="Generate Letter" press="onModify" enabled="true" class="sapUiSizeCompact" /> -->
+                    <Button id="btnSave" type="Emphasized" text="Approve" press="onApproveComplaint" enabled="{= ${oMainModel>/StatusCode} === '02' || ${oMainModel>/StatusCode} === '08' || ${oMainModel>/StatusCode} === '06'}" class="sapUiSizeCompact" />
+                    <Button id="btnSubmit" type="Emphasized" text="Reject" press="onApproveComplaint" enabled="{= ${oMainModel>/StatusCode} === '02' || ${oMainModel>/StatusCode} === '08' || ${oMainModel>/StatusCode} === '06'}" class="sapUiSizeCompact" />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

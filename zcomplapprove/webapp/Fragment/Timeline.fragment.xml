@@ -1,0 +1,35 @@
+<core:FragmentDefinition 
+        xmlns="sap.m" 
+        xmlns:c="sap.suite.ui.commons"
+		xmlns:core="sap.ui.core"
+		xmlns:mvc="sap.ui.core.mvc"
+		>
+    <Dialog id="idTimelineDia" contentWidth="30rem" title="Comments">
+
+        <c:Timeline
+			id="idTimeline"
+			enableDoubleSided="true"
+			groupBy="CreatedDate"
+			growingThreshold="2"
+			filterTitle="Desgn"
+			showHeaderBar="false"
+			sortOldestFirst="true"
+			content="{oTimeModel>/}">
+		<c:content>
+			<c:TimelineItem
+					id="idTemplateItem"
+					dateTime="{oTimeModel>CreateTimeStamp}"
+					title="{oTimeModel>Cmpno}"
+					userNameClickable="false"
+					text="{oTimeModel>Comments}"
+					userName="{oTimeModel>Name}"
+					filterValue="{oTimeModel>Comments}"
+					icon="{oTimeModel>Icon}">
+			</c:TimelineItem>
+		</c:content>
+	</c:Timeline>
+        <endButton>
+            <Button text="Cancel" type="Emphasized" press="fnCancelT" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

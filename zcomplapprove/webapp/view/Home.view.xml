@@ -1,0 +1,103 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:smartTable="sap.ui.comp.smarttable" xmlns:f="sap.ui.layout.form" xmlns="sap.m" controllerName="zcomplapprove.controller.Home" displayBlock="true">
+    <Page id="page" title="Complaints Approver">
+        <content>
+            <Toolbar ariaLabelledBy="Title2">
+                <SearchField id="idSearchRTI" placeholder="Complaint No." width="20%" search="handleSearchRTI" />
+                <!-- <MultiComboBox id="idCombType" width="20%" selectionChange="handleSearchType" placeholder="Application Type">
+                    <items>
+                        <core:Item key="01" text="New Complaint" />
+                        <core:Item key="02" text="First Appeal" />
+                        <core:Item key="03" text="Second Appeal" />
+                        <core:Item key="04" text="Third Appeal" />
+                    </items>
+                </MultiComboBox> -->
+                <MultiComboBox placeholder="Complaint Status.." id="idCombStatus" width="20%" selectionChange="handleSearchStatus">
+                    <items>
+                        <core:Item key="01" text="Draft Created - By LGL" />
+                        <core:Item key="02" text="Req Created - By LGL, Pending AGM" />
+                        <core:Item key="03" text="Req Created - Approved AGM, Pending Desk" />
+                        <core:Item key="04" text="Req Created - Rejected AGM, Pending LGL" />
+                        <core:Item key="05" text="Req Details Submitted - By Desk, Pending LGL" />
+                        <core:Item key="06" text="Req Details Submitted - Approved LGL, Pending AGM" />
+                        <core:Item key="07" text="Req Details Submitted - Rejected LGL, Pending Desk" />
+                        <core:Item key="08" text="Req Details Submitted - To be approved by AGM" />
+                        <core:Item key="09" text="Req Details Submitted - Approved AGM, Pending Disposal LGL" />
+                        <core:Item key="10" text="Req Details Submitted - Rejected AGM, Pending LGL" />
+                        <core:Item key="11" text="Req Details Submitted - Disposed LGL" />
+                    </items>
+                </MultiComboBox>
+                <MultiComboBox id="idCombMode" width="15%" selectionChange="handleSearchMode" placeholder="Mode">
+                    <items>
+                        <core:Item key="1" text="Online" />
+                        <core:Item key="2" text="Offline" />
+                    </items>
+                </MultiComboBox>
+                <MultiComboBox id="idHRMSection" width="15%" selectionChange="handleSearchSection" placeholder="HRM Section">
+                    <items>
+                        <core:Item key="0001" text="OAD" />
+                        <core:Item key="0002" text="OSR" />
+                        <core:Item key="0003" text="OBD" />
+                        <core:Item key="0004" text="SALARY" />
+                        <core:Item key="0005" text="BPS" />
+                        <core:Item key="0006" text="NPS" />
+                        <core:Item key="0007" text="DM CELL" />
+                        <core:Item key="0008" text="PROMOTIONS" />
+                        <core:Item key="0009" text="TRANSFERS" />
+                        <core:Item key="0010" text="PPG" />
+                        <core:Item key="0011" text="BOARD MATTERS" />
+                        <core:Item key="0012" text="TRAINING" />
+                        <core:Item key="0013" text="WELFARE" />
+                        <core:Item key="0015" text="LEGAL" />
+                        <core:Item key="0016" text="OTHERS" />
+                    </items>
+                </MultiComboBox>
+                <!-- <Input id="idInpCmp" placeholder="Complaint No" width="20%" change="onChangeFilters" /> -->
+                <!-- <Button text="Go" press="onPressGo" type="Emphasized" width="5%" /> -->
+                <ToolbarSpacer />
+                <!-- <Button icon="sap-icon://create" text="Create New Complaint" press="onPressCreate" type="Emphasized" /> -->
+                <!-- <Button text="Track History" press="onPressHistory" type="Emphasized" /> -->
+            </Toolbar>
+            <Table fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="None" items="{oListModel>/}" sticky="ColumnHeaders">
+                <columns>
+                    <Column minScreenWidth="Phone" demandPopin="true">
+                        <Text text="Complaint No." wrapping="true" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true">
+                        <Text text="Date of Application" wrapping="true" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true">
+                        <Text text="Received by bank" wrapping="true" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true">
+                        <Text text="Last Date for disposal of Complaint" wrapping="true" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true">
+                        <Text text="Request Status" wrapping="true" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true">
+                        <Text text="Request Mode" wrapping="true" />
+                    </Column>
+                    <!-- <Column minScreenWidth="Phone" demandPopin="true">
+                        <Text text="Application Type" wrapping="true" />
+                    </Column> -->
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation" press="onDisplayComplaint">
+                        <cells>
+                            <Text text="{oListModel>Cmpno}" />
+                            <!-- <DatePicker editable="false" dateValue="{oListModel>DateAppl}" displayFormat="dd/MM/yyyy" />
+                            <DatePicker editable="false" dateValue="{oListModel>RecptBnkdate}" />
+                            <DatePicker editable="false" dateValue="{oListModel>DispDate}" /> -->
+                            <Text text="{path:'oListModel>DateAppl', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                            <Text text="{path:'oListModel>RecptBnkdate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                            <Text text="{path:'oListModel>DispDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                            <Text text="{oListModel>StatusText}" />
+                            <Text text="{= ${oListModel>Zmode} === '1' ? 'Online' : 'Offline' }" />
+                            <!-- <Text text="{path: 'oListModel>ApplType', formatter: '.f.formAppType'}" /> -->
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
