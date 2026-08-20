@@ -1,0 +1,14 @@
+<mvc:View
+	controllerName="zpyhrap.controller.Master"
+	xmlns="sap.m"
+	xmlns:semantic="sap.m.semantic"
+	xmlns:mvc="sap.ui.core.mvc">
+
+    <semantic:MasterPage id="page" title="HRA Types" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+		<semantic:content>
+            <Button visible="{oGlobalModel>/visible}" id="OwnHouse" type="{MasterLocalMDL>/OwnHouseBtnType}" width="100%" press="_onOwnHouseHRAPress" text="{i18n>OwnHouse}"></Button>
+            <Button visible="{oGlobalModel>/visible}" id="RentReceipt" type="{MasterLocalMDL>/RentReceiptBtnType}" width="100%" press="_onRentReceiptHRAPress" text="{i18n>RentReceipt}"></Button>
+        </semantic:content>
+	</semantic:MasterPage>
+    
+</mvc:View>
