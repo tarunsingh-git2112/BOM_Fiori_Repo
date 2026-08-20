@@ -1,0 +1,232 @@
+<mvc:View controllerName="znpsremitstatus.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:uxap="sap.uxap"  xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:semantic="sap.f.semantic">
+    <Page id="page" title="{i18n>title}">
+       
+
+         <uxap:ObjectPageLayout id="IdObjectPageLayout" enableLazyLoading="true"  useIconTabBar="true" showTitleInHeaderContent="true" upperCaseAnchorBar="false" navigate="changeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:expandedHeading>
+                                <Title id="idEmpApptext" text="{i18n>EmployeeNameDetails}{NpsRemittanceModel>/Name}" />
+                            </uxap:expandedHeading>
+                            <uxap:expandedContent>
+                                <HBox>
+                                    <Text text="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+                                    <Text text="{NpsRemittanceModel>/Pernr}" />
+                                </HBox>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Text text="{i18n>EmployeeNameDetails}" />
+                                <Text id="idEmpApptextsnapped" text="{NpsRemittanceModel>/Pernr}" class="sapMTextBold" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <HBox justifyContent="SpaceBetween">
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="{i18n>Designation}" />
+                                        <Text id="idDesignation" text="{NpsRemittanceModel>/Cadre}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="{i18n>BankBranchCode}" />
+                                        <Text id="idBankBranchCode" text="{NpsRemittanceModel>/ZbranchText}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="{i18n>Zone}" />
+                                        <Text id="idZone" text="{NpsRemittanceModel>/ZzoneText}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </HBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="idApplySection" title="" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection>
+                                    <uxap:blocks>
+                                      
+                                        <VBox>
+                                             <VBox >
+        	<!-- <Panel> -->
+                                                <FlexBox  alignItems="Center" justifyContent="Center" class="sapUiLargeMarginBeginEnd">
+                                                    <Label text="Pay Period:" wrapping="true" class="sapUiSmallMarginEnd classLabel" />
+                                                    <DatePicker id="idPFNo"  width="100%" class="sapUiSmallMarginEnd"  value="{path: '/myMonthYear',type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'MM/yyyy'}}"  maxDate="{/maxDate}" minDate="{/minDate}" displayFormat="MM/yyyy" valueFormat="MM/yyyy" />
+                                                    <Button id="idApply" text="Display" press="fnPfChange" type="Emphasized" class="sapUiSmallMarginBegin sapUiSmallMarginEnd" />
+                                                    <Button id="idEdit" text="Edit" press="onPressEdit" type="Emphasized" visible="false" />
+                                                </FlexBox>
+                                                <!-- </Panel> -->
+                                            </VBox>
+                                            <VBox id="idApplication" class="sapUiMediumMarginTopBottom">
+                                                <f:SimpleForm
+                                                    id="idPfDetails"
+                                                    title=""
+                                                    visible="false"
+                                                    editable="true"
+                                                    layout="ColumnLayout"
+                                                    labelSpanXL="5"
+                                                    labelSpanL="5"
+                                                    labelSpanM="4"
+                                                    columnsM="2"
+                                                    columnsL="3"
+                                                    columnsXL="4"
+                                                    labelSpanS="12"
+                                                    adjustLabelSpan="false"
+                                                    emptySpanXL="0"
+                                                    emptySpanL="0"
+                                                    emptySpanM="0"
+                                                    emptySpanS="0"
+                                                    singleContainerFullSize="false"
+                                                >
+                                                    <f:content>
+                                                      <Label text="Regd. under BOM Corp Model"/>
+                                                     <Input id="idPAN" width="70%" editable="false" value="{NpsRemittanceModel>/BOMCorpModel}"/>
+                                                      <Label text="BOM Corp. Regd. Dt."/>
+                                                    <Input id="idPRANNo" width="70%" editable="false" value="{path:'NpsRemittanceModel>/BOMCorpRegdDt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                                                    <Label text="Pay Month" />
+                                                        <Input id="idName" width="70%" editable="false" value="{NpsRemittanceModel>/PayMonth}"/>
+                                                        <Label text="Pay Year" />
+                                                        <Input id="idExitDate" width="70%" editable="false" value="{NpsRemittanceModel>/PayYear}" />
+                                                        <Label text="Employee Contribution" />
+                                                        <Input id="idexistpran" width="70%" editable="false" value="{NpsRemittanceModel>/EmpTier1Amt}" />
+                                                        <Label text="Employer Contribution" />
+                                                        <Input id="idexistpranName" width="70%" editable="false" value="{NpsRemittanceModel>/EmployerTier1Amt}" />
+                                                        <Label text="Remittance to NSDL Status" />
+                                                        <Input id="idRemittancetoNSDL" width="70%" editable="false" value="{NpsRemittanceModel>/RemToNsdl}" />
+                                                        <Label text="Remittance Amount" />
+                                                        <Input id="idRemittanceFailedAmount" width="70%" editable="false" value="{NpsRemittanceModel>/RemFailedAmt}" />
+                                                        <Label text="Remark" />
+                                                        <Input id="idRemark" width="70%" editable="false" value="{NpsRemittanceModel>/Remark}" />
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                                <f:SimpleForm
+                                                    visible="false"
+                                                    id="idAttachment"
+                                                    editable="true"
+                                                    layout="ResponsiveGridLayout"
+                                                    labelSpanXL="5"
+                                                    labelSpanL="5"
+                                                    labelSpanM="4
+                    "
+                                                    labelSpanS="12"
+                                                    adjustLabelSpan="false"
+                                                    emptySpanXL="0"
+                                                    emptySpanL="0"
+                                                    emptySpanM="0"
+                                                    emptySpanS="0"
+                                                    columnsXL="1"
+                                                    columnsL="1"
+                                                    columnsM="1"
+                                                    singleContainerFullSize="false"
+                                                    class="formHiddenTitle"
+                                                >
+                                                    <f:title>
+                                                        <core:Title text="Attachment" />
+                                                    </f:title>
+                                                    <f:content>
+                                                        <Table id="UploadCollection" mode="SingleSelectLeft" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{AttachModel>/DocumentTypes}">
+                                                             <headerToolbar>
+                                    <OverflowToolbar>
+                                        <content>
+                                            <ToolbarSpacer />
+                                            <Button id="idAddAttach" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddAttach" />
+                                            <Button id="idDeleteAttach" text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteAttach" />
+                                        </content>
+                                    </OverflowToolbar>
+                                </headerToolbar>
+                                                            <columns>
+                                                                <Column demandPopin="true" width="9em">
+                                                                    <Text text="Document Name" />
+                                                                </Column>
+                                                                <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                                                    <Text text="Attachments" />
+                                                                </Column>
+                                                                <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                                                    <Text text="File Name" />
+                                                                </Column>
+                                                                <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                                                    <Text text="" />
+                                                                </Column>
+                                                            </columns>
+                                                            <items>
+                                                                <ColumnListItem>
+                                                                    <cells>
+                                                                        <Text wrapping="true" id="idDocType" text="{AttachModel>DocumentType}" />
+                                                                        <Button icon="sap-icon://attachment" id="idAttach" press="onPressAttach" enabled="{AttachModel>EnableAttach}" />
+                                                                        <Text text="{AttachModel>FileName}" />
+                                                                        <Button id="idDelete" icon="sap-icon://delete" press="onDeleteFile" enabled="{AttachModel>EnableDelete}" />
+                                                                    </cells>
+                                                                </ColumnListItem>
+                                                            </items>
+                                                        </Table>
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                            </VBox>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                        <!-- <uxap:ObjectPageSection id="idHistorySection" titleUppercase="false" title="History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="idHistorySection1">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel>
+                                                <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{PLocalHistoryMDL>/results}">
+                                                    <columns>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>PF Number}" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>Request Id}" wrapping="true" />
+                                                        </Column>
+                                                          <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>Claim Date}" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>Exit Date}" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>Exist Cbo Reg No}" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>Exist Cbo Name}" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>Remarks}" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>ClaimStatus}" wrapping="true" />
+                                                        </Column>
+                                                      
+                                                      
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <Text text="{PLocalHistoryMDL>Pernr}" />
+                                                                <Text text="{PLocalHistoryMDL>Reqid}" />
+                                                                <Text text="{path:'PLocalHistoryMDL>ClaimDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                                <Text text="{path:'PLocalHistoryMDL>ExitDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                                <Text text="{PLocalHistoryMDL>ExistCboRegNo}" />
+                                                                <Text text="{PLocalHistoryMDL>ExistCboName}" />
+                                                                <Text text="{PLocalHistoryMDL>Remarks}" />
+                                                                <Text text="{PLocalHistoryMDL>ClaimStatus}" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection> -->
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+    </Page>
+</mvc:View>
