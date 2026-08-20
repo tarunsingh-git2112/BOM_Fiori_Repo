@@ -1,0 +1,237 @@
+<mvc:View controllerName="znpsapprov.controller.npsapprdetails"
+  xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:uxap="sap.uxap"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:l="sap.ui.layout"
+  xmlns:semantic="sap.f.semantic">
+
+  <App id="app">
+    <pages>
+      <Page id="page" showHeader="true" title="NPS Request Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <!-- ok -->
+        <uxap:ObjectPageLayout useIconTabBar="true" id="ObjectPageLayout" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+          <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+              <uxap:expandedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <Title text="Name: {PLocalMDL>/Name}" wrapping="true"/>
+                </FlexBox>
+              </uxap:expandedHeading>
+              <uxap:snappedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                    <Title text="Name: {PLocalMDL>/Name}" class="color" wrapping="true"/>
+                  </FlexBox>
+                </FlexBox>
+              </uxap:snappedHeading>
+              <uxap:expandedContent>
+                <Title text="PF NUMBER: {PLocalMDL>/Pernr}" wrapping="true"/>
+              </uxap:expandedContent>
+              <uxap:snappedContent>
+                <Title text="PF NUMBER: {PLocalMDL>/Pernr}" wrapping="true"/>
+              </uxap:snappedContent>
+              <uxap:actions>
+              </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+          </uxap:headerTitle>
+          <uxap:headerContent>
+
+          </uxap:headerContent>
+          <uxap:sections>
+            <uxap:ObjectPageSection id="idPensionSection" title="{i18n>Create Request}" showTitle="true">
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection id="idPESub1">
+                <VBox >
+              <f:SimpleForm id="idPfDetails" title="" visible="true" editable="true" layout="ColumnLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4" columnsM="2" columnsL="3" columnsXL="4"
+              labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" singleContainerFullSize="false">
+                <f:content>
+                    <Label text="Title" required="true"/>
+                      <ComboBox id="idTitle" class="sapUiTinyMarginBottom" width="70%" editable="false" selectedKey="{PLocalMDL>/Title}">
+                        <core:Item key="Ms." text="Ms." />
+                        <core:Item key="Miss" text="Miss" />
+                        <core:Item key="MR" text="MR" />
+                        <core:Item key="MRS" text="MRS" />
+                        <core:Item key="Dr." text="Dr." />
+                        <core:Item key="Dr(Mrs.)" text="Dr(Mrs.)" />
+                        <core:Item key="M/s." text="M/s." />
+                        <core:Item key="Master" text="Master" />
+                        <core:Item key="Padmashri" text="Padmashri" />
+                        <core:Item key="Padmabhushan" text="Padmabhushan" />
+                        <core:Item key="Shri" text="Shri" />
+                        <core:Item key="Padmavibhushan" text="Padmavibhushan" />
+                        <core:Item key="Bharatratna" text="Bharatratna" />
+                        <core:Item key="Lieutenant" text="Lieutenant" />
+                        <core:Item key="Captain" text="Captain" />
+                        <core:Item key="Major" text="Major" />
+                        <core:Item key="Lieutenant Colonel" text="Lieutenant Colonel" />
+                      </ComboBox>
+                    <Label text="First Name"/>
+                    <Input id="idFirstName" width="70%" editable="false" value="{PLocalMDL>/FirstName}"/>
+                    <Label text="Middle Name"/>
+                    <Input id="idMiddleName" width="70%" editable="false" value="{PLocalMDL>/MiddleName}"/>
+                    <Label text="Last Name"/>
+                    <Input id="idLastName" width="70%" editable="false" value="{PLocalMDL>/LastName}"/>
+                    <Label text="Gender"/>
+                    <Input id="idGender" width="70%" editable="false" value="{PLocalMDL>/Gender}"/>
+                    <Label text="Date Of Birth"/>
+                    <DatePicker id="idDOB" width="70%" editable="false" value="{path:'PLocalMDL>/DtOfBirth', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                    <Label text="PAN No."/>
+                    <Input id="idPAN" width="70%" editable="false" value="{PLocalMDL>/Panno}"/>
+                    <Label text="Father's Full Name" required="true" />
+                    <Input id="idFatherName" width="70%" editable="false" value="{PLocalMDL>/FathersName}" />
+                    <Label text="Mobile No."/>
+                    <Input id="idMobNo" width="70%" editable="false" value="{PLocalMDL>/Mobileno}"/>
+                    <Label text="Email id"/>
+                    <Input id="idEmail" width="70%" editable="false" value="{PLocalMDL>/Emailid}"/>
+                    <Label text="Account Type" required="true"/>
+                    <ComboBox id="idAccType" width="70%" editable="false" selectedKey="{PLocalMDL>/AccountType}">
+                      <core:Item key="Savings" text="Saving" />
+                      <core:Item key="Current" text="Current" />
+                    </ComboBox>
+                    <Label text="Account Number"/>
+                    <Input id="idAccName" width="70%" editable="false" value="{PLocalMDL>/AccountNo}"/>
+                    <Label text="Account Branch Code"/>
+                    <Input id="idAccbranchCode" width="70%" editable="false" value="{PLocalMDL>/AccBranchCode}" required="true" maxLength="4" type="Number" change="fnChangeBranchcode"/>
+                    <Label text="Acc Branch MICR Code"/>
+                    <Input id="idMicrcode" width="70%" editable="false" value="{PLocalMDL>/AccBrMicrCode}" required="true" maxLength="9" type="Number" change="fnChangeMicrCode"/>
+                    <Label text="Acc Branch IFSC"/>
+                    <Input id="idIfsc" width="70%" editable="false" value="{PLocalMDL>/AccBranchIfsc}" required="true" change="fnChangeIfscCode"/>
+                    <Label text="Date of Joining"/>
+                    <DatePicker id="idDOJ" width="70%" editable="false" value="{path:'PLocalMDL>/DtOfJoin', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                    <Label text="Identity proof"/>
+                <!-- <Input id="idproof" width="70%" editable="true" value="{PLocalMDL>/IdProof}"/> -->
+                    <ComboBox id="idproof" class="sapUiTinyMarginBottom" width="70%" editable="false" required="true" selectedKey="{PLocalMDL>/IdProof}">
+                      <core:Item key="Matriculation Certificate" text="Matriculation Certificate" />
+                      <core:Item key="Depository Account Statement" text="Depository Account Statement" />
+                      <core:Item key="Bank Account Statement/Passbook" text="Bank Account Statement/Passbook" />
+                      <core:Item key="Water Bill" text="Water Bill" />
+                      <core:Item key="Property Tax Assetment Order" text="Property Tax Assetment Order" />
+                      <core:Item key="Certificate Of Identity Signed by MOP/MOLA" text="Certificate Of Identity Signed by MOP/MOLA" />
+                      <core:Item key="School Leaving Certificate" text="School Leaving Certificate" />
+                      <core:Item key="Degree Of Recognised Educational Institution" text="Degree Of Recognised Educational Institution" />
+                      <core:Item key="Credit Card" text="Credit Card" />
+                      <core:Item key="Ration Card" text="Ration Card" />
+                      <core:Item key="Passport" text="Passport" />
+                      <core:Item key="Driving License" text="Driving License" />
+                      <core:Item key="Pan Card" text="Pan Card" />
+                      <core:Item key="Voter's Identity Card" text="Voter's Identity Card" />
+                      <core:Item key="Ex-Serviceman Card issued by MoD" text="Ex-Serviceman Card issued by MoD" />
+                      <core:Item key="NREGA Job Cards" text="NREGA Job Cards" />
+                      <core:Item key="Govt. Photo Id Cards" text="Govt. Photo Id Cards" />
+                      <core:Item key="Aadhar Card" text="Aadhar Card" />
+                    </ComboBox>
+                    <Label text="Address proof"/>
+                <!-- <Input id="idAddressProof" width="70%" editable="true" value="{PLocalMDL>/AddProof}"/> -->
+                    <ComboBox id="idAddressProof" class="sapUiTinyMarginBottom" width="70%" editable="false" selectedKey="{PLocalMDL>/AddProof}" required="true">
+                      <core:Item key="Telephone Bill" text="Telephone Bill" />
+                      <core:Item key="Property Tax" text="Property Tax" />
+                      <core:Item key="Assetment Order" text="Assetment Order" />
+                      <core:Item key="Passport" text="Passport" />
+                      <core:Item key="Voter's Identity Card" text="Voter's Identity Card" />
+                      <core:Item key="Credit Card" text="Credit Card" />
+                      <core:Item key="Bank Account Statement/Passbook" text="Bank Account Statement/Passbook" />
+                      <core:Item key="Employer Certificate" text="Employer Certificate" />
+                      <core:Item key="Rent Receipt" text="Rent Receipt" />
+                      <core:Item key="Ration Card" text="Ration Card" />
+                      <core:Item key="Driving License" text="Driving License" />
+                      <core:Item key="Certificate Of Address Signed by MOP/MOLA" text="Certificate Of Address Signed by MOP/MOLA" />
+                      <core:Item key="Electricity Bill" text="Electricity Bill" />
+                      <core:Item key="Valid Rent Agreement" text="Valid Rent Agreement" />
+                      <core:Item key="Aadhar Card" text="Aadhar Card" />
+                    </ComboBox>
+                    <Label text="DOB Proof"/>
+                <!-- <Input id="idDOBProof" width="70%" editable="true" value="{PLocalMDL>/DobProof}"/> -->
+                    <ComboBox id="idDOBProof" class="sapUiTinyMarginBottom" width="70%" editable="false" selectedKey="{PLocalMDL>/DobProof}" required="true">
+                      <core:Item key="High School Certificate" text="High School Certificate" />
+                      <core:Item key="Passport" text="Passport" />
+                      <core:Item key="Driving License" text="Driving License" />
+                      <core:Item key="Voter s ID Card" text="Voter s ID Card" />
+                      <core:Item key="Pan Card" text="Pan Card" />
+                      <core:Item key="Marksheet" text="Marksheet" />
+                      <core:Item key="Birth Certificate" text="Birth Certificate" />
+                      <core:Item key="Others  " text="Others  " />
+                    </ComboBox>
+                    <Label text="CRA_FC ID"/>
+                    <Input id="idCRA_FC" width="70%" editable="false" value="{PLocalMDL>/CraFcId}" required="true" maxLength="7" type="Number"/>
+                    <Label text="PRAN No."/>
+                    <Input id="idPRANNo" width="70%" editable="false" value="{PLocalMDL>/PranN0}"/>
+                    <Label text="Target PRAN association  CBO/POP Reg. No" required="true"/>
+                    <Input id="idCBO" width="70%" editable="false" value="{PLocalMDL>/TargetCboRegNo}" change="fnChangePranAssociation"/>
+                    <Label text="Target PRAN association CBO/POP-SP Name"/>
+                    <Input id="idPOP-SP" width="70%" editable="false" value="{PLocalMDL>/TargetCboName}"/>
+                    <Label text="Previous Employer NPS Contribution" required="true"/>
+                    <Input id="idContribution" width="70%" editable="false" value="{PLocalMDL>/PrevEmployerContri}"/>
+                  </f:content>
+              </f:SimpleForm >
+          <f:SimpleForm id="idnpsExitPfDetails" title="" visible="true" editable="true" layout="ColumnLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4" columnsM="2" columnsL="3" columnsXL="4"
+              labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" singleContainerFullSize="false">
+              <f:content>
+                <Label text="Pran No"/>
+                <Input id="idPranNo" width="70%" editable="false" value="{PLocalMDL>/PranN0}"/>
+                <Label text="Pan No"/>
+                <Input id="idPanNo" width="70%" editable="false" value="{PLocalMDL>/Panno}"/>
+                <Label text="Exist Cbo Reg No"/>
+                <Input id="idExistCboRegNo" width="70%" editable="false" value="{PLocalMDL>/ExistCboRegNo}"/>
+                <Label text="Exist Cbo Name"/>
+                <Input id="idExistCboName" width="70%" editable="false" value="{PLocalMDL>/ExistCboName}"/>
+                <Label text="Exit Date"/>
+                <Input id="idExitDate" width="70%" editable="false" value="{path:'PLocalMDL>/ExitDate',type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+             </f:content>
+          </f:SimpleForm >
+         </VBox>
+          </uxap:ObjectPageSubSection>
+            </uxap:subSections>
+            </uxap:ObjectPageSection>
+            <uxap:ObjectPageSection titleUppercase="false" title="Attachments" >
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection >
+                  <uxap:blocks>
+                    <VBox >
+                      <Table id="idAttachTable" inset="true"  items="{AttachModel>/}">
+                        <headerToolbar>
+                          <OverflowToolbar>
+                            <content>
+                            </content>
+                          </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+                          <Column demandPopin="true" minScreenWidth="Phone">
+                            <Text text = "{i18n>Id Type}" ></Text>
+                          </Column>
+                          <Column demandPopin="true" minScreenWidth="Phone">
+                            <Text text = "{i18n>File Name}"></Text>
+                          </Column>
+                        </columns>
+                        <items>
+                          <ColumnListItem type="Inactive" >
+                            <cells>
+                              <Text text = "{AttachModel>IdType}"></Text>
+                              <Link text="{AttachModel>FileName}" press="handleLinkPress"></Link>
+                            </cells>
+                          </ColumnListItem>
+                        </items>
+                      </Table>
+                      <!-- </Panel> -->
+                    </VBox>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+          </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <footer>
+          <Bar design="Auto">
+            <contentRight>
+              <Button id="idCancel" type="Emphasized" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact"/>
+              <Button id="idReject" type="Emphasized" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/>
+              <Button id="idSubmit" type="Emphasized" text="{i18n>Approve}" press="fnApprove" class="sapUiSizeCompact"/>
+            </contentRight>
+          </Bar>
+        </footer>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>

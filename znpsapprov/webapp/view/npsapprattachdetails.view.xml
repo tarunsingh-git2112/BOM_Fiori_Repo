@@ -1,0 +1,88 @@
+<mvc:View controllerName="znpsapprov.controller.npsapprattachdetails"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:uxap="sap.uxap"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:l="sap.ui.layout"
+	
+  
+  xmlns:semantic="sap.f.semantic">
+  <App id="app">
+    <pages>
+      <Page id="page" showHeader="true" title="History Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+     
+        <uxap:ObjectPageLayout useIconTabBar="true" id="ObjectPageLayout" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+          <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+              <uxap:expandedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <Title text="Name: {PLocalMDL>/Name}" wrapping="true"/>
+                </FlexBox>
+              </uxap:expandedHeading>
+              <uxap:snappedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                    <Title text="Name: {PLocalMDL>/Name}" class="color" wrapping="true"/>
+                  </FlexBox>
+                </FlexBox>
+              </uxap:snappedHeading>
+              <uxap:expandedContent>
+                <Title text="PF NUMBER: {PLocalMDL>/Pernr}" wrapping="true"/>
+              </uxap:expandedContent>
+              <uxap:snappedContent>
+                <Title text="PF NUMBER: {PLocalMDL>/Pernr}" wrapping="true"/>
+              </uxap:snappedContent>
+              <uxap:actions>
+              </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+          </uxap:headerTitle>
+          <uxap:headerContent>
+          
+          </uxap:headerContent>
+          <uxap:sections>
+            <uxap:ObjectPageSection titleUppercase="false" title="Attachments" >
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection >
+                  <uxap:blocks>
+                    <VBox >
+                        <!-- <Panel> -->
+                        <Table id="idAttachTable" inset="true"  items="{AttachModel>/}">
+                                <!-- <headerToolbar>
+                                <OverflowToolbar>
+                                  <content>
+                                    <Title text="{i18n>Items}" level="H2"/>
+                                                </content>
+                                </OverflowToolbar>
+                              </headerToolbar> -->
+                              <!-- changes -->
+                          <columns>
+                            <Column demandPopin="true">
+                              <Text text = "{i18n>Id Type}" ></Text>
+                            </Column>
+                            <Column demandPopin="true">
+                              <Text text = "{i18n>File Name}"></Text>
+                            </Column>
+                          </columns>
+                          <items>
+                            <ColumnListItem type="Inactive" >
+                              <cells>
+                                <Text text = "{AttachModel>IdType}"></Text>
+                                <Link text="{AttachModel>FileName}" press="handleLinkPress"></Link>
+                              </cells>
+                            </ColumnListItem>
+                          </items>
+                        </Table>
+                      <!-- </Panel> -->
+                    </VBox>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+          </uxap:sections>
+        </uxap:ObjectPageLayout>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>

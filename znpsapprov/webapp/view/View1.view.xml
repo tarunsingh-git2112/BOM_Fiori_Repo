@@ -1,0 +1,459 @@
+<mvc:View controllerName="znpsapprov.controller.View1"
+	xmlns:mvc="sap.ui.core.mvc"  
+	xmlns:uxap="sap.uxap" 
+	xmlns:core="sap.ui.core"
+	displayBlock="true" 
+	xmlns:f="sap.ui.layout.form" 
+	xmlns:ui="sap.ui.table"
+    xmlns="sap.m"
+>
+  	<App id="app">
+		<pages>
+			<Page id="page" showHeader="true" title="NPS Request List" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+				<uxap:ObjectPageLayout id="IdObjectPageLayout" upperCaseAnchorBar="false" useIconTabBar="true" showTitleInHeaderContent="true" navigate="onNavigate">
+					<uxap:headerTitle>
+						<uxap:ObjectPageDynamicHeaderTitle>
+							<uxap:expandedHeading>
+								<Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}{NpsModel>/Name}" wrapping="true"/>
+							</uxap:expandedHeading>
+							<uxap:expandedContent>
+								<HBox>
+									<Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+									<Text text="{NpsModel>/Pernr}"/>	
+								</HBox>
+							</uxap:expandedContent>
+							<uxap:snappedContent>
+								<Text text ="{i18n>EmployeeNameDetails}"  />
+								<Text id="idEmpApptextsnapped" text="{NpsModel>/Name}" class="sapMTextBold" wrapping="true"/>		
+							</uxap:snappedContent>
+						</uxap:ObjectPageDynamicHeaderTitle>
+					</uxap:headerTitle>
+					<uxap:headerContent> 
+						<HBox justifyContent="SpaceBetween">
+							<FlexBox justifyContent="SpaceBetween">
+								<VBox >
+									<HBox >
+										<Text text="{i18n>Designation}" />
+										<Text id="idDesignation" text="{NpsModel>/CadreName}"  />
+									</HBox>
+									<HBox >
+										<Text text="{i18n>BankBranchCode}" />
+										<Text id="idBankBranchCode" text="{NpsModel>/BranchName}" />
+									</HBox>
+									<HBox >
+										<Text text="{i18n>Zone}" />
+										<Text id="idZone" text="{NpsModel>/ZoneName}"  />
+									</HBox>
+								</VBox>
+							</FlexBox>
+						</HBox>
+					</uxap:headerContent>
+					<uxap:sections>
+						<uxap:ObjectPageSection title = "Nps Registration" titleUppercase="false" showTitle="true" id="npsReg">
+							<uxap:subSections>
+								<uxap:ObjectPageSubSection>
+									<uxap:blocks>
+										<ui:Table id="idJobTable" rows="{ApprlistModel>/}" selectionMode="MultiToggle" visibleRowCountMode="Auto"  rowHeight="50" cellClick = "onPress" rowSelectionChange="fnRowChange">
+											<ui:extension>
+												<OverflowToolbar>
+													<content>	
+														<ToolbarSpacer />
+														<SearchField width="60%" liveChange="onLiveSearchRegTable"></SearchField>
+													</content>
+												</OverflowToolbar>
+											</ui:extension>	
+											<ui:columns>
+												<ui:Column sortProperty="Reqid" autoResizable="true" width="12rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "ApprlistModel>SrNo", "maxLength": "","columnIndex":"0", "leadingProperty": "NpsModel>SrNo"}'/>
+													</ui:customData>
+													<Text text="{i18n>Request Id}" wrapping="true"/>
+													<ui:template>
+														<Text text="{ApprlistModel>Reqid}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>
+
+												<ui:Column autoResizable="true"  sortProperty="Pernr" width="8rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "ApprlistModel>Pernr", "maxLength": "","columnIndex":"0", "leadingProperty": "NpsModel>Pernr"}'/>
+													</ui:customData>
+													<Text text="{i18n>Employee ID}" wrapping="true"/>
+													<ui:template>
+														<Text text="{ApprlistModel>Pernr}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>
+
+												<ui:Column autoResizable="true" sortProperty="Name" width="8rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "ApprlistModel>Name", "maxLength": "","columnIndex":"0", "leadingProperty": "NpsModel>Name"}'/>
+													</ui:customData>
+													<Text text="{i18n>Name}" wrapping="true"/>
+													<ui:template>
+														<Text text="{ApprlistModel>Name}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>
+
+												<ui:Column autoResizable="true" sortProperty="NPStype" width="8rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "ApprlistModel>Name", "maxLength": "","columnIndex":"0", "leadingProperty": "NpsModel>Name"}'/>
+													</ui:customData>
+													<Text text="{i18n>NPS Type}" wrapping="true"/>
+													<ui:template>
+														<Text text="{ApprlistModel>NPStype}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>
+
+												<ui:Column autoResizable="true" sortProperty="PranN0" width="8rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "ApprlistModel>CadreDesignation", "maxLength": "","columnIndex":"0", "leadingProperty": "NpsModel>CadreDesignation"}'/>
+													</ui:customData>
+													<Text text="{i18n>PRAN No.}" wrapping="true"/>
+													<ui:template>
+														<Text text="{ApprlistModel>PranN0}" wrapping="true"/>
+													</ui:template>
+												</ui:Column> 
+										
+												<ui:Column autoResizable="true" sortProperty="Panno" width="8rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "ApprlistModel>Zbranch"}'/>
+													</ui:customData>
+													<Text text="PAN No." wrapping="true"/>
+													<ui:template>
+														<Text text="{ApprlistModel>Panno}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>  
+												<ui:Column autoResizable="true" sortProperty="DtOfJoin" width="8rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "ApprlistModel>Zzone"}'/>
+													</ui:customData>
+													<Text text="Date Of Joining" wrapping="true"/>
+													<ui:template>
+														<Text text="{path:'ApprlistModel>DtOfJoin'}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>  
+												<ui:Column autoResizable="true" sortProperty="AccountNo" width="8rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "ApprlistModel>CreateDate"}'/>
+													</ui:customData>
+													<Text text="Account Number" wrapping="true"/>
+													<ui:template>
+														<Text text="{path:'ApprlistModel>AccountNo'}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>   
+												<ui:Column autoResizable="true"  width="6rem" sortProperty="DtOfBirth" >
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "ApprlistModel>RequestStatus"}'/>
+													</ui:customData>
+													<Text text="{i18n>Date Of Birth}" wrapping="true"/>
+													<ui:template>
+														<Text text="{path:'ApprlistModel>DtOfBirth'}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>                                           
+												<ui:Column autoResizable="true" width="3.2rem" >
+													<Text text=""/>
+													<ui:template>
+														<core:Icon src="sap-icon://open-command-field" color="blue"/>
+													</ui:template>
+												</ui:Column>
+											</ui:columns>
+										</ui:Table>
+									</uxap:blocks>
+								</uxap:ObjectPageSubSection>
+							</uxap:subSections>
+						</uxap:ObjectPageSection>
+						<uxap:ObjectPageSection title = "Nps Exit" titleUppercase="false" showTitle="true" id="npsExit">
+							<uxap:subSections>
+								<uxap:ObjectPageSubSection>
+									<uxap:blocks>
+										<ui:Table id="idExitTable" rows="{displaycolumnLocalMDL>/}" selectionMode="MultiToggle" visibleRowCountMode="Auto"  rowHeight="50" cellClick = "onPress" rowSelectionChange="fnRowExitChange">
+											<ui:extension>
+												<OverflowToolbar>
+													<content>	
+														<ToolbarSpacer />
+														<SearchField width="60%" liveChange="onLiveSearchExitTable"></SearchField>
+													</content>
+												</OverflowToolbar>
+											</ui:extension>	
+											<ui:columns>
+												<ui:Column autoResizable="true" sortProperty="Reqid" width="12rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "displaycolumnLocalMDL>SrNo", "maxLength": "","columnIndex":"0", "leadingProperty": "NpsModel>SrNo"}'/>
+													</ui:customData>
+													<Text text="{i18n>Request Id}" wrapping="true"/>
+													<ui:template>
+														<Text text="{displaycolumnLocalMDL>Reqid}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>
+												<ui:Column autoResizable="true" sortProperty="Pernr" width="8rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "displaycolumnLocalMDL>Pernr", "maxLength": "","columnIndex":"0", "leadingProperty": "NpsModel>Pernr"}'/>
+													</ui:customData>
+													<Text text="{i18n>Employee ID}" wrapping="true"/>
+													<ui:template>
+														<Text text="{displaycolumnLocalMDL>Pernr}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>
+												<ui:Column autoResizable="true" sortProperty="Name" width="8rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "ApprlistModel>Name", "maxLength": "","columnIndex":"0", "leadingProperty": "NpsModel>Name"}'/>
+													</ui:customData>
+													<Text text="{i18n>Name}" wrapping="true"/>
+													<ui:template>
+														<Text text="{displaycolumnLocalMDL>Name}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>
+												<ui:Column autoResizable="true" sortProperty="NPStype" width="8rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "displaycolumnLocalMDL>NPStype", "maxLength": "","columnIndex":"0", "leadingProperty": "NpsModel>Name"}'/>
+													</ui:customData>
+													<Text text="{i18n>NPS Type}" wrapping="true"/>
+													<ui:template>
+														<Text text="{displaycolumnLocalMDL>NPStype}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>
+												<ui:Column autoResizable="true"  sortProperty="PranN0" width="8rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "displaycolumnLocalMDL>CadreDesignation", "maxLength": "","columnIndex":"0", "leadingProperty": "NpsModel>CadreDesignation"}'/>
+													</ui:customData>
+													<Text text="{i18n>PRAN No.}" wrapping="true"/>
+													<ui:template>
+														<Text text="{displaycolumnLocalMDL>PranN0}" wrapping="true"/>
+													</ui:template>
+												</ui:Column> 
+												<ui:Column autoResizable="true" sortProperty="Panno" width="8rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "displaycolumnLocalMDL>Zbranch"}'/>
+													</ui:customData>
+													<Text text="PAN No." wrapping="true"/>
+													<ui:template>
+														<Text text="{displaycolumnLocalMDL>Panno}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>  
+												<ui:Column autoResizable="true" visible="{displaycolumnLocalMDL>/display}" width="8rem" sortProperty="ExistCboRegNo">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "displaycolumnLocalMDL>ExistCboRegNo"}'/>
+													</ui:customData>
+													<Text text="Exist Cbo No" wrapping="true"/>
+													<ui:template>
+														<Text text="{path:'displaycolumnLocalMDL>ExistCboRegNo'}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>   
+												<ui:Column autoResizable="true" visible="{displaycolumnLocalMDL>/display}" width="8rem" sortProperty="ExistCboName">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "displaycolumnLocalMDL>ExistCboName"}'/>
+													</ui:customData>
+													<Text text="Exist Cbo Name" wrapping="true"/>
+													<ui:template>
+														<Text text="{path:'displaycolumnLocalMDL>ExistCboName'}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>   
+												<ui:Column autoResizable="true" visible="{displaycolumnLocalMDL>/display}" sortProperty="ExitDate" width="8rem">
+													<ui:customData>
+														<core:CustomData key="p13nData" value='\{"columnKey": "displaycolumnLocalMDL>ExitDate"}'/>
+													</ui:customData>
+													<Text text="Exit Date" wrapping="true"/>
+													<ui:template>
+														<Text text="{path:'displaycolumnLocalMDL>ExitDate'}" wrapping="true"/>
+													</ui:template>
+												</ui:Column>                                                      
+												<ui:Column autoResizable="true" width="3.2rem" >
+													<Text text=""/>
+													<ui:template>
+														<core:Icon src="sap-icon://open-command-field" color="blue"  />
+													</ui:template>
+												</ui:Column>
+											</ui:columns>
+										</ui:Table>
+									</uxap:blocks>
+								</uxap:ObjectPageSubSection>
+							</uxap:subSections>
+						</uxap:ObjectPageSection>
+						<uxap:ObjectPageSection id="idHistorySection" titleUppercase="false" title="History" >
+							<uxap:subSections>
+								<uxap:ObjectPageSubSection id="idHistorySection1" >
+									<uxap:blocks>
+										<VBox>
+											<Panel>
+												<ui:Table id="idClaimHistoryTable" rows="{PLocalHistoryMDL>/results}" selectionMode="None" visibleRowCountMode="Auto"  rowHeight="50" rowSelectionChange = "" cellClick = "onPressHistory">
+													<ui:extension>
+														<OverflowToolbar>
+															<content>	
+																<ToolbarSpacer />
+																<SearchField width="60%" liveChange="onLiveSearchTable"></SearchField>
+															</content>
+														</OverflowToolbar>
+													</ui:extension>			
+													<ui:columns>
+													<ui:Column autoResizable="true" width="10rem" sortProperty="Pernr" >
+														<ui:customData>
+															<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>PF Number", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>RequestId"}'/>
+														</ui:customData>
+														<Text text="{i18n>PF Number}" wrapping="true"/>
+														<ui:template>
+															<Text text="{PLocalHistoryMDL>Pernr}" wrapping="true"/>
+														</ui:template>
+													</ui:Column>
+													<ui:Column autoResizable="true" width="12rem" sortProperty="Reqid" >
+														<ui:customData>
+															<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>Reqid", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>RequestorPfNo"}'/>
+														</ui:customData>
+														<Text text="{i18n>Request Id}" wrapping="true"/>
+														<ui:template>
+															<Text text="{PLocalHistoryMDL>Reqid}" wrapping="true"/>
+														</ui:template>
+													</ui:Column>
+													<ui:Column autoResizable="true" width="10rem" sortProperty="Name" >
+														<ui:customData>
+															<core:CustomData key="p13nData" value='\{"columnKey": "RotationModel>Pernr", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>Pernr"}'/>
+														</ui:customData>
+														<Text text="{i18n>Name}" wrapping="true"/>
+														<ui:template>
+															<Text text="{PLocalHistoryMDL>Name}" wrapping="true"/>
+														</ui:template>
+													</ui:Column>
+													<ui:Column autoResizable="true" width="6rem" sortProperty="NPStype" >
+														<ui:customData>
+															<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>NPStype", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>AllowType"}'/>
+														</ui:customData>
+														<Text text="{i18n>NPS Type}" wrapping="true"/>
+														<ui:template>
+															<Text text="{PLocalHistoryMDL>NPStype}" wrapping="true"/>
+														</ui:template>
+													</ui:Column>
+													<ui:Column autoResizable="true" width="6rem" sortProperty="ClaimDate" >
+														<ui:customData>
+															<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>ClaimDate", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>ZzoneText"}'/>
+														</ui:customData>
+														<Text text="{i18n>Requested Date}" wrapping="true"/>
+														<ui:template>
+															<Text text="{path:'PLocalHistoryMDL>ClaimDate'}" wrapping="true"/>
+														</ui:template>
+													</ui:Column>
+
+													<ui:Column width="6rem" autoResizable="true" sortProperty="ApprovalDate" >
+														<ui:customData>
+															<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>ApprovalDate", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>CadreText"}'/>
+														</ui:customData>
+														<Text text="{i18n>Approval Date}" wrapping="true"/>
+														<ui:template>
+															<Text text="{path:'PLocalHistoryMDL>ApprovalDate'}" wrapping="true"/>
+														</ui:template>
+													</ui:Column>  
+														<ui:Column width="6rem" autoResizable="true" sortProperty="DtOfBirth" >
+															<ui:customData>
+																<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>BranchTxt", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>BranchTxt"}'/>
+															</ui:customData>
+															<Text text="{i18n>Date Of Birth}" wrapping="true"/>
+															<ui:template>
+																<Text text="{path:'PLocalHistoryMDL>DtOfBirth'}" wrapping="true"/>
+															</ui:template>
+														</ui:Column>  
+														<ui:Column width="6rem" autoResizable="true" sortProperty="AccountNo" >
+															<ui:customData>
+																<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>AccountNo", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>AllowType"}'/>
+															</ui:customData>
+															<Text text="{i18n>Account Number}" wrapping="true"/>
+															<ui:template>
+																<Text text="{PLocalHistoryMDL>AccountNo}" wrapping="true"/>
+															</ui:template>
+														</ui:Column>
+											
+														<ui:Column width="6rem" autoResizable="true" sortProperty="DtOfJoin" >
+															<ui:customData>
+																<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>DtOfJoin", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>ClaimDate"}'/>
+															</ui:customData>
+															<Text text="{i18n>Date Of Join}" wrapping="true"/>
+															<ui:template>
+																<Text text="{path:'PLocalHistoryMDL>DtOfJoin'}" wrapping="true"/>
+															</ui:template>
+														</ui:Column> 
+														<ui:Column width="10rem" autoResizable="true" sortProperty="PranN0" >
+															<ui:customData>
+																<core:CustomData key="p13nData" value='\{"columnKey": PLocalHistoryMDL>PranN0", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>CadreDesignation"}'/>
+															</ui:customData>
+															<Text text="{i18n>PRAN No}" wrapping="true"/>
+															<ui:template>
+																<Text text="{PLocalHistoryMDL>PranN0}" wrapping="true"/>
+															</ui:template>
+														</ui:Column> 
+										
+														<ui:Column autoResizable="true" width="10rem" sortProperty="Panno" >
+															<ui:customData>
+																<core:CustomData key="p13nData" value='\{"columnKey": PLocalHistoryMDL>Panno", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>CadreDesignation"}'/>
+															</ui:customData>
+															<Text text="{i18n>PAN No}" wrapping="true"/>
+															<ui:template>
+																<Text text="{PLocalHistoryMDL>Panno}" wrapping="true"/>
+															</ui:template>
+														</ui:Column> 
+														<ui:Column autoResizable="true" width="10rem" sortProperty="ExistCboRegNo">
+															<ui:customData>
+																<core:CustomData key="p13nData" value='\{"columnKey": PLocalHistoryMDL>ExistCboRegNo", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>CadreDesignation"}'/>
+															</ui:customData>
+															<Text text="{i18n>Exist Cbo No}" wrapping="true"/>
+															<ui:template>
+																<Text text="{PLocalHistoryMDL>ExistCboRegNo}" wrapping="true"/>
+															</ui:template>
+														</ui:Column> 
+														<ui:Column width="10rem" autoResizable="true" sortProperty="ExistCboName" >
+															<ui:customData>
+																<core:CustomData key="p13nData" value='\{"columnKey": PLocalHistoryMDL>ExistCboName", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>CadreDesignation"}'/>
+															</ui:customData>
+															<Text text="{i18n>Exist Cbo Name}" wrapping="true"/>
+															<ui:template>
+																<Text text="{PLocalHistoryMDL>ExistCboName}" wrapping="true"/>
+															</ui:template>
+														</ui:Column> 
+														<ui:Column width="10rem" autoResizable="true" sortProperty="ExitDate" >
+															<ui:customData>
+																<core:CustomData key="p13nData" value='\{"columnKey": PLocalHistoryMDL>ExitDate", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>CadreDesignation"}'/>
+															</ui:customData>
+															<Text text="{i18n>Exit Date}" wrapping="true"/>
+															<ui:template>
+																<Text text="{path:'PLocalHistoryMDL>ExitDate'}" wrapping="true"/>
+															</ui:template>
+														</ui:Column> 
+														<ui:Column width="10rem" autoResizable="true" sortProperty="Remarks" >
+															<ui:customData>
+																<core:CustomData key="p13nData" value='\{"columnKey": PLocalHistoryMDL>Remarks", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>CadreDesignation"}'/>
+															</ui:customData>
+															<Text text="{i18n>Remarks}" wrapping="true"/>
+															<ui:template>
+																<Text text="{PLocalHistoryMDL>Remarks}" wrapping="true"/>
+															</ui:template>
+														</ui:Column> 
+														<ui:Column  width="3.2rem" autoResizable="true" >
+															<Text text=""/>
+															<ui:template>
+																<core:Icon src="sap-icon://open-command-field" color="blue"  />
+															</ui:template>
+														</ui:Column>
+													</ui:columns>
+												</ui:Table>
+											</Panel>
+										</VBox>
+									</uxap:blocks>
+								</uxap:ObjectPageSubSection>
+							</uxap:subSections>
+						</uxap:ObjectPageSection> 
+					</uxap:sections>
+			</uxap:ObjectPageLayout>
+					<footer>
+    <Bar id="IDNPS" design="Auto">
+        <contentRight>
+            <Button id="idCancel" visible="true" enabled="false" type="Emphasized" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact"/>
+            <Button id="idReject" visible="true" enabled="false" type="Emphasized" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/>
+            <Button id="idSubmit" visible="true" enabled="false" type="Emphasized" text="{i18n>Approve}" press="fnApprove" class="sapUiSizeCompact"/>
+            <Button id="idExitCancel" visible="false" enabled="false" type="Emphasized" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact"/>
+            <Button id="idExitReject" visible="false" enabled="false" type="Emphasized" text="{i18n>Reject}" press="onPressExitReject" class="sapUiSizeCompact"/>
+            <Button id="idExitSubmit" visible="false" enabled="false" type="Emphasized" text="{i18n>Approve}" press="fnExitApprove" class="sapUiSizeCompact"/>
+        </contentRight>
+    </Bar>
+</footer>
+
+			</Page>
+		</pages>
+  	</App>
+</mvc:View>
+
+
