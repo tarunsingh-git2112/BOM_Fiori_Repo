@@ -1,0 +1,1347 @@
+<mvc:View controllerName="zincerreq.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:semantic="sap.f.semantic"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+
+    <IconTabBar id="idIconTabBarNoIcons" class="sapUiResponsiveContentPadding" expandable="false" select="onIconTabBarSelect">
+        <items>
+
+            <!-- Current Tab View -->
+            <IconTabFilter id="_IDGenIconTabFilter1" text="Current Requests" key="currentIncr" count="{= ${OfficerCreateLocalMDL>/}.length}">
+
+
+                <VBox id="_IDGenVBox1" class="sapUiSmallMargin">
+                    <f:SimpleForm id="SimpleFormChangeColumn_twoGroups234" editable="true" layout="ColumnLayout" title="Filter" columnsM="2" columnsL="3" columnsXL="4">
+                        <f:content>
+                            <Label id="_IDGenLabel12"/>
+                            <SearchField id="searchField1" placeholder="PF Number" showSearchButton="false"/>
+                            <Label id="_IDGenLabel22"/>
+                            <SearchField id="searchField2" placeholder="Name" showSearchButton="false"/>
+                            <Label id="_IDGenLabel33"/>
+                            <SearchField id="searchField3" placeholder="Scale" showSearchButton="false"/>
+                            <Label ></Label>
+                            <DateRangeSelection id="dateRangeId" displayFormat="dd-MM-yyyy" />
+                            <Label/>
+                            <Button text="Search" width="200px" type="Emphasized" press="handleLiveChange_FullSearch"></Button>
+
+                        </f:content>
+                    </f:SimpleForm>
+                </VBox>
+                <VBox id="VBox">
+                    <t:Table id="idTable1" rows="{OfficerCreateLocalMDL>/Increment/results}" selectionMode="MultiToggle" visibleRowCount="7" threshold="15" enableBusyIndicator="true" ariaLabelledBy="title">
+                        <t:extension>
+                            <OverflowToolbar id="OverflowToolbar1">
+                                <content>
+                                    <ToolbarSpacer id="ToolbarSpacer1"/>
+                                    <Button id="idInCurrent" tooltip="Initiate Increment" press="onInitiateReqPress" text="Initiate Increment" class="sapUiContentPadding"></Button>
+                                </content>
+                            </OverflowToolbar>
+                        </t:extension>
+
+                        <t:columns>
+                            <t:Column sortProperty="Pernr" filterProperty="Pernr" autoResizable="true" width="10rem">
+                                <Label text="PF number" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{nPernr}" />
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="Name" filterProperty="Name" autoResizable="true" width="10rem">
+                                <Label text="Name " wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Name}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+                                <t:Column sortProperty="Scale" visible="false" filterProperty="Scale   " autoResizable="true" width="10rem">
+                                    <Label text="Scale" wrapping="true"/>
+                                    <t:template>
+                                        <Text text="{Scale}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+
+                            <t:Column sortProperty="JaiibDate" filterProperty="JaiibDate" autoResizable="true" width="10rem">
+                                <Label text="JAIIB" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'JaiibDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CaiibDate" filterProperty="CaiibDate" autoResizable="true" width="10rem">
+                                <Label text="CAIIB" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'CaiibDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="BranchCode" filterProperty="BranchCode" autoResizable="true" width="10rem">
+                                <Label text="Current Branch Code" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{BranchCode}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="BranchText" filterProperty="BranchText" autoResizable="true" width="10rem">
+                                <Label text="Current Branch Name" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{BranchText}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoneCode" filterProperty="ZoneCode" autoResizable="true" width="10rem">
+                                <Label text="Current Zone Code" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZoneCode}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoneText" filterProperty="ZoneText" autoResizable="true" width="10rem">
+                                <Label text="Current Zone Name" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZoneText}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CadreCode" filterProperty="CadreCode" autoResizable="true" width="10rem">
+                                <Label text="Current Cadre Code" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{CadreCode}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CadreName" filterProperty="CadreName" autoResizable="true" width="10rem">
+                                <Label text="Current Cadre Name" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{CadreName}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CadreDate" filterProperty="CadreDate" autoResizable="true" width="10rem">
+                                <Label text="Cadre Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'CadreDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+                            
+                            <t:Column sortProperty="ZprevIncDate" filterProperty="ZprevIncDate" autoResizable="true" width="10rem">
+                                <Label text="Previous Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'ZprevIncDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+                        
+                            <t:Column id="idColumn119" sortProperty="ZcurBaisc" filterProperty="ZcurBaisc" autoResizable="true" width="10rem">
+                                    <Label id="idLabel119" text="Current Basic Pay" wrapping="true"/>
+                                    <t:template>
+                                        <Text id="_IDGenText1" text="{ZcurBaisc}" wrapping="true"/>
+                                    </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoldStage" filterProperty="ZoldStage" autoResizable="true" width="10rem">
+                                    <Label text="Current Stage" wrapping="true"/>
+                                    <t:template>
+                                        <Text text="{ZoldStage}" wrapping="true"/>
+                                    </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="StartDate" visible="false" filterProperty="StartDate" autoResizable="true" width="10rem">
+                                <Label text="Start Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newStartDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="EndDate" visible="false" filterProperty="EndDate" autoResizable="true" width="10rem">
+                                <Label text="End Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newEndDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column id="idColumn120" sortProperty="ZincrementAmt" filterProperty="ZincrementAmt" autoResizable="true" width="10rem">
+                                <Label id="idLabel120" text="Increment Component" wrapping="true"/>
+                                <t:template>
+                                    <Text id="_IDGenText2" text="{ZincrementAmt}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZincType" filterProperty="ZincType" autoResizable="true" width="10rem">
+                                <Label text="Increment type" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZincType}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column id="idColumn19" sortProperty="ZnextBaisc" filterProperty="ZnextBaisc" autoResizable="true" width="10rem">
+                                <Label id="idLabel19" text="New Basic Pay" wrapping="true"/>
+                                <t:template>
+                                    <Text id="idNextBasicPay" text="{ZnextBaisc}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZnewStage" filterProperty="ZnewStage" autoResizable="true" width="10rem">
+                                <Label text="New Stage" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZnewStage}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column id="_IDGenColumn2" sortProperty="ZoldIncDate" filterProperty="ZoldIncDate" autoResizable="true" width="10rem">
+                                <Label id="_IDGenLabel1" text="Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text id="_IDGenText3" text="{newZoldIncDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column id="_IDGenColumn6" visible="false" sortProperty="LwpLeaves" filterProperty="LwpLeaves" autoResizable="true" width="10rem">
+                                <Label id="_IDGenLabel5" text="No of Leaves" wrapping="true"/>
+                                <t:template>
+                                    <!-- <Text id="_IDGenText7" text="{LwpLeaves}" wrapping="true"/> -->
+                                    <!-- <Link id='idApplNumLink' text="{LwpLeaves}" press='toLWPSite' target="_blank"/> -->
+                                    <Link id='idApplNumLink' text="{LwpLeaves}" press='leaveNav' target="_blank" />
+
+                                </t:template>
+                            </t:Column>
+                            
+                            <t:Column id="_IDGenColumn6asf" sortProperty="ZtotNoOfLeaveDays" filterProperty="ZtotNoOfLeaveDays" autoResizable="true" width="10rem">
+                                <Label id="_IDGenLabel5afs" text="Unpaid Leaves" wrapping="true"/>
+                                <t:template>
+                                    <Text id="_IDGenText7safdsf" text="{ZtotNoOfLeaveDays}" wrapping="true"/>
+
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column id="_IDGenColumn1" sortProperty="SabaticalLeave" filterProperty="SabaticalLeave" autoResizable="true" width="10rem">
+                                <Label id="_IDGenLabel6" text="No of Sabbatical Leaves" wrapping="true"/>
+                                <t:template>
+                                    <Text id="_IDGenText8" text="{SabaticalLeave}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column id="_IDGenColumn756" sortProperty="Suspension" filterProperty="Suspension" autoResizable="true" width="10rem">
+                                <Label id="_IDGenLabel65" text="No of Suspension Days" wrapping="true"/>
+                                <t:template>
+                                    <Text id="_IDGenText84" text="{Suspension}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column id="_IDGenColumn4" sortProperty="RevisedIncDt" filterProperty="RevisedIncDt" autoResizable="true" width="10rem">
+                                <Label id="_IDGenLabel3" text="Revised Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text id="_IDGenText5" text="{newRevisedIncDt}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                             <t:Column id="_IDGenColumn3" sortProperty="ZnewIncDate" filterProperty="ZnewIncDate" autoResizable="true" width="10rem">
+                                <Label id="_IDGenLabel2" text="Next Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text id="_IDGenText4" text="{newZnewIncDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="Module" filterProperty="Module" autoResizable="true" width="10rem">
+                                <Label text="Module" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Module}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+                            <t:Column visible="false" sortProperty="ZincStagnt" filterProperty="ZincStagnt" autoResizable="true" width="10rem">
+                                    <Label text="Stagnation Increment" wrapping="true"/>
+                                    <t:template>
+                                        <Text  text="{ZincStagnt}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                           
+                                <t:Column  visible="false" sortProperty="ZincSwticho" filterProperty="ZincSwticho" autoResizable="true" width="10rem">
+                                    <Label text="Switchover increment" wrapping="true"/>
+                                    <t:template>
+                                        <Text text="{ZincSwticho}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            
+                                <t:Column  visible="false" sortProperty="ZcurrStage" filterProperty="ZcurrStage" autoResizable="true" width="10rem">
+                                    <Label text="Current Stage" wrapping="true"/>
+                                    <t:template>
+                                        <Text text="{ZcurrStage}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            
+                                <t:Column  visible="false" sortProperty="RestorIncDt" filterProperty="RestorIncDt" autoResizable="true" width="10rem">
+                                    <Label  text="Restore Increment Date" wrapping="true"/>
+                                    <t:template>
+                                        <Text  text="{newRestorIncDt}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                                
+                                <t:Column visible="false" sortProperty="Totleavepostadj" filterProperty="Totleavepostadj" autoResizable="true" width="15rem">
+                                    <Label   text="Total Leaves Post Adjustment" wrapping="true"/>
+                                    <t:template>
+                                        <Text  text="{Totleavepostadj}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+
+                                <t:Column visible="false" sortProperty="Level" filterProperty="Level" autoResizable="true" width="15rem">
+                                    <Label   text="Total Leaves Post Adjustment" wrapping="true"/>
+                                    <t:template>
+                                        <Text  text="{Level}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                        </t:columns>
+                    </t:Table>
+                </VBox>
+            </IconTabFilter>
+
+            <!-- Pending Tab View -->
+            <IconTabFilter id="_IDGenIconTabFilter1P" text="Pending Requests" key="pendingIncr" count="{= ${CreatePendingLocalMDL>/}.length}">
+
+                <VBox id="_IDGenVBox1P" class="sapUiSmallMargin">
+                    <f:SimpleForm id="SimpleFormChangeColumn_twoGroups234C" editable="true" layout="ColumnLayout" title="Filter" columnsM="2" columnsL="3" columnsXL="4">
+                        <f:content>
+                            <Label id="_IDGenLabel12P"/>
+                            <SearchField id="searchField1P" placeholder="PF Number" showSearchButton="false"/>
+                            <Label id="_IDGenLabel22C"/>
+                            <SearchField id="searchField2P" placeholder="Name" showSearchButton="false"/>
+                            <Label id="_IDGenLabel33C"/>
+                            <SearchField id="searchField3P" placeholder="Scale" showSearchButton="false"/>
+                            <Label ></Label>
+                            <DateRangeSelection id="dateRangeIdP" displayFormat="dd-MM-yyyy" />
+                            <Label/>
+                            <Button text="Search" width="200px" type="Emphasized" press="handleLiveChange_FullSearch"></Button>
+
+                        </f:content>
+                    </f:SimpleForm>
+                </VBox>
+                <VBox id="VBoxP">
+                    <t:Table id="idTable1P" rows="{CreatePendingLocalMDL>/Increment/results}" selectionMode="MultiToggle" visibleRowCount="7" threshold="15" enableBusyIndicator="true" ariaLabelledBy="title">
+                        <t:extension>
+                            <OverflowToolbar id="OverflowToolbar1P">
+                                <content>
+                                    <ToolbarSpacer/>
+                                    <Button id="idInPending" tooltip="Initiate Increment" press="onInitiateReqPress" text="Initiate Increment" class="sapUiContentPadding"></Button>
+                                </content>
+                            </OverflowToolbar>
+                        </t:extension>
+
+                        <t:columns>
+                            <t:Column sortProperty="Pernr" filterProperty="Pernr" autoResizable="true" width="10rem">
+                                <Label text="PF number" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{nPernr}" />
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="Name" filterProperty="Name" autoResizable="true" width="10rem">
+                                <Label text="Name " wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Name}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+                                <t:Column sortProperty="Scale" visible="false" filterProperty="Scale   " autoResizable="true" width="10rem">
+                                    <Label text="Scale" wrapping="true"/>
+                                    <t:template>
+                                        <Text text="{Scale}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+
+                            <t:Column sortProperty="JaiibDate" filterProperty="JaiibDate" autoResizable="true" width="10rem">
+                                <Label text="JAIIB" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'JaiibDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CaiibDate" filterProperty="CaiibDate" autoResizable="true" width="10rem">
+                                <Label text="CAIIB" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'CaiibDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="BranchCode" filterProperty="BranchCode" autoResizable="true" width="10rem">
+                                <Label text="Current Branch Code" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{BranchCode}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="BranchText" filterProperty="BranchText" autoResizable="true" width="10rem">
+                                <Label text="Current Branch Name" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{BranchText}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoneCode" filterProperty="ZoneCode" autoResizable="true" width="10rem">
+                                <Label text="Current Zone Code" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZoneCode}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoneText" filterProperty="ZoneText" autoResizable="true" width="10rem">
+                                <Label text="Current Zone Name" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZoneText}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CadreCode" filterProperty="CadreCode" autoResizable="true" width="10rem">
+                                <Label text="Current Cadre Code" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{CadreCode}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CadreName" filterProperty="CadreName" autoResizable="true" width="10rem">
+                                <Label text="Current Cadre Name" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{CadreName}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CadreDate" filterProperty="CadreDate" autoResizable="true" width="10rem">
+                                <Label text="Cadre Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'CadreDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZprevIncDate" filterProperty="ZprevIncDate" autoResizable="true" width="10rem">
+                                <Label text="Previous Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'ZprevIncDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZcurBaisc" filterProperty="ZcurBaisc" autoResizable="true" width="10rem">
+                                    <Label text="Current Basic Pay" wrapping="true"/>
+                                    <t:template>
+                                        <Text text="{ZcurBaisc}" wrapping="true"/>
+                                    </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoldStage" filterProperty="ZoldStage" autoResizable="true" width="10rem">
+                                    <Label text="Current Stage" wrapping="true"/>
+                                    <t:template>
+                                        <Text text="{ZoldStage}" wrapping="true"/>
+                                    </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="StartDate" visible="false" filterProperty="StartDate" autoResizable="true" width="10rem">
+                                <Label text="Start Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newStartDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="EndDate" visible="false" filterProperty="EndDate" autoResizable="true" width="10rem">
+                                <Label text="End Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newEndDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZincrementAmt" filterProperty="ZincrementAmt" autoResizable="true" width="10rem">
+                                <Label text="Increment Component" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZincrementAmt}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZincType" filterProperty="ZincType" autoResizable="true" width="10rem">
+                                <Label text="Increment type" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZincType}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZnextBaisc" filterProperty="ZnextBaisc" autoResizable="true" width="10rem">
+                                <Label text="New Basic Pay" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZnextBaisc}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZnewStage" filterProperty="ZnewStage" autoResizable="true" width="10rem">
+                                <Label text="New Stage" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZnewStage}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoldIncDate" filterProperty="ZoldIncDate" autoResizable="true" width="10rem">
+                                <Label text="Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newZoldIncDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="LwpLeaves" visible="false" filterProperty="LwpLeaves" autoResizable="true" width="10rem">
+                                <Label  text="No of Leaves" wrapping="true"/>
+                                <t:template>
+                                    <!-- <Text id="_IDGenText7" text="{LwpLeaves}" wrapping="true"/> -->
+                                    <Link id='idApplNumLink1' text="{LwpLeaves}" press='leaveNav'/>
+
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZtotNoOfLeaveDays" filterProperty="ZtotNoOfLeaveDays" autoResizable="true" width="10rem">
+                                <Label  text="Unpaid Leaves" wrapping="true"/>
+                                <t:template>
+                                    <Text id="_IDGenText7saf" text="{ZtotNoOfLeaveDays}" wrapping="true"/>
+                                    <!-- <Link id='idApplNumLink1' text="{LwpLeaves}" press='leaveNav'/> -->
+
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="SabaticalLeave" filterProperty="SabaticalLeave" autoResizable="true" width="10rem">
+                                <Label text="No of Sabbatical Leaves" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{SabaticalLeave}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="Suspension" filterProperty="Suspension" autoResizable="true" width="10rem">
+                                <Label  text="No of Suspension Days" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Suspension}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column  sortProperty="RevisedIncDt" filterProperty="RevisedIncDt" autoResizable="true" width="10rem">
+                                <Label text="Revised Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newRevisedIncDt}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                             <t:Column sortProperty="ZnewIncDate" filterProperty="ZnewIncDate" autoResizable="true" width="10rem">
+                                <Label text="Next Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newZnewIncDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="Module" filterProperty="Module" autoResizable="true" width="10rem">
+                                <Label text="Module" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Module}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+                            
+                                <t:Column id="idColumn15" visible="false" sortProperty="ZincStagnt" filterProperty="ZincStagnt" autoResizable="true" width="10rem">
+                                    <Label id="idLabel15" text="Stagnation Increment" wrapping="true"/>
+                                    <t:template>
+                                        <Text id="idStagInc" text="{ZincStagnt}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                           
+                                <t:Column id="idColumn116" visible="false" sortProperty="ZincSwticho" filterProperty="ZincSwticho" autoResizable="true" width="10rem">
+                                    <Label id="idLabel116" text="Switchover increment" wrapping="true"/>
+                                    <t:template>
+                                        <Text id="idSwitcOverInc" text="{ZincSwticho}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            
+                                <t:Column id="idColumn114" visible="false" sortProperty="ZcurrStage" filterProperty="ZcurrStage" autoResizable="true" width="10rem">
+                                    <Label id="idLabel114" text="Current Stage" wrapping="true"/>
+                                    <t:template>
+                                        <Text id="idcurrStg" text="{ZcurrStage}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            
+                                <t:Column id="_IDGenColumn5" visible="false" sortProperty="RestorIncDt" filterProperty="RestorIncDt" autoResizable="true" width="10rem">
+                                    <Label id="_IDGenLabel4"  text="Restore Increment Date" wrapping="true"/>
+                                    <t:template>
+                                        <Text id="_IDGenText6" text="{newRestorIncDt}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+
+                                <t:Column id="_IDGenColumn8" visible="false" sortProperty="Totleavepostadj" filterProperty="Totleavepostadj" autoResizable="true" width="15rem">
+                                    <Label id="_IDGenLabel8"  text="Total Leaves Post Adjustment" wrapping="true"/>
+                                    <t:template>
+                                        <Text id="_IDGenText10" text="{Totleavepostadj}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+
+                                <t:Column visible="false" sortProperty="Level" filterProperty="Level" autoResizable="true" width="15rem">
+                                    <Label   text="Total Leaves Post Adjustment" wrapping="true"/>
+                                    <t:template>
+                                        <Text  text="{Level}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                        </t:columns>
+                    </t:Table>
+
+                </VBox>
+            </IconTabFilter>
+
+            <!-- Qualification Tab View -->
+            <IconTabFilter id="_IDGenIconTabFilter1Q" text="Qualification/PQP/FPP Requests" key="qualificationIncr" count="{= ${CreateQuaLocalMDL>/}.length}">
+
+                <VBox id="_IDGenVBox1Q" class="sapUiSmallMargin">
+                    <f:SimpleForm id="SimpleFormChangeColumn_twoGroups234q" editable="true" layout="ColumnLayout" title="Filter" columnsM="2" columnsL="3" columnsXL="4">
+                        <f:content>
+                            <Label id="_IDGenLabel12Q"/>
+                            <SearchField id="searchField1Q" placeholder="PF Number" showSearchButton="false"/>
+                            <Label id="_IDGenLabel22Q"/>
+                            <SearchField id="searchField2Q" placeholder="Name" showSearchButton="false"/>
+                            <Label id="_IDGenLabel33Q"/>
+                            <SearchField id="searchField3Q" placeholder="Scale" showSearchButton="false"/>
+                            <Label ></Label>
+                            <DateRangeSelection id="dateRangeIdQ" displayFormat="dd-MM-yyyy"/>
+                            <Label/>
+                            <Button text="Search" width="200px" type="Emphasized" press="handleLiveChange_FullSearch"></Button>
+
+                        </f:content>
+                    </f:SimpleForm>
+                </VBox>
+                <VBox id="VBoxQ">
+                    <t:Table id="idTable1Q" rows="{CreateQuaLocalMDL>/Increment/results}" selectionMode="MultiToggle" visibleRowCount="7" threshold="15" enableBusyIndicator="true" ariaLabelledBy="title">
+                        <t:extension>
+                            <OverflowToolbar id="OverflowToolbar1Q">
+                                <content>
+                                    <ToolbarSpacer/>
+                                    <Button id="idInQualification" tooltip="Initiate Increment" press="onInitiateReqPress" text="Initiate Increment" class="sapUiContentPadding"></Button>
+                                </content>
+                            </OverflowToolbar>
+                        </t:extension>
+
+                        <t:columns>
+                            <t:Column sortProperty="Pernr" filterProperty="Pernr" autoResizable="true" width="10rem">
+                                <Label text="PF number" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{nPernr}" />
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="Name" filterProperty="Name" autoResizable="true" width="10rem">
+                                <Label text="Name " wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Name}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+                                <t:Column sortProperty="Scale" visible="false" filterProperty="Scale   " autoResizable="true" width="10rem">
+                                    <Label text="Scale" wrapping="true"/>
+                                    <t:template>
+                                        <Text text="{Scale}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+
+                            <t:Column sortProperty="JaiibDate" filterProperty="JaiibDate" autoResizable="true" width="10rem">
+                                <Label text="JAIIB" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'JaiibDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CaiibDate" filterProperty="CaiibDate" autoResizable="true" width="10rem">
+                                <Label text="CAIIB" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'CaiibDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="BranchCode" filterProperty="BranchCode" autoResizable="true" width="10rem">
+                                <Label text="Current Branch Code" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{BranchCode}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="BranchText" filterProperty="BranchText" autoResizable="true" width="10rem">
+                                <Label text="Current Branch Name" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{BranchText}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoneCode" filterProperty="ZoneCode" autoResizable="true" width="10rem">
+                                <Label text="Current Zone Code" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZoneCode}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoneText" filterProperty="ZoneText" autoResizable="true" width="10rem">
+                                <Label text="Current Zone Name" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZoneText}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CadreCode" filterProperty="CadreCode" autoResizable="true" width="10rem">
+                                <Label text="Current Cadre Code" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{CadreCode}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CadreName" filterProperty="CadreName" autoResizable="true" width="10rem">
+                                <Label text="Current Cadre Name" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{CadreName}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CadreDate" filterProperty="CadreDate" autoResizable="true" width="10rem">
+                                <Label text="Cadre Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'CadreDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZprevIncDate" filterProperty="ZprevIncDate" autoResizable="true" width="10rem">
+                                <Label text="Previous Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'ZprevIncDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZcurBaisc" filterProperty="ZcurBaisc" autoResizable="true" width="10rem">
+                                    <Label text="Current Basic Pay" wrapping="true"/>
+                                    <t:template>
+                                        <Text text="{ZcurBaisc}" wrapping="true"/>
+                                    </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoldStage" filterProperty="ZoldStage" autoResizable="true" width="10rem">
+                                    <Label text="Current Stage" wrapping="true"/>
+                                    <t:template>
+                                        <Text text="{ZoldStage}" wrapping="true"/>
+                                    </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="StartDate" visible="false" filterProperty="StartDate" autoResizable="true" width="10rem">
+                                <Label text="Start Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newStartDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="EndDate" visible="false" filterProperty="EndDate" autoResizable="true" width="10rem">
+                                <Label text="End Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newEndDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZincrementAmt" filterProperty="ZincrementAmt" autoResizable="true" width="10rem">
+                                <Label text="Increment Component" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZincrementAmt}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZincType" filterProperty="ZincType" autoResizable="true" width="10rem">
+                                <Label text="Increment type" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZincType}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZnextBaisc" filterProperty="ZnextBaisc" autoResizable="true" width="10rem">
+                                <Label text="New Basic Pay" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZnextBaisc}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZnewStage" filterProperty="ZnewStage" autoResizable="true" width="10rem">
+                                <Label text="New Stage" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZnewStage}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoldIncDate" filterProperty="ZoldIncDate" autoResizable="true" width="10rem">
+                                <Label text="Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newZoldIncDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="LwpLeaves" visible="false" filterProperty="LwpLeaves" autoResizable="true" width="10rem">
+                                <Label  text="No of Leaves" wrapping="true"/>
+                                <t:template>
+                                    <!-- <Text id="_IDGenText7" text="{LwpLeaves}" wrapping="true"/> -->
+                                    <Link id='idApplNumLink2' text="{LwpLeaves}" press='leaveNav'/>
+
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZtotNoOfLeaveDays" filterProperty="ZtotNoOfLeaveDays" autoResizable="true" width="10rem">
+                                <Label  text="Unpaid Leaves" wrapping="true"/>
+                                <t:template>
+                                    <Text id="_IDGenText7safQ" text="{ZtotNoOfLeaveDays}" wrapping="true"/>
+                                    <!-- <Link id='idApplNumLink1' text="{LwpLeaves}" press='leaveNav'/> -->
+
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="SabaticalLeave" filterProperty="SabaticalLeave" autoResizable="true" width="10rem">
+                                <Label text="No of Sabbatical Leaves" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{SabaticalLeave}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="Suspension" filterProperty="Suspension" autoResizable="true" width="10rem">
+                                <Label  text="No of Suspension Days" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Suspension}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column  sortProperty="RevisedIncDt" filterProperty="RevisedIncDt" autoResizable="true" width="10rem">
+                                <Label text="Revised Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newRevisedIncDt}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                             <t:Column sortProperty="ZnewIncDate" filterProperty="ZnewIncDate" autoResizable="true" width="10rem">
+                                <Label text="Next Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newZnewIncDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="Module" filterProperty="Module" autoResizable="true" width="10rem">
+                                <Label text="Module" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Module}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+                            
+                                <t:Column id="idColumn15Q" visible="false" sortProperty="ZincStagnt" filterProperty="ZincStagnt" autoResizable="true" width="10rem">
+                                    <Label id="idLabel15Q" text="Stagnation Increment" wrapping="true"/>
+                                    <t:template>
+                                        <Text id="idStagIncQ" text="{ZincStagnt}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                           
+                                <t:Column id="idColumn116Q" visible="false" sortProperty="ZincSwticho" filterProperty="ZincSwticho" autoResizable="true" width="10rem">
+                                    <Label id="idLabel116Q" text="Switchover increment" wrapping="true"/>
+                                    <t:template>
+                                        <Text id="idSwitcOverIncQ" text="{ZincSwticho}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            
+                                <t:Column id="idColumn114Q" visible="false" sortProperty="ZcurrStage" filterProperty="ZcurrStage" autoResizable="true" width="10rem">
+                                    <Label id="idLabel114Q" text="Current Stage" wrapping="true"/>
+                                    <t:template>
+                                        <Text id="idcurrStgQ" text="{ZcurrStage}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            
+                                <t:Column id="_IDGenColumn5Q" visible="false" sortProperty="RestorIncDt" filterProperty="RestorIncDt" autoResizable="true" width="10rem">
+                                    <Label id="_IDGenLabel4Q"  text="Restore Increment Date" wrapping="true"/>
+                                    <t:template>
+                                        <Text id="_IDGenText6Q" text="{newRestorIncDt}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+
+                                <t:Column id="_IDGenColumn8Q" visible="false" sortProperty="Totleavepostadj" filterProperty="Totleavepostadj" autoResizable="true" width="15rem">
+                                    <Label id="_IDGenLabel8Q"  text="Total Leaves Post Adjustment" wrapping="true"/>
+                                    <t:template>
+                                        <Text id="_IDGenText10Q" text="{Totleavepostadj}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+
+                                <t:Column visible="false" sortProperty="Level" filterProperty="Level" autoResizable="true" width="15rem">
+                                    <Label   text="Total Leaves Post Adjustment" wrapping="true"/>
+                                    <t:template>
+                                        <Text  text="{Level}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                        </t:columns>
+                    </t:Table>
+
+                </VBox>
+            </IconTabFilter>
+
+            <!-- History Tab View -->
+            <IconTabFilter id="iconTabbar2" text="History" key="history" count="{= ${OfficerHistoryMDL>/}.length}">
+
+                    <f:SimpleForm id="simpleFormIdH" editable="true" layout="ColumnLayout" visible="true" title="Filters" columnsM="2" columnsL="3" columnsXL="4">
+                        <f:content>
+                            <Label />
+                            <Input id="idSwitchPernrH" type="Text" placeholder="Enter PF Number" showSuggestion="false" 
+                                valueHelpRequest="onValueHelpWithSuggestionsRequested" showValueHelp="true" value="" valueHelpOnly="false"/>
+                            <!-- <SearchField id="pfNumId" placeholder="PF number" search="handleLiveChangeFuture_PFNum" /> -->
+                            
+
+                            <Label ></Label>
+                            <SearchField id="zoneIdH" placeholder="Zone" showSearchButton="false" />
+                            <Label/>
+
+                            <!-- <DateRangeSelection id="dateRangeIdH" displayFormat="dd-MM-yyyy" /> -->
+                            <SearchField id="branchIdH" placeholder="Branch" showSearchButton="false"  />
+
+                            <Label />
+                            <SearchField id="cadreIdH" placeholder="Cadre code" showSearchButton="false" />
+                                                        <Label ></Label>
+                            <Button text="Search" width="200px" type="Emphasized" press="fnSearch" ></Button>
+
+
+                        </f:content>
+                    </f:SimpleForm>
+
+                <VBox id="VBox1">
+                    <t:Table id="idTable2" rows="{OfficerHistoryMDL>/History/results}" selectionMode="None" visibleRowCount="10" threshold="15" enableBusyIndicator="true" ariaLabelledBy="title">
+                        <t:extension>
+                            <OverflowToolbar id="OverflowToolbar2">
+                                <content>
+                                    <ToolbarSpacer />
+                                        <DatePicker id="monthYearIdH" placeholder="Month from" displayFormat="MM-yyyy" valueFormat="MM-yyyy" width="auto"/>
+                                        <DatePicker id="monthYearIdH1" placeholder="Month to" displayFormat="MM-yyyy" valueFormat="MM-yyyy" change="_fnHisMonthYear" width="auto"/>
+
+
+                                </content>
+                            </OverflowToolbar>
+                        </t:extension>
+
+                        <t:columns>
+                            <t:Column sortProperty="Pernr" filterProperty="Pernr" autoResizable="true" width="10rem">
+                                <Label text="PF number" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{nPernr}" />
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="Name" filterProperty="Name" autoResizable="true" width="10rem">
+                                <Label text="Name " wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Name}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+
+                                <t:Column sortProperty="Scale" visible="false" filterProperty="Scale   " autoResizable="true" width="10rem">
+                                    <Label text="Scale" wrapping="true"/>
+                                    <t:template>
+                                        <Text text="{Scale}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+
+                            <t:Column sortProperty="JaiibDate" filterProperty="JaiibDate" autoResizable="true" width="10rem">
+                                <Label text="JAIIB" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'JaiibDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CaiibDate" filterProperty="CaiibDate" autoResizable="true" width="10rem">
+                                <Label text="CAIIB" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'CaiibDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="BranchCode" filterProperty="BranchCode" autoResizable="true" width="10rem">
+                                <Label text="Current Branch Code" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{BranchCode}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="BranchText" filterProperty="BranchText" autoResizable="true" width="10rem">
+                                <Label text="Current Branch Name" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{BranchText}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoneCode" filterProperty="ZoneCode" autoResizable="true" width="10rem">
+                                <Label text="Current Zone Code" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZoneCode}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoneText" filterProperty="ZoneText" autoResizable="true" width="10rem">
+                                <Label text="Current Zone Name" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZoneText}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CadreCode" filterProperty="CadreCode" autoResizable="true" width="10rem">
+                                <Label text="Current Cadre Code" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{CadreCode}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CadreName" filterProperty="CadreName" autoResizable="true" width="10rem">
+                                <Label text="Current Cadre Name" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{CadreName}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CadreDate" filterProperty="CadreDate" autoResizable="true" width="10rem">
+                                <Label text="Cadre Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'CadreDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZprevIncDate" filterProperty="ZprevIncDate" autoResizable="true" width="10rem">
+                                <Label text="Previous Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'ZprevIncDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZcurBaisc" filterProperty="ZcurBaisc" autoResizable="true" width="10rem">
+                                    <Label text="Current Basic Pay" wrapping="true"/>
+                                    <t:template>
+                                        <Text text="{ZcurBaisc}" wrapping="true"/>
+                                    </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoldStage" filterProperty="ZoldStage" autoResizable="true" width="10rem">
+                                    <Label text="Current Stage" wrapping="true"/>
+                                    <t:template>
+                                        <Text text="{ZoldStage}" wrapping="true"/>
+                                    </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="StartDate" visible="false" filterProperty="StartDate" autoResizable="true" width="10rem">
+                                <Label text="Start Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newStartDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="EndDate" visible="false" filterProperty="EndDate" autoResizable="true" width="10rem">
+                                <Label text="End Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newEndDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZincrementAmt" filterProperty="ZincrementAmt" autoResizable="true" width="10rem">
+                                <Label text="Increment Component" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZincrementAmt}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZincType" filterProperty="ZincType" autoResizable="true" width="10rem">
+                                <Label text="Increment type" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZincType}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZnextBaisc" filterProperty="ZnextBaisc" autoResizable="true" width="10rem">
+                                <Label text="New Basic Pay" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZnextBaisc}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZnewStage" filterProperty="ZnewStage" autoResizable="true" width="10rem">
+                                <Label text="New Stage" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZnewStage}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZoldIncDate" filterProperty="ZoldIncDate" autoResizable="true" width="10rem">
+                                <Label text="Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newZoldIncDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="LwpLeaves" visible="false" filterProperty="LwpLeaves" autoResizable="true" width="10rem">
+                                <Label  text="No of Leaves" wrapping="true"/>
+                                <t:template>
+                                    <Text id="_IDGenText7" text="{LwpLeaves}" wrapping="true"/>
+                                    <!-- <Link id='idApplNumLinkH' text="{LwpLeaves}" press='leaveNav'/> -->
+
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="ZtotNoOfLeaveDays" filterProperty="ZtotNoOfLeaveDays" autoResizable="true" width="10rem">
+                                <Label  text="Unpaid Leaves" wrapping="true"/>
+                                <t:template>
+                                    <Text id="_IDGenText7dsa" text="{ZtotNoOfLeaveDays}" wrapping="true"/>
+                                    <!-- <Link id='idApplNumLinkH' text="{LwpLeaves}" press='leaveNav'/> -->
+
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="SabaticalLeave" filterProperty="SabaticalLeave" autoResizable="true" width="10rem">
+                                <Label text="No of Sabbatical Leaves" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{SabaticalLeave}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="Suspension" filterProperty="Suspension" autoResizable="true" width="10rem">
+                                <Label  text="No of Suspension Days" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Suspension}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column  sortProperty="RevisedIncDt" filterProperty="RevisedIncDt" autoResizable="true" width="10rem">
+                                <Label text="Revised Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newRevisedIncDt}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                             <t:Column sortProperty="ZnewIncDate" filterProperty="ZnewIncDate" autoResizable="true" width="10rem">
+                                <Label text="Next Increment Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newZnewIncDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="Module" filterProperty="Module" autoResizable="true" width="10rem">
+                                <Label text="Module" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Module}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="Status" filterProperty="Status" autoResizable="true" width="10rem">
+                                <Label text="Status" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newStatus}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+                            <t:Column sortProperty="ReqProcDate" visible="false" filterProperty="ReqProcDate" autoResizable="true" width="10rem">
+                                <Label text="Request Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newReqProcDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+                            <t:Column sortProperty="AppProcDate" visible="false" filterProperty="AppProcDate" autoResizable="true" width="10rem">
+                                <Label text="Approval Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{newAppProcDate}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column visible="false" sortProperty="Level" filterProperty="Level" autoResizable="true" width="15rem">
+                                    <Label   text="Total Leaves Post Adjustment" wrapping="true"/>
+                                    <t:template>
+                                        <Text  text="{Level}" wrapping="true"/>
+                                    </t:template>
+                            </t:Column>
+                        </t:columns>
+                    </t:Table>
+
+                </VBox>
+            </IconTabFilter>
+            
+            <!-- Enquiry Tab View -->
+            <IconTabFilter text="Enquiry" key="fututreIncr" count="{= ${OfficerFutureLocalMDL>/}.length}">
+
+                <Label text="Month from" required="true" />
+                <Text width="20px"/>
+                <DatePicker id="monthYearId" placeholder="Month/Year" width="250px" displayFormat="MM-yyyy" valueFormat="MM-yyyy" />
+                 <Text width="250px"/>
+               
+                <Label text="Month to" required="true" />
+                <Text width="20px"/>
+                <DatePicker id="monthYearId1" placeholder="Month/Year" width="250px" displayFormat="MM-yyyy" valueFormat="MM-yyyy" change="handleMonthSel"/>
+            
+             <f:SimpleForm id="simpleFormId" editable="true" layout="ColumnLayout" visible="false" title="Filters" columnsM="2" columnsL="3" columnsXL="4">
+                    <f:content>
+                        <Label />
+                       <Input id="idSwitchPernr" type="Text" placeholder="Enter PF Number" showSuggestion="false" 
+                       valueHelpRequest="onValueHelpWithSuggestionsRequested" showValueHelp="true" value="" valueHelpOnly="false"/>
+                        <!-- <SearchField id="pfNumId" placeholder="PF number" search="handleLiveChangeFuture_PFNum" /> -->
+                        <Label />
+                        <Input id="branchId" placeholder="Branch Code" showValueHelp="true" valueHelpRequest="onValueHelpBranch" />
+                        <Label />
+                        <SearchField id="cadreId" placeholder="Cadre code" showSearchButton="false"/>
+                        <Label />
+                        <Input id="zoneId" placeholder="Zone Code" showValueHelp="true" valueHelpRequest="onValueHelpZone"/>
+                        <Label />
+
+                            <Button text="Search" width="200px" type="Emphasized" press="fnSearch"></Button>
+
+
+                    </f:content>
+                </f:SimpleForm>
+
+                <VBox >
+                    <t:Table id="idTable3" rows="{OfficerFutureLocalMDL>/}" selectionMode="None" visibleRowCount="8" threshold="15" enableBusyIndicator="true" ariaLabelledBy="title" visible="false">
+                        <t:extension>
+
+                        </t:extension>
+
+                        <t:columns>
+                            <t:Column sortProperty="Pernr" filterProperty="Pernr"  autoResizable="true" width="10rem">
+                                <Label text="PF number" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Pernr}" />
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+                        <t:columns>
+                            <t:Column sortProperty="Name" filterProperty="Name" autoResizable="true" width="10rem">
+                                <Label text="Name " wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Name}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+                        <t:columns>
+                            <t:Column sortProperty="Branch" filterProperty="Branch" autoResizable="true" width="10rem">
+                                <Label text="Branch" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Branch}" />
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+                        <t:columns>
+                            <t:Column sortProperty="Zone" filterProperty="Zone" autoResizable="true" width="10rem">
+                                <Label text="Zone" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Zone}" />
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+                         <t:columns>
+                            <t:Column sortProperty="Cadre" filterProperty="Cadre" autoResizable="true" width="10rem">
+                                <Label text="Cadre" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Cadre}" />
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+                        <t:columns>
+                            <t:Column sortProperty="ZoldIncDate" filterProperty="ZoldIncDate" autoResizable="true" width="10rem">
+                                <Label text="Old Increment Date " wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path: 'ZoldIncDate', type:'sap.ui.model.type.DateTime', formatOptions:{
+                                                      pattern: 'dd-MM-yyyy' 
+                                                   }}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+                        <t:columns>
+                            <t:Column sortProperty="ZnewIncDate" filterProperty="ZnewIncDate" autoResizable="true" width="10rem">
+                                <Label text="New Increment Date " wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path: 'ZnewIncDate', type:'sap.ui.model.type.DateTime', formatOptions:{
+                                                      pattern: 'dd-MM-yyyy' 
+                                                   }}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+                        <t:columns>
+                            <t:Column sortProperty="RevisedIncDt" filterProperty="RevisedIncDt" autoResizable="true" width="10rem">
+                                <Label text="Revised Increment Date " wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path: 'RevisedIncDt', type:'sap.ui.model.type.DateTime', formatOptions:{
+                                                      pattern: 'dd-MM-yyyy' 
+                                                   }}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+                        <t:columns>
+                            <t:Column sortProperty="ZoldStage" filterProperty="ZoldStage" autoResizable="true" width="10rem">
+                                <Label text="Old Stage " wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZoldStage}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+                        <t:columns>
+                            <t:Column sortProperty="ZnewStage" filterProperty="ZnewStage" autoResizable="true" width="10rem">
+                                <Label text="New Stage " wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZnewStage}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+                        <t:columns>
+                            <t:Column sortProperty="ZcurBaisc" filterProperty="ZcurBaisc" autoResizable="true" width="10rem">
+                                <Label text="Current Basic " wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZcurBaisc}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+
+                        <t:columns>
+                            <t:Column sortProperty="ZnextBaisc" filterProperty="ZnextBaisc" autoResizable="true" width="10rem">
+                                <Label text="Next Basic " wrapping="true"/>
+                                <t:template>
+                                    <Text text="{ZnextBaisc}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+                    
+                        <t:columns>
+                            <t:Column sortProperty="LwpLeaves" filterProperty="LwpLeaves" visible="false" autoResizable="true" width="10rem">
+                                <Label  text="No of Leaves" wrapping="false"/>
+                                <t:template>
+                                    <Text id="_IDGenTextfa" text="{LwpLeaves}" wrapping="true"/>
+                                    <!-- <Link id='idApplNumLinkH' text="{LwpLeaves}" press='leaveNav'/> -->
+
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+
+                        <t:columns>
+                            <t:Column sortProperty="ZtotNoOfLeaveDays" filterProperty="ZtotNoOfLeaveDays" autoResizable="true" width="10rem">
+                                <Label  text="Unpaid Leaves" wrapping="true"/>
+                                <t:template>
+                                    <Text id="_IDGenText" text="{ZtotNoOfLeaveDays}" wrapping="true"/>
+                                    <!-- <Link id='idApplNumLinkH' text="{LwpLeaves}" press='leaveNav'/> -->
+
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+                        
+                        <t:columns>
+                            <t:Column sortProperty="SabaticalLeave" filterProperty="SabaticalLeave" autoResizable="true" width="10rem">
+                                <Label text="No of Sabbatical Leaves" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{SabaticalLeave}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+
+                        <t:columns>
+                            <t:Column sortProperty="Suspension" filterProperty="Suspension" autoResizable="true" width="10rem">
+                                <Label  text="No of Suspension Days" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{Suspension}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+
+
+                    </t:Table>
+
+                </VBox>
+            </IconTabFilter>
+
+
+        </items>
+    </IconTabBar>
+
+</mvc:View>
