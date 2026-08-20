@@ -1,0 +1,315 @@
+{
+	"_version": "1.86.0",
+	"sap.app": {
+		"id": "ztramreq",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"applicationVersion": {
+			"version": "0.0.1"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"resources": "resources.json",
+		"dataSources": {
+			"mainService": {
+				"uri": "/sap/opu/odata/sap/ZTV_GW_TRAVEL_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/mainService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"ValueHelpData": {
+				"uri": "/sap/opu/odata/sap/ZCDS_C_HR_PERNR_F4_CDS",
+				"type": "OData",
+				"settings": {
+					"annotations": [
+						"ValueHelpData_Annotation"
+					],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"AdvanceOdata": {
+				"uri": "/sap/opu/odata/sap/ZTV_GW_TRAVEL_ADVANCE_SRV",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"ClaimOdata": {
+				"uri": "/sap/opu/odata/sap/ZTV_GW_TRAVEL_CLAIM_SRV",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"PfcPtcRequest": {
+				"uri": "/sap/opu/odata/sap/ZLFC_GW_REQUESTOR_SRV",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"ValueHelpData_Annotation": {
+				"uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZCDS_C_HR_PERNR_F4_CDS_VAN',Version='0001')/$value/",
+				"type": "ODataAnnotation",
+				"settings": {
+					"localUri": "localService/ValueHelpData_Annotation.xml"
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {
+			"icon": "",
+			"favIcon": "",
+			"phone": "",
+			"phone@2": "",
+			"tablet": "",
+			"tablet@2": ""
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"flexEnabled": true,
+		"dependencies": {
+			"minUI5Version": "1.151.0",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.f": {},
+				"sap.suite.ui.generic.template": {},
+				"sap.ui.comp": {},
+				"sap.ui.generic.app": {},
+				"sap.ui.table": {},
+				"sap.ushell": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "ztramreq.i18n.i18n"
+				}
+			},
+			"RequestOdata": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {}
+			},
+			"oGlobalModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"preload": false
+			},
+			"ValueHelpData": {
+				"dataSource": "ValueHelpData",
+				"preload": true
+			},
+			"AdvanceOdata": {
+				"dataSource": "AdvanceOdata",
+				"preload": true
+			},
+			"ClaimOdata": {
+				"dataSource": "ClaimOdata",
+				"preload": true
+			},
+			"PfcPtcRequest": {
+				"dataSource": "PfcPtcRequest",
+				"preload": true,
+				"settings": {}
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				}
+			]
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.f.routing.Router",
+				"viewType": "XML",
+				"path": "ztramreq.view",
+				"async": true,
+				"viewPath": "ztramreq.view",
+				"controlAggregation": "beginColumnPages",
+				"controlId": "layout",
+				"clearControlAggregation": false,
+				"bypassed": {
+					"target": "Main"
+				}
+			},
+			"routes": [
+				{
+					"name": "Main",
+					"pattern": "",
+					"target": [
+						"Main"
+					]
+				},
+				{
+					"name": "Request",
+					"pattern": "Request",
+					"target": [
+						"Main",
+						"Request"
+					]
+				},
+				{
+					"name": "CreateRequest",
+					"pattern": "CreateRequest/:objectId:/:lpf:",
+					"target": [
+						"Main",
+						"CreateRequest"
+					]
+				},
+				{
+					"name": "Advance",
+					"pattern": "Advance",
+					"target": [
+						"Main",
+						"Advance"
+					]
+				},
+				{
+					"name": "AdvanceRequest",
+					"pattern": "AdvanceRequest/:objectId:/:lpf:",
+					"target": [
+						"Main",
+						"AdvanceRequest"
+					]
+				},
+				{
+					"name": "Claim",
+					"pattern": "Claim",
+					"target": [
+						"Main",
+						"Claim"
+					]
+				},
+				{
+					"name": "RequestClaim",
+					"pattern": "RequestClaim/:objectId:/:lpf:",
+					"target": [
+						"Main",
+						"RequestClaim"
+					]
+				},
+				{
+					"name": "LfcLtc",
+					"pattern": "LfcLtc",
+					"target": [
+						"Main",
+						"LfcLtc"
+					]
+				},
+				{
+					"name": "LfcLtcClaim",
+					"pattern": "LfcLtcClaim",
+					"target": [
+						"Main",
+						"LfcLtcClaim"
+					]
+				},
+				{
+					"name": "LfcLtcEncash",
+					"pattern": "LfcLtcEncash",
+					"target": [
+						"Main",
+						"LfcLtcEncash"
+					]
+				},
+				{
+					"name": "LfcLtcEncashmentCreate",
+					"pattern": "LfcLtcEncashmentCreate/:PFno:/:Reqid:/:lpf:",
+					"target": [
+						"Main",
+						"LfcLtcEncashmentCreate"
+					]
+				}
+			],
+			"targets": {
+				"Main": {
+					"viewLevel": 0,
+					"viewId": "Main",
+					"viewName": "Main"
+				},
+				"Request": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "Request",
+					"viewName": "Request"
+				},
+				"CreateRequest": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "CreateRequest",
+					"viewName": "CreateRequest"
+				},
+				"Advance": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "Advance",
+					"viewName": "Advance"
+				},
+				"AdvanceRequest": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "AdvanceRequest",
+					"viewName": "AdvanceRequest"
+				},
+				"Claim": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "Claim",
+					"viewName": "Claim"
+				},
+				"RequestClaim": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "RequestClaim",
+					"viewName": "RequestClaim"
+				},
+				"LfcLtc": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "LfcLtc",
+					"viewName": "LfcLtc"
+				},
+				"LfcLtcClaim": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "LfcLtcClaim",
+					"viewName": "LfcLtcClaim"
+				},
+				"LfcLtcEncash": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "LfcLtcEncashment",
+					"viewName": "LfcLtcEncashment"
+				},
+				"LfcLtcEncashmentCreate": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "LfcLtcEncashmentCreate",
+					"viewName": "LfcLtcEncashmentCreate"
+				}
+			}
+		},
+		"rootView": {
+			"viewName": "ztramreq.view.View",
+			"type": "XML",
+			"id": "app",
+			"async": true
+		}
+	}
+}
