@@ -1,0 +1,14 @@
+<mvc:View controllerName="zgipapprmar.controller.View1"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:semantic="sap.m.semantic">
+
+    <semantic:MasterPage id="page" title="Group Insurance policy" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <semantic:content>
+            <Button id="idOptGIP" type="{MainLocalMDL>/OptGIPBtnType}" width="100%" press="onPressOptGIP" text="Opt GIP"></Button>
+            <Button id="idClaim" type="{MainLocalMDL>/ClaimBtnType}" width="100%" press="onPressClaim" text="Claim"></Button>
+        </semantic:content>
+    </semantic:MasterPage>
+    
+</mvc:View>
