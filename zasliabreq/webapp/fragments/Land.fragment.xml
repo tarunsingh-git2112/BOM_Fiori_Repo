@@ -1,0 +1,141 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+
+    <Panel id="idLandpanel">
+        <ScrollContainer vertical="true">
+
+            <Table
+                id="idLandTable"
+                inset="true"
+                growing="true"
+                growingThreshold="50"
+                items="{landViewModel>/LandBuilding/results}">
+
+                <!-- HEADER -->
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <content>
+                            <Title text="Land and Building" level="H2"/>
+                        </content>
+                        <ToolbarSpacer/>
+                        <Button id="idModifyBtn" enabled="false"
+                            text="Modify" press="onModifyLandTable"
+                            icon="sap-icon://edit" type="Accept"/>
+                        <Button id="idDeleteItem" enabled="false"
+                            text="Delete" press="onDeleteLandItem"
+                            icon="sap-icon://delete" type="Reject"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column demandPopin="true" width="5em">
+                        <!-- <Text text="Select"/> -->
+                    </Column>
+
+                    <Column demandPopin="true" width="8em"><Text text="Entry Type"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Type of Property"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Location of Land and Building"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Pincode"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Municipal No/Receipt"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Registered Owner"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Other Owner"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Ownership %"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Total Area of Land"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Area of Land to be sold"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Measurement Unit"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Own Fund Contribution"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Other Source Contribution"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Other Source Name"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Classification"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Purchase Date"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Source of Acquisition"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Other Source"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Market Value"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Selling Price"/></Column>
+                    <Column demandPopin="true" width="8em"><Text text="Profit / Loss"/></Column>
+
+                </columns>
+                <items>
+                    <ColumnListItem>
+                       <cells>
+    <RadioButton
+        groupName="LandSelection"
+        select="onRadioSelect"/>
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>PropertyStatus}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>PropertyType}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>Location}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>Pincode}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>ReceipteNo}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>OwnerName}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>otherOwner}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>PropertyPergentage}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>AreaOfLand}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>Landsaleunit}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>LandUnits}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>SalaryContribution}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>OtherContribution}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>OtherContributionName}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>LandClasification}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>PurchaseDate}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>Aquired}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>OtherSource}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>MarketValue}" />
+
+    <Input editable="{= ${oModle>/editMode} === true }"
+           value="{landViewModel>SellingPrice}" />
+
+    <Input editable="false"
+           value="{landViewModel>SaleProfitLoss}" />
+</cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+        </ScrollContainer>
+    </Panel>
+</core:FragmentDefinition>

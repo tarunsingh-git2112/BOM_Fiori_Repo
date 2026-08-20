@@ -1,0 +1,72 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+      <ScrollContainer vertical="true">
+            <Table id="idVehicalTable" inset="true" selectionChange="onTableRowSelect" growing="true" growingThreshold="50" items="{oViewModel>/Vehicle/results}" mode="SingleSelectLeft">
+	            <headerToolbar>
+                        <OverflowToolbar>
+                              <content>
+                                    <Title text="Vehicle Details" level="H2"/>
+                              </content>
+                              <ToolbarSpacer />
+                              <Button id="idModifyBtn" visible="{oModle>/setVisible}" text="Modify" enabled="false"  press="handleModifyVehicalItem" icon="sap-icon://edit" type="Accept"/>
+                              <Button id="idDeleteItem" visible="{oModle>/setVisible}" text="Delete" press="onDeleteItem" enabled="false" icon="sap-icon://delete" type="Reject"/>
+                        </OverflowToolbar>
+		      </headerToolbar>
+                  <columns>
+                        <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                              <Text text = "Type of Vehicle" wrapping="true"></Text>
+                        </Column>
+                        <Column demandPopin="true" width="8rem" minScreenWidth="Phone"> 
+                              <Text text = "other Vehicle" wrapping="true"></Text>
+                        </Column>
+                        <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                              <Text text = "Purchase Value" wrapping="true"></Text>
+                        </Column>
+                        <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                              <Text text = "Source of Funds" wrapping="true"></Text>
+                        </Column>
+                        <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                              <Text text = "other Source of Funds" wrapping="true"></Text>
+                        </Column>
+                        <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                              <Text text = "Manufacturing year" wrapping="true"></Text>
+                        </Column>
+                        <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                              <Text text = "Vehicle Status" wrapping="true"></Text>
+                        </Column>
+                        <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                              <Text text = "Selling Price" wrapping="true"></Text>
+                        </Column>
+                        <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                              <Text text = "Profit/Loss" wrapping="true"></Text>
+                        </Column>
+                  </columns>
+                  <items>
+                        <ColumnListItem type="Inactive" >
+                              <cells>
+                                    <Input editable="{= ${oModle>/editMode} === true }" value="{oViewModel>VehicleType}" width="8em"></Input>
+                                    <Input editable="{= ${oModle>/editMode} === true }" value="{oViewModel>OtherVehicle}" width="8em"></Input>
+                                    <Input editable="{= ${oModle>/editMode} === true }"  value="{oViewModel>PurchaseValue}" width="8em"></Input>
+                                    <Input editable="{= ${oModle>/editMode} === true }"  value="{oViewModel>FundsSource}" width="8em"></Input>
+                                    <Input editable="{= ${oModle>/editMode} === true }"  value="{oViewModel>OtherSource}" width="8em"></Input>
+                                    <!-- <Input  value="{oViewModel>MfgYear}"  editable="false"/>  , formatOptions: {pattern: 'yyyy', displayFormat='yyyy' , strictParsing: true , UTC: true}}" -->
+                                    <Input value="{oViewModel>MfgYear}" editable="{= ${oModle>/editMode} === true }"  width="8em"/> 
+                                    <Input editable="{= ${oModle>/editMode} === true }"  value="{oViewModel>VehicleStatus}" width="8em"></Input>
+                                    <Input editable="{= ${oModle>/editMode} === true }" value="{oViewModel>SellingPrice}" width="8em"></Input>
+                                    <Input editable="{= ${oModle>/editMode} === true }"  value="{oViewModel>SaleProfitLoss}" width="8em"></Input>
+                              </cells>
+                        </ColumnListItem>
+                  </items>
+            </Table>
+      </ScrollContainer>
+
+</core:FragmentDefinition>

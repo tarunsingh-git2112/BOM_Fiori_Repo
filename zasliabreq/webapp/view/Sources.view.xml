@@ -1,0 +1,132 @@
+<mvc:View
+    xmlns:tnt="sap.tnt"
+    controllerName="zasliabreq.controller.Sources"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <Shell id="shell">
+        <App>
+            <pages>
+                <Page showHeader="true" title="Sources other than Salary" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                    <headerContent>
+                        <Toolbar>
+                            <!-- <ToolbarSpacer/> -->
+                            <MenuButton text="Navigation">
+                                <menu>
+                                    <Menu>
+                                        <MenuItem text="Main View" press="onPressMain" />
+                                        <MenuItem text="Land" press="onPressLand" />
+                                        <MenuItem text="Vehicle" press="onPressVeh" />
+                                        <MenuItem text="Insurance" press="onPressIns" />
+                                        <MenuItem text="Jewellery" press="onPressJew" />
+                                        <MenuItem text="Shares" press="onPressShares" />
+                                        <MenuItem text="Deposits" press="onPressDep" />
+                                        <MenuItem text="Articles" press="onPressArt" />
+                                        <MenuItem text="Credit Card" press="onPressCredit" />
+                                        <MenuItem text="Loans" press="onPressLoans" />
+                                        <MenuItem text="Family" press="onPressFamily" />
+                                        <MenuItem text="Spouse Earning" press="onPressEar" />
+                                        <MenuItem text="Summary" press="onPressSumm" />
+                                    </Menu>
+                                </menu>
+                            </MenuButton>
+                            <Button visible="true" type="Emphasized" press="onInstructionPopup" icon="sap-icon://message-information" class="sapUiSizeCompact" />
+                            <Button visible="{oModle>/setVisible}" type="Emphasized" text="Same as Last year" press="onSameLastYearPressed" class="sapUiSizeCompact" />
+                        </Toolbar>
+                    </headerContent>
+
+                    <VBox>
+                        <f:SimpleForm
+                            editable="true"
+                            visible="{oModle>/setVisible}"
+                            layout="ColumnLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="12"
+                            labelSpanS="12"
+                            emptySpanXL="0"
+                            emptySpanL="0"
+                            emptySpanM="0"
+                            emptySpanS="0"
+                            columnsXL="1"
+                            columnsL="1"
+                            columnsM="1"
+                            adjustLabelSpan="true"
+                            singleContainerFullSize="true"
+                            class="sapUiSizeCompact"
+                        >
+                            <f:content>
+                                <Label required="true" text="Type" />
+                                <Select id="idtype" forceSelection="false" items="{dropdownModelType>/}">
+                                    <core:Item key="{dropdownModelType>Value}" text="{dropdownModelType>Value}" />
+                                </Select>
+                                <Label required="true" text="Particulars" />
+                                <Input id="idParticulars" value="" />
+                                <Label text="Amount" />
+                                <Input required="true" id="idAmt" type="Number" maxLength="12" value="" />
+                                <Label text="" />
+                                <Input visible="false" value="" />
+                                <Text />
+                                <Text />
+
+                                <Button text="Add" id="idAddBtn" visible="true" type="Default" press="onPressAdd" />
+                                <Button text="Update" id="idUpdateBtn" visible="false" type="Default" press="onPressUpdate" />
+                                <Button text="Cancel" id="idCancelBtn" visible="false" type="Default" press="OnPressCancel" />
+                            </f:content>
+                        </f:SimpleForm>
+                        <Panel id="idAttachpanel" visible="true" expandable="true" expanded="false" headerText="Attachments">
+                            <UploadCollection
+                                id="UploadCollection"
+                                maximumFilenameLength="55"
+                                maximumFileSize="10"
+                                multiple="false"
+                                sameFilenameAllowed="false"
+                                instantUpload="false"
+                                fileType="pdf,jpg"
+                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                change="onAttachmentPress"
+                                fileDeleted="onFileDeleted"
+                                filenameLengthExceed="onFilenameLengthExceed"
+                                fileSizeExceed="onFileSizeExceed"
+                                typeMissmatch="onTypeMissmatch"
+                                uploadComplete="onUploadComplete"
+                                beforeUploadStarts="onBeforeUploadStarts"
+                                items="{oViewModel>/Attachment/results}"
+                                uploadUrl="{}"
+                                uploadButtonInvisible="{oModle>/setUnvisible}"
+                                uploadEnabled="true"
+                            >
+                                <items>
+                                    <UploadCollectionItem documentId="" press="onAttachItemOpen" fileName="{oViewModel>FileName}" enableEdit="{oModle>/setVisible}" enableDelete="true" visibleDelete="{oModle>/setVisible}" deletePress="onDeleteFileItem" visibleEdit="false" selected="false" />
+                                </items>
+                            </UploadCollection>
+                        </Panel>
+                        <!-- <FlexBox  alignItems="End" justifyContent="End">    
+ <Button text="Save" type="Default" press="onpressSubmit"></Button> 
+</FlexBox>       -->
+
+                        <core:Fragment fragmentName="zasliabreq.fragments.Sources" type="XML" />
+                    </VBox>
+                    <footer>
+                        <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                            <Button id="idBack" visible="true" type="Accept" text="Back" press="onPressBack" icon="sap-icon://close-command-field" class="sapUiSizeCompact" />
+                            <content>
+                            <ToolbarSpacer />
+                            <Button visible="{oModle>/rejected}" type="Reject" text="Reject Reason" press="onPressRejectReason" class="sapUiSizeCompact" />
+                            <Button id="idNext" visible="true" type="Accept" text="{= ${oModle>/sEvent} === false ? 'Go to Summary' : 'Save and Go to Summary'}" press="onPressNext" icon="sap-icon://open-command-field" class="sapUiSizeCompact" />
+                            </content>
+                        </OverflowToolbar>
+                    </footer>
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

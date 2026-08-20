@@ -1,0 +1,109 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Panel>
+        <ScrollContainer vertical="true">
+
+            <Table
+                id="idJewelleryTable"
+                inset="true"
+                mode="None"
+                items="{oViewModel>/Jewellery/results}">
+
+                <!-- ================= HEADER ================= -->
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="Jewellery Details" level="H2"/>
+                        <ToolbarSpacer/>
+
+                        <Button
+                            id="idModifyBtn"
+                            text="Modify"
+                            icon="sap-icon://edit"
+                            type="Accept"
+                            enabled="false"
+                            press="handleModifyJewelleryItem"/>
+
+                        <Button
+                            id="idDeleteItem"
+                            text="Delete"
+                            icon="sap-icon://delete"
+                            type="Reject"
+                            visible="{oModle>/editMode}"
+                            press="onDeleteItem"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <!-- ================= COLUMNS ================= -->
+                <columns>
+
+                    <!-- Radio button column -->
+                    <Column width="3em"/>
+
+                    <Column><Text text="Jewellery Status"/></Column>
+                    <Column><Text text="Date of Purchase / Inheritance"/></Column>
+                    <Column><Text text="Approx Total Weight"/></Column>
+                    <Column><Text text="Description"/></Column>
+                    <Column><Text text="Weight of Jewellery Sold"/></Column>
+                    <Column><Text text="Value at Purchase / Inheritance"/></Column>
+                    <Column><Text text="Source of Funding"/></Column>
+                    <Column><Text text="Other Source"/></Column>
+                    <Column><Text text="Selling Price"/></Column>
+                    <Column><Text text="Profit / Loss"/></Column>
+
+                </columns>
+
+                <!-- ================= ROW TEMPLATE ================= -->
+                <items>
+                    <ColumnListItem>
+
+                        <cells>
+
+                            <!-- Radio selection -->
+                            <RadioButton
+                                groupName="JewelleryGroup"
+                                select="onRadioSelect"/>
+
+                            <Input value="{oViewModel>JewelleryStatus}"
+                                   editable="{= ${oModle>/editMode} === true }"/>
+
+                            <Input value="{ path: 'oViewModel>DateOfPurchase',
+                                            formatter: '.formatUIDate' }"
+                                   editable="{= ${oModle>/editMode} === true }"/>
+
+                            <Input value="{oViewModel>Weight}"
+                                  editable="{= ${oModle>/editMode} === true }"/>
+
+                            <Input value="{oViewModel>JewelleryDesc}"
+                                   editable="{= ${oModle>/editMode} === true }"/>
+
+                            <Input value="{oViewModel>SoldJewelleryWeight}"
+                                   editable="{= ${oModle>/editMode} === true }"/>
+
+                            <Input value="{oViewModel>ValuePurchaseTime}"
+                                   editable="{= ${oModle>/editMode} === true }"/>
+
+                            <Input value="{oViewModel>FundsSource}"
+                                   editable="{= ${oModle>/editMode} === true }"/>
+
+                            <Input value="{oViewModel>OtherSource}"
+                                   editable="{= ${oModle>/editMode} === true }"/>
+
+                            <Input value="{oViewModel>SellingPrice}"
+                                   visible="{oModle>/editMode}"
+                                   editable="{= ${oModle>/editMode} === true }"/>
+
+                            <Input value="{oViewModel>SaleProfitLoss}"
+                                   visible="{oModle>/editMode}"
+                                   editable="{= ${oModle>/editMode} === true }"/>
+
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+        </ScrollContainer>
+    </Panel>
+
+</core:FragmentDefinition>
