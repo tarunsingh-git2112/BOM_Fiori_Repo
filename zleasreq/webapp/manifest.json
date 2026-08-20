@@ -1,0 +1,232 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zleasreq",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "80df3b57-d5f1-479c-b934-148e50ff6067"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZLQ_LEASE_QUARTER_REQ_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+				"sap.suite.ui.generic.template": {},
+				"sap.ui.comp": {},
+				"sap.ui.generic.app": {},
+				"sap.ui.table": {},
+				"sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+   "models": {
+  "i18n": {
+    "type": "sap.ui.model.resource.ResourceModel",
+    "settings": {
+      "bundleName": "zleasreq.i18n.i18n"
+    }
+  },
+
+  "LeasedOData": {
+    "dataSource": "mainService",
+    "preload": true
+  },
+
+  "oGlobalModel": {
+    "type": "sap.ui.model.json.JSONModel",
+    "settings": {}
+  },
+
+  "": {
+    "dataSource": "mainService",
+    "preload": true
+  }
+},
+
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zleasreq.view",
+        "async": true,
+        "viewPath": "zleasreq.view"
+      },
+      "routes": [
+        {
+					"name": "RequestLeasedQuarter",
+					"pattern": "",
+					"target": [
+						"RequestLeasedQuarter"
+					]
+				},
+				{
+					"name": "EditLandlord",
+					"pattern": "EditLandlordView",
+					"target": [
+						"EditLandlord"
+					]
+				},
+				{
+					"name": "EditRentAmount",
+					"pattern": "EditRentAmount",
+					"target": [
+						"EditRentAmount"
+					]
+				},
+				{
+					"name": "VacateLeased",
+					"pattern": "VacateLeased",
+					"target": [
+						"VacateLeased"
+					]
+				},
+				{
+					"name": "DisplayLQ",
+					"pattern": "DisplayLQ/{Reqid}/{sPernr}",
+					"target": [
+						"DisplayLQ"
+					]
+				},
+				{
+					"name": "DisplayVQ",
+					"pattern": "DisplayVQ/{Reqid}/{sPernr}",
+					"target": [
+						"DisplayVQ"
+					]
+				},
+				{
+					"name": "DisplayUL",
+					"pattern": "DisplayUL/{Reqid}/{sPernr}",
+					"target": [
+						"DisplayUL"
+					]
+				},
+				{
+					"name": "DisplayUR",
+					"pattern": "DisplayUR/{Reqid}/{sPernr}",
+					"target": [
+						"DisplayUR"
+					]
+				}
+      ],
+      "targets": {
+       "RequestLeasedQuarter": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "RequestLeasedQuarter",
+					"viewName": "RequestLeasedQuarter"
+				},
+				"EditLandlord": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "EditLandlord",
+					"viewName": "EditLandlord"
+				},
+				"EditRentAmount": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "EditRentAmount",
+					"viewName": "EditRentAmount"
+				},
+				"VacateLeased": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "VacateLeased",
+					"viewName": "VacateLeased"
+				},
+				"DisplayLQ": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "DisplayLQ",
+					"viewName": "DisplayLQ"
+				},
+				"DisplayVQ": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "DisplayVQ",
+					"viewName": "DisplayVQ"
+				},
+				"DisplayUL": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "DisplayUL",
+					"viewName": "DisplayUL"
+				},
+				"DisplayUR": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "DisplayUR",
+					"viewName": "DisplayUR"
+				}
+			}
+    },
+    "rootView": {
+      "viewName": "zleasreq.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
