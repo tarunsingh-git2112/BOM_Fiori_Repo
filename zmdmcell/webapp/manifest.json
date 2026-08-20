@@ -1,0 +1,443 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zmdmcell",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "2dff86dc-a530-4c2a-b7b5-e6a9f0391414"
+    },
+    "dataSources": {
+			"CIF": {
+				"uri": "/sap/opu/odata/sap/ZDM_GW_CIF_FORM_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"EIF": {
+				"uri": "/sap/opu/odata/sap/ZDM_GW_EIF_FORM_SRV",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"INQ": {
+				"uri": "/sap/opu/odata/sap/ZDM_GW_INQ_PO_FORM_SRV",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"FSA": {
+				"uri": "/sap/opu/odata/sap/ZDM_GW_STAGE1_FORM_SRV",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"SSA": {
+				"uri": "/sap/opu/odata/sap/ZDM_GW_STAGE2_ADVICE_SRV",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"ASF": {
+				"uri": "/sap/opu/odata/sap/ZDM_GW_APPEAL_STAGE_SRV",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"RSF": {
+				"uri": "/sap/opu/odata/sap/ZDM_GW_REVIEW_STAGE_SRV",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"ValueHelpData": {
+				"uri": "/sap/opu/odata/sap/ZCDS_C_HR_PERNR_F4_CDS",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			}
+		}
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+				"sap.suite.ui.generic.template": {},
+				"sap.ui.comp": {},
+				"sap.ui.generic.app": {},
+				"sap.ui.table": {},
+				"sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zmdmcell.i18n.i18n"
+        }
+      },
+      "CIF": {
+				"dataSource": "CIF",
+				"preload": true,
+				"settings": {}
+			},
+			"EIF": {
+				"dataSource": "EIF",
+				"preload": true,
+				"settings": {}
+			},
+			"INQ": {
+				"dataSource": "INQ",
+				"preload": true,
+				"settings": {}
+			},
+			"FSA": {
+				"dataSource": "FSA",
+				"preload": true,
+				"settings": {}
+			},
+			"SSA": {
+				"dataSource": "SSA",
+				"preload": true,
+				"settings": {}
+			},
+			"ASF": {
+				"dataSource": "ASF",
+				"preload": true,
+				"settings": {}
+			},
+			"RSF": {
+				"dataSource": "RSF",
+				"preload": true,
+				"settings": {}
+			},
+			"Attachment": {
+				"type": "sap.ui.model.json.JSONModel",
+				"uri": "model/Attachment.json"
+			},
+			"oGlobalModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"preload": false
+			},
+			"ValueHelpData": {
+				"dataSource": "ValueHelpData",
+				"preload": true
+			}
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "controlAggregation": "beginColumnPages",
+				"controlId": "layout",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "zmdmcell.view",
+        "bypassed": {
+					"target": "Master"
+				}
+      },
+      "routes": 
+    [
+				{
+					"name": "Master",
+					"view": "Master",
+					"pattern": ""
+				},
+				{
+					"name": "cifOverview",
+					"pattern": "cifOverview",
+					"target": [
+						"Master",
+						"cifOverview"
+					]
+				},
+				{
+					"name": "cifView",
+					"pattern": "cifView/{CaseId}",
+					"target": [
+						"Master",
+						"cifOverview",
+						"cifView"
+					]
+				},
+				{
+					"name": "RifOverview",
+					"pattern": "RifOverview",
+					"target": [
+						"Master",
+						"RifOverview"
+					]
+				},
+				{
+					"name": "RifView",
+					"pattern": "RifView/{CaseId}",
+					"target": [
+						"Master",
+						"RifOverview",
+						"RifView"
+					]
+				},
+				{
+					"name": "eifOverview",
+					"pattern": "eifOverview",
+					"target": [
+						"Master",
+						"eifOverview"
+					]
+				},
+				{
+					"name": "eifView",
+					"pattern": "eifView/:CaseId:/:QueueRefNo:/:Pfid:/:Uprn:/:newform:",
+					"target": [
+						"Master",
+						"eifOverview",
+						"eifView"
+					]
+				},
+				{
+					"name": "fsaOverview",
+					"pattern": "fsaOverview",
+					"target": [
+						"Master",
+						"fsaOverview"
+					]
+				},
+				{
+					"name": "fsaView",
+					"pattern": "fsaView/{CaseId}/{Uprn}/{Pfid}/{CaseStatus}",
+					"target": [
+						"Master",
+						"fsaOverview",
+						"fsaView"
+					]
+				},
+				{
+					"name": "inqOverview",
+					"pattern": "inqOverview",
+					"target": [
+						"Master",
+						"inqOverview"
+					]
+				},
+				{
+					"name": "inqView",
+					"pattern": "inqView/:Uprn:/:CaseId:/:Pfid:/:InqSource:",
+					"target": [
+						"Master",
+						"inqOverview",
+						"inqView"
+					]
+				},
+				{
+					"name": "ssaOverview",
+					"pattern": "ssaOverview",
+					"target": [
+						"Master",
+						"ssaOverview"
+					]
+				},
+				{
+					"name": "ssaView",
+					"pattern": "ssaView/:CaseId:/:Uprn:/:Pfid:/:CaseStatus:",
+					"target": [
+						"Master",
+						"ssaOverview",
+						"ssaView"
+					]
+				},
+				{
+					"name": "asfOverview",
+					"pattern": "asfOverview",
+					"target": [
+						"Master",
+						"asfOverview"
+					]
+				},
+				{
+					"name": "asfView",
+					"pattern": "asfView/:CaseId:/:Uprn:/:Pfid:/:persk:",
+					"target": [
+						"Master",
+						"asfOverview",
+						"asfView"
+					]
+				},
+				{
+					"name": "rsfOverview",
+					"pattern": "rsfOverview",
+					"target": [
+						"Master",
+						"rsfOverview"
+					]
+				},
+				{
+					"name": "rsfView",
+					"pattern": "rsfView/:CaseId:/:Uprn:/:Pfid:/:persk:",
+					"target": [
+						"Master",
+						"rsfOverview",
+						"rsfView"
+					]
+				}
+			],
+      "targets": 
+     {
+				"Master": {
+					"viewLevel": 0,
+					"viewId": "Master",
+					"viewName": "Master"
+				},
+				"cifOverview": {
+					"viewId": "cifOverview",
+					"viewName": "CIF.cifOverview",
+					"controlAggregation": "midColumnPages"
+				},
+				"cifView": {
+					"viewId": "cifView",
+					"viewName": "CIF.cifView",
+					"controlAggregation": "midColumnPages"
+				},
+				"RifOverview": {
+					"viewId": "RifOverview",
+					"viewName": "RIF.RifOverview",
+					"controlAggregation": "midColumnPages"
+				},
+				"RifView": {
+					"viewId": "RifView",
+					"viewName": "RIF.RifView",
+					"controlAggregation": "midColumnPages"
+				},
+				"eifOverview": {
+					"viewId": "eifOverview",
+					"viewName": "EIF.eifOverview",
+					"controlAggregation": "midColumnPages"
+				},
+				"eifView": {
+					"viewId": "eifView",
+					"viewName": "EIF.eifView",
+					"controlAggregation": "midColumnPages"
+				},
+				"fsaOverview": {
+					"viewId": "fsaOverview",
+					"viewName": "FSA.fsaOverview",
+					"controlAggregation": "midColumnPages"
+				},
+				"fsaView": {
+					"viewId": "fsaView",
+					"viewName": "FSA.fsaView",
+					"controlAggregation": "midColumnPages"
+				},
+				"inqOverview": {
+					"viewId": "inqOverview",
+					"viewName": "INQ.inqOverview",
+					"controlAggregation": "midColumnPages"
+				},
+				"inqView": {
+					"viewId": "inqView",
+					"viewName": "INQ.inqView",
+					"controlAggregation": "midColumnPages"
+				},
+				"ssaOverview": {
+					"viewId": "ssaOverview",
+					"viewName": "SSA.ssaOverview",
+					"controlAggregation": "midColumnPages"
+				},
+				"ssaView": {
+					"viewId": "ssaView",
+					"viewName": "SSA.ssaView",
+					"controlAggregation": "midColumnPages"
+				},
+				"asfOverview": {
+					"viewId": "asfOverview",
+					"viewName": "ASF.asfOverview",
+					"controlAggregation": "midColumnPages"
+				},
+				"asfView": {
+					"viewId": "asfView",
+					"viewName": "ASF.asfView",
+					"controlAggregation": "midColumnPages"
+				},
+				"rsfOverview": {
+					"viewId": "rsfOverview",
+					"viewName": "RSF.rsfOverview",
+					"controlAggregation": "midColumnPages"
+				},
+				"rsfView": {
+					"viewId": "rsfView",
+					"viewName": "RSF.rsfView",
+					"controlAggregation": "midColumnPages"
+				}
+			}
+    },
+    "rootView": {
+      "viewName": "zmdmcell.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    }
+  }
+}

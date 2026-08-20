@@ -1,0 +1,750 @@
+<mvc:View controllerName="zmdmcell.controller.EIF.eifView"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:h="sap.ui.commons">
+     <App id="mApp">
+        <pages>
+            <Page id="page" title="Employee Information Form" showNavButton="true" navButtonPress="onPressBack">
+             <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" visible="false" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <VBox class="sapUiSmallMargin">
+                    <f:SimpleForm
+                        id="SimpleForm2"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        title="Employee Details"
+                        labelSpanXL="4"
+                        labelSpanL="3"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="0"
+                        emptySpanL="4"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                    >
+                        <f:content>
+                            <!-- <Panel id="pempdet"> -->
+                            <!-- need to be removed  -->
+                            <Label id="lQRN" text="Queue Ref Number" />
+                            <Input id="iQRN" enabled="true" editable="false" value="{EIFData>/QueueRefNo}" />
+                            <!-- End -->
+                            <!-- Add Admin Ref Number -->
+                            <Label id="lblAdminRef" text="Admin Ref Number" />
+                            <Input id="idAdminRef" enabled="true" editable="false" value="{EIFData>/AdminRefNo}" />
+                            <Label id="lUPRN" text="UPRN Number" />
+                            <Input id="iUPRN" enabled="true" editable="false" value="{EIFData>/Uprn}" />
+                            <Label id="lcid" text="Case ID" visible="false" />
+                            <Input id="icsid" enabled="false" value="{EIFData>/CaseId}" visible="false" />
+                            <Label id="lcssid" text="Case ID" />
+                            <Input id="icid" enabled="true" value="{EIFData>/CaseId}" showValueHelp="true" valueHelpRequest="onValueHelpCase" />
+
+                            <!-- </Panel> -->
+                            <Toolbar ariaLabelledBy="Title2">
+                                <Title />
+                                <ToolbarSpacer />
+                            </Toolbar>
+                            <Label id="lpfid" text="PFID" visible="true" />
+                            <Input id="ipfd" editable="false" visible="true" value="{EIFData>/Pfid}" />
+                            <!-- <Label id="lpfid1" text="PFID" visible="false" />
+                            <Input id="ipfd1" editable="true" visible="false" value="{EIFData>/Pfid}" change="oDataFetch" /> -->
+
+                            <Label text="Name" />
+                            <Input editable="false" value="{EIFData>/Name}" />
+                            <Label text="Cadre" />
+                            <Input editable="false" value="{EIFData>/Caadre}" />
+
+                            <Label text="Post" />
+                            <Input editable="false" value="{EIFData>/Post}" />
+                            <Label text="Present posting branch/office" />
+                            <Input editable="false" value="{EIFData>/PresentBranchText} - {EIFData>/PresentBranch}" />
+                            <!-- <Label id="lcssid" text="Case ID"  />
+				<Input id="icid" enabled="false" value="{EIFData>/CaseId}">
+				</Input> -->
+
+                            <Label text="Present posting zone/office" />
+                            <Input enabled="true" editable="false" value="{EIFData>/PrsentZonalOffcText} - {EIFData>/PresentZonalOffc}" />
+                            <Label text="Staff Status" required="true" />
+                            <Select id="selfrsc" selectedKey="{EIFData>/StaffStatus}" change="onStaffStatusSelect">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="In Service" key="1" />
+                                    <core:Item text="Retired" key="2" />
+                                    <core:Item text="Deceased" key="3" />
+                                    <core:Item text="Exited from Bank" key="4" />
+                                </items>
+                            </Select>
+
+                            <!-- Add Emp Deceased Date -->
+                            <Label required="true" text="Deceased Date" />
+                            <DatePicker visible="{oGlobalModel>/Deceased}" id="idDeceasedDate" displayFormat="dd/MM/yyyy" editable="true" valueFormat="dd/MM/yyyy" dateValue="{EIFData>/DeceasedDate}" maxDate="{oGlobalModel>/maxDateMonthYr}" change="validateDateValue" />
+
+                            <Label text="Type of Action" />
+                            <VBox>
+                                <CheckBox id="cb1" text="Disciplinary Action" selected="{=${EIFData>/Action1} === 'X' ? true : false}" select="fnChangeAction" />
+                                <CheckBox id="cb2" text="Admin Action" selected="{=${EIFData>/Action2} === 'X' ? true : false}" select="fnChangeAction" />
+                                <!-- <CheckBox id="cb3" text="Termination under BR Act" selected="{=${EIFData>/SuspAdminAction} === 'X' ? true : false}" select="fnChangeAction" /> -->
+                            </VBox>
+                        </f:content>
+                    </f:SimpleForm>
+                </VBox>
+
+                <!-- Disciplinary Action/Misconduct branch f4 help -->
+                <Panel id="pDisAction" visible="false">
+                    <Toolbar ariaLabelledBy="Title2">
+                        <Title text="Disciplinary Action" />
+                        <ToolbarSpacer />
+                        <Button id="baddrow" text="Add Row" press="fnAddRow" />
+                    </Toolbar>
+
+                    <Table id="tActiontable" inset="true" items="{EIFData>/ITEMS/results}" visible="true">
+                        <columns>
+                            <Column demandPopin="true">
+                                <Text text="Misconduct Branch" />
+                            </Column>
+                            <Column demandPopin="true">
+                                <Text text="Branch Description" />
+                            </Column>
+
+                            <Column demandPopin="true">
+                                <Text text="Misconduct Zone" />
+                            </Column>
+                            <Column demandPopin="true">
+                                <Text text="Zone Description" />
+                            </Column>
+
+                            <Column demandPopin="true">
+                                <Text text="Tenure at Misconduct Branch From Date" />
+                            </Column>
+                            <Column demandPopin="true">
+                                <Text text="Tenure at Misconduct Branch To Date" />
+                            </Column>
+
+                            <Column demandPopin="true">
+                                <Text text="Cadre at the Time of Misconduct" />
+                            </Column>
+
+                            <Column demandPopin="true" />
+                            <!-- add new Column line no 63/64 -->
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Input id="iCol1" maxLength="4" tooltip="Branch Code" showValueHelp="true" value="{EIFData>DiscMiscBrnch}" valueHelpRequest="onValueHelpBranch" change="onInsertBCode"/>
+                                    <Input id="iCol1a" maxLength="40" tooltip="Branch Name" showValueHelp="false" value="{EIFData>DiscMiscBrnchText}" />
+                                    <!-- <Input id="iCol1a" showValueHelp="false" value="{EIFData>DiscMiscBrnchText}" enabled="false" /> -->
+                                    <Input id="iCol2" maxLength="4" tooltip="Zone Code" showValueHelp="true" value="{EIFData>DiscMiscZone}" valueHelpRequest="onValueHelpZone" />
+                                    <Input id="iCol2a" maxLength="40" tooltip="Zone Name" showValueHelp="false" value="{EIFData>DiscMiscZoneText}"/>
+                                    <!-- <Input id="iCol2a" showValueHelp="false" value="{EIFData>DiscMiscZoneText}" valueHelpRequest="onValueHelpZone" enabled="false" /> -->
+
+                                    <DatePicker id="dCol3" displayFormat="dd/MM/yyyy" editable="true" valueFormat="dd/MM/yyyy" dateValue="{EIFData>FromMiscDate}" maxDate="{oGlobalModel>/maxDateMonthYr}" change="fnCheckFutDate" />
+                                    <DatePicker id="dCol4" displayFormat="dd/MM/yyyy" editable="true" valueFormat="dd/MM/yyyy" dateValue="{EIFData>ToMiscDate}" maxDate="{oGlobalModel>/maxDateMonthYr}" change="fnCheckFutDate" />
+                                    <Select id="sCol5" selectedKey="{EIFData>MiscCadre}" change="fnChangeState">
+                                        <items>
+                                            <core:Item text="" key="" />
+                                            <core:Item text="Award Staff" key="1" />
+                                            <core:Item text="Officer" key="2" />
+                                        </items>
+                                    </Select>
+                                    <Button id="bCol6" text="Delete Row" press="fnDelRow" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                        <f:content>
+                            <HBox>
+                                <VBox class="sapUiSmallMargin">
+                                    <Label required="true" text="IAC Perception" labelFor="GroupA" />
+                                    <RadioButtonGroup id="GroupA" selectedIndex="-1">
+                                        <RadioButton text="Vigilance" selected="{=${EIFData>/IACPerception} === 'Vigilance' ? true : false}" />
+                                        <RadioButton text="Non-Vigilance" selected="{=${EIFData>/IACPerception} === 'Non-Vigilance' ? true : false}" />
+                                        <RadioButton text="Others" selected="{=${EIFData>/IACPerception} === 'Others' ? true : false}" />
+                                    </RadioButtonGroup>
+                                </VBox>
+
+                                <VBox class="sapUiSmallMargin">
+                                    <Label required="true" text="CVO Perception" labelFor="GroupB" />
+                                    <RadioButtonGroup id="GroupB" selectedIndex="-1">
+                                        <RadioButton text="Vigilance" selected="{=${EIFData>/VigilancePerception} === 'Vigilance' ? true : false}" />
+                                        <RadioButton text="Non-Vigilance" selected="{=${EIFData>/VigilancePerception} === 'Non-Vigilance' ? true : false}" />
+                                        <RadioButton text="Others" selected="{=${EIFData>/VigilancePerception} === 'Others' ? true : false}" />
+                                    </RadioButtonGroup>
+                                </VBox>
+                            </HBox>
+
+                            <Label text="Kept In Abeyance" required="true" />
+                            <Select id="idSelAbey" selectedKey="{EIFData>/AbeyanceCheck}" change="onAbeyChange">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Yes" key="y" />
+                                    <core:Item text="No" key="n" />
+                                </items>
+                            </Select>
+
+                            <Label required="true" visible="{oGlobalModel>/Abeyance}" text="Start Date" />
+                            <DatePicker
+                                visible="{oGlobalModel>/Abeyance}"
+                                minDate="{oGlobalModel>/minDateMonthYr}"
+                                maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                change="validateDateValueAbey"
+                                id="idAbeyStartDate"
+                                dateValue="{EIFData>/AbeyanceStartDate}"
+                                valueFormat="dd/MM/yyyy"
+                                displayFormat="dd/MM/yyyy"
+                            />
+                            <Label visible="{oGlobalModel>/Abeyance}" text="End Date" />
+                            <DatePicker visible="{oGlobalModel>/Abeyance}" maxDate="{oGlobalModel>/maxDateMonthYr}" id="idAbeyEndDate" change="validateDateValueAbey" dateValue="{EIFData>/AbeyanceEndDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+
+                            <Label text="Lapses Observed in Account(s)/Case details" class="sapUiMediumMarginTop" />
+                            <TextArea id="ilpasc" value="{EIFData>/LapseInCaseDetails}" class="sapUiMediumMarginTop" growing="true"/>
+                        </f:content>
+                    </f:SimpleForm>
+                </Panel>
+                <Panel id="pAdAction" visible="false">
+                    <Toolbar ariaLabelledBy="Title2">
+                        <Title text="Admin Action" />
+                        <ToolbarSpacer />
+                    </Toolbar>
+                    <f:SimpleForm
+                        id="SfAdminac"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="4"
+                        labelSpanL="3"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="0"
+                        emptySpanL="4"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                    >
+                        <f:content>
+                            <Label text="Administrative action" required="true" />
+                            <Select id="selAdAc" selectedKey="{EIFData>/admin_action}" change="fnChangeState">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Suspension" key="Suspension" />
+                                    <core:Item text="Deemed Suspension" key="Deemed Suspension" />
+                                </items>
+                            </Select>
+
+                            <Label text="Suspension Authority/Deemed Suspension Authority" required="true" />
+                            <Select id="selsa" selectedKey="{EIFData>/SusAuthority}" change="onSuspAuthSelect">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Managing Director and Chief Executive officer" key="1" />
+                                    <core:Item text="Executive Director" key="2" />
+                                    <core:Item text="General Manager HRM" key="3" />
+                                    <core:Item text="Deputy General HRM" key="4" />
+                                    <core:Item text="Assistant General Manager HRM" key="5" />
+                                    <core:Item text="Zonal Manager" key="6" />
+                                    <core:Item text="Deputy Zonal Manager" key="7" />
+                                    <core:Item text="Chief Manager" key="8" />
+                                </items>
+                            </Select>
+
+                            <Label text="Date of Action" required="true" />
+                            <DatePicker id="dpADt" maxDate="{oGlobalModel>/maxDateMonthYr}" displayFormat="dd/MM/yyyy" editable="true" valueFormat="dd/MM/yyyy" dateValue="{EIFData>/SuspDateAction}" change="onChangeDOA" />
+                            <Label text="Branch" required="true" />
+                            <Input id="iadBranch" enabled="true" value="{EIFData>/SuspBranch}" tooltip="{EIFData>/SuspBranchText}" valueHelpRequest="onValueHelpBranch1" showValueHelp="true" />
+                            <Input enabled="true" editable="false" value="{EIFData>/SuspBranchText}" />
+
+                            <Label text="Zone" required="true" />
+                            <Input id="iadzone" enabled="true" value="{EIFData>/SuspZone}" valueHelpRequest="onValueHelpZone1" tooltip="{EIFData>/SuspZoneText}" showValueHelp="true" />
+                            <Input enabled="true" editable="false" value="{EIFData>/SuspZoneText}" />
+
+                            <Label text="Reason for Suspension" required="true" />
+                            <TextArea id="iSusReason" value="{EIFData>/ReasonForSuspension}" liveChange="fnChangeStateI" growing="true"/>
+
+                            <Label text="Fraud Case" />
+                            <Select id="selfrc" selectedKey="{EIFData>/FraudCase}" change="fnFraudSelect">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Yes" key="y" />
+                                    <core:Item text="No" key="n" />
+                                </items>
+                            </Select>
+
+                            <Label text="Fraud Number" id="iFrn1" visible="false" />
+                            <Input id="ifn" maxLength="100" enabled="true" visible="false" value="{EIFData>/FraudNo}" />
+
+                            <Label text="Amount Involved in Fraud(Rs.)" visible="false" id="iFrn2" />
+                            <Input id="izamt" enabled="true" visible="false" value="{path:'EIFData>/Zamount', type: 'sap.ui.model.type.Float', 
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}" />
+                            <Label text="Amount Recovered in Fraud (Rs.)" visible="false" id="iFrn3" />
+                            <Input
+                                id="izamtrec"
+                                enabled="true"
+                                visible="false"
+                                value="{path:'EIFData>/ZamountRecovered', type: 'sap.ui.model.type.Float', 
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                            />
+
+                            <Label text="Fraud Committed By" visible="false" id="iFrn4" />
+                            <CheckBox id="cb4" text="Bank Staff" visible="false" selected="{=${EIFData>/FraudByBankStf} === 'X' ? true : false}" />
+                            <CheckBox id="cb5" text="Customer" visible="false" selected="{=${EIFData>/FraudByCustomer} === 'X' ? true : false}" />
+                            <CheckBox id="cb6" text="Outsiders" visible="false" selected="{=${EIFData>/FraudByOutsiders} === 'X' ? true : false}" />
+                            <Label text="Attachment Upload" />
+                            <Button text="Click here to upload attachment" id="bAtt1" press="fnAttachmentDia" />
+                        </f:content>
+                    </f:SimpleForm>
+                </Panel>
+
+                <!-- new header for Review -->
+
+                <Panel visible="{oGlobalModel>/AdminAction}">
+                    <Toolbar ariaLabelledBy="Title2">
+                        <Title text="Review of Suspension / Deemed Suspension" />
+                        <ToolbarSpacer />
+                    </Toolbar>
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                        <f:content>
+                            <Label text="Reviewing Authority" />
+                            <Select id="selra" selectedKey="{EIFData>/ReviewAuthority}" change="fnChangeState">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Managing Director and Chief Executive officer" key="1" />
+                                    <core:Item text="Executive Director" key="2" />
+                                    <core:Item text="General Manager HRM" key="3" />
+                                    <core:Item text="Deputy General HRM" key="4" />
+                                    <core:Item text="Assistant General Manager HRM" key="5" />
+                                    <core:Item text="Zonal Manager" key="6" />
+                                    <core:Item text="Deputy Zonal Manager" key="7" />
+                                    <core:Item text="Chief Manager" key="8" />
+                                </items>
+                            </Select>
+                            <!-- Add Reivew more Review Firlds here -->
+                        </f:content>
+                    </f:SimpleForm>
+                    <VBox>
+                        <!-- <Panel id="idPnelRew" visible="true"> -->
+                        <Toolbar ariaLabelledBy="Title2">
+                            <ToolbarSpacer />
+                            <Button id="idBtnAddRow" text="Add Review Date" press="fnAddRowReview" />
+                        </Toolbar>
+                        <Table id="idTblRew" inset="true" items="{EIFData>/ReviewSet/results}" visible="true">
+                            <columns>
+                                <Column demandPopin="true">
+                                    <Text text="Sequence No." />
+                                </Column>
+
+                                <Column demandPopin="true">
+                                    <Text text="Review Date" />
+                                </Column>
+                                <Column demandPopin="true" width="20rem">
+                                    <Text text="Review Remark" />
+                                </Column>
+                                <Column demandPopin="true" />
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Input editable="false" id="idSeq" value="{EIFData>SequenceNo}" />
+                                        <DatePicker id="idRewDate" dateValue="{EIFData>ReviewDate}" maxDate="{oGlobalModel>/maxDateMonthYr}" displayFormat="dd/MM/yyyy" editable="true" valueFormat="dd/MM/yyyy" change="validateDateValueReview" />
+                                        <TextArea width="104%" id="RewRmk" value="{EIFData>ReviewRemarks}" enabled="true" />
+                                        <Button id="btnDelRow" text="Delete Row" press="fnDelRowReview" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                        <!-- </Panel> -->
+                    </VBox>
+                </Panel>
+
+                <!-- new header for revocation -->
+
+                <Panel visible="{oGlobalModel>/AdminAction}">
+                    <Toolbar ariaLabelledBy="Title2">
+                        <Title text="Revocation of Suspension / Deemed Suspension" />
+                        <ToolbarSpacer />
+                    </Toolbar>
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                        <f:content>
+                            <!-- change seq of Revocation Fields -->
+
+                            <Label text="Revocation Approval Authority" />
+                            <Select id="selracA" selectedKey="{EIFData>/SuspCompAuthority}" forceSelection="false" items="{AuthModel>/results}" change="fnChangeState">
+                                <items>
+                                    <core:Item text="{AuthModel>text}" key="{AuthModel>key}" />
+                                   
+                                </items>
+                            </Select>
+
+                            <Label text="Revocation Approval Date" />
+                            <DatePicker id="dprADt1" displayFormat="dd/MM/yyyy" editable="true" valueFormat="dd/MM/yyyy" dateValue="{EIFData>/SuspDateAppr}" maxDate="{oGlobalModel>/maxDateMonthYr}" change="onChangeRevoAppDate" />
+
+                            <Label text="Revocation Date" />
+                            <DatePicker id="dpRdt" displayFormat="dd/MM/yyyy" maxDate="{oGlobalModel>/maxDateMonthYr}" change="onChangeRevoDate" editable="true" valueFormat="dd/MM/yyyy" dateValue="{EIFData>/RevocationDate}" />
+
+                            <Label text="Revocation Authority" />
+                            <Select id="selrea" selectedKey="{EIFData>/RevocationAuthority}" forceSelection="false" items="{AuthModel1>/results}" change="fnChangeState">
+                                <items>
+                                    <core:Item text="{AuthModel1>text}" key="{AuthModel1>key}" />
+
+                                    <!-- <core:Item text="Managing Director and Chief Executive officer" key="1" />
+                                    <core:Item text="Executive Director" key="2" />
+                                    <core:Item text="General Manager HRM" key="3" />
+                                    <core:Item text="Deputy General HRM" key="4" />
+                                    <core:Item text="Assistant General Manager HRM" key="5" />
+                                    <core:Item text="Zonal Manager" key="6" />
+                                    <core:Item text="Deputy Zonal Manager" key="7" />
+                                    <core:Item text="Chief Manager" key="8" /> -->
+                                </items>
+                            </Select>
+
+                            <Label text="Revocation Remark" />
+                            <TextArea id="irem1" enabled="true" value="{EIFData>/SuspRemarks}" growing="true"/>
+                            <Label text="Attachment Upload" />
+                            <Button text="Click here to upload and download attachment" id="bAtt2" press="fnAttachmentDia" />
+                        </f:content>
+                    </f:SimpleForm>
+                </Panel>
+                <Panel id="pAdtAction" visible="true">
+                    <Toolbar ariaLabelledBy="Title2">
+                        <Title text="Termination under Banking Regulation(BR) Act" />
+                        <ToolbarSpacer />
+                    </Toolbar>
+                    <f:SimpleForm
+                        id="SfAdmint"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="4"
+                        labelSpanL="3"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="0"
+                        emptySpanL="4"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                    >
+                        <f:content>
+                            <!-- remove Admin action -->
+                            <!-- <Label text="Administrative action" required="true" />
+                            <Input id="iadminia" value="{EIFData>/TermAdminAction}" liveChange="fnChangeStateI" enabled="false" /> -->
+
+                            <!-- new Header should be visible in both the cases    -->
+                            <Label text="Termination invoking BR Acts / Other any Regulations / Action" required="true" />
+                            <Select id="seltfrc" selectedKey="{EIFData>/TermInvBrActs}" change="onSelectTermBRAct">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Yes" key="Yes" />
+                                    <core:Item text="No" key="No" />
+                                </items>
+                            </Select>
+
+                            <Label visible="{oGlobalModel>/TermBRAct}" text="Termination Date" />
+                            <DatePicker visible="{oGlobalModel>/TermBRAct}" id="dptRdt" displayFormat="dd/MM/yyyy" maxDate="{oGlobalModel>/maxDateMonthYr}" change="validateDateValue" editable="true" valueFormat="dd/MM/yyyy" dateValue="{EIFData>/TermDate}" />
+
+                            <Label visible="{oGlobalModel>/TermBRAct}" text="Authority" />
+                            <Select visible="{oGlobalModel>/TermBRAct}" id="selArea" selectedKey="{EIFData>/TermAuthority}">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Managing Director and Chief Executive officer" key="1" />
+                                    <core:Item text="Executive Director" key="2" />
+                                    <core:Item text="General Manager HRM" key="3" />
+                                    <core:Item text="Deputy General HRM" key="4" />
+                                    <core:Item text="Assistant General Manager HRM" key="5" />
+                                    <core:Item text="Zonal Manager" key="6" />
+                                    <core:Item text="Deputy Zonal Manager" key="7" />
+                                    <core:Item text="Chief Manager" key="8" />
+                                </items>
+                            </Select>
+                            <Label visible="{oGlobalModel>/TermBRAct}" text="Remarks" />
+                            <TextArea visible="{oGlobalModel>/TermBRAct}" id="itrem2" enabled="true" value="{EIFData>/TermRemarks}" growing="true"/>
+                            <Label visible="{oGlobalModel>/TermBRAct}" text="Attachment Upload" />
+                            <Button visible="{oGlobalModel>/TermBRAct}" text="Click here to upload attachment" id="bAtt3" press="fnAttachmentDia" />
+                        </f:content>
+                    </f:SimpleForm>
+                </Panel>
+                <Toolbar ariaLabelledBy="Title2">
+                    <Title text="Investigation / Prosecution Sanction under Prevention of Corruption Act" />
+                    <!-- <Select id="selInv" selectedKey="{EIFData>/INV_PROS}" change="onInvProSelect">
+                        <items>
+                            <core:Item text="" key="" />
+                            <core:Item text="Investigation" key="Investigation" />
+                            <core:Item text="Prosecution" key="Prosecution" />
+                        </items>
+                    </Select> -->
+                    <ToolbarSpacer />
+                </Toolbar>
+
+                <!-- Investigation/Prosecution Panel -->
+
+                <Panel id="pInvAction" visible="true">
+                    <f:SimpleForm
+                        id="SfInv"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="4"
+                        labelSpanL="3"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="0"
+                        emptySpanL="4"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                    >
+                        <f:content>
+                            <!-- new Hearder for Investigation  -->
+                            <Label />
+                            <Text id="idTitleInvestigation" visible="true" textAlign="Center" text="Investigation Details" />
+                            <Label text="Investigation" />
+
+                            <Select id="selInv" selectedKey="{EIFData>/InvToConduct}" change="onInvConductSelect">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Yes" key="Yes" />
+                                    <core:Item text="No" key="No" />
+                                </items>
+                            </Select>
+                            <Label visible="{oGlobalModel>/Investigation}" text="Investigation Request By" />
+                            <Select visible="{oGlobalModel>/Investigation}" id="selInvr" selectedKey="{EIFData>/InvReqBy}" change="fnChangeInvReq">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="CBI" key="cbi" />
+                                    <core:Item text="EOW" key="eow" />
+                                    <core:Item text="POLICE" key="pol" />
+                                </items>
+                            </Select>
+
+                            <!-- add Drop down for Investigation Decision  if San selected then use  "Investigation Sanction Date" else "Investigation Rejection Date"             "-->
+
+                            <Label visible="{oGlobalModel>/Investigation}" required="true" text="Investigation Decision" />
+                            <Select visible="{oGlobalModel>/Investigation}" id="idSelInvDeci" selectedKey="{EIFData>/InvDecision}" change="onInvDecisionSelect">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Sanction" key="Sanction" />
+                                    <core:Item text="Rejection" key="Rejection" />
+                                </items>
+                            </Select>
+
+                            <Label required="true" visible="{oGlobalModel>/Sanction}" text="Investigation Sanction Date" />
+                            <DatePicker visible="{oGlobalModel>/Sanction}" id="dpInvsdt" displayFormat="dd/MM/yyyy" maxDate="{oGlobalModel>/maxDateMonthYr}" change="validateDateValue" editable="true" valueFormat="dd/MM/yyyy" dateValue="{EIFData>/InvSanctionDate}" />
+
+                            <Label required="true" visible="{oGlobalModel>/Rejection}" text="Investigation Rejection Date" />
+                            <DatePicker visible="{oGlobalModel>/Rejection}" id="dpInvdt" displayFormat="dd/MM/yyyy" maxDate="{oGlobalModel>/maxDateMonthYr}" change="validateDateValue" editable="true" valueFormat="dd/MM/yyyy" dateValue="{EIFData>/InvRejectDate}" />
+
+                            <Label visible="{oGlobalModel>/Investigation}" text="Competent Authority" />
+                            <Select visible="{oGlobalModel>/Investigation}" id="selComAu" selectedKey="{EIFData>/InvCompAuth}">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Managing Director and Chief Executive officer" key="1" />
+                                    <core:Item text="Executive Director" key="2" />
+                                    <core:Item text="General Manager HRM" key="3" />
+                                    <core:Item text="Deputy General HRM" key="4" />
+                                    <core:Item text="Assistant General Manager HRM" key="5" />
+                                    <core:Item text="Zonal Manager" key="6" />
+                                    <core:Item text="Deputy Zonal Manager" key="7" />
+                                    <core:Item text="Chief Manager" key="8" />
+                                </items>
+                            </Select>
+
+                            <!-- Add new field refer excel line no 128/129 -->
+
+                            <Label visible="{oGlobalModel>/Investigation}" required="true" text="Account/Case Detail" />
+                            <TextArea visible="{oGlobalModel>/Investigation}" id="idInpuCaseDetials" enabled="true" value="{EIFData>/InvCaseDetails}" growing="true"/>
+                            <Label visible="{oGlobalModel>/Investigation}" required="true" text="Remarks on Sanction/Rejection" />
+                            <TextArea visible="{oGlobalModel>/Investigation}" id="idInpRemarksRej" enabled="true" value="{EIFData>/InvRemarks}" growing="true"/>
+
+                            <!-- Add new header for Prosecution -->
+                            <Label />
+                            <Text visible="true" id="idTitleProsecution" textAlign="Center" text="Prosecution Details" />
+                            <Label text="Prosecution" />
+
+                            <Select id="selPros" selectedKey="{EIFData>/ProsToConduct}" change="onProsConductSelect">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Yes" key="Yes" />
+                                    <core:Item text="No" key="No" />
+                                </items>
+                            </Select>
+                            <Label visible="{oGlobalModel>/Prosecution}" text="Prosecution Sanction Request By" />
+                            <Select visible="{oGlobalModel>/Prosecution}" id="selPInv" selectedKey="{EIFData>/ProsSanctReqBy}">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="CBI" key="cbi" />
+                                    <core:Item text="EOW" key="eow" />
+                                    <core:Item text="POLICE" key="pol" />
+                                </items>
+                            </Select>
+
+                            <!-- add Drop down for Prosecution Decision  if San selected then use  "Investigation Sanction Date" else "Investigation Rejection Date"             "-->
+
+                            <Label visible="{oGlobalModel>/Prosecution}" required="true" text="Prosecution Decision" />
+                            <Select visible="{oGlobalModel>/Prosecution}" id="idProsecutionDeci" selectedKey="{EIFData>/ProsDecision}" change="onProsecutionSelect">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Sanction" key="Sanction" />
+                                    <core:Item text="Rejection" key="Rejection" />
+                                </items>
+                            </Select>
+
+                            <Label required="true" visible="{oGlobalModel>/PSanction}" text="Prosecution Sanction Date" />
+                            <DatePicker visible="{oGlobalModel>/PSanction}" id="dpInvst" displayFormat="dd/MM/yyyy" maxDate="{oGlobalModel>/maxDateMonthYr}" change="validateDateValue" editable="true" valueFormat="dd/MM/yyyy" dateValue="{EIFData>/ProsSanctionDate}" />
+
+                            <Label required="true" visible="{oGlobalModel>/PRejection}" text="Prosecution  Rejection Date" />
+                            <DatePicker visible="{oGlobalModel>/PRejection}" id="dpInvrt" displayFormat="dd/MM/yyyy" maxDate="{oGlobalModel>/maxDateMonthYr}" change="validateDateValue" editable="true" valueFormat="dd/MM/yyyy" dateValue="{EIFData>/ProsRejectDate}" />
+
+                            <Label visible="{oGlobalModel>/Prosecution}" text="Competent Authority:" />
+                            <Select visible="{oGlobalModel>/Prosecution}" id="selCoAu" selectedKey="{EIFData>/ProsCompAuth}">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Managing Director and Chief Executive officer" key="1" />
+                                    <core:Item text="Executive Director" key="2" />
+                                    <core:Item text="General Manager HRM" key="3" />
+                                    <core:Item text="Deputy General HRM" key="4" />
+                                    <core:Item text="Assistant General Manager HRM" key="5" />
+                                    <core:Item text="Zonal Manager" key="6" />
+                                    <core:Item text="Deputy Zonal Manager" key="7" />
+                                    <core:Item text="Chief Manager" key="8" />
+                                </items>
+                            </Select>
+
+                            <Label required="true" visible="{oGlobalModel>/Prosecution}" text="Account / Case Details" />
+                            <TextArea visible="{oGlobalModel>/Prosecution}" id="iAccCase" enabled="true" value="{EIFData>/ProsCaseDetails}" growing="true" />
+                            <Label required="true" visible="{oGlobalModel>/Prosecution}" text="Remarks on Sanction / Rejection" />
+                            <TextArea visible="{oGlobalModel>/Prosecution}" id="iRemCase" enabled="true" value="{EIFData>/ProsRemarks}" growing="true" />
+
+                            <Label text="Attachment Upload" />
+                            <Button text="Click here to upload attachment" id="bAtt4" press="fnAttachmentDia" />
+                        </f:content>
+                    </f:SimpleForm>
+                </Panel>
+                <Toolbar ariaLabelledBy="Title2">
+                    <Title text="Attachments" />
+
+                    <ToolbarSpacer />
+                </Toolbar>
+
+                <!-- Uploaded Attachments -->
+
+                <Panel id="idAttPanel" visible="true">
+                    <Table id="idAttTable" inset="true" items="{AttachModel>/}" visible="true">
+                        <columns>
+                            <Column demandPopin="true" width="5rem">
+                                <Text text="Sequence No." />
+                            </Column>
+
+                            <Column demandPopin="true" width="20rem">
+                                <Text text="Attachment Type" />
+                            </Column>
+                            <Column demandPopin="true" width="20rem">
+                                <Text text="Attached File" />
+                            </Column>
+                            <Column demandPopin="true" width="10rem">
+                                <Text text="" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text id="idSeqNo" text="{AttachModel>SeqNo}" />
+                                    <Text id="Atttype" text="{AttachModel>AttachType}" />
+                                    <Link id="AttLink" text="{AttachModel>FileName}" press="AttLinkPress" />
+                                    <Button id="AttDelBtn" text="Delete File" press="AttDeletePress" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+                <footer>
+                    <Bar design="Auto">
+                        <contentLeft>
+                            <Label id="lReqId" text="{}" />
+                            <Button id="idPrevious" text="Review Common Information Form" type="Emphasized" press="onPressPrevious" visible="true" class="left"/>
+                        </contentLeft>
+
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="btnSave" type="Emphasized" text="Save" press="onSave" class="sapUiSizeCompact" />
+                            <!-- below btn renamed -->
+                            <Button id="btnuprn" visible="{oGlobalModel>/DicsAction}" type="Emphasized" text="Execute Disciplinary Action" press="onSubmit" enabled="true" class="sapUiSizeCompact" />
+                            <!-- Add new buttons  -->
+                            <Button id="btnAdmin" visible="{oGlobalModel>/AdminAction}" type="Emphasized" text="Execute Admin Action" press="onSubmitAdmin" enabled="true" class="sapUiSizeCompact" />
+                            <Button id="idNext" visible="true" type="Emphasized" text="First Stage" press="onPressNext" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+
+            <Page visible="false">
+                <Label id="docType" visible="false" />
+                <Label id="fNameU" visible="false" />
+                <Label id="fTypeU" visible="false" />
+
+                <Dialog id="dAtt" title="Upload Attachment">
+                    <content>
+                        <f:Form id="oFrmVersion">
+                            <f:layout>
+                                <f:ResponsiveGridLayout columnsL="2" columnsM="2" />
+                            </f:layout>
+                            <f:FormContainer>
+                                <f:FormElement>
+                                    <Text id="attText1" text="Files allowed:PDF,JPEG" wrapping="true" />
+                                </f:FormElement>
+                                <f:FormElement>
+                                    <Text id="attText2" text="Files name should not be more than 50 char." />
+                                </f:FormElement>
+                                <f:FormElement />
+                                <f:FormElement>
+                                    <UploadCollection
+                                        id="fAttColHdr"
+                                        items="{AttModel>/items}"
+                                        uploadUrl=""
+                                        change="fChangeUpload"
+                                        uploadComplete="fCompUpload"
+                                        fileDeleted="aDele"
+                                        typeMissmatch="fTypMissmatch"
+                                        fileSizeExceed="fSizeExceed"
+                                        maximumFileSize="1"
+                                        multiple="false"
+                                        showSeparators="All"
+                                        mode="SingleSelectMaster"
+                                        fileType="[Jpg ,Pdf,Jpeg,jpg,pdf,jpeg,JPG,PDF,JPEG]"
+                                    >
+                                        <UploadCollectionItem id="aItemHdr" documentId="{AttModel>Identifier}" visibleEdit="false" fileName="{AttModel>fileName}" mimeType="{AttModel>mimeType}" visibleDelete="true" url="{AttModel>Uri}" />
+                                    </UploadCollection>
+                                </f:FormElement>
+                                <f:FormElement>
+                                    <Button text="Close" press="onCloseAttach" />
+                                </f:FormElement>
+                            </f:FormContainer>
+                        </f:Form>
+                    </content>
+                </Dialog>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

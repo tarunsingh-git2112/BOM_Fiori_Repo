@@ -1,0 +1,38 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog contentWidth="30rem" title="Case ID">
+        <Label text="Case" class="sapUiSmallMarginBegin" />
+        <Input id="idSrchPf" class="sapUiTinyMargin" width="20rem" change="onSearchCase" />
+        <Label />
+        <Label text="Case Category" class="sapUiSmallMarginBegin" />
+        <Input id="idcases" class="sapUiTinyMargin " width="20rem" change="onSearchCase1" />
+        <Table noDataText="{i18n>No Data}" growing="true" growingThreshold="20" class="sapUiMediumMarginTop" growingScrollToLoad="true" id="idtable" items="{/CASEIDSet}">
+            <ColumnListItem id="template" press="onConfirmCase" type="Active">
+                <cells>
+                    <Text text="{CASE_ID}" />
+                    <Text text="{CASE_CAT}" />
+                    <Text text="{Pernr}" />
+                </cells>
+            </ColumnListItem>
+            <columns>
+                <Column width="5rem">
+                    <header>
+                        <Text text="Case" />
+                    </header>
+                </Column>
+                <Column width="6rem">
+                    <header>
+                        <Text text="Case info" />
+                    </header>
+                </Column>
+                <Column width="6rem">
+                    <header>
+                        <Text text="PF No." />
+                    </header>
+                </Column>
+            </columns>
+        </Table>
+        <endButton>
+            <Button text="Cancel" type="Emphasized" press="fnCancelCase" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

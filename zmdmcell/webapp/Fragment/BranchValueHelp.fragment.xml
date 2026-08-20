@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">	
+<Dialog contentWidth="30rem" title="Branch Search">
+<Label text ="Branch" class="sapUiSmallMarginBegin"/>
+<Input id="idSrchbranch" class="sapUiTinyMargin" width="20rem"  change="onSearchBranch"></Input>
+<Label/>
+<Label text ="Branch Description" class="sapUiSmallMarginBegin"/>
+<Input id="idbranch" class="sapUiTinyMargin " width="18rem"  change="onSearchBranch"></Input>
+
+
+	<Table noDataText="{i18n>No Data}" growing="true" growingThreshold="20" class="sapUiMediumMarginTop" growingScrollToLoad="true" 
+	 id="idtable"
+		items="{oBranchModel>/}" >
+        	
+		<ColumnListItem id="template" press="onConfirmBranch" type="Active"> 
+		<cells>
+                <Text text="{oBranchModel>ZBranch}"/>
+                <Text text="{oBranchModel>BranchText}"/>    
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column width="5rem">
+				<header>
+					<Text text="Branch"/>
+				</header>
+			</Column>
+			<Column width="6rem">
+				<header>
+					<Text text="Branch Description"/>
+				</header>
+			</Column>
+		</columns>
+	</Table>
+	<endButton ><Button text="Cancel" type="Emphasized" press="fnCancelBranch"></Button></endButton>
+    </Dialog>
+
+</core:FragmentDefinition>

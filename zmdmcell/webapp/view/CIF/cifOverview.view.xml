@@ -1,0 +1,427 @@
+<mvc:View 
+    controllerName="zmdmcell.controller.CIF.cifOverview"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:t="sap.ui.table"
+    xmlns:u="sap.ui.unified"
+    xmlns:h="sap.ui.commons"
+>
+     <App id="app">
+        <pages>
+            <Page id="page" title="{oGlobalModel>/title}">
+            <headerContent>
+                <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" visible="false" />
+                <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+            </headerContent>
+                <f:SimpleForm id="SimpleFormChangeColumn_twoGroups234" editable="true" layout="ColumnLayout" columnsM="2" columnsL="3" columnsXL="4">
+                    <f:content>
+                        <Label/>
+                        <SearchField placeholder="Case ID" id="idSearchCase" search="handleSearch"/>
+                        <Label/>
+                        <SearchField placeholder="PF Number" id="idPernr" search="handleSearchPernr"/>
+                        <Label/>
+                        <!-- <SearchField placeholder="Case Status" id="idSearchStatus" search="handleSearchStatus"/> -->
+                        <MultiComboBox id="idSearchStatus" items="{oCaseListModel>/}" placeholder="Case Status" selectionChange="handleSearchStatus">
+                                  <items>
+                                    <core:Item key="{oCaseListModel>StatusText}" text="{oCaseListModel>StatusText}" />
+                                  </items>
+                              </MultiComboBox>
+                        <Label/>
+                        <DatePicker id="monthYearId" placeholder="Month from" displayFormat="MM-yyyy" valueFormat="MM-yyyy" change="handleSearchMonthYear" width="auto"/>
+                        <DatePicker id="monthYearId1" placeholder="Month to" displayFormat="MM-yyyy" valueFormat="MM-yyyy" change="handleSearchMonthYear" width="auto"/>
+                        <!-- <Button text="Closed" press="onpressclosed"/> -->
+                    </f:content>
+                </f:SimpleForm>
+                <!-- <smartFilterBar:SmartFilterBar id="smartFilterBar" entitySet="CaseIdSrchSet" persistencyKey="SmartFilter_Explored">
+                    <smartFilterBar:controlConfiguration>
+                        <smartFilterBar:ControlConfiguration key="CaseStatus" controlType="dropDownList">
+                            <smartFilterBar:customControl>
+                                <ComboBox id="idcasestatus" items="{oCaseListModel>/}">
+                                    <core:Item key="{oCaseListModel>StatusText}" text="{oCaseListModel>StatusText}" />
+                                </ComboBox>
+                            </smartFilterBar:customControl>
+                        </smartFilterBar:ControlConfiguration>
+                    </smartFilterBar:controlConfiguration>
+                </smartFilterBar:SmartFilterBar>
+
+                <smartTable:SmartTable
+                    entitySet="CaseIdSrchSet"
+                    tableType="ResponsiveTable"
+                    useExportToExcel="true"
+                    id="idsmarttable"
+                    useVariantManagement="true"
+                    useTablePersonalisation="false"
+                    header="Claims"
+                    showRowCount="true"
+                    persistencyKey="SmartTableAnalytical_Explored"
+                    enableAutoBinding="true"
+                    beforeRebindTable="onBeforeRebindTable"
+                    showVariantManagement="true"
+                    ignoreFromPersonalisation="Mandt,RCIF_Flag,Loginpernr,OthSource,CaseTypeAdmin,CaseTypeOthers,AccountName,Amount,HosacMosacOt,HosacMosacOtDt,HosacOthers,IacMeetingDate,CvcReference,VigilanceRefNo,FraudCase,FraudNo,Zamount,FraudDetection,FraudDeclaration,FraudReported,FraudCommittedBnkstf,FraudCommittedCust,FraudCommittedOutsiders,ForwardTo,HoCase,ZoneCase,ForwardDate,RvwSubmitDate,LastChangeDate,LastChangeBy,ActionType,ZoneText,CTypAdmIndisc,CTypAdmNonperf,CTypAdmUnauth"
+                    smartFilterId="smartFilterBar"
+                    initiallyVisibleFields="Pernr,Name,CaseId,CaseFwdAuth,CaseCreationDate,CaseType,CaseStatus,CaseCat"
+                >
+                    <smartTable:customToolbar>
+                        <OverflowToolbar design="Transparent">
+                            <ToolbarSpacer />
+                            <Button id="idCreateCase" text="Create new form" type="Emphasized" icon="sap-icon://create" press="onCreateForm" />
+                        </OverflowToolbar>
+                    </smartTable:customToolbar>
+                    <Table id="RTable">
+                        <columns>
+                            <Column>
+                                <customData>
+                                    <core:CustomData key="p13nData" value='\{"columnKey": "CaseCreationDate", "leadingProperty": "CaseCreationDate",
+                                                            "columnIndex":"3", "type":"date"
+                                                            }' />
+                                </customData>
+                                <Text text="Case Creation Date" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem type="Navigation" press="onDisplayCase">
+                                <cells>
+                                    <Text
+                                        text="{
+                                                    path: 'CaseCreationDate',   
+                                                    type: 'sap.ui.model.odata.type.DateTime',
+                                                    constraints: { displayFormat: 'Date' },
+                                                    formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}
+                                                    }"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </smartTable:SmartTable> -->
+                
+                <t:Table id="idtable" 
+                        rows="{oListModel>/}" 
+                        selectionMode="None"
+                        alternateRowColors="true"
+                        enableBusyIndicator="true" 
+                        ariaLabelledBy="title"
+                        rowSelectionChange="onDisplayCase"
+                        visibleRowCountMode="Interactive"
+                    >
+                        <t:extension>
+                            <OverflowToolbar id="OverflowToolbar1">
+                                <content>
+                                    <ToolbarSpacer id="ToolbarSpacer1"/>
+                                    <Button icon="sap-icon://excel-attachment" tooltip="Export to Excel" type="Accept" press="onPressExport"/>
+                                    <Button id="idCreateCase" text="Create New Form" type="Emphasized"  tooltip="Create a form" press="onCreateForm" icon="sap-icon://create" class="sapUiContentPadding"/>
+                                </content>
+                            </OverflowToolbar>
+                        </t:extension>
+
+                        <t:columns>
+                            <t:Column sortProperty="Pernr" filterProperty="Pernr" autoResizable="true" >
+                                <Label text="PF number" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{oListModel>Pernr}" />
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="Name" filterProperty="Name" autoResizable="true" >
+                                <Label text="Name" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{oListModel>Name}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CaseId" filterProperty="CaseId" autoResizable="true" >
+                                <Label text="Case ID" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{oListModel>CaseId}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CaseCreationDate" autoResizable="true" >
+                                <Label text="Case Creation Date" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{path:'oListModel>CaseCreationDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CaseFwdAuth" filterProperty="CaseFwdAuth" autoResizable="true" >
+                                <Label text="Case Forwarding Authority" wrapping="true"/>
+                                <t:template>
+                                        <Text text="{oListModel>CaseFwdAuth}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CaseType" filterProperty="CaseType" autoResizable="true" >
+                                <Label text="Case Type" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{oListModel>CaseType}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CaseStatus" filterProperty="CaseStatus" autoResizable="true" >
+                                <Label text="Case Status" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{oListModel>CaseStatus}" wrapping="false"/>
+                                </t:template>
+                            </t:Column>
+
+                            <t:Column sortProperty="CaseCat" filterProperty="CaseCat" autoResizable="true" >
+                                <Label text="Case Category" wrapping="true"/>
+                                <t:template>
+                                    <Text text="{oListModel>CaseCat}" wrapping="true"/>
+                                </t:template>
+                            </t:Column>
+                        </t:columns>
+
+                        <t:Column autoResizable="true" width="3.2rem">
+                                <t:template>
+                                    <Button  type="Default" icon="sap-icon://open-command-field" press="onDisplayCase" tooltip="Case Details"></Button>
+                                </t:template>
+                        </t:Column>
+                    </t:Table>
+
+                <!-- <Table id="idCaseList" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="None" items="{oListModel>/}">
+                        <headerToolbar>
+                          <OverflowToolbar>
+                            <content>
+                              <ToolbarSpacer />
+                               <Button id="idCreateCase" text="Create new form" type="Emphasized" icon="sap-icon://create" press="onCreateForm"></Button>
+                            </content>
+                          </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Case ID" wrapping="true" />
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Case Forwarding authority" wrapping="true" />
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Case Creation Date" wrapping="true" />
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Case Type" wrapping="true" />
+                          </Column>
+                           <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Case Status" wrapping="true" />
+                          </Column>
+                        </columns>
+                        <items>
+                           <ColumnListItem type="Navigation" press="onDisplayCase">
+                            <cells>
+                              <Text text="{oListModel>CaseId}"/>
+                              <Text text="{oListModel>CaseFwdAuth}"/>
+                              <Text text="{path: 'oListModel>CaseCreationDate', formatter: 'zdmcif.model.formatter.dateFormat'}" />
+                              <Text text="{oListModel>CaseType}"/>
+                              <Text text="{oListModel>CaseStatus}"/>
+                            </cells>
+                          </ColumnListItem>
+                        </items>
+                      </Table> -->
+                <!-- <uxap:ObjectPageLayout id="ObjectPageLayout" 
+                    showTitleInHeaderContent="true" 
+                    alwaysShowContentHeader="false" 
+                    useIconTabBar="true" 
+                    preserveHeaderStateOnScroll="false" 
+                    headerContentPinnable="true" 
+                    isChildPage="true" 
+                    enableLazyLoading="false" 
+                >
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection1" 
+                            titleUppercase="false" 
+                            title="Common"
+                        >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection id="ObjectPageSubSection1" 
+                                title="Common" 
+                                titleUppercase="false"
+                            >
+                            <VBox>
+                                <Panel>
+                                    <t:Table id="idtable" 
+                                    rows="{oListModel>/}" 
+                                    selectionMode="None"
+                                    alternateRowColors="true"
+                                    enableBusyIndicator="true" 
+                                    ariaLabelledBy="title"
+                                    rowSelectionChange="onDisplayCase"
+                                    visibleRowCountMode="Interactive"
+                                    >
+                                    <t:extension>
+                                        <OverflowToolbar id="OverflowToolbar1">
+                                            <content>
+                                                <ToolbarSpacer id="ToolbarSpacer1"/>
+                                                <Button icon="sap-icon://excel-attachment" tooltip="Export to Excel" type="Accept" press="onPressExport"/>
+                                                <Button id="idCreateCase" text="Create New Form" type="Emphasized"  tooltip="Create a form" press="onCreateForm" icon="sap-icon://create" class="sapUiContentPadding"/>
+                                            </content>
+                                        </OverflowToolbar>
+                                    </t:extension>
+                                    <t:columns>
+                                        <t:Column sortProperty="Pernr" filterProperty="Pernr" autoResizable="true" >
+                                            <Label text="PF number" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{oListModel>Pernr}" />
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="Name" filterProperty="Name" autoResizable="true" >
+                                            <Label text="Name" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{oListModel>Name}" wrapping="false"/>
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="CaseId" filterProperty="CaseId" autoResizable="true" >
+                                            <Label text="Case ID" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{oListModel>CaseId}" wrapping="true"/>
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="CaseCreationDate" autoResizable="true" >
+                                            <Label text="Case Creation Date" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{path:'oListModel>CaseCreationDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="CaseFwdAuth" filterProperty="CaseFwdAuth" autoResizable="true" >
+                                            <Label text="Case Forwarding Authority" wrapping="true"/>
+                                            <t:template>
+                                                    <Text text="{oListModel>CaseFwdAuth}" wrapping="true"/>
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="CaseType" filterProperty="CaseType" autoResizable="true" >
+                                            <Label text="Case Type" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{oListModel>CaseType}" wrapping="true"/>
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="CaseStatus" filterProperty="CaseStatus" autoResizable="true" >
+                                            <Label text="Case Status" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{oListModel>CaseStatus}" wrapping="false"/>
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="CaseCat" filterProperty="CaseCat" autoResizable="true" >
+                                            <Label text="Case Category" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{oListModel>CaseCat}" wrapping="true"/>
+                                            </t:template>
+                                        </t:Column>
+                                        </t:columns>
+                                        <t:Column autoResizable="true" width="3.2rem">
+                                            <t:template>
+                                                <Button  type="Default" icon="sap-icon://open-command-field" press="onDisplayCase" tooltip="Case Details"></Button>
+                                            </t:template>
+                                        </t:Column>
+                                    </t:Table>
+                                </Panel>
+                            </VBox>
+                        </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="idObjectPageSubSection" title="Claim History" titleUppercase="false">
+                                    <VBox>
+                                <Panel>
+                                    <t:Table id="idtable1" 
+                                    rows="{oListModel>/}" 
+                                    selectionMode="None"
+                                    alternateRowColors="true"
+                                    enableBusyIndicator="true" 
+                                    ariaLabelledBy="title"
+                                    rowSelectionChange="onDisplayCase"
+                                    visibleRowCountMode="Interactive"
+                                    >
+                                
+                                    <t:columns>
+                                        <t:Column sortProperty="Pernr" filterProperty="Pernr" autoResizable="true" >
+                                            <Label text="PF number" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{oListModel>Pernr}" />
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="Name" filterProperty="Name" autoResizable="true" >
+                                            <Label text="Name" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{oListModel>Name}" wrapping="false"/>
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="CaseId" filterProperty="CaseId" autoResizable="true" >
+                                            <Label text="Case ID" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{oListModel>CaseId}" wrapping="true"/>
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="CaseCreationDate" autoResizable="true" >
+                                            <Label text="Case Creation Date" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{path:'oListModel>CaseCreationDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" wrapping="true"/>
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="CaseFwdAuth" filterProperty="CaseFwdAuth" autoResizable="true" >
+                                            <Label text="Case Forwarding Authority" wrapping="true"/>
+                                            <t:template>
+                                                    <Text text="{oListModel>CaseFwdAuth}" wrapping="true"/>
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="CaseType" filterProperty="CaseType" autoResizable="true" >
+                                            <Label text="Case Type" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{oListModel>CaseType}" wrapping="true"/>
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="CaseStatus" filterProperty="CaseStatus" autoResizable="true" >
+                                            <Label text="Case Status" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{oListModel>CaseStatus}" wrapping="false"/>
+                                            </t:template>
+                                        </t:Column>
+
+                                        <t:Column sortProperty="CaseCat" filterProperty="CaseCat" autoResizable="true" >
+                                            <Label text="Case Category" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{oListModel>CaseCat}" wrapping="true"/>
+                                            </t:template>
+                                        </t:Column>
+                                        </t:columns>
+                                        <t:Column autoResizable="true" width="3.2rem">
+                                            <t:template>
+                                                <Button  type="Default" icon="sap-icon://open-command-field" press="onDisplayCase" tooltip="Case Details"></Button>
+                                            </t:template>
+                                        </t:Column>
+                                    </t:Table>
+                                </Panel>
+                            </VBox>
+                            </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout> -->
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

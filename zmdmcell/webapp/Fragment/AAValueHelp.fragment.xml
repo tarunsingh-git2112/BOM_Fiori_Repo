@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">	
+<Dialog contentWidth="30rem" title="Admin Action Search">
+<Label text ="Admin Action" class="sapUiSmallMarginBegin"/>
+<Input id="idaa" class="sapUiTinyMargin" width="20rem"  change="onSearchAA"></Input>
+<Label/>
+<Label text ="Admin Action Description" class="sapUiSmallMarginBegin"/>
+<Input id="idAAText" class="sapUiTinyMargin " width="20rem"  change="onSearchAA"></Input>
+
+
+	<Table noDataText="{i18n>No Data}" growing="true" growingThreshold="20" class="sapUiMediumMarginTop" growingScrollToLoad="true" 
+	 id="idtable"
+		items="{oAAModel>/}" >
+        	
+		<ColumnListItem id="template" press="onConfirmAA" type="Active"> 
+		<cells>
+                <Text text="{oAAModel>AdminRef}"/>
+                <Text text="{oAAModel>AdminRefText}"/>    
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column width="5rem">
+				<header>
+					<Text text="Admin Action"/>
+				</header>
+			</Column>
+			<Column width="6rem">
+				<header>
+					<Text text="Admin Action Description"/>
+				</header>
+			</Column>
+		</columns>
+	</Table>
+	<endButton ><Button text="Cancel" type="Emphasized" press="fnCancelAA"></Button></endButton>
+    </Dialog>
+
+</core:FragmentDefinition>

@@ -1,0 +1,342 @@
+<mvc:View controllerName="zmdmcell.controller.ASF.asfView"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:uxap="sap.uxap"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:h="sap.ui.commons">
+    <App id="app">
+        <pages>
+            <Page id="page" title="Appeal Stage" showNavButton="true" navButtonPress="onPressBack">
+             <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" visible="false" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="false" navigate="onNavigate" preserveHeaderStateOnScroll="false" alwaysShowContentHeader="false" useIconTabBar="true" headerContentPinnable="true" isChildPage="true">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:expandedHeading>
+                                <Title id="idUPRNtext" text="{oGlobalModel>/Uprn}" />
+                            </uxap:expandedHeading>
+                            <uxap:snappedContent>
+                                <Text text="{oGlobalModel>/Uprn}" />
+                                <Text id="idEmpApptextsnapped" class="sapMTextBold" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <HBox justifyContent="SpaceBetween">
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="Name" />
+                                        <Text text=": {oGlobalModel>/Name}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="PF Id" />
+                                        <Text text=": {oGlobalModel>/Pfid}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Case Id" />
+                                        <Text text=": {oGlobalModel>/CaseId}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                            <FlexBox justifyContent="End" alignItems="End">
+                                <VBox>
+                                    <!-- <HBox>
+                            <Text text="Case Status " />
+                            <Text  text=": {oGlobalModel>/CaseStatus}" />
+                        </HBox> -->
+                                    <HBox>
+                                        <Text text="Current Grade " />
+                                        <Text id="idGrade" text=": {oGlobalModel>/persk1}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Position" />
+                                        <Text text=": {oGlobalModel>/Position}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </HBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection showTitle="false" title="" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="3"
+                                                emptySpanL="3"
+                                                emptySpanM="3"
+                                                emptySpanS="3"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label />
+
+                                                    <Title textAlign="Center" text="Appeal Stage" />
+
+                                                    <Label required="true" text="Appeal Application Date" />
+                                                    <DatePicker id="idAppDate" valueState="None" minDate="{oGlobalModel>/minDateMonthYr}" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/AppDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+                                                    <Label required="true" text="Appeal Application Received date" />
+                                                    <DatePicker id="idAppRecvDate" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/AppRecDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+                                                    <Label required="true" text="Appellate Authority (AA)" />
+                                                    <Select id="idAppAuth" forceSelection="false" selectedKey="{oDataModel>/AppAuthority}">
+                                                        <core:Item key="Board of Directors" text="Board of Directors" />
+                                                        <core:Item key="Committee of board" text="Committee of board" />
+                                                        <core:Item key="MD and CEO" text="MD and CEO" />
+                                                        <core:Item key="Executive Director" text="Executive Director" />
+                                                        <core:Item key="General Manager" text="General Manager" />
+                                                        <core:Item key="Deputy General Manager" text="Deputy General Manager" />
+                                                        <core:Item key="Assistant General Manager" text="Assistant General Manager" />
+                                                        <core:Item key="Zonal Manager" text="Zonal Manager" />
+                                                    </Select>
+                                                    <Label required="true" text="Appeal note placed to AA on" />
+                                                    <DatePicker id="idAppNoteDate" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/AppPlacedAa}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+
+                                                    <Label required="true" text="Decision of Appellate Authority" />
+                                                    <Select id="idAppAuthDeci" forceSelection="false" selectedKey="{oDataModel>/DecisionAuth}" change="onSelectDecision">
+                                                        <core:Item key="Punishment Enhanced" text="Punishment Enhanced" />
+                                                        <core:Item key="Punishment Reduced" text="Punishment Reduced" />
+                                                        <core:Item key="Appeal Dismissed" text="Appeal Dismissed" />
+                                                        <core:Item key="Exonerated" text="Exonerated" />
+                                                    </Select>
+
+                                                    <!-- UAT changes START -->
+
+                                                    <Label visible="{oGlobalModel>/EnhancedReduced}" text="Inquiry Conducted" />
+                                                    <Text id="idInqConducted" visible="{oGlobalModel>/EnhancedReduced}" text="{oDataModel>/ACTION_TAKEN}" />
+
+                                                    <Label visible="{oGlobalModel>/InqNeeded}" required="true" text="Inquiry need to be conducted" />
+                                                    <Select id="idInqNeeded" visible="{oGlobalModel>/InqNeeded}" forceSelection="false" selectedKey="{oDataModel>/DecisionAa}" change="onSelectInqNeeded">
+                                                        <core:Item key="Yes" text="Yes" />
+                                                        <core:Item key="No" text="No" />
+                                                    </Select>
+                                                    <Label />
+
+                                                    <Link id="idInqLink" visible="false" text="Open Inquiry App to Initiate the Inquiry" press="onPressInquiryLink" />
+
+                                                    <Label required="true" visible="{oGlobalModel>/EnhancedReduced}" text="SSA Sent to Vigilance Department for Approval" />
+                                                    <Select id="idSSAApr" visible="{oGlobalModel>/EnhancedReduced}" forceSelection="false" selectedKey="{oDataModel>/SENT_VIGI_2STG_APPRVL}" change="onSSAApprovalSelect">
+                                                        <core:Item key="Yes" text="Yes" />
+                                                        <core:Item key="No" text="No" />
+                                                    </Select>
+
+                                                    <Label visible="{oGlobalModel>/ssaApproval}" required="true" text="Sent Date" />
+                                                    <DatePicker visible="{oGlobalModel>/ssaApproval}" id="idSentVDDate" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/DATE_VIGI_SENT}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+
+                                                    <Label visible="{oGlobalModel>/ssaApproval}" text="SSA Received for Reconsideration" />
+                                                    <DatePicker visible="{oGlobalModel>/ssaApproval}" id="idReceivedDate" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/RCVD_CONSID}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label visible="{oGlobalModel>/ssaApproval}" text="SSA Resent after Reconsideration" />
+                                                    <DatePicker visible="{oGlobalModel>/ssaApproval}" id="idResentDate" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/RESENT_CONSID}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label visible="{oGlobalModel>/ssaApproval}" required="true" text="Approval Received from VIG Dept" />
+                                                    <Select id="idAppRVIG" forceSelection="false" selectedKey="{oDataModel>/APP_REV_VIGI}" visible="{oGlobalModel>/ssaApproval}" change="onSelectAppVIG">
+                                                        <!-- <core:Item key="" text="" /> -->
+                                                        <core:Item key="Yes" text="Yes" />
+                                                        <core:Item key="No" text="No" />
+                                                    </Select>
+                                                    <Label visible="{oGlobalModel>/ssaApprovalRcvd}" required="true" text="Approval Received Date" />
+                                                    <DatePicker change="validateDateValue" visible="{oGlobalModel>/ssaApprovalRcvd}" id="idFARDate" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/FINAL_APPRVL}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label visible="{oGlobalModel>/ssaApproval}" required="true" text="Remarks" />
+                                                    <TextArea value="{oDataModel>/VIGI_REMARKS}" visible="{oGlobalModel>/ssaApproval}" id="idRemarks3" growing="true" />
+
+                                                    <Label />
+
+                                                    <!-- <Title textAlign="Center" visible="{oGlobalModel>/RetiredOfficer}" text="Sent to Board for Consultation" /> -->
+                                                    <!-- <Label visible="{oGlobalModel>/Officer}" required="true" text="Sent to Board for Consultation" />
+
+                                                    <Select id="idBoard" visible="{oGlobalModel>/Officer}" forceSelection="false" selectedKey="{oDataModel>/SENT_BOARD_CONSULT}" change="onBoardSelect">
+                                                        <core:Item key="Yes" text="Yes" />
+                                                        <core:Item key="No" text="No" />
+                                                    </Select> -->
+                                                    <!-- <Label visible="{oGlobalModel>/RetiredOfficer}" required="true" text="Sent to Board for Consulation Date" />
+                                                    <DatePicker change="validateDateValue" visible="{oGlobalModel>/RetiredOfficer}" id="idI" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/BOARD_SENT_CONSULT}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+
+                                                    <Label visible="{oGlobalModel>/RetiredOfficer}" text="SSA Received for Reconsideration" />
+                                                    <DatePicker visible="{oGlobalModel>/RetiredOfficer}" id="idIss" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/BOARD_RECONSID_RCVD}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label visible="{oGlobalModel>/RetiredOfficer}" text="SSA Resent after Reconsideration" />
+                                                    <DatePicker visible="{oGlobalModel>/RetiredOfficer}" id="idIssue" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/BOARD_RECONSID_RESENT}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+
+                                                    <Label visible="{oGlobalModel>/RetiredOfficer}" text="Decision Received from Board (Resolution)" />
+                                                    <DatePicker visible="{oGlobalModel>/RetiredOfficer}" id="idIs" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/BOARD_RCVD}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+
+                                                    <Label visible="{oGlobalModel>/RetiredOfficer}" required="true" text="Remarks" />
+                                                    <TextArea value="{oDataModel>/BOARD_REMARKS}" visible="{oGlobalModel>/RetiredOfficer}" id="idRemarks" maxLength="500" /> -->
+
+                                                    <!-- =================UAT changed END ====================== -->
+
+                                                    <!-- <Text textAlign="Center" text="Issuance of Appeal Order" /> -->
+
+                                                    <Label required="true" text="Appeal order date" />
+                                                    <DatePicker id="idAppOrderDate" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/AppRoderDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+                                                    <!-- <Label required="true" text="Decision of Appellate Authority" />
+                                                    <Select id="idAppAuthDeci2" forceSelection="false" selectedKey="{oDataModel>/DecisionAuth}">
+                                                        <core:Item key="Appeal Dismissed" text="Appeal Dismissed" />
+                                                        <core:Item key="Change in Punishment" text="Change in Punishment" />
+                                                    </Select> -->
+                                                    <Label visible="{oGlobalModel>/EnhancedReduced}" required="true" text="Type of punishment modified" />
+                                                    <Select visible="{oGlobalModel>/EnhancedReduced}" id="idTypePunishment" forceSelection="false" items="{dropdownModelDecision>/}" change="onSelectPunishment" selectedKey="{oDataModel>/PunishType}">
+                                                        <core:Item key="{dropdownModelDecision>DECISION_CODE}" text="{dropdownModelDecision>DECISION_TEXT}" />
+                                                    </Select>
+                                                    <Label />
+
+                                                    <!-- Block 1 -->
+
+                                                    <Text visible="{oGlobalModel>/StopIncrement}" textAlign="Center" text="Stoppage of Increment" />
+
+                                                    <Label required="true" visible="{oGlobalModel>/StopIncrement}" text="Basis" />
+                                                    <Select id="idBasis" visible="{oGlobalModel>/StopIncrement}" forceSelection="false" selectedKey="{oDataModel>/StageBasis}">
+                                                        <core:Item key="Cumulative" text="Cumulative" />
+                                                        <core:Item key="Non-Cumulative" text="Non-Cumulative" />
+                                                    </Select>
+                                                    <Label required="true" visible="{oGlobalModel>/StopIncrement}" id="idNoy" text="Number of Years" />
+                                                    <Input id="idNoYears" type="Number" maxLength="3" value="{oDataModel>/StageYear}" visible="{oGlobalModel>/StopIncrement}" editable="true" />
+
+                                                    <Label />
+
+                                                    <!-- Block 2 -->
+
+                                                    <Text visible="{oGlobalModel>/ReductionPay}" textAlign="Center" text="Reduction in Time Scale of Pay" />
+
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionPay}" text="Basis" />
+                                                    <Select id="idBasis1" visible="{oGlobalModel>/ReductionPay}" forceSelection="false" selectedKey="{oDataModel>/ScaleBasis}">
+                                                        <core:Item key="Cumulative" text="Cumulative" />
+                                                        <core:Item key="Non-Cumulative" text="Non-Cumulative" />
+                                                    </Select>
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionPay}" id="idNos" text="Number of Stages" />
+                                                    <Input id="idNoStages" visible="{oGlobalModel>/ReductionPay}" type="Number" maxLength="3" value="{oDataModel>/NO_OF_STAGES}" editable="true" />
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionPay}" id="idNoy1" text="Number of Years" />
+                                                    <Input visible="{oGlobalModel>/ReductionPay}" id="idNoYears1" type="Number" maxLength="2" value="{oDataModel>/ScaleYear}" editable="true" />
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionPay}" id="idNom" text="Number of Months" />
+                                                    <Input visible="{oGlobalModel>/ReductionPay}" id="idNoMonths" type="Number" maxLength="3" value="{oDataModel>/SclaeMonth}" editable="true" />
+
+                                                    <Label />
+
+                                                    <!-- Block 3 -->
+
+                                                    <Text visible="{oGlobalModel>/ReductionGrade}" textAlign="Center" text="Reduction in Lower Grade or Post" />
+
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionGrade}" text="Grade to be Reduced" />
+                                                    <!-- <Select visible="{oGlobalModel>/ReductionGrade}" id="idGradeRed" forceSelection="false" selectedKey="{oDataModel>/PERSK}" items="{dropdownModelGrade>/}" change="onSelectGrade">
+                                                        <core:Item key="{dropdownModelGrade>GradeSeqNo}" text="{dropdownModelGrade>GradeValue} - {dropdownModelGrade>GradeText}" />
+                                                    </Select> -->
+                                                    <ComboBox visible="{oGlobalModel>/ReductionGrade}" id="idGradeRed" selectedKey="{oDataModel>/GradeRed}" value="{oDataModel>/GradeRed} - {oDataModel>/GradeText}" items="{dropdownModelGrade>/}" change="onSelectGrade">
+                                                        <core:Item key="{dropdownModelGrade>GradeValue} - {dropdownModelGrade>GradeText}" text="{dropdownModelGrade>GradeValue} - {dropdownModelGrade>GradeText}" />
+                                                    </ComboBox>
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionGrade}" id="idSalaryS" text="Salary Stages" />
+                                                    <!-- <Input visible="{oGlobalModel>/ReductionGrade}" type="Number" id="idSStages" value="{oDataModel>/GradeSalStg}" editable="true" /> -->
+                                                    <!-- <Select visible="{oGlobalModel>/ReductionGrade}" id="idSStages" forceSelection="false" selectedKey="{oDataModel>/GradeSalStg}" items="{dropdownModelStage>/}" change="onSelectStage">
+                                                        <core:Item key="{dropdownModelStage>GradeSeqNo}" text="{dropdownModelStage>GradeValue} - {dropdownModelStage>GradeText}" />
+                                                    </Select> -->
+                                                    <ComboBox visible="{oGlobalModel>/ReductionGrade}" id="idSStages" selectedItem="{oDataModel>/GradeSalStg}" value="{oDataModel>/GradeSalStg}" items="{dropdownModelStage>/}" change="onSelectStage">
+                                                        <core:Item key="{dropdownModelStage>StageSeqno}" text="{dropdownModelStage>StageValue}" />
+                                                    </ComboBox>
+
+                                                    <Label />
+
+                                                    
+
+                                                    <!-- Block 4 -->
+
+                                                    <Text visible="{oGlobalModel>/HoldPromotion}" textAlign="Center" text="Withholding of Promotion" />
+
+                                                    <Label required="true" visible="{oGlobalModel>/HoldPromotion}" id="idNoYears2" text="Number of Years" />
+                                                    <Input visible="{oGlobalModel>/HoldPromotion}" type="Number" id="idNoY" maxLength="2" value="{oDataModel>/PromYear}" editable="true" />
+                                                    <Label required="true" visible="{oGlobalModel>/HoldPromotion}" id="idNoMonths2" text="Number of Months" />
+                                                    <Input visible="{oGlobalModel>/HoldPromotion}" type="Number" id="idNoMon" value="{oDataModel>/PromMonth}" maxLength="3" editable="true" />
+
+                                                    <Label />
+
+                                                    <!-- Block 5 -->
+
+                                                    <Text visible="{oGlobalModel>/RecoveryPay}" textAlign="Center" text="Recovery from Pay" />
+
+                                                    <Label required="true" visible="{oGlobalModel>/RecoveryPay}" id="idFixAmt" text="Fixed Amount (Rs.)" />
+                                                    <Input visible="{oGlobalModel>/RecoveryPay}" id="idFAmount" value="{oDataModel>/PayFixAmt}" editable="true" />
+
+                                                    <Label />
+
+                                                    
+
+                                                    <!-- Block 7 (Retired Staff) -->
+
+                                                    <!-- <Text visible="{oGlobalModel>/RedPensionOneThird}" textAlign="Center" text="Reduction in Pension (1/3rd of Basic Pension for a period)" /> -->
+
+                                                    <Label required="true" visible="{oGlobalModel>/RedPensionOneThird}" text="Timeline of Reduction" />
+                                                    <Select visible="{oGlobalModel>/RedPensionOneThird}" id="idTimeline" forceSelection="false" selectedKey="{oDataModel>/PenTimeRed}" change="onSelectYearsorMonths">
+                                                        <core:Item key="Years and/or Months" text="Years and/or Months" />
+                                                        <core:Item key="Permanently" text="Permanently" />
+                                                    </Select>
+                                                    <Label required="true" visible="{oGlobalModel>/RedPensionTimeline}" id="idNoy2" text="Number of Years" />
+                                                    <Input visible="{oGlobalModel>/RedPensionTimeline}" id="idNoYears4" type="Number" value="{oDataModel>/PenYear}" maxLength="2" editable="true" />
+                                                    <Label required="true" visible="{oGlobalModel>/RedPensionTimeline}" id="idNom1" text="Number of Months" />
+                                                    <Input visible="{oGlobalModel>/RedPensionTimeline}" id="idNoMonths3" type="Number" value="{oDataModel>/PenMonth}" maxLength="3" editable="true" />
+                                                    <Label />
+
+                                                    <!-- Block 6 (Retired Staff) -->
+
+                                                    <!-- <Text visible="{oGlobalModel>/ReductionPension}" textAlign="Center" text="Reduction in Pension" /> -->
+
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionPension}" id="idFixAmt1" text="Fixed Amount (Rs.)" />
+                                                    <Input visible="{oGlobalModel>/ReductionPension}" id="idFAmount1" value="{oDataModel>/PenFixAmt}" editable="true" />
+                                                    
+                                                    <Label/>
+                                                    <!-- End -->
+
+                                                    <UploadCollection
+                                                        id="UploadCollection"
+                                                        visible="true"
+                                                        maximumFilenameLength="55"
+                                                        maximumFileSize="10"
+                                                        multiple="false"
+                                                        sameFilenameAllowed="false"
+                                                        instantUpload="false"
+                                                        fileType="pdf,jpg"
+                                                        noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                        change="onChange"
+                                                        uploadComplete="onUploadComplete"
+                                                        beforeUploadStarts="onBeforeUploadStarts"
+                                                        items="{AttachModel>/}"
+                                                        uploadUrl="/sap/opu/odata/sap/ZDM_GW_STAGE1_FORM_SRV/AttachmentSet"
+                                                        uploadEnabled="true"
+                                                    >
+                                                        <items>
+                                                            <UploadCollectionItem documentId="" press="onAttachItemOpen" fileName="{AttachModel>FileName}" deletePress="onFileDeleted" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                        </items>
+                                                    </UploadCollection>
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                    <OverflowToolbar>
+                        <ToolbarSpacer />
+                        <Button id="idSave" visible="true" type="Accept" text="Save" press="onPressSave" class="sapUiSizeCompact" />
+                        <!-- <Button visible="true" type="Accept" text="Close Second Stage Advice" press="onPressSubmit" class="sapUiSizeCompact" /> -->
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

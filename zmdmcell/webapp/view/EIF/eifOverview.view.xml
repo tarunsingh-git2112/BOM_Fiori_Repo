@@ -1,0 +1,249 @@
+<mvc:View controllerName="zmdmcell.controller.EIF.eifOverview"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:h="sap.ui.commons"
+    xmlns:t="sap.ui.table">
+     <App id="mApp">
+        <pages>
+            <Page id="page" title="Employee Information Form">
+             <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" visible="false" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <f:SimpleForm
+                    id="SimpleForm2"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanXL="4"
+                    labelSpanL="3"
+                    labelSpanM="4"
+                    labelSpanS="12"
+                    adjustLabelSpan="false"
+                    emptySpanXL="0"
+                    emptySpanL="4"
+                    emptySpanM="0"
+                    emptySpanS="0"
+                    columnsXL="2"
+                    columnsL="1"
+                    columnsM="1"
+                    singleContainerFullSize="false"
+                >
+                    <!-- <f:SimpleForm id="idEmpDetailForm" editable="true" layout="ColumnLayout" columnsM="2" columnsL="3" columnsXL="4"> -->
+                    <f:content>
+                        <Label />
+                        <Text textAlign="Left" visible="true" text="Search based on PFID, Name or Case ID:" />
+
+                        <Label text="PFID/Name" />
+
+                        <Input id="idglobalSearch" enabled="true" editable="true" placeholder="Enter PFID or Name" submit="onConfirm" valueHelpRequest="onGlobalSearchVHRequested" showSuggestion="true" showValueHelp="true" valueHelpOnly="false" width="80%" />
+                        <Label text="Case Id" />
+                        <Input id="icid" enabled="true" placeholder="Enter Case Id" showValueHelp="true" submit="onConfirmCase" valueHelpRequest="onValueHelpCase" valueHelpOnly="true" width="80%" />
+
+                    </f:content>
+                </f:SimpleForm>
+                <!-- UAT changes -->
+
+                <f:SimpleForm
+                    visible="false"
+                    id="EmpForm"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanXL="4"
+                    labelSpanL="3"
+                    labelSpanM="4"
+                    labelSpanS="12"
+                    adjustLabelSpan="false"
+                    emptySpanXL="0"
+                    emptySpanL="4"
+                    emptySpanM="0"
+                    emptySpanS="0"
+                    columnsXL="2"
+                    columnsL="1"
+                    columnsM="1"
+                    singleContainerFullSize="false"
+                >
+                    <f:content>
+                        <Label text="Employee Name" />
+                        <Input editable="false" value="{EmpData>/Name}" />
+                        <Label text="PFID" />
+                        <Input id="idPfidEmpDetail" editable="false" value="{EmpData>/Pernr}" />
+
+                        <Label text="Cadre" />
+                        <Input editable="false" value="{EmpData>/Cadre}" />
+
+                        <Label text="Post" />
+                        <Input editable="false" value="{EmpData>/Post}" />
+
+                        <Label text="Present Posting Branch/Office" />
+                        <Input editable="false" value="{EmpData>/BranchText} - ({EmpData>/Branch})" />
+
+                        <Label text="Present Posting Zone/Office" />
+                        <Input editable="false" value="{EmpData>/ZoneText} - ({EmpData>/Zone})" />
+
+                        <!-- <Label text="Staff Status" />
+                        <Input editable="false" value="{EmpData>/StaffStatus}" /> -->
+                    </f:content>
+                </f:SimpleForm>
+
+                <!-- <Table id="tQrntable" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="None" items="{oListModel>/}">
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <content>
+                                <ToolbarSpacer />
+                                <Button enabled="false" id="idCreateCase" text="Create new form" type="Emphasized" icon="sap-icon://create" press="onCreateForm" />
+                            </content>
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Queue Ref ID" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="UPRN" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Case ID" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="PFID" wrapping="true" />
+                        </Column>
+
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Admin Action Ref No." wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Disciplinary Action" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Admin Action" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Case Type" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Case Status" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Case Category" wrapping="true" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem type="Navigation" press="onDisplayCase">
+                            <cells>
+                                <Text text="{oListModel>QueueRefNo}" />
+                                <Text text="{path: 'oListModel>Uprn'}" />
+                                <Text text="{oListModel>CaseId}" />
+                                <Text text="{oListModel>Pfid}" />
+
+                                <Text text="{oListModel>AdminRefNo}" />
+                                <Text text="{path: 'oListModel>ActionDisciplinary'}" />
+                                <Text text="{oListModel>ActionAdmin}" />
+                                <Text text="{path: 'oListModel>CaseType'}" />
+                                <Text text="{oListModel>CaseStatus}" />
+                                <Text text="{path: 'oListModel>Casecat'}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table> -->
+
+                <t:Table id="tQrntable" rows="{oListModel>/}" alternateRowColors="true" selectionMode="None" visibleRowCountMode="Interactive" enableBusyIndicator="true" ariaLabelledBy="title">
+                    <t:extension>
+                        <OverflowToolbar>
+                            <content>
+                                <ToolbarSpacer/>
+                                <Button enabled="false" id="idCreateCase" text="Create new form" type="Emphasized" icon="sap-icon://create" press="onCreateForm" />
+                            </content>
+                        </OverflowToolbar>
+                    </t:extension>
+
+                    <t:columns>
+                        <t:Column autoResizable="true" sortProperty="QueueRefNo" filterProperty="QueueRefNo">
+                            <Label text="Queue Ref ID" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>QueueRefNo}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column sortProperty="Uprn" filterProperty="Uprn" autoResizable="true" >
+                            <Label text="UPRN" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>Uprn}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" sortProperty="CaseId" filterProperty="CaseId" width="10rem">
+                            <Label text="Case ID" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>CaseId}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column sortProperty="Pfid" filterProperty="Pfid" autoResizable="true" width="6rem">
+                            <Label text="PF ID" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>Pfid}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" sortProperty="AdminRefNo" filterProperty="AdminRefNo" width="15rem">
+                            <Label text="Admin Action Ref No." wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>AdminRefNo}" />
+                            </t:template>
+                        </t:Column>
+                        <t:Column autoResizable="true" sortProperty="ActionDisciplinary" filterProperty="ActionDisciplinary" width="10rem">
+                            <Label text="Disciplinary Action" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>ActionDisciplinary}" />
+                            </t:template>
+                        </t:Column>
+                        <t:Column autoResizable="true" sortProperty="ActionAdmin" filterProperty="ActionAdmin" width="8rem">
+                            <Label text="Admin Action" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>ActionAdmin}" />
+                            </t:template>
+                        </t:Column>
+                        <t:Column autoResizable="true" sortProperty="CaseType" filterProperty="CaseType" width="8rem">
+                            <Label text="Case Type" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>CaseType}" />
+                            </t:template>
+                        </t:Column>
+                        <t:Column autoResizable="true" sortProperty="CaseStatus" filterProperty="CaseStatus" width="8rem">
+                            <Label text="Case Status" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>CaseStatus}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" sortProperty="Casecat" filterProperty="Casecat" width="8rem">
+                            <Label text="Case Category" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>Casecat}" />
+                            </t:template>
+                        </t:Column>
+                         <!-- navigate button -->
+                        <t:Column autoResizable="true" width="3.2rem">
+                            <t:template>
+                                <Button icon="sap-icon://open-command-field" press="onDisplayCase" tooltip="Case Details"/> 
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" width="3.2rem">
+                            <t:template>
+                                <Button icon="sap-icon://locate-me" press="onNavStage" tooltip="Navigating to respective stage based on its Case Status"/> 
+                            </t:template>
+                        </t:Column>
+
+                    </t:columns>
+                </t:Table>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

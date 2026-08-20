@@ -1,0 +1,977 @@
+<mvc:View controllerName="zmdmcell.controller.FSA.fsaView"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:uxap="sap.uxap"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:h="sap.ui.commons"
+    xmlns:semantic="sap.f.semantic">
+  <App id="app">
+        <pages>
+            <Page id="page" title="First Stage Form" showNavButton="true" navButtonPress="onPressBack">
+             <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" visible="false" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="false" navigate="onNavigate" preserveHeaderStateOnScroll="false" alwaysShowContentHeader="false" useIconTabBar="true" headerContentPinnable="true" isChildPage="true">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:expandedHeading>
+                                <Title id="idUPRNtext" text="{oGlobalModel>/Uprn}" />
+                            </uxap:expandedHeading>
+
+                            <uxap:snappedContent>
+                                <Text text="{oGlobalModel>/Uprn}" />
+                                <Text id="idEmpApptextsnapped" class="sapMTextBold" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <HBox justifyContent="SpaceBetween">
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="Name" />
+                                        <Text text=": {oGlobalModel>/Name}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="PF Id" />
+                                        <Text text=": {oGlobalModel>/Pfid}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Case Id" />
+                                        <Text text=": {oGlobalModel>/CaseId}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                            <FlexBox justifyContent="End" alignItems="End">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="Current Grade" />
+                                        <Text id="idGrade" text=": {oGlobalModel>/CurrentGrade}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Position" />
+                                        <Text text=": {oGlobalModel>/Position}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Case Status" />
+                                        <Text text=": {oGlobalModel>/CaseStatus}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </HBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection showTitle="false" title="" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <!-- Part A -->
+                                            <Panel expanded="true" expandable="true" headerText="Part A -  First Stage Advice">
+                                                <f:SimpleForm
+                                                    editable="true"
+                                                    layout="ResponsiveGridLayout"
+                                                    labelSpanXL="4"
+                                                    labelSpanL="4"
+                                                    labelSpanM="12"
+                                                    labelSpanS="12"
+                                                    adjustLabelSpan="false"
+                                                    emptySpanXL="3"
+                                                    emptySpanL="3"
+                                                    emptySpanM="3"
+                                                    emptySpanS="3"
+                                                    columnsXL="1"
+                                                    columnsL="1"
+                                                    columnsM="1"
+                                                    singleContainerFullSize="false"
+                                                >
+                                                    <f:content>
+                                                        <Label />
+                                                        <Text textAlign="Center" text="Cause of Action" />
+                                                        <Label text="Whether Cause of Action In force" />
+                                                        <Select id="idCauseAction" selectedKey="{oDataModel>/CauseActionForce_20_3_II}" forceSelection="false" change="onCauseActionSelect" editable="{oGlobalModel>/editable}">
+                                                            <core:Item key="Yes" text="Yes" />
+                                                            <core:Item key="No" text="No" />
+                                                        </Select>
+
+                                                        <Label visible="{oGlobalModel>/causAction}" required="true" text="Date of Incident" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            visible="{oGlobalModel>/causAction}"
+                                                            id="idIncidentDate"
+                                                            minDate="{oGlobalModel>/minDateMonthYr}"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/DateOfIncident_20_3_II}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            change="onSelectIncidentDate"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/causAction}" required="true" text="Date of Retirement of Staff" />
+                                                        <DatePicker valueState="None" editable="false" visible="{oGlobalModel>/causAction}" id="idRetDate" dateValue="{oDataModel>/DateOfRetireStaff_20_3_II}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+                                                        <Label visible="{oGlobalModel>/causAction}" required="true" text="Expiry Date of Cause of Action" />
+                                                        <DatePicker valueState="None" visible="{oGlobalModel>/causAction}" id="idExpDate" dateValue="{oDataModel>/ExpDateAction_20_3_II}" enabled="true" editable="false" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+
+                                                        <Label />
+                                                        <Text id="idTitleNoticeOF" visible="{oGlobalModel>/Officer}" textAlign="Center" text="Show Cause Notice Informing irregularities" />
+
+                                                        <Label visible="{oGlobalModel>/Officer}" text="Show Cause Notice Issue Date" />
+                                                        <DatePicker
+                                                            valueState="None"
+                                                            visible="{oGlobalModel>/Officer}"
+                                                            id="idIssueDate"
+                                                            change="validateDateValue"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/ShowCauseNoticeDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            editable="{oGlobalModel>/editable}"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/Officer}" text="Remarks" />
+                                                        <TextArea value="{oDataModel>/ShowCauseNoticeRemarks}" visible="{oGlobalModel>/Officer}" id="idRemarks" growing="true"  editable="{oGlobalModel>/editable}"/>
+
+                                                        <Label visible="{oGlobalModel>/Officer}" text="" />
+                                                        <UploadCollection
+                                                            id="idUploadShow_1"
+                                                            visible="{oGlobalModel>/Officer}"
+                                                            maximumFilenameLength="55"
+                                                            maximumFileSize="10"
+                                                            multiple="false"
+                                                            sameFilenameAllowed="false"
+                                                            instantUpload="false"
+                                                            fileType="pdf,jpg"
+                                                            noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                            change="onChange"
+                                                            uploadComplete="onUploadComplete"
+                                                            beforeUploadStarts="onBeforeUploadStarts"
+                                                            items="{AttachModel1>/}"
+                                                            uploadUrl="/sap/opu/odata/sap/ZDM_GW_STAGE1_FORM_SRV/AttachmentSet"
+                                                            uploadEnabled="true"
+                                                            uploadButtonInvisible="{oGlobalModel>/uploadButtonInvisible}"
+                                                        >
+                                                            <items>
+                                                                <UploadCollectionItem documentId="" press="onAttachItemOpen1" fileName="{AttachModel1>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                            </items>
+                                                        </UploadCollection>
+
+                                                        <Label />
+                                                        <Text id="idTitleOrderOF" textAlign="Center" visible="{oGlobalModel>/Officer}" text="Order Under 20(3) (ii)" />
+
+                                                        <Label visible="{oGlobalModel>/Officer}" text="20(3)(ii) Notice" />
+                                                        <Select visible="{oGlobalModel>/Officer}" forceSelection="false" selectedKey="{oDataModel>/Order203IiNotice}" id="idNotice" change="onNoticeSelect"  editable="{oGlobalModel>/editable}">
+                                                            <core:Item key="Yes" text="Yes" />
+                                                            <core:Item key="No" text="No" />
+                                                        </Select>
+
+                                                        <Label visible="{oGlobalModel>/Notice}" text="Date of 20(3)(ii) Notice" />
+                                                        <DatePicker  editable="{oGlobalModel>/editable}" valueState="None" visible="{oGlobalModel>/Notice}" id="idNoticeDate" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/Date203IiOrder}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                        <Label visible="{oGlobalModel>/Notice}" text="Acknowledgement of 20(3)(ii) Order" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            visible="{oGlobalModel>/Notice}"
+                                                            change="validateDateValue"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            id="idNoticeAckDate"
+                                                            dateValue="{oDataModel>/AckDate203IiOrder}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/Notice}" text=" Status of 20(3)(ii) Notice Order" />
+                                                        <Select visible="{oGlobalModel>/Notice}" forceSelection="false" id="idNoticeStatus" selectedKey="{oDataModel>/Status203IiOrder}"  editable="{oGlobalModel>/editable}">
+                                                            <core:Item key="In Force" text="In Force" />
+                                                            <core:Item key="Cease to Exist" text="Cease to Exist" />
+                                                        </Select>
+                                                        <!-- <Input id="idNoticeStatus" editable="false" visible="{oGlobalModel>/Notice}" maxLength="100" value="{oDataModel>/Status203IiOrder}" /> -->
+                                                        <Label visible="{oGlobalModel>/Notice}" text="" />
+                                                        <UploadCollection
+                                                            id="idUploadNotice2_2"
+                                                            visible="{oGlobalModel>/Notice}"
+                                                            maximumFilenameLength="55"
+                                                            maximumFileSize="10"
+                                                            multiple="false"
+                                                            sameFilenameAllowed="false"
+                                                            instantUpload="false"
+                                                            fileType="pdf,jpg"
+                                                            noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                            change="onChange"
+                                                            uploadComplete="onUploadComplete"
+                                                            beforeUploadStarts="onBeforeUploadStarts"
+                                                            items="{AttachModel2>/}"
+                                                            uploadUrl="/sap/opu/odata/sap/ZDM_GW_STAGE1_FORM_SRV/AttachmentSet"
+                                                            uploadEnabled="true"
+                                                            uploadButtonInvisible="{oGlobalModel>/uploadButtonInvisible}"                                                                  
+                                                        >
+                                                            <items>
+                                                                <UploadCollectionItem documentId="" press="onAttachItemOpen2" fileName="{AttachModel2>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                            </items>
+                                                        </UploadCollection>
+
+                                                        <Label />
+                                                        <Text textAlign="Center" text="First Stage Advice/Decision" />
+
+                                                        <!-- add new fields for DA and Investigation/Prosecution 11/10/2022-->
+                                                        <Label visible="true" required="true" text="Disciplinary Authority (DA)" />
+                                                        <Select id="DisAut" forceSelection="false" selectedKey="{oDataModel>/DisciplinaryAuthority}" change="fnSetValueState"  editable="{oGlobalModel>/editable}">
+                                                            <core:Item key="Managing Director and Chief Executive Officer" text="Managing Director and Chief Executive Officer" />
+                                                            <core:Item key="Executive Director" text="Executive Director" />
+                                                            <core:Item key="General Manager HRM" text="General Manager HRM" />
+                                                            <core:Item key="Deputy General HRM" text="Deputy General HRM" />
+                                                            <core:Item key="Assistant General Manager HRM" text="Assistant General Manager HRM" />
+                                                            <core:Item key="Zonal Manager" text="Zonal Manager" />
+                                                            <core:Item key="Deputy Zonal Manager" text="Deputy Zonal Manager" />
+                                                            <core:Item key="Chief Manager" text="Chief Manager" />
+                                                        </Select>
+                                                        <Label visible="true" required="true" text="Investigation/Prosecution Sanction" />
+                                                        <Select id="InvProSan" forceSelection="false" selectedKey="{oDataModel>/InvProsSanction}" change="fnSetValueState"  editable="{oGlobalModel>/editable}">
+                                                            <core:Item key="Yes" text="Yes" />
+                                                            <core:Item key="No" text="No" />
+                                                        </Select>
+
+                                                        <Label visible="true" required="true" text="First Stage Advice Date" />
+                                                        <DatePicker  editable="{oGlobalModel>/editable}" valueState="None" visible="true" id="idAdviceDate" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/FirstStageAdviceDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValueDADecision" />
+                                                        <Label text="First Stage in Progress" />
+                                                        <TextArea  editable="{oGlobalModel>/editable}" id="idInptFS" growing="true" value="{oDataModel>/FirstStageProgress}" />
+                                                        <Label visible="true" required="true" text="DA Decision date on First Stage Advice" />
+                                                        <DatePicker  editable="{oGlobalModel>/editable}" valueState="None" visible="true" maxDate="{oGlobalModel>/maxDateMonthYr}" id="idDecisionDate" dateValue="{oDataModel>/FirstStgDecByDa}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+                                                        <Label visible="true" required="true" text="Decisions" />
+                                                        <Select id="idDecision" forceSelection="false" items="{dropdownModelDecision>/}" selectedKey="{oDataModel>/Decisions}" change="onDecisionSelect"  editable="{oGlobalModel>/editable}">
+                                                            <core:Item key="{dropdownModelDecision>DecisionCode}" text="{dropdownModelDecision>DecisionText}" />
+                                                        </Select>
+
+                                                        <Label id="idLblDOLissue" visible="{oGlobalModel>/DecisionClose}" text="Date of Letter Issue" />
+                                                        <DatePicker
+                                                            valueState="None"
+                                                            visible="{oGlobalModel>/DecisionClose}"
+                                                            id="idLetterIssueDate"
+                                                            change="validateDateValue"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/DateOfLtrIssue}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            editable="{oGlobalModel>/editable}"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/DecisionClose}" id="idLblClosureDate" text="Closure Date" />
+                                                        <DatePicker
+                                                            valueState="None"
+                                                            visible="{oGlobalModel>/DecisionClose}"
+                                                            id="idClosureDate"
+                                                            change="validateDateValue"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/ClosureDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            editable="{oGlobalModel>/editable}"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/DecisionClose}" id="idLblClosureComment" text="Closure Comments" />
+                                                        <TextArea  editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/DecisionClose}" value="{oDataModel>/ClosureCommments}" id="idColsureComment" growing="true" change="fnSetValueState" />
+
+                                                        <Label visible="{oGlobalModel>/DecisionClose}" text="" />
+                                                        <UploadCollection
+                                                            id="idUploadClosure_4"
+                                                            visible="{oGlobalModel>/DecisionClose}"
+                                                            maximumFilenameLength="55"
+                                                            maximumFileSize="10"
+                                                            multiple="false"
+                                                            sameFilenameAllowed="false"
+                                                            instantUpload="false"
+                                                            fileType="pdf,jpg"
+                                                            noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                            change="onChange"
+                                                            uploadComplete="onUploadComplete"
+                                                            beforeUploadStarts="onBeforeUploadStarts"
+                                                            items="{AttachModel4>/}"
+                                                            uploadUrl="/sap/opu/odata/sap/ZDM_GW_STAGE1_FORM_SRV/AttachmentSet"
+                                                            uploadEnabled="true"
+                                                            uploadButtonInvisible="{oGlobalModel>/uploadButtonInvisible}"
+                                                        >
+                                                            <items>
+                                                                <UploadCollectionItem documentId="" press="onAttachItemOpen4" fileName="{AttachModel4>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                            </items>
+                                                        </UploadCollection>
+
+                                                        <Label required="true" text="Sent to Vigilance Dept for FS Advice Approval" />
+                                                        <Select id="idFSApproval" forceSelection="false" selectedKey="{oDataModel>/SentVigiDept1stgAdvApprvl}" change="onFSAppSelect"  editable="{oGlobalModel>/editable}">
+                                                            <core:Item key="Yes" text="Yes" />
+                                                            <core:Item key="No" text="No" />
+                                                        </Select>
+                                                        <Label visible="{oGlobalModel>/FSApproval}" required="true" text="Sent to Vigilance Dept" />
+                                                        <DatePicker  editable="{oGlobalModel>/editable}" valueState="None" visible="{oGlobalModel>/FSApproval}" id="idVigiDate" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/SentVigiDept}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+                                                        <Label visible="{oGlobalModel>/FSApproval}" required="true" text="Approval received from Vig. Dept." />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            visible="{oGlobalModel>/FSApproval}"
+                                                            id="idAppRecDate"
+                                                            change="validateDateValue"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/ApprovalRcvdFromVigiDept}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/FSApproval}" text="Received for reconsideration" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            visible="{oGlobalModel>/FSApproval}"
+                                                            change="validateDateValue"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            id="idReconDate"
+                                                            dateValue="{oDataModel>/RcvdForRecnsdration}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/FSApproval}" text="Resent after reconsideration" />
+                                                        <DatePicker
+                                                            valueState="None"
+                                                            visible="{oGlobalModel>/FSApproval}"
+                                                            change="validateDateValue"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            id="idResentDate"
+                                                            dateValue="{oDataModel>/ResentAfterRecnsdration}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            editable="{oGlobalModel>/editable}"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/FSApproval}" required="true" text="Final advice received" />
+                                                        <DatePicker
+                                                            valueState="None"
+                                                            visible="{oGlobalModel>/FSApproval}"
+                                                            id="idFinalAppDate"
+                                                            change="validateDateValueCSMemo"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/FinalApprReceived}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            editable="{oGlobalModel>/editable}"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/FSApproval}" required="true" text="Remarks on advice" />
+                                                        <TextArea visible="{oGlobalModel>/FSApproval}" id="idRemarks2" editable="{oGlobalModel>/editable}" value="{oDataModel>/VigiRemarks}" growing="true" change="fnSetValueState" />
+
+                                                        <Label visible="{oGlobalModel>/FSApproval}" text="" />
+                                                        <UploadCollection
+                                                            id="idUploadAdvice_3"
+                                                            visible="{oGlobalModel>/FSApproval}"
+                                                            maximumFilenameLength="55"
+                                                            maximumFileSize="10"
+                                                            multiple="false"
+                                                            sameFilenameAllowed="false"
+                                                            instantUpload="false"
+                                                            fileType="pdf,jpg"
+                                                            noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                            change="onChange"
+                                                            uploadComplete="onUploadComplete"
+                                                            beforeUploadStarts="onBeforeUploadStarts"
+                                                            items="{AttachModel3>/}"
+                                                            uploadUrl="/sap/opu/odata/sap/ZDM_GW_STAGE1_FORM_SRV/AttachmentSet"
+                                                            uploadEnabled="true"
+                                                            uploadButtonInvisible="{oGlobalModel>/uploadButtonInvisible}"
+                                                          
+                                                        >
+                                                            <items>
+                                                                <UploadCollectionItem documentId="" press="onAttachItemOpen3" fileName="{AttachModel3>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                            </items>
+                                                        </UploadCollection>
+
+                                                        <Label />
+
+                                                        <!-- <Label required="true" visible="{oGlobalModel>/Officer}" text="Notice upload and download" />
+                                                        <UploadCollection
+                                                            id="UploadCollection"
+                                                            visible="{oGlobalModel>/Officer}"
+                                                            maximumFilenameLength="55"
+                                                            maximumFileSize="10"
+                                                            multiple="false"
+                                                            sameFilenameAllowed="false"
+                                                            instantUpload="false"
+                                                            fileType="pdf,jpg"
+                                                            noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                            change="onChange"
+                                                            uploadComplete="onUploadComplete"
+                                                            beforeUploadStarts="onBeforeUploadStarts"
+                                                            items="{AttachModelA>/}"
+                                                            uploadUrl="/sap/opu/odata/sap/ZDM_GW_STAGE1_FORM_SRV/AttachmentSet"
+                                                            uploadEnabled="true"
+                                                        >
+                                                            <items>
+                                                                <UploadCollectionItem documentId="" press="onAttachItemOpen" fileName="{AttachModelA>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                            </items>
+                                                        </UploadCollection> -->
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                                <OverflowToolbar>
+                                                    <ToolbarSpacer />
+
+                                                    <Button id="idCompleteA" visible="true" type="Emphasized" text="First Stage Advice Completed" press="onPressSubmit" class="sapUiSizeCompact" enabled="true"/>
+                                                </OverflowToolbar>
+                                            </Panel>
+
+                                            <!-- Part B -->
+                                            <Panel visible="{oGlobalModel>/PartBVisible}" expanded="true" expandable="true" headerText="Part B - Issuance of Memorandum/Chargesheet">
+                                                <f:SimpleForm
+                                                    editable="true"
+                                                    layout="ResponsiveGridLayout"
+                                                    labelSpanXL="4"
+                                                    labelSpanL="4"
+                                                    labelSpanM="12"
+                                                    labelSpanS="12"
+                                                    adjustLabelSpan="false"
+                                                    emptySpanXL="3"
+                                                    emptySpanL="3"
+                                                    emptySpanM="3"
+                                                    emptySpanS="3"
+                                                    columnsXL="1"
+                                                    columnsL="1"
+                                                    columnsM="1"
+                                                    singleContainerFullSize="false"
+                                                >
+                                                    <f:content>
+                                                        <Label />
+
+                                                        <!-- below fields is only for AW 12 (e) -->
+                                                        <Text visible="{oGlobalModel>/AW12E}" textAlign="Center" text="Issuance of 12 (e) notice" />
+
+                                                        <Label visible="{oGlobalModel>/AW12E}" required="true" text="Notice under 12 (e) of BPS" />
+                                                        <DatePicker editable="{oGlobalModel>/editable}" valueState="None" visible="{oGlobalModel>/AW12E}" id="idnoticeDate" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/TwelveENotice}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+
+                                                        <Label visible="{oGlobalModel>/AW12E}" required="true" text="Acknowledgement date of 12 (e)" />
+                                                        <DatePicker
+                                                            valueState="None"
+                                                            visible="{oGlobalModel>/AW12E}"
+                                                            id="idAckDate"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/TwelveEAcknowledgeDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            change="validateDateValue"
+                                                            editable="{oGlobalModel>/editable}"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/AW12E}" text="Reply of 12 (e) notice" />
+                                                        <Select editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/AW12E}" id="idNoticeReply" forceSelection="false" selectedKey="{oDataModel>/TwelveEReply}" change="onNoticeReplySelect">
+                                                            <core:Item key="Yes" text="Yes" />
+                                                            <core:Item key="No" text="No" />
+                                                        </Select>
+                                                        <Label visible="false" id="idLblReplyDate" required="true" text="Reply of 12 (e) notice" />
+                                                        <DatePicker editable="{oGlobalModel>/editable}" valueState="None" visible="false" id="idReplyDate" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/TwelveEReplyDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+                                                        <Label id="idLblReplyRecDate" visible="{oGlobalModel>/AW12E}" required="true" text="Reply Received Date of 12 (e)" />
+                                                        <DatePicker
+                                                            valueState="None"
+                                                            id="idReplyRecDate"
+                                                            visible="{oGlobalModel>/AW12E}"
+                                                            change="validateDateValue"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/TwelveEReplyRcvdDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            editable="{oGlobalModel>/editable}"
+                                                        />
+
+                                                        <Label visible="{oGlobalModel>/AW12E}" required="true" text="Acceptance of proposed punishment in case of 12(e) notice" />
+                                                        <Select editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/AW12E}" id="idAccept" forceSelection="{oGlobalModel>/ChargeSheetAW}" selectedKey="{oDataModel>/AcceptProposedEPunish}" change="onAccptPunishSelect">
+                                                            <core:Item key="Yes" text="Yes" />
+                                                            <core:Item key="No" text="No" />
+                                                        </Select>
+                                                        <Label visible="{oGlobalModel>/AW12E}" required="false" text="Remarks" />
+                                                        <TextArea editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/AW12E}" growing="true" id="idRemarks10" value="{oDataModel>/TwelveERemarks}" />
+                                                        <Label visible="{oGlobalModel>/AW12E}" text="" />
+                                                        <UploadCollection
+                                                            id="idUpload12F_5"
+                                                            visible="{oGlobalModel>/AW12E}"
+                                                            maximumFilenameLength="55"
+                                                            maximumFileSize="10"
+                                                            multiple="false"
+                                                            sameFilenameAllowed="false"
+                                                            instantUpload="false"
+                                                            fileType="pdf,jpg"
+                                                            noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                            change="onChange"
+                                                            uploadComplete="onUploadComplete"
+                                                            beforeUploadStarts="onBeforeUploadStarts"
+                                                            items="{AttachModel5>/}"
+                                                            uploadUrl="/sap/opu/odata/sap/ZDM_GW_STAGE1_FORM_SRV/AttachmentSet"
+                                                            uploadEnabled="true"
+                                                            uploadButtonInvisible="{oGlobalModel>/uploadButtonInvisible}"
+                                                        >
+                                                            <items>
+                                                                <UploadCollectionItem documentId="" press="onAttachItemOpen5" fileName="{AttachModel5>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                            </items>
+                                                        </UploadCollection>
+
+                                                        <Label />
+
+                                                        <!-- below fields is only for AW 12 (f)-->
+                                                        <Text visible="{oGlobalModel>/AW12F}" textAlign="Center" text="Issuance of 12 (f) notice (BPS) " />
+
+                                                        <Label visible="{oGlobalModel>/AW12F}" required="true" text="Notice under 12 (f) of BPS" />
+                                                        <DatePicker editable="{oGlobalModel>/editable}" valueState="None" visible="{oGlobalModel>/AW12F}" id="idnoticeDateF" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/TwelveFNotice}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+
+                                                        <Label visible="{oGlobalModel>/AW12F}" required="true" text="Acknowledgement date of 12 (f)" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            visible="{oGlobalModel>/AW12F}"
+                                                            id="idAckDateF"
+                                                            change="validateDateValue"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/TwelveFAcknowledgeDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/AW12F}" text="Reply of 12 (f) notice" />
+                                                        <Select editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/AW12F}" id="idNoticeReplyF" forceSelection="false" selectedKey="{oDataModel>/TwelveFReply}" change="onNoticeReplyFSelect">
+                                                            <core:Item key="Yes" text="Yes" />
+                                                            <core:Item key="No" text="No" />
+                                                        </Select>
+                                                        <Label visible="false" id="idLblReplyDateF" required="true" text="Reply of 12 (f) notice date" />
+                                                        <DatePicker editable="{oGlobalModel>/editable}" valueState="None" visible="false" id="idReplyDateF" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/TwelveFReplyDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                        <Label visible="{oGlobalModel>/AW12F}" id="idLblReplyRecDateF" required="true" text="Reply Received Date of 12 (f)" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            visible="{oGlobalModel>/AW12F}"
+                                                            id="idReplyRecDateF"
+                                                            change="validateDateValue"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/TwelveFReplyRcvdDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <!-- ================================================= -->
+
+                                                        <Label visible="{oGlobalModel>/AW12F}" required="true" text="Acceptance of proposed punishment in case of 12(f) notice" />
+                                                        <Select editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/AW12F}" id="idAcceptF" forceSelection="{oGlobalModel>/ChargeSheetAW}" selectedKey="{oDataModel>/AcceptProposedFPunish}" change="onAccptPunishSelect">
+                                                            <core:Item key="Yes" text="Yes" />
+                                                            <core:Item key="No" text="No" />
+                                                        </Select>
+                                                        <Label visible="{oGlobalModel>/AW12F}" required="false" text="Remarks" />
+                                                        <TextArea editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/AW12F}" growing="true" id="idRemarks9" value="{oDataModel>/TwelveFRemarks}" />
+                                                        <Label />
+
+                                                        <!-- if "No" then below fileds should be visible -->
+                                                        <Text textAlign="Center" id="idTitleChargeSheetAW" visible="{oGlobalModel>/ChargeSheetAW}" text="Issuance of Charge Sheet- This is applicable only for Award Staff" />
+
+                                                        <Label visible="{oGlobalModel>/ChargeSheetAW}" required="true" text="Charge Sheet Date" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idChrgSheetDate"
+                                                            visible="{oGlobalModel>/ChargeSheetAW}"
+                                                            dateValue="{oDataModel>/ChargeSheetDate}"
+                                                            change="validateDateValueChrgSheet"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/ChargeSheetAW}" text="Supplementary Charge sheet" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idSuppChrSheetDate"
+                                                            visible="{oGlobalModel>/ChargeSheetAW}"
+                                                            dateValue="{oDataModel>/ChargeSheetSupplDate}"
+                                                            change="validateDateValueSuppCS"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/ChargeSheetAW}" text="Corrigendum to Charge sheet" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idCorCharSheetDate"
+                                                            visible="{oGlobalModel>/ChargeSheetAW}"
+                                                            initialFocusedDateValue="{oDataModel>/ChargeSheetCorrigendumDate}"
+                                                            change="validateDateValueCorCS"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/ChargeSheetAW}" text="Remarks" required="true" />
+                                                        <TextArea editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/ChargeSheetAW}" id="idRemarks3" value="{oDataModel>/ChargeSheetRemarks}" growing="true" change="fnSetValueState" />
+                                                        <Label visible="{oGlobalModel>/ChargeSheetAW}" text="" />
+                                                        <UploadCollection
+                                                            id="idUploadCS_7"
+                                                            visible="{oGlobalModel>/ChargeSheetAW}"
+                                                            maximumFilenameLength="55"
+                                                            maximumFileSize="10"
+                                                            multiple="false"
+                                                            sameFilenameAllowed="false"
+                                                            instantUpload="false"
+                                                            fileType="pdf,jpg"
+                                                            noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                            change="onChange"
+                                                            uploadComplete="onUploadComplete"
+                                                            beforeUploadStarts="onBeforeUploadStarts"
+                                                            items="{AttachModel7>/}"
+                                                            uploadUrl="/sap/opu/odata/sap/ZDM_GW_STAGE1_FORM_SRV/AttachmentSet"
+                                                            uploadEnabled="true"
+                                                            uploadButtonInvisible="{oGlobalModel>/uploadButtonInvisible}"
+                                                        >
+                                                            <items>
+                                                                <UploadCollectionItem documentId="" press="onAttachItemOpen7" fileName="{AttachModel7>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                            </items>
+                                                        </UploadCollection>
+
+                                                        <Label />
+                                                        <Text  textAlign="Center" id="idTitleAckAW" visible="{oGlobalModel>/ChargeSheetAW}" text="Acknowledgement of Charge Sheet" />
+                                                        <Label visible="{oGlobalModel>/ChargeSheetAW}" required="true" text="Charge Sheet Acknowledgment Date" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idAckChrSheet"
+                                                            visible="{oGlobalModel>/ChargeSheetAW}"
+                                                            dateValue="{oDataModel>/AckChargeSheetDate}"
+                                                            change="validateDateValue"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/ChargeSheetAW}" text="Supplementary Charge sheet Acknowledgment Date" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idAckSuppChrSheet"
+                                                            change="validateAckSuppCS"
+                                                            visible="{oGlobalModel>/ChargeSheetAW}"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/AckSupplChargeSheetDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/ChargeSheetAW}" text="Corrigendum to Charge sheet Acknowledgment Date" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idAckCorrCharSheet"
+                                                            change="validateAckCoCS"
+                                                            visible="{oGlobalModel>/ChargeSheetAW}"
+                                                            dateValue="{oDataModel>/AckCorigendumChrgSheetDate}"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/ChargeSheetAW}" text="Remarks" required="true" />
+                                                        <TextArea editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/ChargeSheetAW}" id="idRemarks4" value="{oDataModel>/AckChargeSheetRemarks}" growing="true" change="fnSetValueState" />
+
+                                                        <Label />
+                                                        <Text textAlign="Center" id="idTitleSODAW" visible="{oGlobalModel>/ChargeSheetAW}" text="Statement of Defence" />
+                                                        <Label visible="{oGlobalModel>/ChargeSheetAW}" required="true" text="Date of SOD" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idAWSODDate"
+                                                            visible="{oGlobalModel>/ChargeSheetAW}"
+                                                            change="validateDateValue"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/DateOfSodAwrdStf}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/ChargeSheetAW}" required="true" text="Acceptance of Articles of Charges" />
+                                                        <Select editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/ChargeSheetAW}" forceSelection="false" id="idAccpt" selectedKey="{oDataModel>/AccptArticleChargesAwrdStf}" change="fnSetValueState">
+                                                            <core:Item key="Yes" text="Yes" />
+                                                            <core:Item key="No" text="No" />
+                                                        </Select>
+                                                        <Label visible="{oGlobalModel>/ChargeSheetAW}" text="Remarks" />
+                                                        <TextArea editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/ChargeSheetAW}" id="idRemarks40" value="{oDataModel>/SODRemarksAwrdStf}" growing="true" />
+
+                                                        <Label />
+                                                        <Text textAlign="Center" id="idTitleMemo" visible="{oGlobalModel>/MemorandomOF}" text="Issuance of Memorandum- This applicable only for 'Officer'" />
+                                                        <Label visible="{oGlobalModel>/MemorandomOF}" required="true" text="Memorandum Date" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idMemoDate"
+                                                            visible="{oGlobalModel>/MemorandomOF}"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/OffcMemoDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            change="validateDateValueMemo"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/MemorandomOF}" text="Supplementary Memorandum" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idSuppMemoDate"
+                                                            visible="{oGlobalModel>/MemorandomOF}"
+                                                            change="validateDateValueSuppMemo"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/OffcSupplMemoDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/MemorandomOF}" text="Corrigendum to Memorandum" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idCorMemoDate"
+                                                            visible="{oGlobalModel>/MemorandomOF}"
+                                                            change="validateDateValueCorMemo"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/OffcCorrigendumMemoDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/MemorandomOF}" text="Remarks" required="true" />
+                                                        <TextArea editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/MemorandomOF}" growing="true" id="idRemarks5" value="{oDataModel>/OffcRemarks}" change="fnSetValueState" />
+                                                        <Label visible="{oGlobalModel>/MemorandomOF}" text="" />
+                                                        <UploadCollection
+                                                            id="idUploadMemo_6"
+                                                            visible="{oGlobalModel>/MemorandomOF}"
+                                                            maximumFilenameLength="55"
+                                                            maximumFileSize="10"
+                                                            multiple="false"
+                                                            sameFilenameAllowed="false"
+                                                            instantUpload="false"
+                                                            fileType="pdf,jpg"
+                                                            noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                            change="onChange"
+                                                            uploadComplete="onUploadComplete"
+                                                            beforeUploadStarts="onBeforeUploadStarts"
+                                                            items="{AttachModel6>/}"
+                                                            uploadUrl="/sap/opu/odata/sap/ZDM_GW_STAGE1_FORM_SRV/AttachmentSet"
+                                                            uploadEnabled="true"
+                                                            uploadButtonInvisible="{oGlobalModel>/uploadButtonInvisible}" 
+                                                        >
+                                                            <items>
+                                                                <UploadCollectionItem documentId="" press="onAttachItemOpen6" fileName="{AttachModel6>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                            </items>
+                                                        </UploadCollection>
+
+                                                        <Label />
+                                                        <Text textAlign="Center" id="idTitleAckMemo" visible="{oGlobalModel>/MemorandomOF}" text="Acknowledgement of Memorandum" />
+                                                        <Label visible="{oGlobalModel>/MemorandomOF}" required="true" text="Memorandum Acknowledgment Date" />
+                                                        <DatePicker editable="{oGlobalModel>/editable}" valueState="None" id="idAckMemoDate" visible="{oGlobalModel>/MemorandomOF}" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/OffcMemoAckDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                        <Label visible="{oGlobalModel>/MemorandomOF}" text="Supplementary Memorandum Acknowledgment Date" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idAckSuppMemoDate"
+                                                            visible="{oGlobalModel>/MemorandomOF}"
+                                                            change="validateAckSuppmemo"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/OffcSupplMemoAckDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/MemorandomOF}" text="Corrigendum to Memorandum Acknowledgment Date" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idAckCorrMemo"
+                                                            visible="{oGlobalModel>/MemorandomOF}"
+                                                            change="validateAckComemo"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/OffcCorrigendumMemoAckDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/MemorandomOF}" required="true" text="Remarks" />
+                                                        <TextArea editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/MemorandomOF}" id="idRemarks6" value="{oDataModel>/OffcMemeoRemarks}" growing="true" change="fnSetValueState" />
+                                                        <Label visible="{oGlobalModel>/MemorandomOF}" text="Whether the cause of action in force under 20(3)(iii)" />
+                                                        <Select editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/MemorandomOF}" change="onThirdNoticeSelect" forceSelection="false" id="idCuseAction3" selectedKey="{oDataModel>/CauseActionForce_20_3_III}">
+                                                            <core:Item key="Yes" text="Yes" />
+                                                            <core:Item key="No" text="No" />
+                                                        </Select>
+                                                        <Label />
+
+                                                        <!--START== New field Added in UAT changes-->
+
+                                                        <Label visible="{oGlobalModel>/Notice3}" required="true" text="Date of Incident" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            visible="{oGlobalModel>/Notice3}"
+                                                            id="idIncidentDate3"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/DateOfIncident_20_3_III}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            change="onSelectIncidentDate3"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/Notice3}" required="true" text="Date of Retirement of Staff" />
+                                                        <DatePicker  valueState="None" editable="false" visible="{oGlobalModel>/Notice3}" id="idRetDate3" dateValue="{oDataModel>/DateOfRetireStaff_20_3_III}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+                                                        <Label visible="{oGlobalModel>/Notice3}" required="true" text="Expiry Date of Cause of Action" />
+                                                        <DatePicker valueState="None" visible="{oGlobalModel>/Notice3}" id="idExpDate3" dateValue="{oDataModel>/ExpDateAction_20_3_III}" enabled="true" editable="false" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" change="validateDateValue" />
+
+                                                        <!-- ==== END======== -->
+                                                        <Label />
+                                                        <Text id="idTitleOrderOF2" textAlign="Center" visible="true" text="Order under 20 (3) (iii)" />
+                                                        <Label  visible="{oGlobalModel>/MemorandomOF}" text="Order under 20(3)(iii)" />
+
+                                                        <Select editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/MemorandomOF}" change="selectNotice3" forceSelection="false" id="idSelectNotice3" selectedKey="{oDataModel>/NoticeSent_20_3_III}">
+                                                            <core:Item key="Yes" text="Yes" />
+                                                            <core:Item key="No" text="No" />
+                                                        </Select>
+
+                                                        <Label visible="{oGlobalModel>/Order3}" required="true" text="Date of 20 (3) (iii) Order" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idMemoOrderDate"
+                                                            visible="{oGlobalModel>/Order3}"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/OrdrUndr203IiiDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            change="validateDateValue"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/Order3}" required="true" text="Acknowledgement of 20 (3) (iii) Order" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idAckmemoOrderDate"
+                                                            visible="{oGlobalModel>/Order3}"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/OrdrUndr203IiiAckDate}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            change="validateDateValue"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/Order3}" required="true" text="Status of 20 (3) (iii) Order" />
+                                                        <Select editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/Order3}" id="idOrderStatus" forceSelection="false" selectedKey="{oDataModel>/OrdrUndr203IiiStatus}">
+                                                            <core:Item key="In Force" text="In Force" />
+                                                            <core:Item key="Cease to exist" text="Cease to exist" />
+                                                        </Select>
+
+                                                        <!--new field UAT Changes -->
+                                                        <Label visible="{oGlobalModel>/Order3}" required="true" text="Remarks" />
+                                                        <TextArea editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/Order3}" id="idRemarks8" value="{oDataModel>/OrderUndr203IiiRemarks}" growing="true" change="fnSetValueState" />
+                                                        <!-- ================================== -->
+
+                                                        <Label visible="{oGlobalModel>/Order3}" text="" />
+                                                        <UploadCollection
+                                                            id="idUploadNotice3_8"
+                                                            visible="{oGlobalModel>/Order3}"
+                                                            maximumFilenameLength="55"
+                                                            maximumFileSize="10"
+                                                            multiple="false"
+                                                            sameFilenameAllowed="false"
+                                                            instantUpload="false"
+                                                            fileType="pdf,jpg"
+                                                            noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                            change="onChange"
+                                                            uploadComplete="onUploadComplete"
+                                                            beforeUploadStarts="onBeforeUploadStarts"
+                                                            items="{AttachModel8>/}"
+                                                            uploadUrl="/sap/opu/odata/sap/ZDM_GW_STAGE1_FORM_SRV/AttachmentSet"
+                                                            uploadEnabled="true"
+                                                            uploadButtonInvisible="{oGlobalModel>/uploadButtonInvisible}"
+                                                        >
+                                                            <items>
+                                                                <UploadCollectionItem documentId="" press="onAttachItemOpen8" fileName="{AttachModel8>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                            </items>
+                                                        </UploadCollection>
+
+                                                        <Label />
+                                                        <Text textAlign="Center" id="idTitleSODOF" visible="{oGlobalModel>/MemorandomOF}" text="Statement of Defence " />
+                                                        <Label visible="{oGlobalModel>/MemorandomOF}" required="true" text="Statement of Defence submitted (SOD)" />
+                                                        <Select editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/MemorandomOF}" forceSelection="false" id="sodSubmitted" selectedKey="{oDataModel>/SodSubmitted}" change="onChangeSOD">
+                                                            <core:Item key="Yes" text="Yes" />
+                                                            <core:Item key="No" text="No" />
+                                                        </Select>
+                                                        <Label visible="{oGlobalModel>/MemorandomOFSOD}" required="true" text="Date of Statement of Defence (SOD)" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idMemoSODDate"
+                                                            visible="{oGlobalModel>/MemorandomOFSOD}"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/DateOfSod}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            change="validateDateValue"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/MemorandomOFSOD}" required="true" text="Date of SOD received at DM Cell" />
+                                                        <DatePicker
+                                                            editable="{oGlobalModel>/editable}"
+                                                            valueState="None"
+                                                            id="idRecSODDate"
+                                                            visible="{oGlobalModel>/MemorandomOFSOD}"
+                                                            maxDate="{oGlobalModel>/maxDateMonthYr}"
+                                                            dateValue="{oDataModel>/SODRcvdDMCell}"
+                                                            valueFormat="dd/MM/yyyy"
+                                                            displayFormat="dd/MM/yyyy"
+                                                            change="validateDateValue"
+                                                        />
+                                                        <Label visible="{oGlobalModel>/MemorandomOFSOD}" text="Acceptance of Articles of Charges" />
+                                                        <Select editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/MemorandomOFSOD}" forceSelection="false" id="idSelectAccpt" selectedKey="{oDataModel>/AcptArticleChargesDef}">
+                                                            <core:Item key="Yes" text="Yes" />
+                                                            <core:Item key="No" text="No" />
+                                                        </Select>
+                                                        <Label visible="{oGlobalModel>/MemorandomOFSOD}" required="true" text="" />
+                                                        <TextArea editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/MemorandomOFSOD}" id="idRemarks7" value="{oDataModel>/DefenceRemarks}" change="fnSetValueState" growing="true"/>
+                                                        <Label visible="true" required="true" text="Next Level of Action" />
+                                                        <Select editable="{oGlobalModel>/editable}" visible="true" id="idSelectInq" forceSelection="false" selectedKey="{oDataModel>/InqTobeConducted}" change="fnSetValueState">
+                                                            <!-- <core:Item key="" text="" /> -->
+                                                            <core:Item key="Initiate" text="Initiate the Inquiry" />
+                                                            <core:Item key="Moved" text="Second Stage Advise" />
+                                                        </Select>
+                                                        <!-- <Label />
+                                                        <UploadCollection
+                                                            id="idUploadPartB"
+                                                            visible="true"
+                                                            maximumFilenameLength="55"
+                                                            maximumFileSize="10"
+                                                            multiple="false"
+                                                            sameFilenameAllowed="false"
+                                                            instantUpload="false"
+                                                            fileType="pdf,jpg"
+                                                            noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                            change="onChange"
+                                                            uploadComplete="onUploadComplete"
+                                                            beforeUploadStarts="onBeforeUploadStarts"
+                                                            items="{AttachModelB>/}"
+                                                            uploadUrl="/sap/opu/odata/sap/ZDM_GW_STAGE1_FORM_SRV/AttachmentSet"
+                                                            uploadEnabled="true"
+                                                        >
+                                                            <items>
+                                                                <UploadCollectionItem documentId="" press="onAttachItemOpen" fileName="{AttachModelB>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                            </items>
+                                                        </UploadCollection> -->
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                                <OverflowToolbar>
+                                                    <ToolbarSpacer />
+
+                                                    <Button id="idComplete" visible="true" type="Emphasized" text="Memorandum/Chargesheet Completed" press="onPressSubmit" class="sapUiSizeCompact" enabled="true"/>
+                                                </OverflowToolbar>
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                  <footer>
+                    <Bar design="Auto">
+                        <contentLeft>
+                            <Button id="idPrevious" text="Employee Information Form" type="Emphasized" press="onPressPrevious" visible="true" class="left"/>
+                        </contentLeft>
+
+                        <contentMiddle />
+                        <contentRight>
+                           <Button id="idSave" visible="true" type="Emphasized" text="Save" press="onPressSubmit" class="sapUiSizeCompact" />
+                           <Button id="idNext" visible="true" type="Emphasized" text="Inquiry Stage" press="onPressNext" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+                <!-- <footer>
+                    <OverflowToolbar>
+                        <ToolbarSpacer />
+                        <Button id="idSave" visible="true" type="Emphasized" text="Save" press="onPressSubmit" class="sapUiSizeCompact" />
+                        <Button id="idNext" visible="true" type="Emphasized" text="Inquiry Stage" press="onPressSubmit" class="sapUiSizeCompact" />
+                    </OverflowToolbar>
+                </footer> -->
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
