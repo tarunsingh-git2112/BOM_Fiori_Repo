@@ -1,0 +1,136 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zprobationreq",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "5a3b8167-06e5-4b29-a2fd-cc87dd3d3c1e"
+    },
+    "dataSources": {
+			"mainService": {
+				"uri": "/sap/opu/odata/sap/ZPB_GW_PROBATION_CNF_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"ValueHelpData": {
+				"uri": "/sap/opu/odata/sap/ZCDS_C_HR_PERNR_F4_CDS",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			}
+		}
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+				"sap.ui.core": {},
+				"sap.f": {},
+				"sap.suite.ui.generic.template": {},
+				"sap.ui.comp": {},
+				"sap.ui.generic.app": {},
+				"sap.ui.table": {},
+				"sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zprobationreq.i18n.i18n"
+        }
+      },
+      "": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {}
+			},
+			"ValueHelpData": {
+				"dataSource": "ValueHelpData",
+				"preload": true
+			}
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zprobationreq.view",
+        "async": true,
+        "viewPath": "zprobationreq.view"
+      },
+      "routes": [
+        {
+					"name": "RouteMain",
+					"pattern": ":?query:",
+					"target": [
+						"TargetMain"
+					]
+        }
+      ],
+      "targets": {
+        "TargetMain": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Main",
+					"viewName": "Main"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zprobationreq.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    },
+    "flexBundle": false
+  }
+}
