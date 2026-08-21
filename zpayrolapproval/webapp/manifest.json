@@ -1,0 +1,575 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zpayrolapproval",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "8c00b084-bbf0-4852-8f7b-629184f17f3d"
+    },
+    "dataSources": {
+			"mainService": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_APPR_LIST_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"OffAllowModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_OFF_ALLOWANCE_APPROVER_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"InconAllowModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_INCV_APPROVAL_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"SalAllowModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_SAL_ADV_APPROVAL_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"OwnHouseAllowModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_HRA_OWN_HOUSE_APPROVER_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"HRARentAllowModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_HRA_RENT_APPROVER_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"TempsalModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_TEMP_SAL_APPROVAL_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"MidAcdAllowModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_MIDACAD_APPROVER_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"SubsisAllowModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_SUBSIST_ALLOWN_APPROVER_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"SocisubAllowModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_SOCIETY_APPROVER_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"LoanDedModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_LOAN_DEDUCTION_APPROVER_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"PayCycleModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_PAYROLL_CYCLE_APPROVAL_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"EncashmentModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_PL_ENCASHMENT_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"OvertimeModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_OVERTIME_APPROVER_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"PFLoanModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_PF_LOAN_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"PFLoanClosureModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_PF_LOAN_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"TaxDeclModel": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_INVESTMENT_DEC_APP_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			}
+		}
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zpayrolapproval.i18n.i18n"
+        }
+      },
+      "": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {}
+			},
+			"OffAllowModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"settings": {
+					"defaultUpdateMethod": "PUT"
+				},
+				"dataSource": "OffAllowModel",
+				"preload": true
+			},
+			"HRARentAllowModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "HRARentAllowModel",
+				"preload": true
+			},
+			"InconAllowModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "InconAllowModel",
+				"preload": true
+			},
+			"OwnHouseAllowModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "OwnHouseAllowModel",
+				"preload": true
+			},
+			"SubsisAllowModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"settings": {
+					"defaultUpdateMethod": "PUT"
+				},
+				"dataSource": "SubsisAllowModel",
+				"preload": true
+			},
+			"SocisubAllowModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "SocisubAllowModel",
+				"preload": true
+			},
+			"TempsalModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "TempsalModel",
+				"preload": true
+			},
+			"SalAllowModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "SalAllowModel",
+				"preload": true
+			},
+			"MidAcdAllowModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "MidAcdAllowModel",
+				"preload": true
+			},
+			"LoanDedModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "LoanDedModel",
+				"preload": true
+			},
+			"PayCycleModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "PayCycleModel",
+				"preload": true
+			},
+			"EncashmentModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "EncashmentModel",
+				"preload": true
+			},
+			"OvertimeModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "OvertimeModel",
+				"preload": true
+			},
+			"PFLoanModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "PFLoanModel",
+				"preload": true
+			},
+			"PFLoanClosureModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "PFLoanClosureModel",
+				"preload": true
+			},
+			"TaxDeclModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"dataSource": "TaxDeclModel",
+				"preload": true
+			},
+			"Attachment": {
+				"type": "sap.ui.model.json.JSONModel",
+				"uri": "model/Attachment.json"
+			}
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zpayrolapproval.view",
+        "async": true,
+        "viewPath": "zpayrolapproval.view"
+      },
+      "routes": [
+        {
+					"name": "Mainapproval",
+					"pattern": "",
+					"target": [
+						"Mainapproval"
+					]
+				},
+				{
+					"name": "OfficiatingAppr",
+					"pattern": "OfficiatingAppr",
+					"target": [
+						"OfficiatingAppr"
+					]
+				},
+				{
+					"name": "SocisubAppr",
+					"pattern": "SocisubAppr",
+					"target": [
+						"SocisubAppr"
+					]
+				},
+				{
+					"name": "OwnhouseAppr",
+					"pattern": "OwnhouseAppr",
+					"target": [
+						"OwnhouseAppr"
+					]
+				},
+				{
+					"name": "HRARentAppr",
+					"pattern": "HRARentAppr",
+					"target": [
+						"HRARentAppr"
+					]
+				},
+				{
+					"name": "SaladvAppr",
+					"pattern": "SaladvAppr/{RequestId}/{PfNo}",
+					"target": [
+						"SaladvAppr"
+					]
+				},
+				{
+					"name": "TemsalAppr",
+					"pattern": "TemsalAppr",
+					"target": [
+						"TemsalAppr"
+					]
+				},
+				{
+					"name": "SubsistencyAppr",
+					"pattern": "SubsistencyAppr",
+					"target": [
+						"SubsistencyAppr"
+					]
+				},
+				{
+					"name": "MidacAppr",
+					"pattern": "MidacAppr",
+					"target": [
+						"MidacAppr"
+					]
+				},
+				{
+					"name": "InconvAllowAppr",
+					"pattern": "InconvAllowAppr",
+					"target": [
+						"InconvAllowAppr"
+					]
+				},
+				{
+					"name": "LoanDedAppr",
+					"pattern": "LoanDedAppr",
+					"target": [
+						"LoanDedAppr"
+					]
+				},
+				{
+					"name": "PlEncashment",
+					"pattern": "PlEncashment",
+					"target": [
+						"PlEncashment"
+					]
+				},
+				{
+					"name": "PaycycleAppr",
+					"pattern": "PaycycleAppr/{RequestId}/{PfNo}",
+					"target": [
+						"PaycycleAppr"
+					]
+				},
+				{
+					"name": "Overtime",
+					"pattern": "Overtime/{RequestId}/{PfNo}",
+					"target": [
+						"Overtime"
+					]
+				},
+				{
+					"name": "PFLoanAppr",
+					"pattern": "PFLoan/{RequestId}/{PfNo}",
+					"target": [
+						"PFLoanAppr"
+					]
+				},
+				{
+					"name": "PFLoanClosureAppr",
+					"pattern": "PFLoanClosure/{RequestId}/{PfNo}",
+					"target": [
+						"PFLoanClosureAppr"
+					]
+				},
+				{
+					"name": "TaxDecl",
+					"pattern": "TaxDecl",
+					"target": [
+						"TaxDecl"
+          ]
+        }
+      ],
+      "targets": {
+        "Mainapproval": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Mainapproval",
+					"viewName": "Mainapproval"
+				},
+				"OfficiatingAppr": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "OfficiatingAppr",
+					"viewName": "OfficiatingAppr"
+				},
+				"TemsalAppr": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "TemsalAppr",
+					"viewName": "TemsalAppr"
+				},
+				"SocisubAppr": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "SocisubAppr",
+					"viewName": "SocisubAppr"
+				},
+				"OwnhouseAppr": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "OwnhouseAppr",
+					"viewName": "OwnhouseAppr"
+				},
+				"HRARentAppr": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "HRARentAppr",
+					"viewName": "HRARentAppr"
+				},
+				"SubsistencyAppr": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "SubsistencyAppr",
+					"viewName": "SubsistencyAppr"
+				},
+				"SaladvAppr": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "SaladvAppr",
+					"viewName": "SaladvAppr"
+				},
+				"InconvAllowAppr": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "InconvAllowAppr",
+					"viewName": "InconvAllowAppr"
+				},
+				"MidacAppr": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "MidacAppr",
+					"viewName": "MidacAppr"
+				},
+				"LoanDedAppr": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "LoanDedAppr",
+					"viewName": "LoanDedAppr"
+				},
+				"PlEncashment": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "PlEncashment",
+					"viewName": "PlEncashment"
+				},
+				"PaycycleAppr": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "PaycycleAppr",
+					"viewName": "PaycycleAppr"
+				},
+				"Overtime": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Overtime",
+					"viewName": "Overtime"
+				},
+				"PFLoanAppr": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "PFLoanAppr",
+					"viewName": "PFLoanAppr"
+				},
+				"PFLoanClosureAppr": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "PFLoanClosureAppr",
+					"viewName": "PFLoanClosureAppr"
+				},
+				"TaxDecl": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "TaxDecl",
+					"viewName": "TaxDecl"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zpayrolapproval.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

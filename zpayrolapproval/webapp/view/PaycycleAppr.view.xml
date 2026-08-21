@@ -1,0 +1,111 @@
+<mvc:View
+    controllerName="zpayrolapproval.controller.PaycycleAppr"
+    xmlns:mvc="sap.ui.core.mvc" xmlns:uxap="sap.uxap"
+    displayBlock="true" xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+>
+<Shell id="shell">
+
+        <App id="app">
+            <pages>
+                <Page id="page" title="{i18n>CycleALLOWANCEAPPR}">
+                   <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" navigate="onNavigate">
+     <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}"  />
+             
+            </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text id="idempAppId"   />	
+            </HBox>
+            
+            
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped"  class="sapMTextBold" />		
+            </uxap:snappedContent>
+           <!-- <uxap:actions>
+                    <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser"></Button>
+                    <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser"></Button>
+                </uxap:actions> -->
+
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation"   />
+                </HBox>
+        <HBox >
+          <Text text="{i18n>Accountno}" />
+				<Text id="idAccount"   />
+                </HBox>
+              </VBox>
+        </FlexBox>
+        <FlexBox justifyContent="End" alignItems="End">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Zone}" />
+				<Text id="idZone"   />
+                </HBox>
+        
+                <HBox >
+				<Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"   />
+                </HBox>
+                </VBox>
+        </FlexBox>
+        </HBox>
+           </uxap:headerContent>
+             <uxap:sections>
+  
+
+     <uxap:ObjectPageSection title = "{i18n>CycleAllowance}" titleUppercase="false" >
+    <uxap:subSections>
+    <uxap:ObjectPageSubSection title = "{i18n>CycleAllowance}" >
+    <uxap:blocks>
+      <f:SimpleForm id="idClaimform" editable="true" layout="ResponsiveGridLayout" labelSpanXL="2" labelSpanL="6" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false" class="formHiddenTitle">
+                      <f:content>
+      <!-- <core:Title text="" level="H4"></core:Title> -->
+                        <Label text="{i18n>AccountType}"/>
+                        <Input id="idaccounttype" value="{odataModel>/Acctype}" editable="false"/>
+                        <Label text="{i18n>ApplicationMonth}" required="true"/>
+                        <DatePicker id="idapplicationmonth" displayFormat="MM-y" class="sapUiSmallMarginBottom" valueFormat="MM-yyyy" editable="false" value="{path:'odataModel>/Appmonth'}"/>
+                        <Label text="{i18n>RequestAllowance}"/>
+                        <Input id="idamount" editable="false" value="{odataModel>/Reqallow}"/> 
+                        <Label text="{i18n>Reason}"/>
+                        <TextArea id="idreason" editable="false" value="{odataModel>/Reason}"/>
+
+    </f:content>
+    </f:SimpleForm>
+     </uxap:blocks>
+    
+    </uxap:ObjectPageSubSection>
+    
+    </uxap:subSections>
+    
+    </uxap:ObjectPageSection>
+
+     </uxap:sections>
+           </uxap:ObjectPageLayout>
+                <footer>
+                   <OverflowToolbar>
+				<ToolbarSpacer/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/> 
+                       	</OverflowToolbar>
+                </footer>
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

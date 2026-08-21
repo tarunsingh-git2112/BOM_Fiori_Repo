@@ -1,0 +1,146 @@
+<mvc:View 
+controllerName="zpayrolapproval.controller.SubsistencyAppr"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+       <Page id="page" showHeader="true" title="{i18n>subAllowanceDetails}" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout id="SubAllowanceLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                   <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}"  />
+            </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text id="idempAppId"   />	
+            </HBox>
+            
+            
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped"  class="sapMTextBold" />		
+            </uxap:snappedContent>
+           <!-- <uxap:actions>
+                    <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser"></Button>
+                    <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser"></Button>
+                </uxap:actions> -->
+
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation"   />
+                </HBox>
+        <HBox >
+          <Text text="{i18n>Accountno}" />
+				<Text id="idAccount"   />
+                </HBox>
+              </VBox>
+        </FlexBox>
+        <FlexBox justifyContent="End" alignItems="End">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Zone}" />
+				<Text id="idZone"   />
+                </HBox>
+        
+                <HBox >
+				<Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"   />
+                </HBox>
+                </VBox>
+        </FlexBox>
+        </HBox>
+           </uxap:headerContent>  
+                 
+                    <uxap:sections>
+
+                    <uxap:ObjectPageSection titleUppercase="false" title="{i18n>RequestforMonth}">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <!-- <f:SimpleForm editable="true" id="SubForm" layout="ColumnLayout" 
+                                            labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="10" adjustLabelSpan="true" 
+                                            emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" 
+                                            columnsM="2" singleContainerFullSize="false" > -->
+                                                  <f:SimpleForm id="idClaimform" editable="true" layout="ResponsiveGridLayout" labelSpanXL="2" labelSpanL="6" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false" class="formHiddenTitle">
+                                                <f:content>
+                                                	<!-- <core:Title text=""/> -->
+                                                    <Label text="{i18n>Startdate}" required="true"/>
+                                            <DatePicker id="idapplicationmonth"  class="sapUiSmallMarginBottom" valueFormat="dd.MM.yyyy" value="{path:'SubAllowanceReqModel>/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}" editable="false" />
+                                             <Label text="{i18n>Enddate}" required="true"/>
+                                        <DatePicker id="idenddate"  class="sapUiSmallMarginBottom" valueFormat="dd.MM.yyyy" value="{path:'SubAllowanceReqModel>/EndDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}"  editable="false"/>
+                        
+                                                    <Label text="{i18n>Amount}" />
+                                                    <Input id="amountID" editable="false" value="{SubAllowanceReqModel>/Amount}"/>
+                                                    <Label text="{i18n>MAmt}" />
+                                                    <Input id="idMAmount" editable="false" value="{SubAllowanceReqModel>/SubAmt}"/>
+                                                    <Label text="{i18n>Reason}" required="true" />
+                                                    <TextArea  value="{SubAllowanceReqModel>/Reason}" editable="false" id="reasonId" />
+                                                </f:content>
+                                            </f:SimpleForm>
+                                                 <CheckBox id="checkId" text="The information provided above is true" selected="true" enabled="false" class="sapUiLargeMarginBegin"></CheckBox>
+                                       
+<Table id="idAttachTable" inset="true"  items="{AttachModel>/}">
+	<headerToolbar>
+			<OverflowToolbar>
+				<content>
+					<Title text="{i18n>Attachments}" level="H2"/>
+                    	</content>
+			</OverflowToolbar>
+		</headerToolbar>
+      <columns>
+      <Column demandPopin="true">
+      <Text text = "{i18n>FileName}" ></Text>
+      </Column>
+      
+      </columns>
+      <items>
+      <ColumnListItem type="Inactive" >
+      <cells>
+      <Link text="{AttachModel>FileName}" press="handleLinkPress"></Link>
+      
+      </cells>
+      </ColumnListItem>
+      </items>
+      </Table>
+                                   
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+        
+                    
+
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                 <footer>
+                   <OverflowToolbar>
+				<ToolbarSpacer/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/> 
+                       	</OverflowToolbar>
+                </footer>
+
+ 
+                </Page>
+
+</mvc:View>
