@@ -1,0 +1,320 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zpayrollreq",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "af63653b-43b2-448b-ab55-4623dbb8d8c0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZPY_GW_OFFICIATING_ALLOWANCE_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "SalAdvOData": {
+        "uri": "/sap/opu/odata/sap/ZPY_GW_REQ_SALARY_ADVANCE_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "PayCycleOData": {
+        "uri": "/sap/opu/odata/sap/ZPY_GW_PAYROLL_CYCLE_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "PayExecLunchOData": {
+        "uri": "/sap/opu/odata/sap/ZPY_GW_LUNCH_EXECUTIVE_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "MidAcadOData": {
+        "uri": "/sap/opu/odata/sap/ZPY_GW_MID_ACADEMIC_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "PayInconvAllowOData": {
+        "uri": "/sap/opu/odata/sap/ZPY_GW_REQ_INCV_SHIFT_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "TempsalaryModel": {
+        "uri": "/sap/opu/odata/sap/ZPY_GW_TEMPORARY_SALARY_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "OvertimeOData": {
+        "uri": "/sap/opu/odata/sap/ZPY_GW_OVERTIME_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "ValueHelpData": {
+        "uri": "/sap/opu/odata/sap/ZCDS_C_HR_PERNR_F4_CDS",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.ui.core": {},
+        "sap.m": {},
+        "sap.ui.layout": {},
+        "sap.f": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zpayrollreq.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "oGlobalModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {},
+        "preload": false
+      },
+      "SalAdvOData": {
+        "dataSource": "SalAdvOData",
+        "preload": true
+      },
+      "PayCycleOData": {
+        "dataSource": "PayCycleOData",
+        "preload": true
+      },
+      "PayExecLunchOData": {
+        "dataSource": "PayExecLunchOData",
+        "preload": true
+      },
+      "MidAcadOData": {
+        "dataSource": "MidAcadOData",
+        "preload": true
+      },
+      "PayInconvAllowOData": {
+        "dataSource": "PayInconvAllowOData",
+        "preload": true
+      },
+      "TempsalaryModel": {
+        "dataSource": "TempsalaryModel",
+        "preload": true
+      },
+      "OvertimeOData": {
+        "dataSource": "OvertimeOData",
+        "preload": true
+      },
+      "ValueHelpData": {
+        "dataSource": "ValueHelpData",
+        "preload": true
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "controlAggregation": "beginColumnPages",
+        "controlId": "layout",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "zpayrollreq.view",
+         "bypassed": {
+          "target": "master"
+        }
+      },
+      "routes": [
+        {
+          "name": "master",
+          "pattern": "",
+          "target": "master"
+        },
+        {
+          "pattern": "salaryAdv",
+          "name": "salaryAdv",
+          "target": [
+            "master",
+            "salaryAdv"
+          ]
+        },
+        {
+          "pattern": "payrollCycle",
+          "name": "payrollCycle",
+          "target": [
+            "master",
+            "payrollCycle"
+          ]
+        },
+        {
+          "pattern": "offPayroll",
+          "name": "offPayroll",
+          "target": [
+            "master",
+            "offPayroll"
+          ]
+        },
+        {
+          "pattern": "exeLunch",
+          "name": "exeLunch",
+          "target": [
+            "master",
+            "exeLunch"
+          ]
+        },
+        {
+          "pattern": "midAcad",
+          "name": "midAcad",
+          "target": [
+            "master",
+            "midAcad"
+          ]
+        },
+        {
+          "pattern": "inconvAllow",
+          "name": "inconvAllow",
+          "target": [
+            "master",
+            "inconvAllow"
+          ]
+        },
+        {
+          "pattern": "tempSalary",
+          "name": "tempSalary",
+          "target": [
+            "master",
+            "tempSalary"
+          ]
+        },
+        {
+          "pattern": "overTime",
+          "name": "overTime",
+          "target": [
+            "master",
+            "overTime"
+          ]
+        }
+      ],
+      "targets": {
+        "master": {
+          "viewLevel": 0,
+          "viewId": "master",
+          "viewName": "Master"
+        },
+        "salaryAdv": {
+          "viewName": "SalaryAdv",
+          "viewId": "salaryAdv",
+          "controlAggregation": "midColumnPages"
+        },
+        "payrollCycle": {
+          "viewName": "PayrollCycle",
+          "viewId": "payrollCycle",
+          "controlAggregation": "midColumnPages"
+        },
+        "offPayroll": {
+          "viewName": "OffPayroll",
+          "viewId": "offPayroll",
+          "controlAggregation": "midColumnPages"
+        },
+        "exeLunch": {
+          "viewName": "ExeLunch",
+          "viewId": "exeLunch",
+          "controlAggregation": "midColumnPages"
+        },
+        "midAcad": {
+          "viewName": "MidAcad",
+          "viewId": "midAcad",
+          "controlAggregation": "midColumnPages"
+        },
+        "inconvAllow": {
+          "viewName": "InconvAllow",
+          "viewId": "inconvAllow",
+          "controlAggregation": "midColumnPages"
+        },
+        "tempSalary": {
+          "viewName": "TempSalary",
+          "viewId": "tempSalary",
+          "controlAggregation": "midColumnPages"
+        },
+        "overTime": {
+          "viewName": "OverTime",
+          "viewId": "overTime",
+          "controlAggregation": "midColumnPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zpayrollreq.view.View1",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    }
+  }
+}

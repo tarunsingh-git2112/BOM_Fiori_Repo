@@ -1,0 +1,16 @@
+<mvc:View controllerName="zpayrollreq.controller.View1" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m" xmlns:f="sap.f">
+    <!-- <Shell id="shell">
+        <App id="app">
+            <pages>
+                <Page id="page" title="{i18n>title}">
+                    <content />
+                </Page>
+            </pages>
+        </App>
+    </Shell> -->
+    <App id="app">
+    
+        <f:FlexibleColumnLayout id="layout" layout="{oGlobalModel>/Layout}" backgroundDesign="Solid" />
+    </App>
+</mvc:View>
+

@@ -1,0 +1,172 @@
+<mvc:View
+    xmlns:calendar="sap.ui.unified.calendar"
+    controllerName="zpayrollreq.controller.PayrollCycle"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+        
+            <Page id="page" title="{i18n>title}">
+                <headerContent>
+                    <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{PayrollCycleLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{PayrollCycleLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:actions>
+                                <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser" />
+                                <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser" />
+                            </uxap:actions>
+
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {PayAllowCreateLocalMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {PayAllowCreateLocalMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+
+                            <uxap:expandedContent>
+                                <Title text="PF Number: {PayAllowCreateLocalMDL>/PfNo}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF Number: {PayAllowCreateLocalMDL>/PfNo}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Cadre: {PayAllowCreateLocalMDL>/Cadretext} ({PayAllowCreateLocalMDL>/Cadre})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus text="Zone: {PayAllowCreateLocalMDL>/ZoneText} ({PayAllowCreateLocalMDL>/Zone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Account No: {PayAllowCreateLocalMDL>/Accountno} ({PayAllowCreateLocalMDL>/Acctype})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus text="Branch: {PayAllowCreateLocalMDL>/Branch} ({PayAllowCreateLocalMDL>/Branchcode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection titleUppercase="false" title="Create Request">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Create Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm
+                                                editable="true"
+                                                id="SalAdvForm"
+                                                layout="ColumnLayout"
+                                                labelSpanXL="5"
+                                                labelSpanL="5"
+                                                labelSpanM="5"
+                                                labelSpanS="10"
+                                                adjustLabelSpan="true"
+                                                emptySpanXL="0"
+                                                emptySpanL="0"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="3"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="false"
+                                                class="sapUiSizeCompact"
+                                            >
+                                                <f:content>
+                                                    <Label text="Application Month" required="true" />
+                                                    <DatePicker id="idAppMonth" valueFormat="MM-yyyy" value="{PayAllowCreateLocalMDL>/Appmonth}" displayFormat="MM-y" change="_onMonthYearSelect" valueState="{PayAllowCreateLocalMDL>/MonthYearVs}" />
+                                                    <Label text="Request For Allowance" />
+                                                    <Text id="idReqAllow" text="150" />
+
+                                                    <Label text="Reason" required="true" />
+                                                    <TextArea id="idReason" placeholder="Enter Text" growing="true" growingMaxLines="7" valueState="{PayAllowCreateLocalMDL>/ReasonVs}" value="{PayAllowCreateLocalMDL>/Reason}" width="100%" rows="3" maxLength="250" change="onActionSalReason" />
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Claim History" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{PayAllowClaimHistoryModel>/}">
+                                            <columns>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Request ID" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Request Punched Date" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Request For Date" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Request for Amount" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Reason" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Approval / Rejection Date" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Remarks" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Final Status" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{path: 'PayAllowClaimHistoryModel>ReqId'}" />
+                                                        <Text text="{path: 'PayAllowClaimHistoryModel>ReqPdate', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}" />
+                                                        <Text text="{path: 'PayAllowClaimHistoryModel>ReqFordate', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}" />
+                                                        <Text text="{PayAllowClaimHistoryModel>ReqAmount}" />
+                                                        <Text text="{PayAllowClaimHistoryModel>Reason}" />
+                                                        <Text text="{path: 'PayAllowClaimHistoryModel>AppDate', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}" />
+                                                        <Text text="{PayAllowClaimHistoryModel>Remarks}" />
+                                                        <Text text="{path : 'PayAllowClaimHistoryModel>FinalStatus', formatter: '.model.formatter.fnStatus'}" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+  <Bar id="bar" design="Auto">
+    <contentMiddle />
+    <contentRight>
+      <Button visible="true" id="idBtnSubmit" type="Emphasized" text="{i18n>Submit}" press="onPressSubmit" class="sapUiSizeCompact" />
+      <Button visible="true" id="idBtnCancel" type="Reject" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact" />
+    </contentRight>
+  </Bar>
+</footer>
+
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

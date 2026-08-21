@@ -1,0 +1,15 @@
+<mvc:View controllerName="zpayrollreq.controller.Master" xmlns="sap.m" xmlns:semantic="sap.m.semantic" xmlns:mvc="sap.ui.core.mvc">
+    <semantic:MasterPage id="page" title="Payroll Types" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <semantic:content>
+            <Button  type="{MasterLocalMDL>/salaryAdvBtnType}" width="100%" press="_onsalaryAdvPress" text="{i18n>salaryAdv}" />
+            <Button  visible="{oGlobalModel>/visible}" type="{MasterLocalMDL>/payrollCycleBtnType}" width="100%" press="_onpayrollCyclePress" text="{i18n>payrollCycle}" />
+            <Button  type="{MasterLocalMDL>/offPayrollBtnType}" width="100%" press="_onoffPayrollPress" text="{i18n>offPayroll}" />
+            <Button  type="{MasterLocalMDL>/ExeLunchBtnType}" width="100%" press="_onexeLunchPress" text="{i18n>exeLunch}" />
+            <Button  type="{MasterLocalMDL>/midAcadBtnType}" width="100%" press="_onmidAcadPress" text="{i18n>midAcad}" />
+            <Button  type="{MasterLocalMDL>/InconvAllowBtnType}" width="100%" press="_oninconvAllowPress" text="{i18n>inconvAllow}" />
+            <Button  type="{MasterLocalMDL>/tempSalaryBtnType}" width="100%" press="_ontempSalary" text="{i18n>temSalary}" />
+            <Button  type="{MasterLocalMDL>/overTimeBtnType}" width="100%" press="_onOverTimePress" text="{i18n>overTime}" />
+        </semantic:content>
+        
+    </semantic:MasterPage>
+</mvc:View>

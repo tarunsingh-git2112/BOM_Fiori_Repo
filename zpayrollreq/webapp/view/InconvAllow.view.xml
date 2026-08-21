@@ -1,0 +1,246 @@
+<mvc:View
+    controllerName="zpayrollreq.controller.InconvAllow"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+        
+            <Page id="page" showHeader="true" title="Inconvenience Allowance Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{InconvAllowLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{InconvAllowLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:actions>
+                                <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser" />
+                                <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser" />
+                            </uxap:actions>
+
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {InconvAllowCreateLocalMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {InconvAllowCreateLocalMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+
+                            <uxap:expandedContent>
+                                <Title text="PF Number: {InconvAllowCreateLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF Number: {InconvAllowCreateLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Designation: {InconvAllowCreateLocalMDL>/Designation} " />
+                            <ObjectStatus text="Zone: {InconvAllowCreateLocalMDL>/ZoneText} ({InconvAllowCreateLocalMDL>/Zzone})" />
+                        </FlexBox>
+
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Account No: {InconvAllowCreateLocalMDL>/AccountNo} ({InconvAllowCreateLocalMDL>/AccountType})"  />
+                            <ObjectStatus text="Branch: {InconvAllowCreateLocalMDL>/BranchText} ({InconvAllowCreateLocalMDL>/Branch})"  />
+                        </FlexBox>
+                    </uxap:headerContent>
+                    <!-- <uxap:headerContent>
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Designation: {InconvAllowCreateLocalMDL>/Designation} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus text="Zone: {InconvAllowCreateLocalMDL>/ZoneText} ({InconvAllowCreateLocalMDL>/Zzone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Account No: {InconvAllowCreateLocalMDL>/AccountNo} ({InconvAllowCreateLocalMDL>/AccountType})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus text="Branch: {InconvAllowCreateLocalMDL>/BranchText} ({InconvAllowCreateLocalMDL>/Branch})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                    </uxap:headerContent> -->
+                    <uxap:sections>
+                        <uxap:ObjectPageSection titleUppercase="false" title="Create Request">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Create Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm
+                                                editable="true"
+                                                id="SalAdvForm"
+                                                layout="ColumnLayout"
+                                                labelSpanXL="5"
+                                                labelSpanL="5"
+                                                labelSpanM="5"
+                                                labelSpanS="10"
+                                                adjustLabelSpan="true"
+                                                emptySpanXL="0"
+                                                emptySpanL="2"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="true"
+                                                class="sapUiSizeCompact"
+                                            >
+                                                <f:content>
+                                                    <Label text="Application month" required="true" />
+                                                    <Label text="Application month" required="true" />
+                                                    <DatePicker
+                                                        id="idAppMonth"
+                                                        maxDate="{InconvAllowCreateLocalMDL>/maxDateMonthYr}"
+                                                        valueFormat="MM-yyyy"
+                                                        value="{InconvAllowCreateLocalMDL>/AppMonth}"
+                                                        displayFormat="MM-y"
+                                                        change="_onMonthYearSelect"
+                                                        valueState="{InconvAllowCreateLocalMDL>/MonthYearVs}"
+                                                    />
+
+                                                    <core:Title text="Shift" />
+                                                    <Label text="Morning shift" required="true" />
+                                                    <Input id="idMornShift" value="{InconvAllowCreateLocalMDL>/MorningShift}" placeholder="No of days" liveChange="onShiftChange" />
+                                                    <Label text="Afternoon shift" required="true" />
+                                                    <Input id="idAftShift" value="{InconvAllowCreateLocalMDL>/AfternoonShift}" placeholder="No of days" liveChange="onShiftChange" />
+                                                    <Label text="Night shift" required="true" />
+                                                    <Input id="idNightShift" value="{InconvAllowCreateLocalMDL>/NightShift}" placeholder="No of days" liveChange="onShiftChange" />
+
+                                                    <core:Title text="Total allowance" />
+
+                                                    <Label text="Total allowance" />
+                                                    <Text id="idAmount" text="{InconvAllowCreateLocalMDL>/TotalAllowance}" />
+
+                                                    <core:Title text="Reason" />
+                                                    <Label text="Reason" required="true" />
+                                                    <TextArea id="idReason" placeholder="Enter Text" growing="true" growingMaxLines="7" valueState="{InconvAllowCreateLocalMDL>/ReasonVs}" value="{InconvAllowCreateLocalMDL>/Reason}" width="100%" rows="3" maxLength="250" change="onActionSalReason" />
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <Panel id="idAttachpanel" visible="true">
+                                                <UploadCollection
+                                                    id="UploadCollection"
+                                                    maximumFilenameLength="55"
+                                                    maximumFileSize="10"
+                                                    multiple="true"
+                                                    sameFilenameAllowed="true"
+                                                    instantUpload="false"
+                                                    fileType="pdf,jpg"
+                                                    noDataDescription="Drop files or use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                    change="onChange"
+                                                    fileDeleted="onFileDeleted"
+                                                    filenameLengthExceed="onFilenameLengthExceed"
+                                                    fileSizeExceed="onFileSizeExceed"
+                                                    typeMissmatch="onTypeMissmatch"
+                                                    uploadComplete="onUploadComplete"
+                                                    beforeUploadStarts="onBeforeUploadStarts"
+                                                    items="{PayInconvAllowOData>/AttachmentSet}"
+                                                    uploadUrl="/sap/opu/odata/sap/ZPY_GW_REQ_INCV_SHIFT_SRV/ATTACHMENTSet"
+                                                    uploadEnabled="true"
+                                                >
+                                                    <items>
+                                                        <UploadCollectionItem documentId="" fileName="" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                    </items>
+                                                </UploadCollection>
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Claim History" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <ScrollContainer vertical="true">
+                                            <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{InconvAllowClaimHistoryModel>/}">
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="Request ID" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Application Month" />
+                                                    </Column>
+
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Total Allowance" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Reason" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Rejection Reason" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Request Status" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Requested on" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Approval Date" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <Text text="{path: 'InconvAllowClaimHistoryModel>RequestId'}" wrapping="true"/>
+                                                            <Text text="{path: 'InconvAllowClaimHistoryModel>newBegda'}" wrapping="true"/>
+                                                            <Text text="{path: 'InconvAllowClaimHistoryModel>TotalAllowance'}" wrapping="true"/>
+                                                            <Text text="{path: 'InconvAllowClaimHistoryModel>Reason'}" wrapping="true"/>
+                                                            <Text text="{path: 'InconvAllowClaimHistoryModel>RejectReason'}" wrapping="true"/>
+                                                            <Text text="{path: 'InconvAllowClaimHistoryModel>Status'}" wrapping="true"/>
+                                                            <Text text="{path: 'InconvAllowClaimHistoryModel>RequestDate'}" wrapping="true"/>
+                                                            <Text text="{path: 'InconvAllowClaimHistoryModel>Approver2Date'}" wrapping="true"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </ScrollContainer>    
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <footer>
+    <Bar id="bar" design="Auto">
+        <contentMiddle />
+        <contentRight>
+            <Button
+                visible="true"
+                id="idBtnSubmit"
+                type="Accept"
+                text="Submit"
+                press="onPressSubmit"
+                class="sapUiSizeCompact" />
+            <Button
+                visible="true"
+                id="idBtnCancel"
+                type="Reject"
+                text="Cancel"
+                press="onPressCancel"
+                class="sapUiSizeCompact" />
+        </contentRight>
+    </Bar>
+</footer>
+
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
