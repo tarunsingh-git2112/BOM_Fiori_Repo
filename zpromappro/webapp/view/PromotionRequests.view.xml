@@ -1,0 +1,283 @@
+<mvc:View controllerName="zpromappro.controller.PromotionRequests"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:fb="sap.ui.comp.filterbar"
+     xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    >
+    <Page showHeader="true" id="page" title="{i18n>title}" enableScrolling="true" class="sapUiContentPadding">
+        <content>
+        <IconTabBar
+		id="idIconTabBarNoIcons"
+		expanded="{device>/isNoPhone}"
+		class="sapUiResponsiveContentPadding">
+		<items>
+			<IconTabFilter text="PROMOTION APPLICATIONS" key="promotion">
+							
+            <fb:FilterBar reset="onReset" clear="onClearFilters" search="onSearch" showRestoreButton="true" showClearOnFB="true" showClearButton="true">
+                <fb:filterGroupItems>
+                    <fb:FilterGroupItem groupName="G1" groupTitle="" name="A1" label="Application number" partOfCurrentVariant="true" visibleInFilterBar="true" labelTooltip="Tooltip GroupItem Example">
+                        <fb:control>
+                            <Input id="idApplNum" type="Text"/>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+
+                    <fb:FilterGroupItem groupName="G1" groupTitle="" name="A5" label="Application Status" partOfCurrentVariant="true" visibleInFilterBar="true">
+                        <fb:control>
+                            <!-- <Input id="idStatus" type="Text"/> -->
+                            <ComboBox id="idStatus" items="{
+				            	    path: 'StatusMDL>/results'
+			                	    }">
+                                <core:Item key="{StatusMDL>key}" text="{StatusMDL>Value}" />
+                            </ComboBox>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+
+                    <fb:FilterGroupItem groupName="G1" groupTitle="" name="A2" label="Employee Name" partOfCurrentVariant="true" visibleInFilterBar="true" labelTooltip="Tooltip GroupItem Example">
+                        <fb:control>
+                            <Input id="idEmpName" type="Text"/>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    <!-- <fb:FilterGroupItem groupName="G1" name="A3" label="Application Date From" partOfCurrentVariant="true" visibleInFilterBar="true">
+					<fb:control>
+						<DatePicker/>
+					</fb:control>
+				</fb:FilterGroupItem>
+                <fb:FilterGroupItem groupName="G1" name="A4" label="Application Date To" partOfCurrentVariant="true" visibleInFilterBar="true">
+					<fb:control>
+						<DatePicker/>
+					</fb:control>
+				</fb:FilterGroupItem>   -->
+                    <fb:FilterGroupItem groupName="G1" name="A6" label="Application Date Range" partOfCurrentVariant="true" visibleInFilterBar="true">
+                        <fb:control>
+                            <!-- <DateRangeSelection id="DRS4" displayFormat="DD/MM/yyyy" change="handleChangeDate"/> -->
+                            <DateRangeSelection id="idDRS" change="handleChangeDate"/>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    <!-- <fb:FilterGroupItem groupName="G1" name="A7" label="Application Date To" partOfCurrentVariant="true" visibleInFilterBar="true">
+					<fb:control>
+					    <DatePicker/>
+					</fb:control>
+				</fb:FilterGroupItem>              -->
+                </fb:filterGroupItems>
+
+            </fb:FilterBar>
+
+            <ScrollContainer vertical="true">
+            <Table id="idPromotionAppl" inset="false" itemPress="_itemPressd" growing='true' growingThreshold='15' selectionChange="_itemPressed" items="{
+		            	path: 'PromotionReqMDL>/results',
+		            	sorter: {
+			            	path: 'Name'
+		        	}
+		        }">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <content>
+                            <Title text="Promotion Applications" level="H2"/>
+                            <ToolbarSpacer />                            
+                            <ToggleButton id="toggleInfoToolbar" text="Hide/Show InfoToolbar" press="onToggleInfoToolbar" />
+                            <!-- <Button id="idtest" text="test" press="test"/> -->
+                        </content>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <infoToolbar>
+                    <OverflowToolbar>
+                        <Label text="Complete List of promotion applications"/>
+                    </OverflowToolbar>
+                </infoToolbar>
+                <columns>
+                    <Column width="20rem" minScreenWidth="Phone">
+                        <Text text="Application Number" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                        <Text text="Emp Id" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                        <Text text="Emp Name" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                        <Text text="Application Sub Date" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                        <Text text="Present Cadre" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                        <Text text="Status" />
+                    </Column>
+                    <!-- <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Seinority Number" />
+                    </Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Seinority Number" />
+                    </Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Seinority Number" />
+                    </Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Seinority Number" />
+                    </Column> -->
+
+                </columns>
+                <items>
+                    <ColumnListItem vAlign="Middle">
+                        <cells>
+                            <!-- <Text text="{Pernr}" /> -->
+                            <Link id='idApplNumLink' text="{PromotionReqMDL>ApplicationNum}" press='toDetail' target="_blank" width="20rem"/>
+                            <Text text="{PromotionReqMDL>Pernr}" width="8rem"/>
+                            <Text text="{PromotionReqMDL>EmployeeName}" width="8rem"/>
+                            <!-- <Text text="{PromotionReqMDL>ApplicationSubDate}" /> -->
+                            <Text text="{
+				                path: 'PromotionReqMDL>ApplicationSubDate',
+			                	type: 'sap.ui.model.type.Date',
+				                formatOptions: {
+				            	style: 'medium'
+				                    }
+		                    	}" 
+                                width="8rem"/>
+                            <Text text="{PromotionReqMDL>PresentCadre}" width="8rem"/>
+                            <Text text="{PromotionReqMDL>StatusText}" width="8rem"/>
+                            <!-- <Text text="{= ${PromotionReqMDL>Status}==='01' ? 'SUBMITTED' : '{= ${PromotionReqMDL>Status}==='03' ? 'REJECTED' : 'RETURNED'}'}" /> -->
+                            <!-- <Text text="{= ${PromotionReqMDL>Status}==='01' ? 'SUBMITTED' : '{= ${PromotionReqMDL>Status}==='02' ? 'APPROVED' : '{= ${PromotionReqMDL>Status}==='03' ? 'REJECTED' : 'RETURNED'}'}'}" /> -->
+                            <!-- <Text text="{SeinorityNumber}" />
+                            <Text text="{SeinorityNumber}" />
+                            <Text text="{SeinorityNumber}" />
+                            <Text text="{SeinorityNumber}" />                        -->
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            </ScrollContainer>
+            </IconTabFilter>
+			<IconTabFilter visible="false" text="PROBATION REVIEW" key="probation">
+            <ScrollContainer vertical="true">
+				<Table id="idProbation" inset="false" itemPress="_itemPressd" selectionChange="_itemPressed" items="{
+		            	path: 'ProbationMDL>/results',
+		            	sorter: {
+			            	path: 'Name'
+		        	}
+		        }">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <content>
+                            <Title text="Probation review list" level="H2"/>
+                            <ToolbarSpacer />                            
+                            <ToggleButton id="toggleInfoToolbar2" text="Hide/Show InfoToolbar" press="onToggleInfoToolbar" />
+                            <!-- <Button id="idtest" text="test" press="test"/> -->
+                        </content>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <infoToolbar>
+                    <OverflowToolbar>
+                        <Label text="Complete list of probation to review"/>
+                    </OverflowToolbar>
+                </infoToolbar>
+                <columns>
+                    <!-- <Column width="20em">
+                        <Text text="Application Number" />
+                    </Column> -->
+                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                        <Text text="Emp Id" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                        <Text text="Emp Name" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                        <Text text="Probation Start Date" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                        <Text text="Probation End Date" />
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                        <Text text="Status" />
+                    </Column>
+                    <!-- <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Seinority Number" />
+                    </Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Seinority Number" />
+                    </Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Seinority Number" />
+                    </Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Seinority Number" />
+                    </Column> -->
+
+                </columns>
+                <items>
+                    <ColumnListItem vAlign="Middle">
+                        <cells>
+                            <!-- <Text text="{Pernr}" /> -->
+                            <Link id='idEmpIdLink2' text="{ProbationMDL>EmployeeId}" press='toProbation' target="_blank" width="10rem"/>
+                            <Text text="{ProbationMDL>EmployeeName}" width="10rem"/>
+                            <!-- <Text text="{PromotionReqMDL>ApplicationSubDate}" /> -->
+                            <Text text="{
+				                path: 'ProbationMDL>ProbStartDate',
+			                	type: 'sap.ui.model.type.Date',
+				                formatOptions: {
+				            	style: 'medium'
+				                    }
+		                    	}" 
+                                width="10rem"/>
+                            <Text text="{
+				                path: 'ProbationMDL>ProbEndDate',
+			                	type: 'sap.ui.model.type.Date',
+				                formatOptions: {
+				            	style: 'medium'
+				                    }
+		                    	}" 
+                                width="10rem"/>
+                            <Text text="{ProbationMDL>ProbStatusText}" width="10rem"/>
+                            <!-- <Text text="{= ${PromotionReqMDL>Status}==='01' ? 'SUBMITTED' : '{= ${PromotionReqMDL>Status}==='03' ? 'REJECTED' : 'RETURNED'}'}" /> -->
+                            <!-- <Text text="{= ${PromotionReqMDL>Status}==='01' ? 'SUBMITTED' : '{= ${PromotionReqMDL>Status}==='02' ? 'APPROVED' : '{= ${PromotionReqMDL>Status}==='03' ? 'REJECTED' : 'RETURNED'}'}'}" /> -->
+                            <!-- <Text text="{SeinorityNumber}" />
+                            <Text text="{SeinorityNumber}" />
+                            <Text text="{SeinorityNumber}" />
+                            <Text text="{SeinorityNumber}" />                        -->
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            </ScrollContainer>
+			</IconTabFilter>
+
+            <IconTabFilter text="DOWNLOADS" key="download">
+                    <f:SimpleForm id="idapplDownload1" editable="true" layout="ResponsiveGridLayout" title="" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="1" singleContainerFullSize="false">
+                    <f:content>
+                      
+                        <Text id="iddownlLabelWR" text="Download Admit Card for Written Exam"/>
+                        <Label/>
+                        <Label text="Employee number" />
+                        <Input id="idEmpId1" editable="true" value=""/>
+                        <Button id="iddownlLabelWRDown" text="Download" width="180px" press="onDownload1Press" ></Button>
+                    </f:content>
+                </f:SimpleForm>
+
+                <f:SimpleForm id="idapplDownload2" editable="true" layout="ResponsiveGridLayout" title="" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="1" singleContainerFullSize="false">
+                    <f:content>
+                        <Text id="IntervwLetterIdLabel" text="Download Interview Call Letter" />
+                        <Label/>
+                        <Label text="Employee number" />
+                        <Input id="idEmpId2" editable="true" value=""/>
+                        <Button id="IntervwLetterId" text="Download" width="180px" press="onDownload2Press" ></Button>
+
+                    </f:content>
+                </f:SimpleForm>
+                <f:SimpleForm id="idapplDownload3" editable="true" layout="ResponsiveGridLayout" title="" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="1" singleContainerFullSize="false">
+                    <f:content>
+                        <Text id="GDletterIdLabel" text="Download GD call letter"/>
+                        <Label/>
+                        <Label text="Employee number" />
+                        <Input id="idEmpId3" editable="true" value=""/>
+                        <Button id="GDletterId" text="Download" width="180px" press="onDownload3Press" ></Button>
+
+                    </f:content>
+                </f:SimpleForm>
+
+            </IconTabFilter>
+			
+		</items>
+	</IconTabBar>
+        </content>
+    </Page>
+</mvc:View>
