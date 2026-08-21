@@ -1,0 +1,205 @@
+<mvc:View controllerName="zholidaappr.controller.Detail" xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:ui="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:upload="sap.m.upload">
+
+    <App id="app">
+        <pages>
+            <Page id="page" title="{i18n>title}" showHeader="false">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                          <uxap:expandedHeading>
+                                <FlexBox  wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name:{oDetailHeaderModel>/EmployeeName}"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox  wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox  wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title  text="Name: {oDetailHeaderModel>/EmployeeName} "/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number:{oDetailHeaderModel>/Pernr} " wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {oDetailHeaderModel>/Pernr} " wrapping="true"/>
+                            </uxap:snappedContent>
+                            <uxap:actions>
+                               
+                            </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                            <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="Cadre:{oDetailHeaderModel>/CadreName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus2" text="Zone: {oDetailHeaderModel>/ZoneName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus3" text="Designation:{oDetailHeaderModel>/Designation}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus4" text="Branch:{oDetailHeaderModel>/BranchName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                    </uxap:headerContent>
+                    <uxap:sections>
+                       <uxap:ObjectPageSection id="ObjectPageSection" class="sapUiTinyMarginTop" titleUppercase="false" title="Pending Request" showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Pending Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                    <VBox >
+                                       <f:SimpleForm editable="true" title="Trip Details" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4"
+									labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2"
+									singleContainerFullSize="false" class="sapUiSizeCompact" >
+            							<core:Title text=""/>
+                                       <Label text="Trip ID"></Label>
+                                       <Text text="{oDetailHeaderModel>/TripId}"  ></Text>
+                                         <Label text=" Hotel Name" ></Label>
+                                       <Text text="{oDetailHeaderModel>/HotelName}"  ></Text>
+                                        <Label text="Room Number" ></Label>
+                                       <Text text="{oDetailHeaderModel>/RoomId}"  ></Text>
+                                       <Label text="Check in Date " ></Label>
+                                       <DatePicker id="idCheckIn" 
+                                                   editable="{path:'oDetailHeaderModel>/ReqStatus',formatter:'.oDateEdit'}" 
+                                                   displayFormat="dd-MM-yyyy" 
+                                                   valueFormat="dd-MM-yyyy" 
+                                                   value="{path:'oDetailHeaderModel>/CheckinDate',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true, pattern: 'dd-MM-yyyy'}}"  
+                                                   width="50%"
+                                                   change="getTotalAmount"
+                                        />
+                                       
+                                      <Label text="Dependant Name" ></Label>
+                                       <Text text="{oDetailHeaderModel>/Dependent1}"  ></Text>                                       
+                                       <Label text="Dependant Name"></Label>
+                                       <Text text="{oDetailHeaderModel>/Dependent2}"  ></Text>                                       
+                            			<core:Title text=""/>
+                                     <Label text="Hotel Id" ></Label>
+                                       <Text text="{oDetailHeaderModel>/HotelId}"  ></Text>                                                                            
+                                          <Label text=" Hotel City" ></Label>
+                                       <Text text="{oDetailHeaderModel>/HotelCity}"  ></Text>
+                                       <Label text=" Amount To Be Debited"></Label>
+                                       <Text id="idAmt" text="{oDetailHeaderModel>/TotalAmount}"  ></Text>
+                                         <Label text="Check out Date" ></Label>
+                                       <DatePicker id="idCheckOut" 
+                                                   editable="{path:'oDetailHeaderModel>/ReqStatus',formatter:'.oDateEdit'}" 
+                                                   displayFormat="dd-MM-yyyy" 
+                                                   valueFormat="dd-MM-yyyy" 
+                                                   value="{path:'oDetailHeaderModel>/CheckoutDate',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true, pattern: 'dd-MM-yyyy'}}" 
+                                                   width="50%"
+                                                   change="getTotalAmount"
+                                        />
+                                                  
+                                         <Label text="Dependant Name "></Label>
+                                       <Text text="{oDetailHeaderModel>/Dependent3}"  ></Text>                                       
+                                      <Label text="Base amount per day"></Label>
+                                       <Text text="{oDetailHeaderModel>/BaseAmount}"  ></Text>
+                                       </f:SimpleForm>
+                                      <Table  inset="false" class="sapUiSizeCompact" items="{oAttachmentModel>/results/}">
+                                                <headerToolbar>
+                                                    <OverflowToolbar >
+                                                        <content>
+                                                            <Title  text="Attachments" level="H4"/>
+                                                            <ToolbarSpacer/>   
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                    <Column  width="16rem">
+                                                        <Label  text="File Name" />
+                                                    </Column>
+                                                     <Column width="16rem" >
+                                                        <Label  text="File Type" />
+                                                    </Column> 
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem >
+                                                        <cells>
+                                                            <Button text="{oAttachmentModel>FileName}"  press="handleLinkPress"></Button>
+                                                            <!-- <Button  tooltip="Click here to Download the File" icon="{path:'ApproverDetailModel>MimeType', formatter:'.fileIcon'}" press="onFileDownload"/> -->
+                                                            <!-- <Link text="{oAttachmentModel>FileName}" href="{oAttachmentModel>Uri}" target="_blank"></Link> -->
+                                                            <Text  text="{oAttachmentModel>MimeType}" ></Text>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                                     <HBox class="sapUiMediumMarginTop"  >
+                                           <Title text="To Download Allotment Letter" level="H4" class="sapUiTinyMarginEnd"/>
+                                           <Link text="Click Here" press="onLinkPress" class="sapUiTinyMarginBegin"/>
+                                           </HBox>
+
+                                            <!-- <Button text="Download Allotment Letter" press="onDownLoad" class="sapUiTinyMarginTop" type="Emphasized" /> -->
+                                            <f:SimpleForm id="simpleId" editable="true" class="sapUiTinyMarginTop">
+                                            <Label text="Approve/Reject" required="true" visible="{path:'oDetailHeaderModel>/ReqStatus',formatter:'.oDateEdit'}"></Label>
+                                            <ComboBox id="comboBoxId" visible="{path:'oDetailHeaderModel>/ReqStatus',formatter:'.oDateEdit'}" selectedKey="{oLocalModel>/oVisible}" width="50%" selectionChange="onComboChange" class="sapUiSmallMarginBottom" placeholder="Select Approve/Reject">
+                                             <core:Item key="Approve" text="Approve"/>
+                                            <core:Item key="Reject" text="Reject"/>
+                                          <!-- <core:Item key="Cancel" text="Cancel"/> -->
+                                           <!-- <core:Item key="Waiting" text="Waiting" enabled="{=${oDetailHeaderModel>/ReqStatus}==='OPEN'?true:false}"/> -->
+                                            </ComboBox>
+                                           <Label text="Comments" visible="{path:'oDetailHeaderModel>/ReqStatus',formatter:'.oComments'}"/>
+                                            <TextArea id="idApprvrComments" visible="{path:'oDetailHeaderModel>/ReqStatus',formatter:'.oComments'}" height="100%" maxLength="255" width="50%" value="{oDetailHeaderModel>/Comments}" liveChange="handleLiveChange" />
+                                             </f:SimpleForm>
+                                           <UploadCollection
+                                                id="UploadCollection"
+                                                numberOfAttachmentsText="Upload Letter(s)"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="true"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg,jpeg"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onChange"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadEnabled="true"
+                                                visible="{path:'oDetailHeaderModel>/ReqStatus',formatter:'.oComments'}"
+                                            />
+                                       </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>                   
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <!-- <footer >
+                <Bar id="idBar" design="Auto"  >
+                <contentMiddle />
+                <contentRight>
+                <Button id="idWaiting" text="Waiting" type="Emphasized" press="onPressButton($event,'W')" visible="{=${oLocalModel>/oVisible}==='Waiting'?true:false}" ></Button>
+                <Button id="idCancel" text="Cancel" type="Emphasized" press="onPressButton($event,'C')" visible="{=${oLocalModel>/oVisible}==='Cancel'?true:false}"  ></Button>
+                <Button id="idReject" text="Reject" type="Reject" press="onPressButton($event,'R')" visible="{=${oLocalModel>/oVisible}==='Reject'?true:false}"></Button>
+                <Button id="idApprove" text="Approve" type="Accept" press="onPressButton($event,'A')" visible="{=${oLocalModel>/oVisible}==='Approve'?true:false}"></Button>
+                <Button id="id_Cancel" text="Cancel Request" type="Emphasized" press="onPressCancell" visible="{=${oDetailHeaderModel>/ReqStatus}==='APPROVED'?true:false}"  ></Button>
+
+                </contentRight>
+                </Bar>
+                </footer> -->
+                 <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button id="idWaiting" text="Waiting" type="Emphasized" press="onPressButton($event,'W')" visible="{=${oLocalModel>/oVisible}==='Waiting'?true:false}" ></Button>
+                            <Button id="idCancel" text="Cancel" type="Emphasized" press="onPressButton($event,'C')" visible="{=${oLocalModel>/oVisible}==='Cancel'?true:false}"  ></Button>
+                            <Button id="idReject" text="Reject" type="Reject" press="onPressButton($event,'R')" visible="{=${oLocalModel>/oVisible}==='Reject'?true:false}"></Button>
+                            <Button id="idApprove" text="Approve" type="Accept" press="onPressButton($event,'A')" visible="{=${oLocalModel>/oVisible}==='Approve'?true:false}"></Button>
+                            <Button id="id_Cancel" text="Cancel Request" type="Emphasized" press="onPressCancell" visible="{=${oDetailHeaderModel>/ReqStatus}==='APPROVED'?true:false}"  ></Button>
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
