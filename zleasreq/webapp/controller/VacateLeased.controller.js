@@ -107,7 +107,7 @@ sap.ui.define([
                 // sPernr = "25801";
                 // sPernr = "20827";
                 // sPernr = "33343";
-                // sPernr = "32470";
+                //sPernr = "32470";
                 sReqid = "";
                 this.getData();
                 this.getHistoryCall();

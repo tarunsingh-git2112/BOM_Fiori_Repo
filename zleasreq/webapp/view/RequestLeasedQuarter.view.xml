@@ -1,34 +1,13 @@
-<mvc:View
-    xmlns:vk="sap.ui.vk"
-    controllerName="zleasreq.controller.RequestLeasedQuarter"
-    xmlns:mvc="sap.ui.core.mvc"
-    displayBlock="true"
-    xmlns="sap.m"
-    xmlns:l="sap.ui.layout"
-    xmlns:uxap="sap.uxap"
-    xmlns:layout="sap.ui.layout"
-    xmlns:core="sap.ui.core"
-    xmlns:f="sap.ui.layout.form"
-    xmlns:u="sap.ui.unified"
-    xmlns:t="sap.ui.table"
-    xmlns:footerbar="sap.ushell.ui.footerbar"
-    xmlns:smartTable="sap.ui.comp.smarttable"
-    xmlns:uploader="sap.ui.unified.FileUploader"
-    xmlns:tooltip="sap.ui.core.TooltipBase"
->
-    <Page title="LEASED QUARTER" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding" navButtonPress="onPressNavBack">
-        <uxap:ObjectPageLayout
-            id="ObjectPageLayout"
-            upperCaseAnchorBar="false"
-            showTitleInHeaderContent="true"
-            alwaysShowContentHeader="false"
-            useIconTabBar="true"
-            preserveHeaderStateOnScroll="false"
-            headerContentPinnable="true"
-            isChildPage="true"
-            enableLazyLoading="false"
-            navigate="onChangeSection"
-        >
+<mvc:View xmlns:vk="sap.ui.vk" controllerName="zleasreq.controller.RequestLeasedQuarter" xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true" xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:uxap="sap.uxap" xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns:u="sap.ui.unified" xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar" xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:uploader="sap.ui.unified.FileUploader" xmlns:tooltip="sap.ui.core.TooltipBase">
+    <Page title="LEASED QUARTER" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding"
+        navButtonPress="onPressNavBack">
+        <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true"
+            alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false"
+            headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
             <uxap:headerTitle>
                 <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
                     <uxap:actions>
@@ -38,13 +17,14 @@
                     </uxap:actions>
                     <uxap:expandedHeading>
                         <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
-                            <Title id="TitleName" text="Name: {LeasedLocalMDL>/Name}" wrapping="true"/>
+                            <Title id="TitleName" text="Name: {LeasedLocalMDL>/Name}" wrapping="true" />
                         </FlexBox>
                     </uxap:expandedHeading>
                     <uxap:snappedHeading>
                         <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
-                            <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
-                                <Title id="TitleName1" text="Name: {LeasedLocalMDL>/Name}" wrapping="true"/>
+                            <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center"
+                                class="sapUiTinyMarginEnd">
+                                <Title id="TitleName1" text="Name: {LeasedLocalMDL>/Name}" wrapping="true" />
                             </FlexBox>
                         </FlexBox>
                     </uxap:snappedHeading>
@@ -59,17 +39,22 @@
 
             <uxap:headerContent>
                 <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
-                    <ObjectStatus id="ObjectStatus1" text="Cadre: {LeasedLocalMDL>/CadreText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
-                    <ObjectStatus id="ObjectStatus2" text="Branch: {LeasedLocalMDL>/BranchText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                    <ObjectStatus id="ObjectStatus1" text="Cadre: {LeasedLocalMDL>/CadreText}"
+                        class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                    <ObjectStatus id="ObjectStatus2" text="Branch: {LeasedLocalMDL>/BranchText}"
+                        class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
                 </FlexBox>
 
                 <FlexBox id="FlexBox22" justifyContent="SpaceBetween">
-                    <ObjectStatus id="ObjectStatus4" text="Zone: {LeasedLocalMDL>/ZoneText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                    <ObjectStatus id="ObjectStatus4" text="Zone: {LeasedLocalMDL>/ZoneText}"
+                        class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
                 </FlexBox>
 
                 <FlexBox id="FlexBox23" justifyContent="SpaceBetween">
-                    <ObjectStatus id="ObjectStatus3" text="Email: {LeasedLocalMDL>/Email}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
-                    <ObjectStatus id="ObjectStatus5" text="Cell No: {LeasedLocalMDL>/Cell}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                    <ObjectStatus id="ObjectStatus3" text="Email: {LeasedLocalMDL>/Email}"
+                        class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                    <ObjectStatus id="ObjectStatus5" text="Cell No: {LeasedLocalMDL>/Cell}"
+                        class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
                     <!-- <ObjectStatus id="ObjectStatus6" text="Date Of Joining: {path:'LeasedLocalMDL>/DateJoining',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd/MM/yyyy'}}" /> -->
                 </FlexBox>
             </uxap:headerContent>
@@ -78,61 +63,35 @@
                     <uxap:subSections>
                         <uxap:ObjectPageSubSection id="OjectPageSubSection1" title="Create Request">
                             <VBox>
-                                <f:SimpleForm
-                                    id="id1"
-                                    editable="true"
-                                    layout="ResponsiveGridLayout"
-                                    labelSpanXL="4"
-                                    labelSpanL="4"
-                                    labelSpanM="4"
-                                    labelSpanS="4"
-                                    adjustLabelSpan="false"
-                                    emptySpanXL="2"
-                                    emptySpanL="2"
-                                    emptySpanM="2"
-                                    emptySpanS="0"
-                                    columnsXL="1"
-                                    columnsL="1"
-                                    columnsM="1"
-                                    singleContainerFullSize="false"
-                                >
+                                <f:SimpleForm id="id1" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4"
+                                    labelSpanL="4" labelSpanM="4" labelSpanS="4" adjustLabelSpan="false" emptySpanXL="2"
+                                    emptySpanL="2" emptySpanM="2" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+                                    singleContainerFullSize="false">
                                     <f:content>
                                         <Label text="RAISE A REQUEST" />
-                                        <ComboBox id="idreq" width="60%" required="true" selectedKey="{LeasedLocalMDL>/ReqType}" change="onchangeReq">
+                                        <ComboBox id="idreq" width="60%" required="true"
+                                            selectedKey="{LeasedLocalMDL>/ReqType}" change="onchangeReq">
                                             <!-- <core:Item key="" text="" /> -->
                                             <core:Item key="Leased" text="Apply for Leased Quarter" />
                                             <core:Item key="Vacate" text="Apply for Vacate a Leased Quarter" />
                                             <core:Item key="Landlord" text="Update Landlord  Details" />
-                                            <core:Item key="Rentamount" text="Updation of rent amount or Renewal of Agreement" />
+                                            <core:Item key="Rentamount"
+                                                text="Updation of rent amount or Renewal of Agreement" />
                                         </ComboBox>
                                     </f:content>
                                 </f:SimpleForm>
 
-                                <f:SimpleForm
-                                    id="id2"
-                                    class="sapUiSizeCompact"
-                                    singleContainerFullSize="false"
-                                    columnsM="2"
-                                    columnsL="2"
-                                    columnsXL="3"
-                                    emptySpanS="0"
-                                    emptySpanM="0"
-                                    emptySpanL="0"
-                                    emptySpanXL="0"
-                                    adjustLabelSpan="true"
-                                    labelSpanS="10"
-                                    labelSpanM="5"
-                                    labelSpanL="5"
-                                    labelSpanXL="5"
-                                    layout="ColumnLayout"
-                                    editable="true"
-                                >
+                                <f:SimpleForm id="id2" class="sapUiSizeCompact" singleContainerFullSize="false"
+                                    columnsM="2" columnsL="2" columnsXL="3" emptySpanS="0" emptySpanM="0" emptySpanL="0"
+                                    emptySpanXL="0" adjustLabelSpan="true" labelSpanS="10" labelSpanM="5" labelSpanL="5"
+                                    labelSpanXL="5" layout="ColumnLayout" editable="true">
                                     <!-- <f:SimpleForm id="id2" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="4" adjustLabelSpan="false" emptySpanXL="2" emptySpanL="2" emptySpanM="2" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false"> -->
                                     <f:content>
                                         <Label text="Current Branch" />
                                         <Input id="idbranch" editable="false" value="{LeasedLocalMDL>/BranchText}" />
                                         <Label text="Date of Joining in Current Branch" />
-                                        <DatePicker id="idstartdate" dateValue="{LeasedLocalMDL>/DateJoining}" displayFormat="dd/MM/yyyy" editable="false" />
+                                        <DatePicker id="idstartdate" dateValue="{LeasedLocalMDL>/DateJoining}"
+                                            displayFormat="dd/MM/yyyy" editable="false" />
                                         <Label text="Place Of Domicile" />
                                         <Input id="iddomicile" editable="false" value="{LeasedLocalMDL>/Domicile}" />
                                         <Label text="Dept(if applicable)" />
@@ -140,36 +99,52 @@
                                         <Label text="Staff Qtr. Waiting List Number(if applicable)" />
                                         <Input id="idwaitinglist" editable="false" value="{LeasedLocalMDL>/Counter}" />
                                         <Label text="Maximum Eligible Rent Amount" />
-                                        <Input id="idEliAmt" value="{LeasedLocalMDL>/EligibleAmount}" editable="false" />
+                                        <Input id="idEliAmt" value="{LeasedLocalMDL>/EligibleAmount}"
+                                            editable="false" />
                                         <Label text="Maximum Eligible Security Deposit" />
-                                        <Input id="idEliDep" value="{LeasedLocalMDL>/DepositEligibleAmt}" editable="false" />
+                                        <Input id="idEliDep" value="{LeasedLocalMDL>/DepositEligibleAmt}"
+                                            editable="false" />
                                         <Label text="Additional Rent" />
-                                        <Input id="idAddRent" value="{LeasedLocalMDL>/AdditionalLimit}" editable="false" />
+                                        <Input id="idAddRent" value="{LeasedLocalMDL>/AdditionalLimit}"
+                                            editable="false" />
                                         <Label text="Last Brokerage Claimed" />
-                                        <Input id="idLastBro" value="{LeasedLocalMDL>/LastApprovedBrokerage}" editable="false" />
+                                        <Input id="idLastBro" value="{LeasedLocalMDL>/LastApprovedBrokerage}"
+                                            editable="false" />
                                         <!-- <Label required="true" text="Lease from Date" /> -->
                                         <Label required="true" text="Lease Start Date as Per Agreement" />
-                                        <DatePicker id="idleasedate" change="onChangedatestart" value="{path:'LeasedLocalMDL>/LeaseFrom',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd/MM/yyyy'}}" editable="{oGlobalModel>/Appr1Editable}" displayFormat="dd/MM/yyyy" />
+                                        <DatePicker id="idleasedate" change="onChangedatestart"
+                                            value="{path:'LeasedLocalMDL>/LeaseFrom', type:'sap.ui.model.type.DateTime', formatOptions:{UTC:true, pattern:'dd/MM/yyyy'}}"
+                                            editable="{oGlobalModel>/Appr1Editable}" displayFormat="dd/MM/yyyy"
+                                            placeholder="dd/MM/yyyy" />
+                                        <!-- <DatePicker id="idleasedate" change="onChangedatestart" value="{path:'LeasedLocalMDL>/LeaseFrom',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd/MM/yyyy'}}" editable="{oGlobalModel>/Appr1Editable}" displayFormat="dd/MM/yyyy" /> -->
                                         <!-- <Label required="true" text="Lease To Date" /> -->
                                         <Label required="true" text="Lease End Date as Per Agreement" />
-                                        <DatePicker
+                                        <DatePicker id="idleasetodate" change="onChangedateend"
+                                            value="{path:'LeasedLocalMDL>/LeaseTo', type:'sap.ui.model.type.DateTime', formatOptions:{UTC:true, pattern:'dd/MM/yyyy'}}"
+                                            editable="{oGlobalModel>/Appr1Editable}" displayFormat="dd/MM/yyyy"
+                                            placeholder="dd/MM/yyyy" minDate="{oGlobalModel>/minDate}" />
+                                        <!-- <DatePicker
                                             id="idleasetodate"
                                             change="onChangedateend"
                                             value="{path:'LeasedLocalMDL>/LeaseTo',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd/MM/yyyy'}}"
                                             editable="{oGlobalModel>/Appr1Editable}"
                                             displayFormat="dd/MM/yyyy"
                                             minDate="{oGlobalModel>/minDate}"
-                                        />
+                                        /> -->
                                         <Label text="Lease Period (In Months)" />
-                                        <Input id="idmonths" liveChange="onchangenumber" editable="false" value="{LeasedLocalMDL>/LeasePeriod}" />
+                                        <Input id="idmonths" liveChange="onchangenumber" editable="false"
+                                            value="{LeasedLocalMDL>/LeasePeriod}" />
                                         <Label text="Staff Quarter. Location" />
-                                        <Input id="idQuarLocation" value="{LeasedLocalMDL>/SQLocation}" editable="false" />
+                                        <Input id="idQuarLocation" value="{LeasedLocalMDL>/SQLocation}"
+                                            editable="false" />
                                         <Label text="Staff Quarter status" />
                                         <Input id="idStaff" editable="false" />
                                         <Label text="Maximum Eligible Society Maintenance" />
-                                        <Input id="idEliMaint" value="{LeasedLocalMDL>/MaintEligibleAmt}" editable="false" />
+                                        <Input id="idEliMaint" value="{LeasedLocalMDL>/MaintEligibleAmt}"
+                                            editable="false" />
                                         <Label text="Maximum Eligible Brokerage Amount" />
-                                        <Input id="idEliBroke" value="{LeasedLocalMDL>/BrokerageEligibleAmt}" editable="false" />
+                                        <Input id="idEliBroke" value="{LeasedLocalMDL>/BrokerageEligibleAmt}"
+                                            editable="false" />
                                         <Label text="Zone where last brokerage claimed" />
                                         <Input id="idZone" value="{LeasedLocalMDL>/LastZone}" editable="false" />
                                         <Label text="Branch location where last Brokerage claimed" />
@@ -179,121 +154,118 @@
 
                                 <Panel id="idRentInfo" visible="false">
                                     <VBox>
-                                        <Title text="Enter Your Rent Information" textAlign="Center" class="sapUiSmallMarginBottom" />
+                                        <Title text="Enter Your Rent Information" textAlign="Center"
+                                            class="sapUiSmallMarginBottom" />
                                         <!-- <Text text="Example: If you are raising a request on 14 January 22 than your 1st rent is going to pay between 1 to 5 February hence your rent From date sholud 01/02/2022 and if you are going to stay for 11 month that Rent to date should 01/12/2022." /> -->
                                     </VBox>
                                 </Panel>
                                 <ScrollContainer vertical="true">
-                                <Table id="idLOPTable" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="SingleSelectLeft" items="{itemmodel>/}" growing="true" sticky="ColumnHeaders">
-                                    <headerToolbar>
-                                        <OverflowToolbar>
-                                            <content>
-                                                <ToolbarSpacer />
-                                                <Button id="idAddLOP" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddLOPItem" />
-                                                <Button id="idDeleteLOP" text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteLOPItem" />
-                                            </content>
-                                        </OverflowToolbar>
-                                    </headerToolbar>
-                                    <columns>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
-                                            <Text text="Rent Claim Start Date" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
-                                            <Text text="Rent Claim End Date" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
-                                            <Text text="Rent Amount" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
-                                            <Text text="Society Maintenance" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
-                                            <Text text="Security Deposit" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="12rem">
-                                            <Text text="Brokerage" wrapping="true" />
-                                        </Column>
-                                    </columns>
-                                    <items>
-                                        <ColumnListItem>
-                                            <cells>
-                                                <DatePicker
-                                                    id="rentfrom"
-                                                    change="onChangeRentFrom"
-                                                    editable="{oGlobalModel>/Appr2Editable}"
-                                                    displayFormat="dd/MM/yyyy"
-                                                    valueFormat="dd.MM.yyyy"
-                                                    minDate="{oGlobalModel>/minRentDate}"
-                                                    maxDate="{oGlobalModel>/maxRentDate}"
-                                                    value="{path:'itemmodel>RentFrom',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd/MM/yyyy'}}"
-                                                    width="10rem"
-                                                />
-                                                <DatePicker
-                                                    id="rentto"
-                                                    change="onChangeRentTo"
-                                                    editable="{oGlobalModel>/Appr2Editable}"
-                                                    displayFormat="dd/MM/yyyy"
-                                                    valueFormat="dd.MM.yyyy"
-                                                    value="{path:'itemmodel>RentTo',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd/MM/yyyy'}}"
-                                                    minDate="{oGlobalModel>/minDate1}"
-                                                    maxDate="{oGlobalModel>/maxRentDate}"
-                                                    width="10rem"
-                                                />
-                                                <Input value="{itemmodel>Rent}" editable="{oGlobalModel>/Appr2Editable}" liveChange="onchangenumber" width="10rem"/>
-                                                <Input value="{itemmodel>Maintenance}" editable="false" liveChange="onchangenumber" width="10rem"/>
-                                                <!-- <Input value="{itemmodel>Maintenance}" editable="{oGlobalModel>/Appr2Editable}" liveChange="onchangenumber" /> -->
-                                                <Input value="{itemmodel>Deposit}" editable="{oGlobalModel>/Appr2Editable}" liveChange="onchangenumber" width="10rem"/>
-                                                <Input value="{itemmodel>Brokerage}" editable="{oGlobalModel>/Appr2Editable}" liveChange="onchangenumber" width="12rem"/>
-                                                <!-- <Input value="{itemmodel>Deposit}" editable="{oGlobalModel>/EditCol}" liveChange="onchangenumber" />
+                                    <Table id="idLOPTable" fixedLayout="false" alternateRowColors="true"
+                                        class="sapUiSizeCompact" mode="SingleSelectLeft" items="{itemmodel>/}"
+                                        growing="true" sticky="ColumnHeaders">
+                                        <headerToolbar>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <ToolbarSpacer />
+                                                    <Button id="idAddLOP" text="{i18n>Add}" type="Accept"
+                                                        icon="sap-icon://add" press="onAddLOPItem" />
+                                                    <Button id="idDeleteLOP" text="{i18n>Delete}" type="Reject"
+                                                        icon="sap-icon://delete" press="onDeleteLOPItem" />
+                                                </content>
+                                            </OverflowToolbar>
+                                        </headerToolbar>
+                                        <columns>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="Rent Claim Start Date" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="Rent Claim End Date" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="Rent Amount" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="Society Maintenance" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="Security Deposit" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="12rem">
+                                                <Text text="Brokerage" wrapping="true" />
+                                            </Column>
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <DatePicker id="rentfrom" change="onChangeRentFrom"
+                                                        editable="{oGlobalModel>/Appr2Editable}"
+                                                        displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy"
+                                                        minDate="{oGlobalModel>/minRentDate}"
+                                                        maxDate="{oGlobalModel>/maxRentDate}"
+                                                        value="{path:'itemmodel>RentFrom',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd/MM/yyyy'}}"
+                                                        width="10rem" />
+                                                    <DatePicker id="rentto" change="onChangeRentTo"
+                                                        editable="{oGlobalModel>/Appr2Editable}"
+                                                        displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy"
+                                                        value="{path:'itemmodel>RentTo',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd/MM/yyyy'}}"
+                                                        minDate="{oGlobalModel>/minDate1}"
+                                                        maxDate="{oGlobalModel>/maxRentDate}" width="10rem" />
+                                                    <Input value="{itemmodel>Rent}"
+                                                        editable="{oGlobalModel>/Appr2Editable}"
+                                                        liveChange="onchangenumber" width="10rem" />
+                                                    <Input value="{itemmodel>Maintenance}" editable="false"
+                                                        liveChange="onchangenumber" width="10rem" />
+                                                    <!-- <Input value="{itemmodel>Maintenance}" editable="{oGlobalModel>/Appr2Editable}" liveChange="onchangenumber" /> -->
+                                                    <Input value="{itemmodel>Deposit}"
+                                                        editable="{oGlobalModel>/Appr2Editable}"
+                                                        liveChange="onchangenumber" width="10rem" />
+                                                    <Input value="{itemmodel>Brokerage}"
+                                                        editable="{oGlobalModel>/Appr2Editable}"
+                                                        liveChange="onchangenumber" width="12rem" />
+                                                    <!-- <Input value="{itemmodel>Deposit}" editable="{oGlobalModel>/EditCol}" liveChange="onchangenumber" />
                                                 <Input value="{itemmodel>Brokerage}" editable="{oGlobalModel>/EditCol}" liveChange="onchangenumber" /> -->
-                                            </cells>
-                                        </ColumnListItem>
-                                    </items>
-                                </Table>
-                            </ScrollContainer>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
                                 <Text id="text1" text="Address of Leasehold Property :" />
 
-                                <f:SimpleForm
-                                    id="id3"
-                                    editable="true"
-                                    layout="ColumnLayout"
-                                    labelSpanXL="5"
-                                    labelSpanL="3"
-                                    labelSpanM="4"
-                                    labelSpanS="12"
-                                    adjustLabelSpan="false"
-                                    emptySpanXL="4"
-                                    emptySpanL="4"
-                                    emptySpanM="4"
-                                    emptySpanS="4"
-                                    columnsXL="1"
-                                    columnsL="1"
-                                    columnsM="1"
-                                    singleContainerFullSize="false"
-                                    class="sapUiSizeCompact"
-                                >
+                                <f:SimpleForm id="id3" editable="true" layout="ColumnLayout" labelSpanXL="5"
+                                    labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false"
+                                    emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="4" columnsXL="1"
+                                    columnsL="1" columnsM="1" singleContainerFullSize="false" class="sapUiSizeCompact">
                                     <f:content>
                                         <Label required="true" text="Name Of Landlord (As per PAN Card)" />
-                                        <Input id="idname" liveChange="onchangename" editable="{oGlobalModel>/Appr3Editable}" value="{LeasedLocalMDL>/Landlord}" maxLength="100"/>
+                                        <Input id="idname" liveChange="onchangename"
+                                            editable="{oGlobalModel>/Appr3Editable}" value="{LeasedLocalMDL>/Landlord}"
+                                            maxLength="100" />
                                         <Label required="true" text="House No/ Flat No" />
-                                        <Input id="idhouse" editable="{oGlobalModel>/Appr3Editable}" value="{LeasedLocalMDL>/FlatNumber}" maxLength="20"/>
+                                        <Input id="idhouse" editable="{oGlobalModel>/Appr3Editable}"
+                                            value="{LeasedLocalMDL>/FlatNumber}" maxLength="20" />
                                         <Label text="Society/Building Name" />
-                                        <Input id="idSociety" editable="{oGlobalModel>/Appr3Editable}" value="{LeasedLocalMDL>/SocietyName}" maxLength="30"/>
+                                        <Input id="idSociety" editable="{oGlobalModel>/Appr3Editable}"
+                                            value="{LeasedLocalMDL>/SocietyName}" maxLength="30" />
                                         <Label required="true" text="Road/Locality" />
-                                        <Input id="idaddress" editable="{oGlobalModel>/Appr3Editable}" value="{LeasedLocalMDL>/AddressOfFlat}" maxLength="250"/>
+                                        <Input id="idaddress" editable="{oGlobalModel>/Appr3Editable}"
+                                            value="{LeasedLocalMDL>/AddressOfFlat}" maxLength="250" />
                                         <Label text="Carpet area of flat in sq. ft." />
-                                        <Input id="idcarpet" value="{LeasedLocalMDL>/FlatArea}" editable="{oGlobalModel>/Appr3Editable}" liveChange="onchangenumber" maxLength="4" />
+                                        <Input id="idcarpet" value="{LeasedLocalMDL>/FlatArea}"
+                                            editable="{oGlobalModel>/Appr3Editable}" liveChange="onchangenumber"
+                                            maxLength="4" />
                                         <Label required="true" text="Accommodation Category" />
                                         <!-- <ComboBox id="idlandmark" selectedKey="{LeasedLocalMDL>/Landmark}" editable="{oGlobalModel>/Appr3Editable}" change="onAccCategory"> -->
-                                        <ComboBox id="idlandmark" selectedKey="{LeasedLocalMDL>/Landmark}" editable="{oGlobalModel>/Appr3Editable}">
+                                        <ComboBox id="idlandmark" selectedKey="{LeasedLocalMDL>/Landmark}"
+                                            editable="{oGlobalModel>/Appr3Editable}">
                                             <core:Item key="Place of Posting" text="Place of Posting" />
                                             <core:Item key="Place of Choice" text="Place of Choice" />
                                         </ComboBox>
                                         <!-- <Input id="idlandmark" value="{LeasedLocalMDL>/Landmark}" editable="{oGlobalModel>/Appr3Editable}" /> -->
-                                        <Label required="true" id="idCityCategory" text="City Category"/>
+                                        <Label required="true" id="idCityCategory" text="City Category" />
                                         <!-- <ComboBox id="idCategory" selectedKey="{LeasedLocalMDL>/CityCategory}" editable="{oGlobalModel>/Appr3Editable}" change="onCityCategory"> -->
-                                        <ComboBox id="idCategory" selectedKey="{LeasedLocalMDL>/CityCategory}" editable="{oGlobalModel>/Appr3Editable}">
-                                            <core:Item key="OTHER PLAC" text="Other Place" />  
+                                        <ComboBox id="idCategory" selectedKey="{LeasedLocalMDL>/CityCategory}"
+                                            editable="{oGlobalModel>/Appr3Editable}">
+                                            <core:Item key="OTHER PLAC" text="Other Place" />
                                             <core:Item key="AREA 2" text="Area 2" />
                                             <core:Item key="AREA 1" text="Area 1" />
                                             <core:Item key="MAJOR A" text="Major A" />
@@ -306,15 +278,17 @@
 
                                         </ComboBox>
                                         <Label required="true" text="City" />
-                                        <Input id="idcity" value="{LeasedLocalMDL>/City}" editable="{oGlobalModel>/Appr3Editable}" maxLength="25"/>
+                                        <Input id="idcity" value="{LeasedLocalMDL>/City}"
+                                            editable="{oGlobalModel>/Appr3Editable}" maxLength="25" />
                                         <Label required="true" text="State / Union Territories" />
-                                        <ComboBox id="idstate" selectedKey="{LeasedLocalMDL>/State}" editable="{oGlobalModel>/Appr3Editable}">
+                                        <ComboBox id="idstate" selectedKey="{LeasedLocalMDL>/State}"
+                                            editable="{oGlobalModel>/Appr3Editable}">
                                             <core:Item key="Andhra Pradesh" text="Andhra Pradesh" />
                                             <core:Item key="Arunachal Pradesh" text="Arunachal Pradesh" />
                                             <core:Item key="Assam" text="Assam" />
                                             <core:Item key="Bihar" text="Bihar" />
-                                            <core:Item key="Chhattisgarh" text="Chhattisgarh"/>
-                                            <core:Item key="Goa" text="Goa"/>
+                                            <core:Item key="Chhattisgarh" text="Chhattisgarh" />
+                                            <core:Item key="Goa" text="Goa" />
                                             <core:Item key="Gujarat" text="Gujarat" />
                                             <core:Item key="Haryana" text="Haryana" />
                                             <core:Item key="Himachal Pradesh" text="Himachal Pradesh" />
@@ -338,7 +312,8 @@
                                             <core:Item key="Uttar Pradesh" text="Uttar Pradesh" />
                                             <core:Item key="West Bengal" text="West Bengal" />
                                             <core:Item key="Uttarakhand" text="Uttarakhand" />
-                                            <core:Item key="Andaman and Nicobar Islands" text="Andaman and Nicobar Islands" />
+                                            <core:Item key="Andaman and Nicobar Islands"
+                                                text="Andaman and Nicobar Islands" />
                                             <core:Item key="Chandigarh" text="Chandigarh" />
                                             <core:Item key="Dadra" text="Dadra and Nagar Haveli and Daman and Diu" />
                                             <core:Item key="NCT of Delhi" text="NCT of Delhi" />
@@ -348,84 +323,114 @@
                                         </ComboBox>
                                         <!-- <Input id="idstate" editable="{oGlobalModel>/Appr3Editable}" value="{LeasedLocalMDL>/State}" /> -->
                                         <Label required="true" text="PinCode" />
-                                        <Input id="idpincode" maxLength="06" liveChange="onchangenumber" editable="{oGlobalModel>/Appr3Editable}" value="{LeasedLocalMDL>/Pincode}" />
+                                        <Input id="idpincode" maxLength="06" liveChange="onchangenumber"
+                                            editable="{oGlobalModel>/Appr3Editable}"
+                                            value="{LeasedLocalMDL>/Pincode}" />
                                         <!-- <Button id="idcheckeligibility" text="Check Eligibility" press="onEligibility" class="sapUiSizeCompact" /> -->
                                     </f:content>
                                 </f:SimpleForm>
                                 <Text id="text2" text="Account Details of Leasehold Property :" />
-                            <ScrollContainer vertical="true">
-                                <Table id="idLOPTable1" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="SingleSelectLeft" items="{landlordmodel>/}">
-                                    <headerToolbar>
-                                        <OverflowToolbar>
-                                            <content>
-                                                <ToolbarSpacer />
-                                                <Button id="idAddLOP1" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddLOPItems" />
-                                                <Button id="idDeleteLOP1" text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteLOPItems" />
-                                            </content>
-                                        </OverflowToolbar>
-                                    </headerToolbar>
-                                    <columns>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="2rem">
-                                            <Text text="Serial No" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="15rem">
-                                            <Text text="Name" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
-                                            <Text text="Current Address" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
-                                            <Text text="PAN" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="12rem">
-                                            <Text text="Bank Account Number" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
-                                            <Text text="Bank" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
-                                            <Text text="Bank Name" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
-                                            <Text text="Branch Name" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
-                                            <Text text="Account Type" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
-                                            <Text text="IFSC code" wrapping="true" />
-                                        </Column>
-                                        <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
-                                            <Text text="Percentage of remittance" wrapping="true" />
-                                        </Column>
-                                    </columns>
-                                    <items>
-                                        <ColumnListItem>
-                                            <cells>
-                                                <Input value="{landlordmodel>Slno}" editable="{oGlobalModel>/Appr4Editable}" width="2rem" type="Number" />
-                                                <Input value="{landlordmodel>Name}" editable="{oGlobalModel>/Appr4Editable}" liveChange="onchangename" maxLength="80" width="15rem"/>
-                                                <Input value="{landlordmodel>Address}" editable="{oGlobalModel>/Appr4Editable}" maxLength="250" width="10rem"/>
-                                                <Input value="{landlordmodel>Pan}" editable="{oGlobalModel>/Appr4Editable}" maxLength="10" liveChange="onchangepan" width="10rem"/>
-                                                <Input maxLength="40" value="{landlordmodel>BankAccount}" editable="{oGlobalModel>/Appr4Editable}" width="12rem"/>
-                                                <ComboBox id="idNamebank" width="10rem" change="onChangeBank" editable="{oGlobalModel>/Appr4Editable}">
-                                                    <core:Item key="BOM" text="BOM" />
-                                                    <core:Item key="Other" text="Other Bank" />
-                                                </ComboBox>
-                                                <Input maxLength="60" id="idBankName" value="{landlordmodel>BankName}" editable="{oGlobalModel>/Appr4Editable}" liveChange="onchangename" width="10rem"/>
-                                                <Input maxLength="40" value="{landlordmodel>Branch}" editable="{oGlobalModel>/Appr4Editable}" liveChange="onchangename" width="10rem"/>
-                                                <Input maxLength="10" value="{landlordmodel>AccountType}" editable="{oGlobalModel>/Appr4Editable}" liveChange="onchangename" width="10rem"/>
-                                                <Input maxLength="11" value="{landlordmodel>IfscCode}" liveChange="onchangepan" editable="{oGlobalModel>/Appr4Editable}" width="10rem"/>
-                                                <Input id="idRemittance" maxLength="3" value="{landlordmodel>Remittance}" editable="{oGlobalModel>/Appr4Editable}" change="onchangeRemittance" width="10rem"/>
-                                            </cells>
-                                        </ColumnListItem>
-                                    </items>
-                                </Table>
-                            </ScrollContainer>
-                                <CheckBox text="I hereby declare that all the information (including City Category, Landlord details etc.) are correct and are in compliance with all circulars released by concerned department from time to time." id="idCheckBoxDelcare" valueState="Information" selected="false"  wrapping="true" />
+                                <ScrollContainer vertical="true">
+                                    <Table id="idLOPTable1" fixedLayout="false" alternateRowColors="true"
+                                        class="sapUiSizeCompact" mode="SingleSelectLeft" items="{landlordmodel>/}">
+                                        <headerToolbar>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <ToolbarSpacer />
+                                                    <Button id="idAddLOP1" text="{i18n>Add}" type="Accept"
+                                                        icon="sap-icon://add" press="onAddLOPItems" />
+                                                    <Button id="idDeleteLOP1" text="{i18n>Delete}" type="Reject"
+                                                        icon="sap-icon://delete" press="onDeleteLOPItems" />
+                                                </content>
+                                            </OverflowToolbar>
+                                        </headerToolbar>
+                                        <columns>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="2rem">
+                                                <Text text="Serial No" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="15rem">
+                                                <Text text="Name" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="Current Address" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="PAN" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="12rem">
+                                                <Text text="Bank Account Number" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="Bank" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="Bank Name" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="Branch Name" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="Account Type" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="IFSC code" wrapping="true" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="Percentage of remittance" wrapping="true" />
+                                            </Column>
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Input value="{landlordmodel>Slno}"
+                                                        editable="{oGlobalModel>/Appr4Editable}" width="2rem"
+                                                        type="Number" />
+                                                    <Input value="{landlordmodel>Name}"
+                                                        editable="{oGlobalModel>/Appr4Editable}"
+                                                        liveChange="onchangename" maxLength="80" width="15rem" />
+                                                    <Input value="{landlordmodel>Address}"
+                                                        editable="{oGlobalModel>/Appr4Editable}" maxLength="250"
+                                                        width="10rem" />
+                                                    <Input value="{landlordmodel>Pan}"
+                                                        editable="{oGlobalModel>/Appr4Editable}" maxLength="10"
+                                                        liveChange="onchangepan" width="10rem" />
+                                                    <Input maxLength="40" value="{landlordmodel>BankAccount}"
+                                                        editable="{oGlobalModel>/Appr4Editable}" width="12rem" />
+                                                    <ComboBox id="idNamebank" width="10rem" change="onChangeBank"
+                                                        editable="{oGlobalModel>/Appr4Editable}">
+                                                        <core:Item key="BOM" text="BOM" />
+                                                        <core:Item key="Other" text="Other Bank" />
+                                                    </ComboBox>
+                                                    <Input maxLength="60" id="idBankName"
+                                                        value="{landlordmodel>BankName}"
+                                                        editable="{oGlobalModel>/Appr4Editable}"
+                                                        liveChange="onchangename" width="10rem" />
+                                                    <Input maxLength="40" value="{landlordmodel>Branch}"
+                                                        editable="{oGlobalModel>/Appr4Editable}"
+                                                        liveChange="onchangename" width="10rem" />
+                                                    <Input maxLength="10" value="{landlordmodel>AccountType}"
+                                                        editable="{oGlobalModel>/Appr4Editable}"
+                                                        liveChange="onchangename" width="10rem" />
+                                                    <Input maxLength="11" value="{landlordmodel>IfscCode}"
+                                                        liveChange="onchangepan"
+                                                        editable="{oGlobalModel>/Appr4Editable}" width="10rem" />
+                                                    <Input id="idRemittance" maxLength="3"
+                                                        value="{landlordmodel>Remittance}"
+                                                        editable="{oGlobalModel>/Appr4Editable}"
+                                                        change="onchangeRemittance" width="10rem" />
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+                                <CheckBox
+                                    text="I hereby declare that all the information (including City Category, Landlord details etc.) are correct and are in compliance with all circulars released by concerned department from time to time."
+                                    id="idCheckBoxDelcare" valueState="Information" selected="false" wrapping="true" />
 
                                 <Text id="text3" text="ATTACHMENTS :" />
 
-                                <Table id="UploadCollection" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{AttachModel>/DocumentTypes}">
+                                <Table id="UploadCollection" inset="false" class="sapUiSizeCompact" growing="true"
+                                    growingThreshold="10" sticky="ColumnHeaders" items="{AttachModel>/DocumentTypes}">
                                     <columns>
                                         <Column demandPopin="true" width="9em">
                                             <Text text="Document Name" />
@@ -443,10 +448,13 @@
                                     <items>
                                         <ColumnListItem>
                                             <cells>
-                                                <Text wrapping="true" id="idDocType" text="{AttachModel>DocumentType}" />
-                                                <Button icon="sap-icon://attachment" id="idAttach" press="onPressAttach" enabled="{oGlobalModel>/Appr5Editable}" />
+                                                <Text wrapping="true" id="idDocType"
+                                                    text="{AttachModel>DocumentType}" />
+                                                <Button icon="sap-icon://attachment" id="idAttach" press="onPressAttach"
+                                                    enabled="{oGlobalModel>/Appr5Editable}" />
                                                 <Text text="{AttachModel>FileName}" />
-                                                <Button id="idDelete" icon="sap-icon://delete" press="onDeleteFile" enabled="{oGlobalModel>/Appr5Editable}" />
+                                                <Button id="idDelete" icon="sap-icon://delete" press="onDeleteFile"
+                                                    enabled="{oGlobalModel>/Appr5Editable}" />
                                             </cells>
                                         </ColumnListItem>
                                     </items>
@@ -454,101 +462,69 @@
 
                                 <Label text="Payment made and requesting reimbursement for below" id="idText" />
                                 <HBox>
-                                    <CheckBox text="Rent" id="idcheck" selected="{=${oGlobalModel>/RentPaid} === 'X' ? true : false }" select="onchangerent" />
-                                    <CheckBox text="Security" id="idcheck1" selected="{=${oGlobalModel>/SecurityPaid} === 'X' ? true : false}" />
-                                    <CheckBox text="Brokerage." id="idcheck2" selected="{=${oGlobalModel>/BrokeragePaid} === 'X' ? true : false}" />
+                                    <CheckBox text="Rent" id="idcheck"
+                                        selected="{=${oGlobalModel>/RentPaid} === 'X' ? true : false }"
+                                        select="onchangerent" />
+                                    <CheckBox text="Security" id="idcheck1"
+                                        selected="{=${oGlobalModel>/SecurityPaid} === 'X' ? true : false}" />
+                                    <CheckBox text="Brokerage." id="idcheck2"
+                                        selected="{=${oGlobalModel>/BrokeragePaid} === 'X' ? true : false}" />
                                 </HBox>
                                 <Label id="idRentFrom" text="Rent From Date" />
-                                <DatePicker
-                                    id="idRentDateFrom"
-                                    minDate="{oGlobalModel>/minRentDate}"
-                                    maxDate="{oGlobalModel>/maxRentDate}"
-                                    change="onchangeRentDateFrom"
+                                <DatePicker id="idRentDateFrom" minDate="{oGlobalModel>/minRentDate}"
+                                    maxDate="{oGlobalModel>/maxRentDate}" change="onchangeRentDateFrom"
                                     value="{path: 'LeasedLocalMDL>/RentPaidFrom',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, strictParsing: true, pattern: 'dd/MM/yyyy'}}"
-                                    width="8rem"
-                                    displayFormat="dd/MM/yyyy"
-                                    valueFormat="dd.MM.yyyy"
-                                />
+                                    width="8rem" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" />
                                 <Label id="idRentTo" text="Rent To Date" />
-                                <DatePicker
-                                    id="idRentDateTo"
-                                    minDate="{oGlobalModel>/minDate2}"
-                                    maxDate="{oGlobalModel>/maxRentDate}"
-                                    change="onchangeRentDateTo"
-                                    width="8rem"
+                                <DatePicker id="idRentDateTo" minDate="{oGlobalModel>/minDate2}"
+                                    maxDate="{oGlobalModel>/maxRentDate}" change="onchangeRentDateTo" width="8rem"
                                     value="{path: 'LeasedLocalMDL>/RentPaidTo',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd/MM/yyyy'}}"
-                                    displayFormat="dd/MM/yyyy"
-                                    valueFormat="dd.MM.yyyy"
-                                />
-                                <HBox >
+                                    displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" />
+                                <HBox>
                                     <!-- <Label id="idAdvamt2" text="Rent + Maintenance (Calculated Value) : " class="sapUiSmallMarginBottom" /> -->
-                                    <Label id="idAdvamt2" text="Advance Rent (Calculated Value) : " class="sapUiSmallMarginBottom" />
-                                    <Input id="idAdvamt3" value="{LeasedLocalMDL>/AdvRentPaid}" editable="false" width="12rem" />
+                                    <Label id="idAdvamt2" text="Advance Rent (Calculated Value) : "
+                                        class="sapUiSmallMarginBottom" />
+                                    <Input id="idAdvamt3" value="{LeasedLocalMDL>/AdvRentPaid}" editable="false"
+                                        width="12rem" />
                                 </HBox>
                                 <HBox>
                                     <!-- <Label id="idAdvamt" text="Rent + Maintenance:" class="sapUiSmallMarginBottom" /> -->
-                                    <Label id="idAdvamt" text="Advance Rent (Claim Value) : " class="sapUiSmallMarginBottom" />
+                                    <Label id="idAdvamt" text="Advance Rent (Claim Value) : "
+                                        class="sapUiSmallMarginBottom" />
                                     <!-- <Label id="idAdvamt" text="Rent + Maintenance (Claim Value) : " class="sapUiSmallMarginBottom" /> -->
-                                    <Input id="idAdvamt1" value="{LeasedLocalMDL>/AdvClaimPaid}" editable="true" width="12rem" />
+                                    <Input id="idAdvamt1" value="{LeasedLocalMDL>/AdvClaimPaid}" editable="true"
+                                        width="12rem" />
                                 </HBox>
-                                
+
                                 <!-- <Label text="Need an Advance payment for" id="idText1" />
                                 <HBox>
                                     <CheckBox text="Security" id="idcheck4" selected="{=${oGlobalModel>/AdvSecurity} === 'X' ? true : false}" select="OnchangeCB" />
                                     <CheckBox text="Brokerage." id="idcheck5" selected="{=${oGlobalModel>/AdvBrokerage} === 'X' ? true : false }" select="OnchangeCB" />
                                 </HBox> -->
 
-                                <f:SimpleForm
-                                    id="id4"
-                                    class="sapUiSizeCompact"
-                                    singleContainerFullSize="false"
-                                    columnsM="2"
-                                    columnsL="2"
-                                    columnsXL="3"
-                                    emptySpanS="0"
-                                    emptySpanM="0"
-                                    emptySpanL="0"
-                                    emptySpanXL="0"
-                                    adjustLabelSpan="true"
-                                    labelSpanS="5"
-                                    labelSpanM="3"
-                                    labelSpanL="4"
-                                    labelSpanXL="5"
-                                    layout="ColumnLayout"
-                                    editable="true"
-                                >
+                                <f:SimpleForm id="id4" class="sapUiSizeCompact" singleContainerFullSize="false"
+                                    columnsM="2" columnsL="2" columnsXL="3" emptySpanS="0" emptySpanM="0" emptySpanL="0"
+                                    emptySpanXL="0" adjustLabelSpan="true" labelSpanS="5" labelSpanM="3" labelSpanL="4"
+                                    labelSpanXL="5" layout="ColumnLayout" editable="true">
                                     <f:content>
                                         <Label text="Date of Vacating" />
-                                        <DatePicker
-                                            change="onChangedate"
-                                            editable="{oGlobalModel>/Appr7Editable}"
-                                            displayFormat="dd/MM/yyyy"
-                                            valueFormat="dd.MM.yyyy"
-                                            value="{path:'LeasedLocalMDL>/Dateofvacating',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd-MM-yyyy'}}"
-                                        />
+                                        <DatePicker change="onChangedate" editable="{oGlobalModel>/Appr7Editable}"
+                                            displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy"
+                                            value="{path:'LeasedLocalMDL>/Dateofvacating',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd-MM-yyyy'}}" />
                                     </f:content>
                                 </f:SimpleForm>
-                                <MessageStrip id="idMessageupload" visible="{oGlobalModel>/ApproverAttachment}" text="Kindly upload Note in .PDF, .PNG, .JPEG/.JPG format only." type="Information" showIcon="true" showCloseButton="false" />
+                                <MessageStrip id="idMessageupload" visible="{oGlobalModel>/ApproverAttachment}"
+                                    text="Kindly upload Note in .PDF, .PNG, .JPEG/.JPG format only." type="Information"
+                                    showIcon="true" showCloseButton="false" />
 
-                                <UploadCollection
-                                    id="UploadCollection1"
-                                    visible="{oGlobalModel>/ApproverAttachment}"
-                                    maximumFilenameLength="50"
-                                    maximumFileSize="10"
-                                    multiple="false"
-                                    sameFilenameAllowed="false"
-                                    instantUpload="false"
-                                    fileType="pdf,jpg,jpeg,png"
+                                <UploadCollection id="UploadCollection1" visible="{oGlobalModel>/ApproverAttachment}"
+                                    maximumFilenameLength="50" maximumFileSize="10" multiple="false"
+                                    sameFilenameAllowed="false" instantUpload="false" fileType="pdf,jpg,jpeg,png"
                                     noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
-                                    change="onAttachmentPress"
-                                    fileDeleted="onFileDeleted"
-                                    filenameLengthExceed="onFilenameLengthExceed"
-                                    fileSizeExceed="onFileSizeExceed"
-                                    typeMissmatch="onTypeMissmatch"
-                                    uploadComplete="onUploadComplete"
-                                    beforeUploadStarts="onBeforeUploadStarts"
-                                    uploadEnabled="true"
-                                />
+                                    change="onAttachmentPress" fileDeleted="onFileDeleted"
+                                    filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed"
+                                    typeMissmatch="onTypeMissmatch" uploadComplete="onUploadComplete"
+                                    beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="true" />
                             </VBox>
                         </uxap:ObjectPageSubSection>
                     </uxap:subSections>
@@ -558,12 +534,14 @@
                         <uxap:ObjectPageSubSection id="ObjectPageSubSection2">
                             <uxap:blocks>
                                 <ScrollContainer horizontal="true">
-                                    <Table id="idHisTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{LeasedHistoryLocalMDL>/}" mode="SingleSelectLeft" selectionChange="onSelRow">
+                                    <Table id="idHisTable" inset="false" class="sapUiSizeCompact" growing="true"
+                                        growingThreshold="10" sticky="ColumnHeaders" items="{LeasedHistoryLocalMDL>/}"
+                                        mode="SingleSelectLeft" selectionChange="onSelRow">
                                         <columns>
                                             <Column id="col" width="12rem" minScreenWidth="Phone">
                                                 <Text text="Request ID" />
                                             </Column>
-                                            <Column id="idAppPer" width="10rem" minScreenWidth="Phone"> 
+                                            <Column id="idAppPer" width="10rem" minScreenWidth="Phone">
                                                 <Text text="Approver PFNo" />
                                             </Column>
                                             <Column id="idAppName" width="15rem" minScreenWidth="Phone">
@@ -600,19 +578,28 @@
                                         <items>
                                             <ColumnListItem id="ColumnListItem1">
                                                 <cells>
-                                                    <Link text="{path:'LeasedHistoryLocalMDL>Reqid'}" press="onPressReqID" wrapping="true"/>
-                                                    <Text text="{LeasedHistoryLocalMDL>CurrentApprover}" wrapping="true" />
-                                                    <Text text="{LeasedHistoryLocalMDL>Approver1Name}" wrapping="true" />
-                                                    <Text text="{path:'LeasedHistoryLocalMDL>ReqDate', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                    <Link text="{path:'LeasedHistoryLocalMDL>Reqid'}"
+                                                        press="onPressReqID" wrapping="true" />
+                                                    <Text text="{LeasedHistoryLocalMDL>CurrentApprover}"
+                                                        wrapping="true" />
+                                                    <Text text="{LeasedHistoryLocalMDL>Approver1Name}"
+                                                        wrapping="true" />
+                                                    <Text
+                                                        text="{path:'LeasedHistoryLocalMDL>ReqDate', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
                                                     <Text text="{LeasedHistoryLocalMDL>ReqType}" wrapping="true" />
                                                     <Text text="{LeasedHistoryLocalMDL>ReqStatus}" wrapping="true" />
-                                                    <Text text="{LeasedHistoryLocalMDL>ApprovedBankRent}" wrapping="true" />
-                                                    <Text text="{LeasedHistoryLocalMDL>ApprovedOwnRent}" wrapping="true" />
-                                                    <Text text="{LeasedHistoryLocalMDL>ApprovedDeposit}" wrapping="false" />
-                                                    <Text text="{LeasedHistoryLocalMDL>ApprovedBrokrage}" wrapping="true" />
-                                                    <Text text="{LeasedHistoryLocalMDL>ApprovedMaintenance}" wrapping="true" />
+                                                    <Text text="{LeasedHistoryLocalMDL>ApprovedBankRent}"
+                                                        wrapping="true" />
+                                                    <Text text="{LeasedHistoryLocalMDL>ApprovedOwnRent}"
+                                                        wrapping="true" />
+                                                    <Text text="{LeasedHistoryLocalMDL>ApprovedDeposit}"
+                                                        wrapping="false" />
+                                                    <Text text="{LeasedHistoryLocalMDL>ApprovedBrokrage}"
+                                                        wrapping="true" />
+                                                    <Text text="{LeasedHistoryLocalMDL>ApprovedMaintenance}"
+                                                        wrapping="true" />
                                                     <Text text="{LeasedHistoryLocalMDL>Comments}" wrapping="true">
-                                                    <!-- <tooltip:tooltip text="{LeasedHistoryLocalMDL>Comments}"></tooltip> -->
+                                                        <!-- <tooltip:tooltip text="{LeasedHistoryLocalMDL>Comments}"></tooltip> -->
                                                     </Text>
                                                 </cells>
                                             </ColumnListItem>
@@ -624,81 +611,85 @@
                     </uxap:subSections>
                 </uxap:ObjectPageSection>
                 <uxap:ObjectPageSection title="Rent History">
-                <uxap:subSections>
-                    <uxap:ObjectPageSubSection>
-                        <uxap:blocks>
-                            <ScrollContainer horizontal="true">
-                                <Table id="idRentHisTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{RentHistoryModel>/}" selectionChange="onSelRows">
-                                    <columns>
-                                        <Column width="6rem" minScreenWidth="Phone">
-                                            <Text text="PF No." />
-                                        </Column>
-                                        <Column width="8rem" minScreenWidth="Phone">
-                                            <Text text="Rent For Month" />
-                                        </Column>
-                                        <!-- <Column width="7rem" minScreenWidth="Tablet" demandPopin="true">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection>
+                            <uxap:blocks>
+                                <ScrollContainer horizontal="true">
+                                    <Table id="idRentHisTable" inset="false" class="sapUiSizeCompact" growing="true"
+                                        growingThreshold="10" sticky="ColumnHeaders" items="{RentHistoryModel>/}"
+                                        selectionChange="onSelRows">
+                                        <columns>
+                                            <Column width="6rem" minScreenWidth="Phone">
+                                                <Text text="PF No." />
+                                            </Column>
+                                            <Column width="8rem" minScreenWidth="Phone">
+                                                <Text text="Rent For Month" />
+                                            </Column>
+                                            <!-- <Column width="7rem" minScreenWidth="Tablet" demandPopin="true">
                                             <Text text="Lease From" />
                                         </Column>
                                         <Column width="7rem" minScreenWidth="Tablet" demandPopin="true">
                                             <Text text="Lease To" />
                                         </Column> -->
-                                        <Column width="7rem" minScreenWidth="Phone" demandPopin="true">
-                                            <Text text="Rent Paid Date" />
-                                        </Column>
-                                        <Column width="10rem" minScreenWidth="Phone" demandPopin="true">
-                                            <Text text="Owner Name" />
-                                        </Column>
-                                        <Column width="8rem" minScreenWidth="Phone">
-                                            <Text text="Owner Account" />
-                                        </Column>
-                                        <Column width="15rem" minScreenWidth="Phone" demandPopin="true">
-                                            <Text text="Owner Bank" />
-                                        </Column>
-                                        <Column width="10rem" minScreenWidth="Phone" demandPopin="true">
-                                            <Text text="Owner IFSC" />
-                                        </Column>
-                                        <Column width="10rem" minScreenWidth="Phone" demandPopin="true">
-                                            <Text text="UTR No" />
-                                        </Column>
-                                        <!-- <Column width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                            <Column width="7rem" minScreenWidth="Phone" demandPopin="true">
+                                                <Text text="Rent Paid Date" />
+                                            </Column>
+                                            <Column width="10rem" minScreenWidth="Phone" demandPopin="true">
+                                                <Text text="Owner Name" />
+                                            </Column>
+                                            <Column width="8rem" minScreenWidth="Phone">
+                                                <Text text="Owner Account" />
+                                            </Column>
+                                            <Column width="15rem" minScreenWidth="Phone" demandPopin="true">
+                                                <Text text="Owner Bank" />
+                                            </Column>
+                                            <Column width="10rem" minScreenWidth="Phone" demandPopin="true">
+                                                <Text text="Owner IFSC" />
+                                            </Column>
+                                            <Column width="10rem" minScreenWidth="Phone" demandPopin="true">
+                                                <Text text="UTR No" />
+                                            </Column>
+                                            <!-- <Column width="6rem" minScreenWidth="Tablet" demandPopin="true">
                                             <Text text="Remittance" />
                                         </Column> -->
-                                        <!-- <Column width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                            <!-- <Column width="6rem" minScreenWidth="Tablet" demandPopin="true">
                                             <Text text="CBS Status" />
                                         </Column> -->
-                                        <!-- <Column width="10rem" minScreenWidth="Tablet" demandPopin="true">
+                                            <!-- <Column width="10rem" minScreenWidth="Tablet" demandPopin="true">
                                             <Text text="CBS Response Code" />
                                         </Column>
                                         <Column width="15rem" minScreenWidth="Tablet" demandPopin="true">
                                             <Text text="CBS Response Message" />
                                         </Column> -->
-                                    </columns>
-                                    <items>
-                                        <ColumnListItem>
-                                            <cells>
-                                                <Text text="{RentHistoryModel>PERNR}" />
-                                                <Text text="{path:'RentHistoryModel>RENT_FOR_MONTH', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM yyyy', strictParsing: true, UTC: true}}" />
-                                                <Text text="{path:'RentHistoryModel>RENT_PAY_DATE', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
-                                                <Text text="{RentHistoryModel>OWNER_NAME}" wrapping="true" />
-                                                <Text text="{RentHistoryModel>OWNER_ACCOUNT}" wrapping="false" />                                                     
-                                                <!-- <Text text="{path:'RentHistoryModel>LEASE_FROM', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
-                                                <Text text="{path:'RentHistoryModel>LEASE_TO', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" /> -->                                                                                              
-                                                <Text text="{RentHistoryModel>OWNER_BANK}" wrapping="true" />
-                                                <Text text="{RentHistoryModel>OWNER_IFSC}" wrapping="false" />
-                                                <Text text="{RentHistoryModel>UTR_No}" wrapping="true" />
-                                                <!-- <Text text="{RentHistoryModel>REMITTANCE}" wrapping="true" />
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Text text="{RentHistoryModel>PERNR}" />
+                                                    <Text
+                                                        text="{path:'RentHistoryModel>RENT_FOR_MONTH', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM yyyy', strictParsing: true, UTC: true}}" />
+                                                    <Text
+                                                        text="{path:'RentHistoryModel>RENT_PAY_DATE', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                    <Text text="{RentHistoryModel>OWNER_NAME}" wrapping="true" />
+                                                    <Text text="{RentHistoryModel>OWNER_ACCOUNT}" wrapping="false" />
+                                                    <!-- <Text text="{path:'RentHistoryModel>LEASE_FROM', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                <Text text="{path:'RentHistoryModel>LEASE_TO', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" /> -->
+                                                    <Text text="{RentHistoryModel>OWNER_BANK}" wrapping="true" />
+                                                    <Text text="{RentHistoryModel>OWNER_IFSC}" wrapping="false" />
+                                                    <Text text="{RentHistoryModel>UTR_No}" wrapping="true" />
+                                                    <!-- <Text text="{RentHistoryModel>REMITTANCE}" wrapping="true" />
                                                 <Text text="{RentHistoryModel>CBS_STATUS}" wrapping="true" />
                                                 <Text text="{RentHistoryModel>CBS_RESPONSE_CODE}" wrapping="true" />
                                                 <Text text="{RentHistoryModel>CBS_RESPONSE_MESSAGE}" wrapping="true" /> -->
-                                            </cells>
-                                        </ColumnListItem>
-                                    </items>
-                                </Table>
-                            </ScrollContainer>
-                        </uxap:blocks>
-                    </uxap:ObjectPageSubSection>
-                </uxap:subSections>
-            </uxap:ObjectPageSection>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+                            </uxap:blocks>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
 
             </uxap:sections>
         </uxap:ObjectPageLayout>
@@ -718,15 +709,19 @@
                 </contentRight>
             </Bar>
         </footer> -->
-        
+
         <footer>
             <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
                 <content>
                     <ToolbarSpacer />
-                        <Button visible="{oGlobalModel>/Submit}" id="idSubmit" type="Accept" text="Submit" press="onSubmit" class="sapUiSizeCompact" />
-                        <Button visible="{oGlobalModel>/Submit}" id="idCancel" type="Reject" text="Cancel" press="onCancel" class="sapUiSizeCompact" />
-                        <Button visible="{oGlobalModel>/Cancel}" id="idHistoryBtnCancel" type="Reject" text="Cancel" press="onPressHistoryCancel" class="sapUiSizeCompact" />
-                        <Button visible="{oGlobalModel>/Download}" id="idAttachmentBtnCancel" type="Emphasized" text=" Download Attachment" press="onPressAttachmentDownload" class="sapUiSizeCompact" />
+                    <Button visible="{oGlobalModel>/Submit}" id="idSubmit" type="Accept" text="Submit" press="onSubmit"
+                        class="sapUiSizeCompact" />
+                    <Button visible="{oGlobalModel>/Submit}" id="idCancel" type="Reject" text="Cancel" press="onCancel"
+                        class="sapUiSizeCompact" />
+                    <Button visible="{oGlobalModel>/Cancel}" id="idHistoryBtnCancel" type="Reject" text="Cancel"
+                        press="onPressHistoryCancel" class="sapUiSizeCompact" />
+                    <Button visible="{oGlobalModel>/Download}" id="idAttachmentBtnCancel" type="Emphasized"
+                        text=" Download Attachment" press="onPressAttachmentDownload" class="sapUiSizeCompact" />
                 </content>
             </OverflowToolbar>
         </footer>
