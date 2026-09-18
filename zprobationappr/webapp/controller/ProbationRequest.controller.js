@@ -1,5 +1,5 @@
 sap.ui.define([
-    "mahabank/fiori/zmssprobation/controller/BaseController",
+    "zprobationappr/controller/BaseController",
     "sap/ui/model/json/JSONModel",
     "sap/ui/model/Filter",
     "sap/m/MessageBox",
@@ -113,7 +113,7 @@ sap.ui.define([
                         // iLoginPernr = 30840;
                         // iLoginPernr = 21773;
                         // iLoginPernr = 21399;
-                        // iLoginPernr = 25904;
+                        // iLoginPernr = 33343;
                     }
 
                     iOriginalPageBusyDelay = this.byId("page").getBusyIndicatorDelay();

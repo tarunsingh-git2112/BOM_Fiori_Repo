@@ -93,9 +93,11 @@ sap.ui.define([
                         // nLoginPernr = 15440;
                         // nLoginPernr = 21773;
                         // nLoginPernr = 21399;
-                        // nLoginPernr = 25904;
+                        //nLoginPernr = 25904;
+                         nLoginPernr = 33343;
                     }
-
+                        console.log("User ID:", sLoginUserId);
+                        console.log("Login PERNR:", nLoginPernr);
                     // that.fnGetHeaderData(0);
                     await that.fnCallHeader(nLoginPernr, 'Approver');
                     // await that.fnCallRequestList(nLoginPernr);
@@ -163,6 +165,7 @@ sap.ui.define([
                 try {
                     mParameters = {};
                     sUrl = "/EmployeeInfoSet(Pernr=" + nParamPernr + ",Screen='" + sParamScreenType + "')";
+                    console.log("EmployeeInfo URL:", sUrl);
                     let oHeraderResponse = await that.oData(oBackEndModel, 'get', sUrl, false, mParameters);
                     oViewModel.setProperty("/busyPage", false);     // TODO: reset to original busy indicator delay to page
                     var url = window.location.href.split('#')[0];
