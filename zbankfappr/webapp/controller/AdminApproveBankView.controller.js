@@ -21,7 +21,7 @@ sap.ui.define([
             onInit: function () {
                 that = this;
                 this.oi18nBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
-
+             
                 var oRouter = sap.ui.core.UIComponent.getRouterFor(this);
                 oRouter.getRoute("AdminApproveBankView").attachPatternMatched(this._onObjectMatched, this);
             },
