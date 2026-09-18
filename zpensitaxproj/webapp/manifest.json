@@ -1,0 +1,135 @@
+{
+  "_version": "1.86.0",
+
+  "sap.app": {
+    "id": "zpensitaxproj",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZPY_GW_PEN_TAXPROJ_SRV/",
+        "type": "OData",
+        "settings": {
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0",
+          "annotations": []
+        }
+      }
+    }
+  },
+
+  "sap.ui": {
+    "technology": "UI5",
+
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+
+  "sap.ui5": {
+    "flexEnabled": true,
+
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.ui.table": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ushell": {}
+      }
+    },
+
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zpensitaxproj.i18n.i18n"
+        }
+      },
+
+      "oGlobalModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {},
+        "preload": false
+      },
+
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "viewType": "XML",
+        "viewPath": "zpensitaxproj.view",
+        "async": true,
+        "transition": "slide"
+      },
+
+      "routes": [
+        {
+          "pattern": "",
+          "name": "Master",
+          "target": "Master"
+        },
+        {
+          "pattern": "TaxProj",
+          "name": "TaxProj",
+          "target": "TaxProj"
+        }
+      ],
+
+      "targets": {
+        "Master": {
+          "viewId": "Master",
+          "viewName": "Master"
+        },
+
+        "TaxProj": {
+          "viewId": "TaxProjection",
+          "viewName": "TaxProjection"
+        }
+      }
+    },
+
+    "rootView": {
+      "viewName": "zpensitaxproj.view.View1",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    }
+  }
+}
