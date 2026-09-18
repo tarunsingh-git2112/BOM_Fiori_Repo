@@ -216,11 +216,7 @@ sap.ui.define([
                     }
         
                 });
-                      
-                          
-                   
-    
-                
+                    
                
             },
             onPressCancel:function(){
