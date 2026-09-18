@@ -40,9 +40,9 @@
 							</uxap:snappedContent>
 						</uxap:ObjectPageDynamicHeaderTitle>
 					</uxap:headerTitle>
-&nbsp;&nbsp;&nbsp;&nbsp;
+
                               
-					<uxap:headerContent>&nbsp;
+					<uxap:headerContent>
                                     
 						<HBox justifyContent="SpaceBetween">
 							<FlexBox justifyContent="SpaceBetween">
@@ -63,7 +63,7 @@
 							</FlexBox>
 						</HBox>
 					</uxap:headerContent>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
                                           
 					<uxap:sections>
 						<uxap:ObjectPageSection id="idApplySection" title = "Apply" titleUppercase="false" >
@@ -198,7 +198,7 @@
 														<Label text="CRA_FC ID"/>
 														<Input id="idCRA_FC" width="70%" editable="false" value="{NpsModel>/CraFcId}"  maxLength="7" type="Number"/>
 														<Label text="PRAN No." required="true" />
-														<!-- <Input id="idPRANNo" width="70%" editable="false" value="{NpsModel>/PranN0}"/> -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+														<!-- <Input id="idPRANNo" width="70%" editable="false" value="{NpsModel>/PranN0}"/> -->
                                                                                                             
 														<Input id="idPRANNo" width="70%" maxLength="12" change="onChangePRANNo" value="{NpsModel>/PranN0}" valueState="{NpsModel>/PranN0Vs}" />
 														<Label text="Target PRAN association  CBO/POP Reg. No" />
@@ -209,13 +209,13 @@
 														<Select id="idPreviousEmp" class="sapUiTinyMarginBottom" forceSelection="false"  width="70%" editable="true" selectedKey="No"  change="fnPreviousEmp">
 															<core:Item key="Yes" text="Yes" />
 															<core:Item key="No" text="No" />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
                     
 														</Select>
 														<Label text="Previous Employer NPS Contribution" required="true"/>
 														<Input id="idContribution" editable="false" width="70%"  value="{NpsModel>/PrevEmployerContri}" change="fnChangeNpsCont"/>
 													</f:content>
-												</f:SimpleForm >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+												</f:SimpleForm >
                                                                                                             
 												<f:SimpleForm visible="false" id="idAttachment" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4
                     " labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="formHiddenTitle">
@@ -259,18 +259,18 @@
 															</items>
 														</Table>
 													</f:content>
-												</f:SimpleForm>&nbsp;&nbsp;&nbsp;
+												</f:SimpleForm>
               
 											</VBox>
 										</VBox>
 									</uxap:blocks>
-&nbsp;&nbsp;&nbsp;&nbsp;
+
     
 								</uxap:ObjectPageSubSection>
-&nbsp;&nbsp;&nbsp;&nbsp;
+
     
 							</uxap:subSections>
-&nbsp;&nbsp;&nbsp;&nbsp;
+
     
 						</uxap:ObjectPageSection>
 						<uxap:ObjectPageSection id="idHistorySection" titleUppercase="false" title="History" >
@@ -279,8 +279,8 @@
 									<uxap:blocks>
 										<VBox >
 											<Panel>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
                                                                                                                       
 												<ui:Table id="idClaimHistoryTable" rows="{PLocalHistoryMDL>/results}" selectionMode="None" visibleRowCountMode="Auto"  rowHeight="50" rowSelectionChange = "" >
 													<ui:extension>
@@ -345,7 +345,7 @@
 															<ui:template>
 																<Text text="{path:'PLocalHistoryMDL>DtOfJoin'}"/>
 															</ui:template>
-														</ui:Column>&nbsp;&nbsp;
+														</ui:Column>
                                                                                                                                                                   
 														<ui:Column width="6rem" sortProperty="PranN0" >
 															<ui:customData>
@@ -355,7 +355,7 @@
 															<ui:template>
 																<Text text="{path:'PLocalHistoryMDL>PranN0'}"/>
 															</ui:template>
-														</ui:Column>&nbsp;&nbsp;
+														</ui:Column>
                                                                                                                                                                         
 														<ui:Column width="6rem" sortProperty="Panno" >
 															<ui:customData>
@@ -383,14 +383,14 @@
 															<ui:template>
 																<Text text="{path:'PLocalHistoryMDL>Remarks'}"/>
 															</ui:template>
-														</ui:Column>&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+														</ui:Column>
+
                                   
 													</ui:columns>
 												</ui:Table>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-&nbsp;&nbsp;&nbsp;&nbsp;
+
+
               
 											</Panel>
 										</VBox>

@@ -1,28 +1,27 @@
 sap.ui.define([
-    "sap/ui/core/mvc/Controller",
-    "sap/ui/comp/valuehelpdialog/ValueHelpDialog",
-    "sap/m/MessageBox",
-    "sap/m/Dialog",
-    'sap/m/ButtonType',
-    "sap/m/Button",
-    "sap/m/MessageToast",
-    'sap/m/Text',
-    "sap/m/Label",
-    "sap/m/TextArea",
-    "sap/m/library",
-    'sap/ui/layout/form/SimpleForm',
-],
+        "sap/ui/core/mvc/Controller",
+        "sap/ui/comp/valuehelpdialog/ValueHelpDialog",
+        "sap/m/MessageBox",
+        "sap/m/Dialog",
+        'sap/m/ButtonType',
+        "sap/m/Button",
+        "sap/m/MessageToast",
+        'sap/m/Text',
+        "sap/m/Label",
+        "sap/m/TextArea",
+        "sap/m/library",
+        'sap/ui/layout/form/SimpleForm',
+    ],
     /**
      * @param {typeof sap.ui.core.mvc.Controller} Controller
      */
     function (Controller, ValueHelpDialog, MessageBox, Dialog, ButtonType, Button, MessageToast, Text, Label, TextArea, MobileLibrary, SimpleForm) {
         "use strict";
         var oDialog1, sPernr, HOTransferLocalMDL, PLocalHistoryMDL, that, excelContent = [];
-        var DialogType = MobileLibrary.DialogType;
         var ButtonType = MobileLibrary.ButtonType;
         return Controller.extend("znpsregis.controller.Exitemployeeform", {
             onInit: function () {
-                
+
                 this.custattacharray = [];
                 // this.getView().getModel("oGlobalModel").setProperty("/Layout", "TwoColumnsMidExpanded"); //intial two column layout
                 that = this;
@@ -84,16 +83,14 @@ sap.ui.define([
                     if (fnGetuser !== "DEFAULT_USER") {
                         this.PfNo = fnGetuser.substring(2, 7);
                         this.otherPernr = "";
-                    }
-                    else {
-                        this.PfNo = "37507";
+                    } else {
+                        //this.PfNo = "16893";
                         this.otherPernr = "";
                         // "14295";
                         // "25265";
                     }
-                }
-                else {
-                    this.PfNo = "37507";
+                } else {
+                    //this.PfNo = "37507";
                     // "15440";
                     this.otherPernr = "";
                 }
@@ -105,8 +102,8 @@ sap.ui.define([
                         "$expand": "Attachment"
                     },
                     success: function (oData, response) {
-                        sPernr=24080;
-                        // sPernr = oData.RequestedByPernr;
+                        //sPernr=24080;
+                        sPernr = oData.RequestedByPernr;
                         var url = window.location.href.split('#')[0];
 
                         that.getView().getModel("NpsExitModel").setProperty("/", oData);
@@ -132,8 +129,7 @@ sap.ui.define([
             fnPfChange: function () {
                 // this.getView().byId("idPfDetails").setVisible(true);
                 var AttachModel = new sap.ui.model.json.JSONModel({
-                    DocumentTypes: [
-                        {
+                    DocumentTypes: [{
                             DocumentType: "Upload ISS-1 Form",
                             EnableDelete: false,
                         },
@@ -164,14 +160,11 @@ sap.ui.define([
                 this.otherPernr = this.getView().byId("idPFNo").getValue();
                 if (this.otherPernr === "" || /[0-9]/.test(this.otherPernr) === false) {
                     sap.m.MessageBox.error("Please Enter Pf Number");
-                }
-                else if (this.otherPernr.startsWith("0") === true) {
+                } else if (this.otherPernr.startsWith("0") === true) {
                     sap.m.MessageBox.error("Please Enter Pf Number");
-                }
-                else if (this.otherPernr < 27000) {
+                } else if (this.otherPernr < 27000) {
                     sap.m.MessageBox.error("Please Enter valid Pf Number");
-                }
-                else {
+                } else {
                     sap.ui.core.BusyIndicator.show();
                     this.getView().getModel("NpsExitModel").setProperty("/Pernr", this.otherPernr);
                     this.getOwnerComponent().getModel("exitEmployeeService").read("/NPSExitSet(RequestedByPernr='" + this.PfNo + "',Pernr='" + this.otherPernr + "',Reqid='')", {
@@ -328,8 +321,7 @@ sap.ui.define([
                     window.Blob
                 ) {
                     this.handleFileSelect(oEvent);
-                } else {
-                }
+                } else {}
             },
             onFileDeleted: function (oEvent) {
                 this.deleteItemById(oEvent.getParameter("documentId"));
@@ -380,8 +372,7 @@ sap.ui.define([
                     window.Blob
                 ) {
                     this.handleFileSelect(oEvent);
-                } else {
-                }
+                } else {}
 
             },
             handleFileSelect: function (evt) {
@@ -543,80 +534,77 @@ sap.ui.define([
                             } else {
                                 break;
                             }
-                        case "Bank Account Details cancelled cheque or bank pass book":
-                            if (!data[i].FileName) {
-                                var sMessage =
-                                    "Please upload Bank Account Details cancelled cheque or bank pass book";
-                                var bCompact = !!that.getView().$().closest(".sapUiSizeCompact")
-                                    .length;
-                                sap.m.MessageBox.error(sMessage, {
-                                    styleClass: bCompact ? "sapUiSizeCompact" : "",
-                                });
-                                flag = true;
-                                return false;
-                            } else {
-                                break;
-                            }
-                        // case "Other Form":
-                        //     if (!data[i].FileName) {
-                        //       var sMessage =
-                        //         "Please upload Other Form";
-                        //       var bCompact = !!that.getView().$().closest(".sapUiSizeCompact")
-                        //         .length;
-                        //       sap.m.MessageBox.error(sMessage, {
-                        //         styleClass: bCompact ? "sapUiSizeCompact" : "",
-                        //       });
-                        //       flag = true;
-                        //       return false;
-                        //     } else {
-                        //       break;
-                        //     }
-                        case "PAN Card":
-                            if (!data[i].FileName) {
-                                var sMessage =
-                                    "Please Upload PAN Card";
-                                var bCompact = !!that.getView().$().closest(".sapUiSizeCompact")
-                                    .length;
-                                sap.m.MessageBox.error(sMessage, {
-                                    styleClass: bCompact ? "sapUiSizeCompact" : "",
-                                });
-                                flag = true;
-                                return false;
-                            }
-                            else {
-                                break;
-                            }
+                            case "Bank Account Details cancelled cheque or bank pass book":
+                                if (!data[i].FileName) {
+                                    var sMessage =
+                                        "Please upload Bank Account Details cancelled cheque or bank pass book";
+                                    var bCompact = !!that.getView().$().closest(".sapUiSizeCompact")
+                                        .length;
+                                    sap.m.MessageBox.error(sMessage, {
+                                        styleClass: bCompact ? "sapUiSizeCompact" : "",
+                                    });
+                                    flag = true;
+                                    return false;
+                                } else {
+                                    break;
+                                }
+                                // case "Other Form":
+                                //     if (!data[i].FileName) {
+                                //       var sMessage =
+                                //         "Please upload Other Form";
+                                //       var bCompact = !!that.getView().$().closest(".sapUiSizeCompact")
+                                //         .length;
+                                //       sap.m.MessageBox.error(sMessage, {
+                                //         styleClass: bCompact ? "sapUiSizeCompact" : "",
+                                //       });
+                                //       flag = true;
+                                //       return false;
+                                //     } else {
+                                //       break;
+                                //     }
+                                case "PAN Card":
+                                    if (!data[i].FileName) {
+                                        var sMessage =
+                                            "Please Upload PAN Card";
+                                        var bCompact = !!that.getView().$().closest(".sapUiSizeCompact")
+                                            .length;
+                                        sap.m.MessageBox.error(sMessage, {
+                                            styleClass: bCompact ? "sapUiSizeCompact" : "",
+                                        });
+                                        flag = true;
+                                        return false;
+                                    } else {
+                                        break;
+                                    }
 
-                        case "PRAN Card":
-                            if (!data[i].FileName) {
-                                var sMessage =
-                                    "Please Upload PRAN Card";
-                                var bCompact = !!that.getView().$().closest(".sapUiSizeCompact")
-                                    .length;
-                                sap.m.MessageBox.error(sMessage, {
-                                    styleClass: bCompact ? "sapUiSizeCompact" : "",
-                                });
-                                flag = true;
-                                return false;
-                            }
-                            else {
-                                break;
-                            }
-                        case "Adhar Card":
-                            if (!data[i].FileName) {
-                                var sMessage =
-                                    "Please upload Adhar Card";
-                                var bCompact = !!that.getView().$().closest(".sapUiSizeCompact")
-                                    .length;
-                                sap.m.MessageBox.error(sMessage, {
-                                    styleClass: bCompact ? "sapUiSizeCompact" : "",
-                                });
-                                flag = true;
-                                return false;
-                            }
-                            else {
-                                break;
-                            }
+                                    case "PRAN Card":
+                                        if (!data[i].FileName) {
+                                            var sMessage =
+                                                "Please Upload PRAN Card";
+                                            var bCompact = !!that.getView().$().closest(".sapUiSizeCompact")
+                                                .length;
+                                            sap.m.MessageBox.error(sMessage, {
+                                                styleClass: bCompact ? "sapUiSizeCompact" : "",
+                                            });
+                                            flag = true;
+                                            return false;
+                                        } else {
+                                            break;
+                                        }
+                                        case "Adhar Card":
+                                            if (!data[i].FileName) {
+                                                var sMessage =
+                                                    "Please upload Adhar Card";
+                                                var bCompact = !!that.getView().$().closest(".sapUiSizeCompact")
+                                                    .length;
+                                                sap.m.MessageBox.error(sMessage, {
+                                                    styleClass: bCompact ? "sapUiSizeCompact" : "",
+                                                });
+                                                flag = true;
+                                                return false;
+                                            } else {
+                                                break;
+                                            }
 
                     }
 
@@ -685,11 +673,9 @@ sap.ui.define([
                 var otherPernr = this.getView()
                     .getModel("NpsExitModel")
                     .getProperty("/Pernr");
-                var oDateTimeInstance = sap.ui.core.format.DateFormat.getDateTimeInstance(
-                    {
-                        pattern: "yyyyMMddHHmmss",
-                    }
-                );
+                var oDateTimeInstance = sap.ui.core.format.DateFormat.getDateTimeInstance({
+                    pattern: "yyyyMMddHHmmss",
+                });
                 this.RequestId = this.getView()
                     .getModel("NpsExitModel")
                     .getProperty("/RequestId");
@@ -757,8 +743,7 @@ sap.ui.define([
                             this.getView().byId("idApply").setVisible(true);
                             this.getView().byId("idEdit").setVisible(false);
                             var AttachModel = new sap.ui.model.json.JSONModel({
-                                DocumentTypes: [
-                                    {
+                                DocumentTypes: [{
                                         DocumentType: "Upload ISS-1 Form",
                                         EnableDelete: false,
                                     },
@@ -852,9 +837,9 @@ sap.ui.define([
                 var oFilter = new sap.ui.model.Filter("Pernr", sap.ui.model.FilterOperator.EQ, this.PfNo);
                 mParameters.filters = [oFilter];
                 mParameters.success = function (oData, response) {
-                    sap.ui.core.BusyIndicator.hide();
-                    this.getView().getModel("PLocalHistoryMDL").setData(oData);
-                }.bind(this),
+                        sap.ui.core.BusyIndicator.hide();
+                        this.getView().getModel("PLocalHistoryMDL").setData(oData);
+                    }.bind(this),
                     mParameters.error = function (err) {
                         sap.m.MessageToast.show(JSON.parse(err.responseText).error.message.value);
                     }
@@ -910,8 +895,7 @@ sap.ui.define([
                 } else if (this.getView().byId("idEdit").getValue() === "" && this.getView().byId("idPfDetails").getVisible() === false) {
                     this.getView().byId("idCancel").setVisible(false);
                     this.getView().byId("idSubmit").setVisible(false);
-                }
-                else {
+                } else {
                     this.getView().byId("idCancel").setVisible(true);
                     this.getView().byId("idSubmit").setVisible(true);
                 }
@@ -960,16 +944,17 @@ sap.ui.define([
                 var oColModel = new sap.ui.model.json.JSONModel();
                 oColModel.setData({
                     cols: [{
-                        label: "PF Number",
-                        template: "CODE"
-                    }, {
-                        label: "Name",
-                        template: "TEXT"
-                    },
-                    {
-                        label: "Branch",
-                        template: "Zbranch"
-                    }]
+                            label: "PF Number",
+                            template: "CODE"
+                        }, {
+                            label: "Name",
+                            template: "TEXT"
+                        },
+                        {
+                            label: "Branch",
+                            template: "Zbranch"
+                        }
+                    ]
                 });
                 oValueHelpDialog.getTable().setModel(oColModel, "columns");
                 var oBackEndModel = this.getOwnerComponent().getModel("exitEmployeeService");
@@ -980,34 +965,34 @@ sap.ui.define([
 
                 oBackEndModel.callFunction(
                     "/PernrF4", {
-                    method: "GET",
-                    urlParameters: {
-                        Pernr: this.PfNo,
-                        Search: ""
+                        method: "GET",
+                        urlParameters: {
+                            Pernr: this.PfNo,
+                            Search: ""
 
-                    },
+                        },
 
-                    success: function (oData, response) {
-                        sap.ui.core.BusyIndicator.hide();
-                        var json = new sap.ui.model.json.JSONModel(oData);
-                        oValueHelpDialog.getTable().setModel(json);
-                        oValueHelpDialog.getTable().bindAggregation("rows", {
-                            path: "/results",
-                            template: oValueHelpDialog.getTable().getModel("columns").oData.cols
-                        });
+                        success: function (oData, response) {
+                            sap.ui.core.BusyIndicator.hide();
+                            var json = new sap.ui.model.json.JSONModel(oData);
+                            oValueHelpDialog.getTable().setModel(json);
+                            oValueHelpDialog.getTable().bindAggregation("rows", {
+                                path: "/results",
+                                template: oValueHelpDialog.getTable().getModel("columns").oData.cols
+                            });
 
 
-                        // oValueHelpDialog.setTokens(this.getView().byId("idSelPernr").getTokens()); //remember selection of selected pernr's from screen
-                        oValueHelpDialog.update(); //refresh the table with final selected values
+                            // oValueHelpDialog.setTokens(this.getView().byId("idSelPernr").getTokens()); //remember selection of selected pernr's from screen
+                            oValueHelpDialog.update(); //refresh the table with final selected values
 
-                        // oValueHelpDialog.getTable().addSelectionInterval(1,1);
-                    }.bind(this),
+                            // oValueHelpDialog.getTable().addSelectionInterval(1,1);
+                        }.bind(this),
 
-                    error: function (oError) {
-                        sap.ui.core.BusyIndicator.hide();
-                    }.bind(this)
+                        error: function (oError) {
+                            sap.ui.core.BusyIndicator.hide();
+                        }.bind(this)
 
-                });
+                    });
 
                 var oFilterBar = new sap.ui.comp.filterbar.FilterBar({
                     advancedMode: true,
@@ -1028,31 +1013,31 @@ sap.ui.define([
 
                             oBackEndModel.callFunction(
                                 "/PernrF4", {
-                                method: "GET",
-                                urlParameters: {
-                                    Pernr: this.PfNo,
-                                    Search: this.aSearch
-                                },
+                                    method: "GET",
+                                    urlParameters: {
+                                        Pernr: this.PfNo,
+                                        Search: this.aSearch
+                                    },
 
-                                success: function (oData, response) {
-                                    sap.ui.core.BusyIndicator.hide();
-                                    var json = new sap.ui.model.json.JSONModel(oData);
-                                    oValueHelpDialog.getTable().setModel(json);
-                                    oValueHelpDialog.getTable().bindAggregation("rows", {
-                                        path: "/results",
-                                        template: oValueHelpDialog.getTable().getModel("columns")
-                                    });
+                                    success: function (oData, response) {
+                                        sap.ui.core.BusyIndicator.hide();
+                                        var json = new sap.ui.model.json.JSONModel(oData);
+                                        oValueHelpDialog.getTable().setModel(json);
+                                        oValueHelpDialog.getTable().bindAggregation("rows", {
+                                            path: "/results",
+                                            template: oValueHelpDialog.getTable().getModel("columns")
+                                        });
 
-                                    // oValueHelpDialog.setTokens(this.getView().byId("idSelPernr").getTokens()); //setting of not token req. as user may not click confirm button
-                                    oValueHelpDialog.update(); //refresh the table with selected values post filter
+                                        // oValueHelpDialog.setTokens(this.getView().byId("idSelPernr").getTokens()); //setting of not token req. as user may not click confirm button
+                                        oValueHelpDialog.update(); //refresh the table with selected values post filter
 
-                                }.bind(this),
+                                    }.bind(this),
 
-                                error: function (oError) {
-                                    sap.ui.core.BusyIndicator.hide();
-                                }.bind(this)
+                                    error: function (oError) {
+                                        sap.ui.core.BusyIndicator.hide();
+                                    }.bind(this)
 
-                            });
+                                });
 
                         }.bind(this)
 
@@ -1080,8 +1065,7 @@ sap.ui.define([
                     aFilter.push(new sap.ui.model.Filter(orFilter, false));
 
                     this.getView().byId("idClaimHistoryTable").getBinding("rows").filter(aFilter);
-                }
-                else if (sValue === "") {
+                } else if (sValue === "") {
 
                     var filters = [];
                     var aFilter = [];

@@ -18,68 +18,66 @@ sap.ui.define([
      * @param {typeof sap.ui.core.mvc.Controller} Controller
      * 
      */
-    function (Controller, 
+    function (Controller,
         ValueHelpDialog, MessageBox, Dialog, Button, MessageToast, Text, Label, TextArea, MobileLibrary, SimpleForm, Filter, FilterOperator) {
         "use strict";
         var oDialog1, sPernr, HOTransferLocalMDL, PLocalHistoryMDL, that, excelContent = [], aSearch, ovaluestate;
-        var DialogType = MobileLibrary.DialogType;
-        var ButtonType = MobileLibrary.ButtonType;
         var ButtonType = MobileLibrary.ButtonType;
         var oPernrMDL, oPernrDataMDL;
         return Controller.extend("znpsregis.controller.Registration", {
             onInit: function () {
-              
-    // iOS-specific customization added on 25.9.2025 (Adi)
-    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
-    if (isIOS) {
-        var oToolbar = this.byId("otbFooter");
-        if (oToolbar) {
-            oToolbar.removeAllContent();
+                // iOS-specific customization added on 25.9.2025 (Adi)
+                var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
-         
-            var sCancelText = "Cancel";
-            var sSubmitText = "Submit";
-
-            var oI18nModel = this.getView().getModel("i18n");
-            if (oI18nModel && oI18nModel.getResourceBundle()) {
-                var oBundle = oI18nModel.getResourceBundle();
-                sCancelText = oBundle.getText("Cancel");
-                sSubmitText = oBundle.getText("Submit");
-            }
+                if (isIOS) {
+                    var oToolbar = this.byId("otbFooter");
+                    if (oToolbar) {
+                        oToolbar.removeAllContent();
 
 
-            var bCancelVisible = this.byId("idCancel").getVisible();
-            var bSubmitVisible = this.byId("idSubmit").getVisible();
+                        var sCancelText = "Cancel";
+                        var sSubmitText = "Submit";
+
+                        var oI18nModel = this.getView().getModel("i18n");
+                        if (oI18nModel && oI18nModel.getResourceBundle()) {
+                            var oBundle = oI18nModel.getResourceBundle();
+                            sCancelText = oBundle.getText("Cancel");
+                            sSubmitText = oBundle.getText("Submit");
+                        }
 
 
-            var oHBox = new sap.m.HBox({
-                justifyContent: "Center",
-                width: "100%",
-                items: [
-                    new sap.m.Button({
-                        text: sCancelText,
-                        type: "Emphasized",
-                        visible: bCancelVisible,
-                        press: this.onPressCancel.bind(this),
-                        class: "sapUiSizeCompact",
-                        layoutData: new sap.m.FlexItemData({ styleClass: "iosButtonSpacing" })
-                    }),
-                    new sap.m.Button({
-                        text: sSubmitText,
-                        type: "Emphasized",
-                        visible: bSubmitVisible,
-                        press: this.onSubmit.bind(this),
-                        class: "sapUiSizeCompact",
-                        layoutData: new sap.m.FlexItemData({ styleClass: "iosButtonSpacing" })
-                    })
-                ]
-            });
+                        var bCancelVisible = this.byId("idCancel").getVisible();
+                        var bSubmitVisible = this.byId("idSubmit").getVisible();
 
-            oToolbar.addContent(new sap.m.ToolbarSpacer());
-            oToolbar.addContent(oHBox);
-        }
-    }
+
+                        var oHBox = new sap.m.HBox({
+                            justifyContent: "Center",
+                            width: "100%",
+                            items: [
+                                new sap.m.Button({
+                                    text: sCancelText,
+                                    type: "Emphasized",
+                                    visible: bCancelVisible,
+                                    press: this.onPressCancel.bind(this),
+                                    class: "sapUiSizeCompact",
+                                    layoutData: new sap.m.FlexItemData({ styleClass: "iosButtonSpacing" })
+                                }),
+                                new sap.m.Button({
+                                    text: sSubmitText,
+                                    type: "Emphasized",
+                                    visible: bSubmitVisible,
+                                    press: this.onSubmit.bind(this),
+                                    class: "sapUiSizeCompact",
+                                    layoutData: new sap.m.FlexItemData({ styleClass: "iosButtonSpacing" })
+                                })
+                            ]
+                        });
+
+                        oToolbar.addContent(new sap.m.ToolbarSpacer());
+                        oToolbar.addContent(oHBox);
+                    }
+                }
 
 
 
@@ -189,7 +187,7 @@ sap.ui.define([
                     },
                     success: function (oData, response) {
                         // sPernr=24080;
-                         sPernr = oData.RequestedByPernr.substr(3, 7);
+                        sPernr = oData.RequestedByPernr.substr(3, 7);
                         var url = window.location.href.split('#')[0];
                         if ((oData.Status == "LOGOUT") && (sap.ui.Device.system.phone) || (oData.Status == "LOGOUT") && (url.includes("testbomhrms.bankofmaharashtra.bank.in")) || (oData.Status == "LOGOUT") && (url.includes("bomstaffhrms.bankofmaharashtra.bank.in"))) {
                             that.OTP();
