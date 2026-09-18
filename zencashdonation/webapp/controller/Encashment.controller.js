@@ -156,8 +156,7 @@ sap.ui.define(
         var oBackEndModel = that.getOwnerComponent().getModel("EncashoData");
         sap.ui.core.BusyIndicator.show();
         oBackEndModel.read("/TaxamtSet(Pernr='" + pfNo + "',EncashAmt=" + amount.toFixed(2) + ")", {
-          // oBackEndModel.read("/SubscriptionHeaderSet()", {
-          // filters: aFilters,
+
           success: (that._fGetTaxAmtSuccess),
           error: (that._fBackEndInvocationError)
         });
