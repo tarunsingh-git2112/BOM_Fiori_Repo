@@ -1,0 +1,264 @@
+<mvc:View controllerName="zpromotionrequ.controller.Grievance"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    >
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Raise Representation" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                </headerContent>
+                <Button type="Accept" icon="sap-icon://nav-back" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{PromotionReqMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                <Button type="Accept" icon="sap-icon://nav-back" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{PromotionReqMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+
+
+                <IconTabBar id="idIconTabBarNoIcons" class="sapUiResponsiveContentPadding">
+                    <items>
+                        <IconTabFilter text="CREATE REPRESENTATION" key="info">
+                            <VBox>
+                                <OverflowToolbar>
+                                    <ToolbarSpacer/>
+                                    <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser"></Button>
+                                    <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser"></Button>
+                                </OverflowToolbar>
+
+                                <f:SimpleForm id="SimpleFormChange354" title="Representation against final result" editable="true" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                                    <f:content>
+                                        <Label text="Promotion Process for " required="true"/>
+                                        <Input id="promProcessForId" value="{PromotionReqGrvMDL>/GreivForPromto}" editable="false"/>
+                                        <!-- <ComboBox selectedKey="{PromotionReqGrvMDL>/GreivForPromto}">
+                                            <core:Item key="Clerk" text="Clerk" />
+                                            <core:Item key="JMJS I" text="JMJS I" />
+                                            <core:Item key="MMGS II" text="MMGS II" />
+                                            <core:Item key="MMGS III" text="MMGS III" />
+                                            <core:Item key="SMGS IV" text="SMGS IV" />
+                                            <core:Item key="SMGS V" text="SMGS V" />
+                                            <core:Item key="TEGS VI" text="TEGS VI" />
+                                            <core:Item key="JMGS I" text="JMGS I" />
+                                            <core:Item key="TEGS VII" text="TEGS VII" />
+                                        </ComboBox> -->
+                                        <Label text="Promotion Process Year  " required="true" />
+                                        <DatePicker value="{PromotionReqGrvMDL>/GreivForYear}" id="yearId" valueFormat="yyyy" displayFormat="yyyy" editable="true"/>
+                                        <!-- <Label text="Grievance Category  " required="true"/>
+                                        <ComboBox selectedKey="{PromotionReqGrvMDL>/GreivCategory}">
+                                            <core:Item key="Eligibility" text="Eligibility" />
+                                            <core:Item key="Application form" text="Application form" />
+                                            <core:Item key="Center change" text="Center change" />
+                                            <core:Item key="Admit card" text="Admit card" />
+                                            <core:Item key="Call letter" text="Call letter" />
+                                            <core:Item key="Final result" text="Final result" />
+                                            <core:Item key="Any other" text="Any other" />
+                                        </ComboBox> -->
+                                        <Label text="Representation Details  " required="true"/>
+                                        <TextArea value="{PromotionReqGrvMDL>/GreivReason}" editable="true"/>
+
+                                        <Label text="Upload Document 1  " />
+                                        <u:FileUploader id="fileUploader" name="myFileUpload" fileType="pdf,jpg" change="onUpload" tooltip="Upload your file to the local server" />
+                                        <Label text="Upload Document 2 "/>
+                                        <u:FileUploader id="fileUploader1" name="myFileUpload" fileType="pdf,jpg" change="onUpload2" tooltip="Upload your file to the local server" />
+
+                                    </f:content>
+                                </f:SimpleForm>
+
+                                <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                                    <ToolbarSpacer/>
+                                    <Button visible="{oGlobalModel>/Submit}" text="Submit" id="submitButtId" type="Accept" press="onSubmitGrievance"/>
+                                </OverflowToolbar>
+
+                            </VBox>
+
+                        </IconTabFilter>
+
+                        <IconTabFilter text="SEARCH REPRESENTATION" key="info">
+                            <VBox>
+                                <NavContainer id="navCon" width="100%" height="35em" class="navContainerControl sapUiSmallMarginBottom">
+                                    <Page id="p1" showHeader="false">
+                                        <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2" singleContainerFullSize="false">
+                                            <f:content>
+                                                <Label text="Representation Status  " required="true"/>
+                                                <ComboBox id="GrvStatusId" selectedKey="{PromotionReqLocalMDL>/AppliedUndrChannel}">
+                                                    <core:Item key="01" text="Representation Submitted" />
+                                                    <core:Item key="02" text="Representation Replied" />
+                                                    <core:Item key="03" text="Appeal Submitted" />
+                                                    <core:Item key="04" text="Appeal Replied" />
+                                                </ComboBox>
+
+                                                <Label text="Representation year"/>
+                                                <HBox>
+                                                    <DatePicker id="GrvYear1" displayFormat="yyyy" valueFormat="yyyy" width="120px" placeholder="From Year"></DatePicker>
+                                                    <Text text="To" width="20px"/>
+                                                    <DatePicker id="GrvYear2" displayFormat="yyyy" valueFormat="yyyy" width="120px" placeholder="Year"></DatePicker>
+                                                </HBox>
+                                            </f:content>
+                                        </f:SimpleForm>
+                                        <OverflowToolbar>
+                                            <ToolbarSpacer />
+                                            <Button text="Search and Display" press="onPressSearch" type="Accept" />
+                                        </OverflowToolbar>
+                                        <ScrollContainer vertical="true">
+                                            <Table id="idQualificationTable" inset="false" visible="true" growing="true" growingThreshold="5" items="{PromotionListMDL>/results}" class="sapUiSizeCompact">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <Title text="Representation Details" level="H2"/>
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+
+                                                    <Column minScreenWidth="Phone" width="8rem">
+                                                        <Text text="PF Id" wrapping="true"/>
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Representation Creation Date" wrapping="true"/>
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" width="10rem">
+                                                        <Text text="Representation Id" wrapping="true"/>
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Representation Status" wrapping="true"/>
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Representation for Promotion to Grade" wrapping="true"/>
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Representation for Year" wrapping="true"/>
+                                                    </Column>
+                                                    <!-- <Column>
+                                                        <Text text="Representation Category" />
+                                                    </Column> -->
+                                                    <Column minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Representation Response Date" wrapping="true"/>
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Appeal Creation Date" wrapping="true"/>
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Appeal Response Date" wrapping="true"/>
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Navigation" press="handleNav">
+                                                        <cells>
+                                                            <Text text="{PromotionListMDL>Pernr}" wrapping="true"/>
+                                                            <Text text="{path:'PromotionListMDL>GrievCreatedOn',type: 'sap.ui.model.type.Date'}" wrapping="true"/>
+                                                            <Text text="{PromotionListMDL>GrievId}" wrapping="true"/>
+                                                            <Text text="{PromotionListMDL>GrievStatusText}" wrapping="true"/>
+                                                            <Text text="{PromotionListMDL>GreivForPromto}" wrapping="true"/>
+                                                            <Text text="{PromotionListMDL>GreivForYear}" wrapping="true"/>
+                                                            <!-- <Text text="{PromotionListMDL>GreivCategory}"/> -->
+                                                            <Text text="{path:'PromotionListMDL>GreivRespDate',type: 'sap.ui.model.type.Date'}" wrapping="true"/>
+                                                            <Text text="{path:'PromotionListMDL>AppealCreatedOn',type: 'sap.ui.model.type.Date'}" wrapping="true"/>
+                                                            <Text text="{path:'PromotionListMDL>AppealRespDate',type: 'sap.ui.model.type.Date'}" wrapping="true"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </ScrollContainer>
+                                    </Page>
+                                    <Page id="p2" showHeader="true">
+                                        <headerContent >
+                                            <Bar design="Auto" id="footerBar">
+                                                <contentMiddle />
+                                                <contentLeft>
+                                                    <Button text="Back" type="Emphasized" press="onBackNav" />
+                                                </contentLeft>
+                                            </Bar>
+                                        </headerContent>
+
+                                        <VBox>
+                                            <f:SimpleForm id="SimpleForm354" editable="false" layout="ResponsiveGridLayout" title="Representation Details" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                                                <f:content>
+                                                    <Label text="Representation ID " />
+                                                    <Input value="{PromotionGrvDetailsMDL>/GrievId}" editable="false"/>
+                                                    <Label text="Representation Status  " />
+                                                    <Input value="{PromotionGrvDetailsMDL>/GrievStatusText}" editable="false"/>
+                                                    <Label text="Representation Creation Date  " />
+                                                    <DatePicker value="{path:'PromotionGrvDetailsMDL>/GrievCreatedOn',type: 'sap.ui.model.type.Date'}" editable="false"/>
+
+                                                    <Label text="Representation for Promotion to Grade  " />
+                                                    <Input value="{PromotionGrvDetailsMDL>/GreivForPromto}" editable="false"/>
+
+                                                    <!-- <Label text="Grievance Category  " />
+                                                    <Input value="{PromotionGrvDetailsMDL>/GreivCategory}" editable="false"/> -->
+
+                                                    <Label text="Promotion Process Year  " />
+                                                    <Input value="{path:'PromotionGrvDetailsMDL>/GreivForYear'}" editable="false"/>
+
+                                                    <Label text="Representation Details  " />
+                                                    <TextArea value="{PromotionGrvDetailsMDL>/GreivReason}" editable="false"/>
+
+                                                    <Label text="Representation Document 1  " />
+                                                    <Button text="Download File" press="onDownload1Press" width="150px"/>
+                                                    <Label text="Representation Document 2 "/>
+                                                    <Button text="Download File" press="onDownload2Press" width="150px"/>
+                                                </f:content>
+                                            </f:SimpleForm>
+                                            <f:SimpleForm id="SimpleForm3541" editable="false" layout="ResponsiveGridLayout" title="Representation Response from HO" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                                                <f:content>
+
+                                                    <Label text="Representation Response by HO  " />
+                                                    <TextArea value="{PromotionGrvDetailsMDL>/HoRedressComments}" editable="false"/>
+
+                                                    <Label text="Representation Response Supporting file "/>
+                                                    <Button text="Download File" press="onDownloadHOPress" width="150px"/>
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <f:SimpleForm id="SimpleForm_AppealSub" visible="false" layout="ResponsiveGridLayout" title="Appeal to the Representation Response" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                                                <f:content>
+
+                                                    <Label text="Appeal to the Representation " />
+                                                    <TextArea id="AppealReasonId" value="{PromotionGrvDetailsMDL>/AppealReason}" editable="true"/>
+
+                                                    <Label text="Appeal Supporting file "/>
+                                                    <u:FileUploader id="fileUploader3" name="myFileUpload" fileType="pdf,jpg" change="onUploadAppeal" tooltip="Upload your file to the local server" />
+
+                                                    <OverflowToolbar>
+                                                        <ToolbarSpacer/>
+                                                        <Button text="Submit Appeal" press="onPressSubmitAppeal" type="Accept" />
+                                                    </OverflowToolbar>
+                                                </f:content>
+                                            </f:SimpleForm>
+                                            <f:SimpleForm id="SimpleForm_AppealResp" visible="false" layout="ResponsiveGridLayout" title="Appeal to the Representation Response" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                                                <f:content>
+
+                                                    <Label text="Appeal to the Representation " />
+                                                    <TextArea id="AppealReasonId1" value="{PromotionGrvDetailsMDL>/AppealReason}" editable="false"/>
+
+                                                    <Label text="Appeal Supporting file "/>
+                                                    <Button text="Download File" press="onDownloadAppealPress" width="150px"/>
+
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <f:SimpleForm id="SimpleForm_AppealRepliedDisplay" visible="false" layout="ResponsiveGridLayout" title="Reply to Appeal Representation" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                                                <f:content>
+                                                    <Label text="Appeal to the Representation " />
+                                                    <TextArea id="AppealReason" value="{PromotionGrvDetailsMDL>/AppealResponse}" editable="false"/>
+                                                    <Label text="Appeal Supporting file "/>
+                                                    <Button text="Download File" press="onDownloadAppealRepliedPress" width="150px"/>
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                        </VBox>
+                                    </Page>
+                                </NavContainer>
+                            </VBox>
+                        </IconTabFilter>
+                    </items>
+                </IconTabBar>
+
+
+
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>

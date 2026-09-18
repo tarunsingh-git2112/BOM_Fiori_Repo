@@ -1,0 +1,102 @@
+<mvc:View controllerName="zpromotionrequ.controller.PromotionAccep" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m" xmlns:uxap="sap.uxap" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns:u="sap.ui.unified" xmlns:t="sap.ui.table">
+    
+    <App id="app">
+        <Page id="page" showHeader="true" title="PROMOTION ACCEPTANCE" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+            <headerContent />
+            <Button type="Accept" icon="sap-icon://nav-back" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{PromotionReqMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+            <Button type="Accept" icon="sap-icon://nav-back" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{PromotionReqMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+            <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser" />
+                <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser" />
+            </OverflowToolbar>
+
+            <Panel headerText="{i18n>Details}">
+                <VBox>
+                    <f:SimpleForm
+                        id="SimpleFormChange"
+                        editable="true"
+                        layout="ResponsiveLayout"
+                        labelSpanXL="6"
+                        labelSpanL="3"
+                        labelSpanM="3"
+                        labelSpanS="10"
+                        adjustLabelSpan="false"
+                        emptySpanXL="4"
+                        emptySpanL="4"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="6"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                    >
+                        <f:content>
+                            <Label text="{i18n>Promotion}" />
+                            <FlexBox>
+                                <DatePicker id="idStartDate" width="7rem" value="{path:'PromotionAcceptMDL>/PromStartDate', type: 'sap.ui.model.type.Date'}" editable="false" class="sapUiTinyMarginEnd" />
+                                <Text text=" to " class="sapUiTinyMarginEnd" />
+                                <DatePicker id="idEndDate" width="7rem" value="{path:'PromotionAcceptMDL>/PromEndDate', type: 'sap.ui.model.type.Date'}" editable="false" class="sapUiTinyMarginEnd" />
+                            </FlexBox>
+                        </f:content>
+                    </f:SimpleForm>
+
+                    <!-- <f:SimpleForm id="SimpleFormChange1" editable="true" layout="ResponsiveLayout" labelSpanXL="6" labelSpanL="3" labelSpanM="3" labelSpanS="10" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="6" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                        <f:content>
+                            <HBox alignItems="Center" justifyContent="Center">
+                                <Label text="{i18n>Written}" class="sapUiTinyMarginEnd" />
+                                <CheckBox editable="false" selected="{path:'PromotionAcceptMDL>/WrittenQualified', formatter: '.formatter.checkbox' }" class="sapUiTinyMarginEnd"/>
+                                <Label text="{i18n>GD}" class="sapUiTinyMarginEnd" />
+                                <CheckBox editable="false" selected="{path:'PromotionAcceptMDL>/GDQualified', formatter: '.formatter.checkbox' }" class="sapUiTinyMarginEnd"/>
+                                <Label text="{i18n>PI}" class="sapUiTinyMarginEnd" />
+                                <CheckBox editable="false" selected="{path:'PromotionAcceptMDL>/PIQualified', formatter: '.formatter.checkbox' }" class="sapUiTinyMarginEnd"/>
+                            </HBox>
+                        </f:content>
+                    </f:SimpleForm> -->
+                </VBox>
+            </Panel>
+
+            <VBox>
+                <Panel headerText="{i18n>PAL}">
+                    <VBox height="100px" alignItems="Center" justifyContent="Center">
+                        <Button id="idDownload" icon="sap-icon://download" text="Click here to download letter" press="onPressDownload" class="sapUiSmallMarginEnd" />
+                        <Label text=" " />
+                        <Label text=" " />
+                        <HBox>
+                            <Text text="Upload Letter" class="sapUiTinyMarginEnd" />
+                            <u:FileUploader id="fileUploader" icon="sap-icon://upload" name="myFileUpload" fileType="pdf,jpg" change="onPressUpload" tooltip="Upload your file to the local server" />
+                            <Label text=" " width="5rem" />
+                            <Button id="idUpload" text="Upload" press="onPressUploadLetterPress" class="sapUiSmallMarginEnd" />
+                        </HBox>
+                        <Label text="*Please upload file before submit." class="colorText" />
+
+                        <!-- </FlexBox> -->
+                        <!-- </Panel> -->
+
+                        <!-- <Panel headerText="{i18n>Down}"> -->
+                        <!-- <FlexBox height="100px" alignItems="Center" justifyContent="Center"> -->
+                        <!-- <Button id="idUpload" icon="sap-icon://upload" text="{i18n>Upload}" type="Transparent" press="onPressUpload" class="sapUiSmallMarginEnd"/> -->
+                    </VBox>
+                </Panel>
+
+                <Panel headerText="{i18n>ARP}">
+                    <FlexBox height="100px" alignItems="Center" justifyContent="Center">
+                        <RadioButtonGroup id="radioId" columns="5" selectedIndex="1">
+                            <RadioButton text="{i18n>Accept}" />
+                            <RadioButton text="{i18n>Refuse}" valueState="Error" />
+                        </RadioButtonGroup>
+                    </FlexBox>
+                </Panel>
+            </VBox>
+
+            <footer>
+                <Bar design="Auto">
+                    <contentMiddle>
+                        <Button id="idSubmit" text="{i18n>Submit}" type="Emphasized" press="onPressSubmit" class="sapUiSizeCompact" />
+                    </contentMiddle>
+                </Bar>
+            </footer>
+        </Page>
+    </App>
+</mvc:View>

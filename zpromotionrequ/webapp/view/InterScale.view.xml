@@ -1,0 +1,463 @@
+<mvc:View controllerName="zpromotionrequ.controller.InterScale"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    >
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Online application form for promotion" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                </headerContent>
+                <Button type="Accept" icon="sap-icon://nav-back" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{PromotionReqMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                <Button type="Accept" icon="sap-icon://nav-back" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{PromotionReqMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+                <IconTabBar id="idIconTabBarNoIcons" select="onFilterSelect" class="sapUiResponsiveContentPadding">
+                    <items>
+                        <IconTabFilter text="CREATE REQUEST" key="info" >
+                            <VBox>
+                                <OverflowToolbar>
+                                    <ToolbarSpacer/>
+                                    <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser"></Button>
+                                    <!-- <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser1"></Button> -->
+                                    <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser" enabled="false"></Button>
+                                </OverflowToolbar>
+
+                                <f:SimpleForm width="100%" editable="true" title= " " labelMinWidth="100%" minWidth="100%" id="SalAdvForm1" layout="ResponsiveLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2" singleContainerFullSize="true" class="sapUiSizeCompact">
+                                    <f:content>
+                                        <Label text="Present Grade"/>
+                                        <Input value="{PromotionReqLocalMDL>/PresentCadre}" editable="false"/>
+
+                                        <Label text="Applied under Channel" required="true"/>
+                                        <ComboBox id="AppliedUndrChannelId" editable="false" selectedKey="{PromotionReqLocalMDL>/AppliedUndrChannel}" change="onSelectAppliedUnder">
+                                            <core:Item key="Merit" text="Merit" />
+                                            <core:Item key="Seniority" text="Seniority" />
+                                            <core:Item key="Merit and Seniority" text="Both(Merit and Seniority)" />
+                                        </ComboBox>
+
+                                        <Label text="Applied for Grade"/>
+                                        <Input value="{PromotionReqLocalMDL>/AppliedForGrade}" editable="false"/>
+                                        <!-- <Label text="Promotion rejected in Previous Cycle"/>
+                                        <Input value="{PromotionReqLocalMDL>/PromoRejectPrevCycle}" editable="false"/> -->
+                                    </f:content>
+                                </f:SimpleForm>
+                                <!-- <Title id="SalAdvForm" wrapping="true"/> -->
+                                <f:SimpleForm editable="true"  id="SalAdvForm" title= "Personal Details" layout="ColumnLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2" singleContainerFullSize="true" class="sapUiSizeCompact">
+                                    <f:content>
+                                        <Label text="PF and Name"/>
+                                        <Input id="idPFandName" value="{PromotionReqLocalMDL>/RequestorToPersonal/EmployeeName} ({PromotionReqLocalMDL>/RequestorToPersonal/Pernr})" editable="false"/>
+                                        <Label text="Date Of Joining"/>
+                                        <Input id="idJoiningDate" value="{path: 'PromotionReqLocalMDL>/RequestorToPersonal/DOJ' , type: 'sap.ui.model.type.Date'}" editable="false"/>
+                                        <Label text="Present Branch"/>
+                                        <Input id="idPresBranch" value="{PromotionReqLocalMDL>/RequestorToPersonal/PresentBranch}" editable="false"/>
+                                        <Label text="Present Branch Description"/>
+                                        <Input id="idPresBranchText" value="{PromotionReqLocalMDL>/RequestorToPersonal/PresentBranchName}" editable="false"/>
+                                        <Label text="Since When Working in the Present Cadre / Grade"/>
+                                        <Input id="idWorkingSince" value="{path:'PromotionReqLocalMDL>/RequestorToPersonal/PresentCadreServicePeriod', type: 'sap.ui.model.type.Date'}" editable="false"/>
+                                        <!-- <Label text="Specialist/Generalist"/> -->
+                                        <!-- <Input id="idSpecialistOfficer" value="{PromotionReqLocalMDL>/RequestorToPersonal/Specialist}" editable="false"/> -->
+                                        <!-- <Label text="Specialization"/> -->
+                                        <!-- <Input id="idSpecialization" value="{PromotionReqLocalMDL>/RequestorToPersonal/SpecializationText}" editable="false"/> -->
+                                        <!-- <Label text="Seniority No"/>
+                                        <Input id="idSeniorityNo" value="{PromotionReqLocalMDL>/RequestorToPersonal/SeinorityNumber}" editable="false"/> -->
+                                        <!-- <Label text="9999 - Head Office"/>
+                                        <Input id="idHeadOff" value="{PromotionCreateLocalMDL>/JoiningDate}" editable="false"/> -->
+                                        <Label text="Caste Category"/>
+                                        <Input id="idCasteCat" value="{PromotionReqLocalMDL>/RequestorToPersonal/CasteCategory}" editable="false"/>
+                                        <Label text="Mobile No"/>
+                                        <Input id="idMobileNo" value="{PromotionReqLocalMDL>/RequestorToPersonal/MobileNumber}" editable="false"/>
+                                        <Label text="Official Email"/>
+                                        <Input id="idOfficEmail" value="{PromotionReqLocalMDL>/RequestorToPersonal/OfficialMailID}" editable="false"/>
+                                        <Label text="Ex-Serviceman"/>        
+                                        <Input id="idEx-Serviceman" value="{PromotionReqLocalMDL>/RequestorToPersonal/ExServiceStat}" editable="false"/>
+                                        <Label id="idMSName" text="Number of years of Military Service"/>        
+                                        <Input id="idMSyear" value="{PromotionReqLocalMDL>/RequestorToPersonal/ExServicePeriod}" editable="false" visible="false"/>
+                                        <Label text="Qualification Update"/>        
+                                        <TextArea visible="false" id="idQualificationUpdate" value="{PromotionReqLocalMDL>/Qual}" maxLength="250" liveChange="onLiveChange" growing="true"/>
+                                    </f:content>
+                                </f:SimpleForm>
+
+                                <Table id="idQualifications" inset="false" growing="true" growingThreshold="10" items="{oQModel>/}" mode="SingleSelectLeft" class="sapUiSizeCompact">
+                                    <headerToolbar>
+                                        <OverflowToolbar>
+                                            <content>
+                                                <Title text="Qualifications Details" level="H2"/>
+                                                <ToolbarSpacer />
+                                                <Button text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddItem" />
+                                                <Button text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteItem" />
+                                            </content>
+                                        </OverflowToolbar>
+                                    </headerToolbar>
+                                    <columns>
+                                        <Column demandPopin="true" width="10rem" minScreenWidth="Phone">
+                                            <Text text="Course" />
+                                        </Column>
+                                        <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                            <Text text="Degree" />
+                                        </Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <Input value="{oQModel>CourseName}" width="10rem"/>
+                                                <Input value="{oQModel>DegreeName}" width="10rem"/>
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                                
+                                <t:Table id="idQualificationTable" rows="{PromotionReqLocalMDL>/RequestorToQualification/results}" selectionMode="None" visibleRowCount="3" visibleRowCountMode="Interactive" threshold="30" alternateRowColors="true" enableBusyIndicator="true" ariaLabelledBy="title" visible="true" >
+                                    <t:extension>
+                                    <Title text="Qualifications Details" />
+                                    <OverflowToolbar />
+                                    </t:extension>
+                                    <t:columns>
+                                        <t:Column sortProperty="CourseName" filterProperty="CourseName" autoResizable="true" width="50%">
+                                            <Label text="Course" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{PromotionReqLocalMDL>CourseName}"></Text>
+                                            </t:template>
+                                        </t:Column>
+                                            <t:Column sortProperty="DegreeName" filterProperty="DegreeName" autoResizable="true" width="50%">
+                                            <Label text="Degree" wrapping="true"/>
+                                            <t:template>
+                                                <Text text="{PromotionReqLocalMDL>DegreeName}"></Text>
+                                            </t:template>
+                                        </t:Column>
+                                    </t:columns>
+                                </t:Table>
+                                <ScrollContainer vertical="true">
+                                    <Table id="idSabbaticalLWP" inset="false" sticky="ColumnHeaders" growing="true" growingThreshold="10" items="{PromotionReqLocalMDL>/RequestorToSabbatical/results}" class="sapUiSizeCompact">
+                                        <headerToolbar>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <Title text="Sabbatical / LWP Details" level="H2"/>
+                                                </content>
+                                            </OverflowToolbar>
+                                        </headerToolbar>
+                                        <columns>
+                                            <Column minScreenWidth="Phone" width="10rem">
+                                                <Text text="Rec No" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="Type" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="From Date" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="To Date" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="No of Days" />
+                                            </Column>
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Text text="{PromotionReqLocalMDL>RecNo}" width="10rem"/>
+                                                    <Text text="{PromotionReqLocalMDL>TypeText}" width="10rem"/>
+                                                    <Text text="{path: 'PromotionReqLocalMDL>FromDate',  type: 'sap.ui.model.type.Date'}" width="10rem"/>
+                                                    <Text text="{path: 'PromotionReqLocalMDL>ToDate' , type: 'sap.ui.model.type.Date'}" width="10rem"/>
+                                                    <Text text="{PromotionReqLocalMDL>NoOfDays}" width="10rem"/>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+
+                                <ScrollContainer vertical="true">
+                                    <Table id="idRuralServiceDetailsTable" inset="false" sticky="ColumnHeaders" growing="true" growingThreshold="10" items="{RuralServiceTableMDL>/results}" class="sapUiSizeCompact">
+                                        <headerToolbar>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <Title text="Rural Service Details" level="H2"/>
+                                                </content>
+                                            </OverflowToolbar>
+                                        </headerToolbar>
+                                        <columns>
+                                            <Column minScreenWidth="Phone" width="10rem">
+                                                <Text text="Service Type" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" width="10rem">
+                                                <Text text="Is Undergoing ?" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" width="10rem">
+                                                <Text text="Duration in Years" />
+                                            </Column>
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Text text="{RuralServiceTableMDL>ServiceType}" width="10rem"/>
+                                                    <Text text="{RuralServiceTableMDL>RuralServUndergoing}" width="10rem"/>
+                                                    <Text text="{RuralServiceTableMDL>Duration}" width="10rem"/>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+                                <ScrollContainer vertical="true">
+                                    <Table id="idPostingDetailsTable" inset="false" sticky="ColumnHeaders" growing="false" growingThreshold="1" items="{path:'PromotionReqLocalMDL>/RequestorToPosting/results', sorter: [
+                                            {
+                                                path: 'FromDate', 
+                                                descending: true, 
+                                                group: true
+                                            }
+
+                                            ]}" class="sapUiSizeCompact">
+                                        <headerToolbar>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <Title text="Posting Details (Last 3 terms)" level="H2"/>
+                                                </content>
+                                            </OverflowToolbar>
+                                        </headerToolbar>
+                                        <columns>
+                                            <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                <Text text="Branch" />
+                                            </Column>
+                                            <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                <Text text="Branch Code" />
+                                            </Column>
+                                            <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                <Text text="From Date" />
+                                            </Column>
+                                            <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                <Text text="To Date" />
+                                            </Column>
+                                            <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                <Text text="Duration in Years" />
+                                            </Column>
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Text text="{PromotionReqLocalMDL>Branch}" width="10rem"/>
+                                                    <Text text="{PromotionReqLocalMDL>BranchCode}" width="10rem"/>
+                                                    <!-- <Text text="{PromotionReqLocalMDL>FromDateNew}"/> -->
+                                                    <Text text="{path: 'PromotionReqLocalMDL>FromDate',  type: 'sap.ui.model.type.Date'}" width="10rem"></Text>
+                                                    <Text text="{path: 'PromotionReqLocalMDL>ToDate',  type: 'sap.ui.model.type.Date'}" width="10rem"/>
+                                                    <Text text="{PromotionReqLocalMDL>Duration}" width="10rem"/>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+                                <ScrollContainer vertical="true">
+                                    <Table id="idDisciplinaryActionDetailsTable" sticky="ColumnHeaders" inset="false" growing="true" growingThreshold="10" items="{PromotionReqLocalMDL>/RequestorToDisciplinary/results}" class="sapUiSizeCompact">
+                                        <headerToolbar>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <Title text="Disciplinary Action Details (If applicable)" level="H2"/>
+                                                </content>
+                                            </OverflowToolbar>
+                                        </headerToolbar>
+                                        <columns>
+                                            <!-- <Column>
+                                                <ObjectIdentifier text="" />
+                                            </Column>
+                                            <Column>
+                                                <Text text="Whether Action Taken" />
+                                            </Column>
+                                            <Column demandPopin="true">
+                                                <Text text="Date of Imposing" />
+                                            </Column>
+                                            <Column demandPopin="true">
+                                                <Text text="Punishment Type" />
+                                            </Column>
+                                            <Column demandPopin="true">
+                                                <Text text="Censure" />
+                                            </Column>
+                                            <Column demandPopin="true">
+                                                <Text text="" />
+                                            </Column>
+                                            <Column demandPopin="true">
+                                                <Text text="Wheather Action Pending/Progress" />
+                                            </Column>
+                                            <Column demandPopin="true">
+                                                <Text text="Date of Charge" />
+                                            </Column>
+                                            <Column demandPopin="true">
+                                                <Text text="Present Stage of" />
+                                            </Column> -->
+                                            <Column minScreenWidth="Phone" width="8rem">
+                                                <Text text="Sr. No"/>
+                                            </Column>
+                                            <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                <Text text="CVO Perception" />
+                                            </Column>
+                                            <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                <Text text="Chargesheet / Memorandum Date" />
+                                            </Column>
+                                            <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                <Text text="Case Status" />
+                                            </Column>
+                                            <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                <Text text="Final Order Date" />
+                                            </Column>
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <!-- <ObjectIdentifier title="Action Taken details" />
+                                                    <Text text="{PromotionReqLocalMDL>WhetherActionTaken}"/>
+                                                    <Text text="{path:'PromotionReqLocalMDL>DateOfImposingPunishment' ,  type: 'sap.ui.model.type.Date'}"/>
+                                                    <Text text="{PromotionReqLocalMDL>PunishmentType}"/>
+                                                    <Text text="{PromotionReqLocalMDL>Censure}"/>
+                                                    <ObjectIdentifier title="Action Pending/Progress Details" />
+                                                    <Text text="{PromotionReqLocalMDL>WhetherActionInprogress}"/>
+                                                    <Text text="{path: 'PromotionReqLocalMDL>DateOfChargesheet' , type: 'sap.ui.model.type.Date'}"/>
+                                                    <Text text="{PromotionReqLocalMDL>PresentActionStage}"/> -->
+                                                    <Text text="{PromotionReqLocalMDL>Srno}" width="8rem"/>
+                                                    <Text text="{PromotionReqLocalMDL>CvoPerception}" width="10rem"/>
+                                                    <Text text="{path:'PromotionReqLocalMDL>ChargesheetDate' ,  type: 'sap.ui.model.type.Date'}" width="10rem"/>
+                                                    <Text text="{PromotionReqLocalMDL>CaseStatus}" width="10rem"/>
+                                                    <Text text="{path:'PromotionReqLocalMDL>FinalOrderDate' ,  type: 'sap.ui.model.type.Date'}" width="10rem"/>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+                                <f:SimpleForm editable="true" title= "Applied For" id="SF1" layout="ColumnLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2" singleContainerFullSize="false" class="sapUiSizeCompact">
+                                    <f:content>
+                                        <Label text="Applied for Stream" required="true"/>
+                                        <ComboBox id="writtenExamId" selectedKey="{PromotionReqLocalMDL>/WrtExamOption}" value="{PromotionReqLocalMDL>/WrtExamOption}">
+                                            <core:Item key="Generalist Officer" text="Generalist Officer" enabled="{= ${PromotionReqLocalMDL>/AppliedForGrade} === 'CLERK'}"/>
+                                            <core:Item key="Generalist Officer - IT" text="Generalist Officer - IT" enabled="{= ${PromotionReqLocalMDL>/AppliedForGrade} === 'CLERK'}"/>
+                                            <core:Item key="Generalist Officer - BDO" text="Generalist Officer - BDO" enabled="{= ${PromotionReqLocalMDL>/AppliedForGrade} === 'CLERK'}"/>
+                                            <core:Item key="Specialist" text="Specialist" enabled="{= ${PromotionReqLocalMDL>/AppliedForGrade} !== 'CLERK'}"/>
+                                            <core:Item key="Generalist" text="Generalist" enabled="{= ${PromotionReqLocalMDL>/AppliedForGrade} !== 'CLERK'}"/>
+                                        </ComboBox>
+                                        <Label text="Examination Center " required="true" visible="false"/>
+                                        <ComboBox id="examcenterId" visible="false" selectedKey="{PromotionReqLocalMDL>/ExamCenter}" items="{
+                                            path: 'PromExamCenterModel>/'					
+                                        }">
+                                            <core:Item key="{PromExamCenterModel>Key}" text="{PromExamCenterModel>Value}" />
+                                        </ComboBox>
+                                    </f:content>
+                                </f:SimpleForm>
+
+                                <!-- <MessageStrip class="sapUiSmallMarginBeginEnd" type="Warning"
+                                    text="For promotion to Scale IV and above, only Generalist option is to be selected" /> -->
+
+                                <f:SimpleForm editable="true" title= "PH Details, if applicable" id="SF2" layout="ColumnLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2" singleContainerFullSize="false" class="sapUiSizeCompact">
+                                    <f:content>
+                                        <Label text="Physically Handicapped"/>
+                                        <CheckBox text="" id="idCheckBoxPhyHand" valueState="Information" wrapping="true" selected="false" editable="false">
+                                        </CheckBox>
+                                        <Label text="Type of Disability"/>
+                                        <Input id="idTypeOfDis" value="{PromotionReqLocalMDL>/RequestorToDisability/TypeOfDisabilityText}" editable="false"/>
+
+                                        <Label text="% of Disability"/>
+                                        <Input id="idPercOfDis" value="{PromotionReqLocalMDL>/RequestorToDisability/PercentOfDisability}" editable="false"/>
+
+                                        <Label text="Scribe Required"/>
+                                        <RadioButtonGroup id="idScribeReq" selectedIndex="1" editable="true">
+                                            <RadioButton id="idScribeReqYes" text="Yes"></RadioButton>
+                                            <RadioButton id="idScribeReqNo" text="No"></RadioButton>
+                                        </RadioButtonGroup>
+
+                                        <Label text="Extra Time Required"/>
+                                        <RadioButtonGroup id="idExtraTimeReq" selectedIndex="1" editable="true">
+                                            <RadioButton id="idExtraTimeReqYes" text="Yes"></RadioButton>
+                                            <RadioButton id="idExtraTimeReqNo" text="No"></RadioButton>
+                                        </RadioButtonGroup>
+
+                                    </f:content>
+                                </f:SimpleForm>
+
+                                
+                                <CheckBox text="" id="idCheckBoxRuralDeclar" valueState="Information" wrapping="true" selected="{PromotionCreateLocalMDL>/Disclaimer1}">
+                                </CheckBox>
+
+                                <CheckBox text="" id="idCheckBoxDeclar" valueState="Information" wrapping="true" selected="{PromotionCreateLocalMDL>/Disclaimer2}">
+                                </CheckBox>
+                               
+                                <!-- <CheckBox id="idCheckBoxDeclarOSR" visible="true" valueState="Information" text="I {PromotionReqLocalMDL>/RequestorToPersonal/EmployeeName} hereby declare that I will abide by Regulations 17 and 
+                                 47 of OSR and Regulation 12 of Bank of Maharashtra Officer Employees� (Conduct) Regulations, 1976. I will dispatch/submit the 
+                                 attached form to my Zonal Office duly signed in hard copy immediately." wrapping="true" select="onLinkPress"/> -->
+                            
+                                <Label text=""/>
+                            </VBox>
+                            <!-- <OverflowToolbar>
+                                <ToolbarSpacer/>
+                                <Button visible="true" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact"/>
+                            </OverflowToolbar>
+                             -->
+                        </IconTabFilter>
+                        <IconTabFilter text="APPLICATION HISTORY" key="history">
+                            <VBox>
+                                <ScrollContainer vertical="true" >
+                                    <Table id="idQualificationTable1" inset="false" growing="true" growingThreshold="10" items="{ExecLunchClaimHistoryModel>/}" class="sapUiSizeCompact">
+                                        <headerToolbar>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <Title text="" level="H2"/>
+                                                </content>
+                                            </OverflowToolbar>
+                                        </headerToolbar>
+                                        <columns>
+                                            <Column  width="12rem" minScreenWidth="Phone">
+                                                <Text text="Application Number" />
+                                            </Column>
+                                            <Column width="10rem" minScreenWidth="Phone" >
+                                                <Text text="Current Approver" />
+                                            </Column>
+                                            <Column width="10rem" minScreenWidth="Phone">
+                                                <Text text="Status" />
+                                            </Column>
+                                            <Column width="10rem" minScreenWidth="Phone">
+                                                <Text text="Status Changed On" />
+                                            </Column>
+                                            <Column width="10rem" minScreenWidth="Phone">
+                                                <Text text="Download" />
+                                            </Column>
+
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem >
+                                                <cells>
+                                                    <Text text="{ExecLunchClaimHistoryModel>ApplicationNum}" width="12rem"/>
+                                                    <Text text="{ExecLunchClaimHistoryModel>CurrentApprover}" width="10rem"/>
+                                                    <Text text="{ExecLunchClaimHistoryModel>StatusText}" width="10rem"/>
+                                                    <Text text="{ExecLunchClaimHistoryModel>StatusChangeDtNew}" width="10rem"/>
+                                                    <Link text="Download" press="onDownload" width="10rem"/>
+
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+                            </VBox>
+                        </IconTabFilter>
+                    </items>
+                </IconTabBar>
+
+                <!-- <footer >
+                    <Bar design="Auto" id="footerBar">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="true" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact"/>
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                
+                <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button visible="true" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact"/>
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>

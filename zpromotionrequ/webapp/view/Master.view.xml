@@ -1,0 +1,16 @@
+<mvc:View controllerName="zpromotionrequ.controller.Master"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:semantic="sap.m.semantic"
+    >
+    <semantic:MasterPage id="page" title="Welcome to BOM Promotion Desk" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <semantic:content>
+            <Button type="{MasterLocalMDL>/salaryAdvBtnType}"  width="100%" press="_onexeLunchPress" text="{i18n>salaryAdv}"></Button>
+            <Button type="{MasterLocalMDL>/offPayrollBtnType}" width="100%" press="_onpayrollCyclePress" text="{i18n>payrollCycle}"></Button>
+            <Button type="{MasterLocalMDL>/payrollCycleBtnType}"  width="100%" press="_onsalaryAdvPress" text="{i18n>offPayroll}"></Button>
+            <Button type="{MasterLocalMDL>/ExeLunchBtnType}"  width="100%" press="_onOverTimePress" text="{i18n>exeLunch}"></Button>
+            <Button type="{MasterLocalMDL>/midAcadBtnType}" visible="{oGlobalModel>/visible}" width="100%" press="_onmidAcadPress" text="{i18n>midAcad}"></Button>
+            <Button type="{MasterLocalMDL>/InconvAllowBtnType}" width="100%" press="_oninconvAllowPress" text="{i18n>inconvAllow}"></Button>
+        </semantic:content>
+    </semantic:MasterPage>
+</mvc:View>

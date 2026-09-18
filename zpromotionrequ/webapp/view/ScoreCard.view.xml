@@ -1,0 +1,67 @@
+<mvc:View controllerName="zpromotionrequ.controller.ScoreCard"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    >
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Written Exam Score Card" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                </headerContent>
+                <Button type="Accept" icon="sap-icon://nav-back" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{PromotionReqMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                <Button type="Accept" icon="sap-icon://nav-back" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{PromotionReqMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+                         <OverflowToolbar>
+                                    <ToolbarSpacer/>
+                                    <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser"></Button>
+                                    <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser"></Button>
+                                </OverflowToolbar>
+
+                <f:SimpleForm id="SimpleFormChange480_12120" editable="true" layout="ResponsiveGridLayout" title="" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="1" singleContainerFullSize="false">
+                    <f:content>
+                       
+                        <Label text="Employee Number" />
+                        <Input value="{PromotionReqScoreCardMDL>/Pernr}" editable="false"/>
+                        <Label text="Employee Name" />
+                        <Input value="{PromotionReqScoreCardMDL>/Name}" editable="false"/>
+                        <Label id="sec1LabelId" text="Section 1" visible="false"/>
+                        <Input id="sec1Id" value="{PromotionReqScoreCardMDL>/Section1}" visible="false" editable="false"/>
+                        <Label id="sec1Labe2Id" text="Section 2" visible="false"/>
+                        <Input id="sec2Id" value="{PromotionReqScoreCardMDL>/Section2}" visible="false" editable="false"/>
+                        <Label id="sec1Labe3Id" text="Section 3" visible="false"/>
+                        <Input id="sec3Id" value="{PromotionReqScoreCardMDL>/Section3}" visible="false" editable="false"/>
+                        <Label id="sec1Labe4Id" text="Section 4" visible="false"/>
+                        <Input id="sec4Id" value="{PromotionReqScoreCardMDL>/Section4}" visible="false" editable="false"/>
+                        <Label id="sec1Labe5Id" text="Section 5" visible="false"/>
+                        <Input id="sec5Id" value="{PromotionReqScoreCardMDL>/Section5}" visible="false" editable="false"/>
+                        <Label id="sec1Labe6Id" text="Section 6" visible="false"/>
+                        <Input id="sec6Id" value="{PromotionReqScoreCardMDL>/Section6}" visible="false" editable="false"/>
+                        <!-- <Label id="sec1Labe7Id" text="Section 7" visible="false"/>
+                        <Input id="sec7Id" value="{PromotionReqScoreCardMDL>/}" visible="false" editable="false"/> -->
+
+                        <Label text="Total Marks Obtained" />
+                        <Input value="{PromotionReqScoreCardMDL>/Total}" editable="false"/>
+                        <Text text="Cut Off Marks:" />
+                        <Input value="{PromotionReqScoreCardMDL>/CutOfMarks}" editable="false"/>
+                        <Label text="Grand Total" />
+                        <Input value="{PromotionReqScoreCardMDL>/Section7}" editable="false"/> 
+                        <!-- section 7 is used as grand total -->
+                                                
+                        <Label text="Computer Literacy Test" />
+                        <Input id="idCompLit" value="{PromotionReqScoreCardMDL>/CompLitResult}" visible="false" editable="false"/>
+                        <Label text="Your Result" />
+                        <Input value="{PromotionReqScoreCardMDL>/WrtExmResult}" editable="false"/>
+                    </f:content>
+                </f:SimpleForm>
+
+
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>
