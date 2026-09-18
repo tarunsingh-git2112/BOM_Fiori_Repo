@@ -26,6 +26,16 @@ server:
             client: "100"
             destination: sapbomdev
 
+          - path: /sap/opu/odata/sap/ZPY_GW_VPF_REQUESTOR_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZPY_GW_UNION_SUBS_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
           - path: /sap/opu/odata/sap/ZPY_GW_LOAN_DEDUCTION_SRV
             url: http://sapbomdev:8000
             client: "100"

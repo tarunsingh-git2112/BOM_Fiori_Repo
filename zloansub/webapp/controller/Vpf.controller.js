@@ -102,6 +102,7 @@ sap.ui.define([
                 // sPernr = "00025646";
                 // sPernr = "25801";
                 // sOthersPerrn = "00000000";
+                sPernr = "32470";
                 sReqId = "";
 
                 switchUserFlag = false;

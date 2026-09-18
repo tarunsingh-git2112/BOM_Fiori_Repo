@@ -24,7 +24,8 @@ builder:
           name: ZLOANSUB
           description: Loan/subscription
           package: ZBOM_FIORI
-          transport: S4DK927874
+          transport: S4DK928064
         exclude:
           - /test/
           - /localService/
+######S4DK927874

@@ -74,11 +74,11 @@ true" isChildPage="true">
 
                                             </f:content>
                                         </f:SimpleForm>
-                                  <HBox>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                  <HBox>
                                   <Label text="" required="true"/>
-                                  <Label text="{i18n>bomtext}" ></Label>&nbsp;
-                                  </HBox>&nbsp;&nbsp;
-                                  </VBox>&nbsp;&nbsp;&nbsp;
+                                  <Label text="{i18n>bomtext}" ></Label>
+                                  </HBox>
+                                  </VBox>
                                     </uxap:blocks>
 
                                 </uxap:ObjectPageSubSection>
