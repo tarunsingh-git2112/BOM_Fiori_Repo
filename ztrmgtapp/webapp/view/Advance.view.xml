@@ -1,0 +1,356 @@
+<mvc:View
+    controllerName="ztrmgtapp.controller.Advance"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="App">
+        <pages>
+            <Page id="Page" title="Tour Advance" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name:  {AdvanceHeaderMDL>/Ename}" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name:  {AdvanceHeaderMDL>/Ename}" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {AdvanceHeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {AdvanceHeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre:  {AdvanceHeaderMDL>/Zcadre} {AdvanceHeaderMDL>/CadreAbbreviation} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus12" text="Branch:  {AdvanceHeaderMDL>/Zbranch} {AdvanceHeaderMDL>/ZbranchText} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox id="FlexBox22" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus2" text="Basic Salary:  {AdvanceHeaderMDL>/BasicPay}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus22" text="Position:  {AdvanceHeaderMDL>/Plans} {AdvanceHeaderMDL>/Stext} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="OjectPageSubSection">
+                                    <VBox>
+                                        <f:SimpleForm
+                                            id="CreateRequestForm"
+                                            editable="false"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="4"
+                                            labelSpanL="4"
+                                            labelSpanM="12"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="4"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                        >
+                                            <f:content>
+                                                <Label text="Tour Type" />
+                                                <Input value="{AdvanceDetailsMDL>/Retxt}" editable="false" />
+
+                                                <Label id="idSubTourTypeText" text="Sub Tour Type" visible="false"/>
+                                                <Input id="idSubTourType" value="{AdvanceDetailsMDL>/Subty}" editable="false" visible="false"/>
+
+                                                <Label text="Reference Request ID" />
+                                                <Input value="{AdvanceDetailsMDL>/TourReqReqid}" editable="false" />
+
+                                                <Label text="Travel Date and Time From" class="sapUiTinyMarginEnd" />
+                                                <Input value="{path: 'AdvanceDetailsMDL>/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" editable="false" />
+                                                <TimePicker value="{AdvanceDetailsMDL>/StartTime}" displayFormat="HH:mm:ss" editable="false" />
+
+                                                <Label text="Travel Date and Time To" class="sapUiTinyMarginEnd" />
+                                                <Input value="{path: 'AdvanceDetailsMDL>/EndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" editable="false" />
+                                                <TimePicker value="{AdvanceDetailsMDL>/EndTime}" displayFormat="HH:mm:ss" editable="false" />
+
+                                                <Label id="idDep" text="Deputation ID" visible="false" />
+                                                <Input id="idDepID" value="{AdvanceDetailsMDL>/DepReqid}" editable="false" visible="false" />
+
+                                                <Label id="idDepStDt" text="Deputation Start Date" class="sapUiTinyMarginEnd" visible="false" />
+                                                <DatePicker id="idDepDateFrom" value="{path: 'AdvanceDetailsMDL>/DepStartDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" editable="false" visible="false" />
+                                                <!-- <TimePicker id="idDepTimeFrom" value="{AdvanceDetailsMDL>/StartTime}" valueFormat="HHmmss" displayFormat="HH:mm:ss" class="sapUiTinyMarginEnd" editable="false" visible="false" /> -->
+
+                                                <Label id="idDepEndDt" text="Deputation End Date" class="sapUiTinyMarginEnd" visible="false" />
+                                                <DatePicker id="idDepDateTo" value="{path: 'AdvanceDetailsMDL>/DepEndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" editable="false" visible="false" />
+                                                <!-- <TimePicker id="idDepTimeTo" value="{AdvanceDetailsMDL>/EndTime}" valueFormat="HHmmss" displayFormat="HH:mm:ss" class="sapUiTinyMarginEnd" editable="false" visible="false" /> -->
+
+                                                <Label text="Travel Location From" />
+                                                <Input value="{AdvanceDetailsMDL>/FromLocation}" editable="false" />
+                                                <!-- <Input id="idFromOtherLocation" value="{AdvanceDetailsMDL>/OthersFromLoc}" placeholder="Enter From Location" visible="false" editable="{oGlobalModel>/Editable}" valueState="{AdvanceDetailsMDL>/OthersFromLocVs}"/> -->
+
+                                                <Label text="Travel Location To" />
+                                                <Input value="{AdvanceDetailsMDL>/ToLocation}" editable="false" />
+                                                <!-- <Input id="idToOtherLocation" value="{AdvanceDetailsMDL>/OthersToLoc}" placeholder="Enter From Location" visible="false" editable="{oGlobalModel>/Editable}" valueState="{AdvanceDetailsMDL>/OthersToLocVs}"/> -->
+
+                                                <Label text="Approximate Distance" />
+                                                <Input id="idApprxDist" value="{AdvanceDetailsMDL>/ApproxDistance}" placeholder="In KMS" change="onChangeDist" valueState="{AdvanceDetailsMDL>/ApproxDistanceVs}" editable="true" />
+
+                                                <Label text="Office Resume Date" />
+                                                <Input value="{path: 'AdvanceDetailsMDL>/OfficeResumeDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" editable="false" />
+
+                                                <Label text="Purpose of Journey" />
+                                                <TextArea value="{AdvanceDetailsMDL>/ReqComments}" maxLength="250" showExceededText="false" editable="false" growing="true"/>
+
+                                                  <Label text="Approver Comments" />
+                                                <Input value="{AdvanceDetailsMDL>/PrevComments}" editable="false" />
+
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <UploadCollection
+                                            id="UploadCollection1"
+                                            busyIndicatorDelay="0"
+                                            fileType="pdf,jpeg,jpg,png"
+                                            instantUpload="false"
+                                            maximumFileSize="10"
+                                            maximumFilenameLength="50"
+                                            multiple="false"
+                                            noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                            numberOfAttachmentsText="Travel Approval Letter"
+                                            sameFilenameAllowed="false"
+                                            uploadButtonInvisible="true"
+                                            uploadEnabled="false"
+                                            items="{AdvanceDetailsMDL>/Attachments/results}"
+                                            beforeUploadStarts="onBeforeUploadStartsAdvance"
+                                            change="onAddAttachmentAdvance"
+                                            fileDeleted="onFileDeletedAdvance"
+                                            filenameLengthExceed="onFilenameLengthExceedAdvance"
+                                            fileSizeExceed="onFileSizeExceedAdvance"
+                                            typeMissmatch="onTypeMissmatchAdvance"
+                                            uploadComplete="onUploadCompleteAdvance"
+                                        >
+                                            <items>
+                                                <UploadCollectionItem
+                                                    documentId="UploadCollection1" 
+                                                    press="onAttachmentItemOpenAdvance" 
+                                                    fileName="{AdvanceDetailsMDL>FileName}" 
+                                                    enableEdit="false" 
+                                                    enableDelete="false" 
+                                                    visibleDelete="false" 
+                                                    deletePress="onDeleteFileItemAdvance" 
+                                                    visibleEdit="false"
+                                                    selected="false"
+
+                                                />
+                                            </items>
+                                        </UploadCollection>
+
+
+                                        <ScrollContainer id="idsc" vertical="false" horizontal="true" focusable="true" width="100%">
+                                            <Table id="idAdvanceExpenseTable" inset="false" growing="true" growingThreshold="10" items="{ExpenseMDL>/}" mode="None" selectionChange="onAdvanceExpenseChange" class="sapUiSizeCompact" sticky="ColumnHeaders">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <Title text="Expenses" level="H2" />
+                                                            <ToolbarSpacer />
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Expense Type" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Start Date" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Start Time " wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="End Date" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="End Time" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Travel Location From" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Travel Location To" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Approximate Distance" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Estimated Advance Amount" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Comments" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Attachment" wrapping="true" />
+                                                    </Column>
+                                                </columns>
+
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <Input id="idExpenseType" value="{ExpenseMDL>Sptxt}" editable="false" />
+                                                            <DatePicker
+                                                                id="idExpenseDateFrom"
+                                                                value="{path: 'ExpenseMDL>StartDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"
+                                                                valueState="{ExpenseMDL>StartDateVs}"
+                                                                class="sapUiTinyMarginEnd,disabledInput"
+                                                                placeholder="Start Date"
+                                                                editable="false"
+                                                            />
+                                                            
+                                                            <TimePicker id="idExpenseTimeFrom" value="{ExpenseMDL>StartTime}" valueFormat="HHmmss" displayFormat="HH:mm:ss" class="sapUiTinyMarginEnd,disabledInput" placeholder="Start Time" editable="false" />
+
+                                                            <DatePicker
+                                                                id="idExpenseDateTo"
+                                                                value="{path: 'ExpenseMDL>EndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                valueState="{ExpenseMDL>EndDateVs}"
+                                                                class="sapUiTinyMarginEnd,disabledInput"
+                                                                placeholder="End Date"
+                                                                editable="false"
+                                                            />
+
+                                                            <TimePicker id="idExpenseTimeTo" value="{ExpenseMDL>EndTime}" valueFormat="HHmmss" displayFormat="HH:mm:ss" class="sapUiTinyMarginEnd,disabledInput" placeholder="End Time" editable="false" />
+
+                                                            <Input id="idExpenseFromLocation" value="{ExpenseMDL>FromLocation}" editable="false" />
+
+                                                            <Input id="idExpenseToLocation" value="{ExpenseMDL>ToLocation}" editable="false" />
+
+                                                            <Input id="idExpenseApprxDist" value="{ExpenseMDL>ApproxDistance}" editable="false" />
+
+                                                            <Input id="idExpenseEstAdvAmt" value="{ExpenseMDL>EstAdvanceAmt}" editable="false" />
+
+                                                            <Input id="idExpenseComments" value="{ExpenseMDL>ReqComments}" editable="false" />
+
+                                                            <Link text="{ExpenseMDL>FileName}" press="handleLinkPress" />
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </ScrollContainer>
+                                        <Label />
+                                        <FlexBox justifyContent="End">
+                                            <Label text="Total Advance Amount : " class="sapUiSmallMarginEnd" />
+                                            <Input id="idTotAdvncAmt" value="{AdvanceDetailsMDL>/RequestedAdvncAmt}" editable="false" class="sapUiSmallMarginEnd" />
+                                        </FlexBox>
+                                        <!-- <FlexBox justifyContent="End">
+                                            <Label text="Maximum Eligible Advance Amount  : " class="sapUiSmallMarginEnd" />
+                                            <Input id="idMaxAdvncAmt" value="{AdvanceAmtMDL>/TotalEligibleAdvncAmt}" editable="false" class="sapUiSmallMarginEnd" />
+                                        </FlexBox> -->
+                                        <FlexBox justifyContent="End">
+                                            <Label text="Sanctioned Advance Amount  : " class="sapUiSmallMarginEnd" />
+                                            <Input id="idSanctionedAdvncAmt" value="{AdvanceDetailsMDL>/SanctionedAdvncAmt}" class="sapUiSmallMarginEnd" />
+                                            <Button id="idBtnNotification" type="Default" press="onPressInfo" icon="sap-icon://message-information"/>
+                                        </FlexBox>
+
+                                        <Panel>
+                                            <f:SimpleForm
+                                            id="idRAComments"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            title="Recommending Authority Comments"
+                                            labelSpanXL="6"
+                                            labelSpanL="3"
+                                            labelSpanM="3"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="3"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="2"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                        >
+                                            <f:content>
+                                                <VBox>
+                                                    <Label text="Recommending Authority Name" />
+                                                    <Input value="{AdvanceDetailsMDL>/RaName}" editable="false" />
+                                                    <Label text="Recommending Authority Comments" />
+                                                    <TextArea value="{AdvanceDetailsMDL>/RaComments}" editable="false" growing="true"/>
+                                                </VBox>
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <f:SimpleForm
+                                            id="idSAComments"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            title="Sanctioning Authority Comments"
+                                            labelSpanXL="6"
+                                            labelSpanL="3"
+                                            labelSpanM="3"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="3"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="2"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                        >
+                                            <f:content>
+                                                <VBox>
+                                                    <Label text="Sanctioning Authority Name" />
+                                                    <Input value="{AdvanceDetailsMDL>/SaName}" editable="false" />
+                                                    <Label text="Sanctioning Authority Comments" />
+                                                    <TextArea value="{AdvanceDetailsMDL>/SaComments}" width="100%" editable="false" growing="true"/>
+                                                </VBox>
+                                            </f:content>
+                                        </f:SimpleForm>
+                                        </Panel>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idBtnRecommend" text="Recommend" type="Accept" press="onPressRecommend" class="sapUiSizeCompact" />
+                            <Button id="idBtnSanction" text="Sanction" type="Accept" press="onPressSanction" class="sapUiSizeCompact" />
+                            <Button visible="true" id="idReturnBtn" text="Return" type="Emphasized" press="onPressReturnBack" class="sapUiSizeCompact" />
+                            <Button visible="true" id="idRejectBtn" text="Reject" type="Reject" press="onPressReject" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

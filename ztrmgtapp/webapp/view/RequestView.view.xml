@@ -1,0 +1,241 @@
+<mvc:View controllerName="ztrmgtapp.controller.RequestView"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+>
+
+    <App id="app">
+        <pages>
+
+            <Page id="page" title="Travel Requests" showHeader="true" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+
+                <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }"/>
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" visible="false"/>
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+                </headerContent>
+                
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+        
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {TravelLocalMDL>/Ename}"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {TravelLocalMDL>/Ename}"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {TravelLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {TravelLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:snappedContent>
+                            
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+                            <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="Cadre: {TravelLocalMDL>/Zcadre}  {TravelLocalMDL>/CadreAbbreviation}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus12" text="Branch:  {TravelLocalMDL>/Zbranch} {TravelLocalMDL>/ZbranchText} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+
+                            </FlexBox>
+                            <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus2" text="Basic Pay: {TravelLocalMDL>/BasicPay}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus23" text="Position:  {TravelLocalMDL>/Plans} {TravelLocalMDL>/Stext}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+
+                            </FlexBox>
+
+                    </uxap:headerContent>
+                    <uxap:sections>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" title="Pending Request" showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Pending Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <!-- <Table id="idApprTable" inset="false" itemPress="onApprLisItempress" items="{ApprlistModel>/}" growing="true" sticky="ColumnHeaders">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+
+                                                            <Title text="Request Details" level="H2"/>
+                                                            <ToolbarSpacer/>
+                                                            <SearchField id="idlivesearch" width="30%" liveChange="onLiveSearchTable"></SearchField> -->
+
+                                                            <!-- Old Code -->
+                                                                    <!-- <InputBase id="idInpReq" change="onChangeReqID" placeholder="Request ID" width="20%"/>
+                                                                    <InputBase id="idInpEmp" change="onChangeEmpID" placeholder="Employee ID" width="20%"/>
+                                                                    <InputBase id="idInpName" change="onChangeEmpName" placeholder="Employee Name" width="20%"/>
+                                                                    <Select id="idSelReqType" change="onChangeReqType" width="20%">
+                                                                        <core:Item key="TrR" text="Request"/>
+                                                                        <core:Item key="TrA" text="Advance"/>
+                                                                        <core:Item key="TrC" text="Claim"/>
+                                                                    </Select>
+                                                                    <Select id="idSelStatusType" change="onChangeStatusType" width="20%">
+                                                                        <core:Item key="TrR" text="Pending"/>
+                                                                        <core:Item key="TrA" text="Recommended"/>
+                                                                        <core:Item key="TrC" text="Sanctioned"/>
+                                                                        <core:Item key="TrA" text="Rejected"/>
+                                                                        <core:Item key="TrC" text="Returned"/>
+                                                                    </Select>
+                                                                    <DatePicker id="idInpReqDate" placeholder="Requested Date"/>
+                                                                    <DatePicker id="idInpApprDate" placeholder="Approved Date"/>
+                                                                    <ToolbarSpacer/> -->
+                                                                    <!-- <FlexBox justifyContent="SpaceBetween"> -->
+                                                                
+                                                                    
+                                                                    <!-- <ToolbarSpacer/> -->
+                                                                    <!-- <SearchField id="idlivesearch" width="30%" liveChange="onLiveSearchTable" ></SearchField> -->
+                                                                    <!-- <fb:FilterBar filterBarExpanded="true" showGoOnFB="false" showRestoreButton="false" useToolbar="true"> -->
+                                                                        
+                                                                        <!-- <fb:control> -->
+                                                                        <!-- <DatePicker class ="sapUiTinyMarginEnd"/> -->
+                                                                            <!-- <ToolbarSpacer/> -->
+                                                                        <!-- </fb:control> -->
+                                                                        
+                                                                        <!-- <fb:FilterGroupItem groupName="Filters" name="B" visibleInFilterBar="true"> -->
+                                                                        <!-- <fb:control> -->
+                                                                            <!-- <DatePicker placeholder="date" class ="sapUiTinyMarginEnd"/> -->
+                                                                            <!-- <ToolbarSpacer/> -->
+                                                                        <!-- </fb:control> -->
+                                                                        <!-- </fb:FilterGroupItem> -->
+                                                                        <!-- <fb:FilterGroupItem groupName="Filters" name="c" visibleInFilterBar="true"> -->
+                                                                        <!-- <fb:control> -->
+                                                                            <!-- <DatePicker/> -->
+                                                                            <!-- <ToolbarSpacer/> -->
+                                                                        <!-- </fb:control> -->
+                                                                        <!-- </fb:FilterGroupItem> -->
+                                                                        <!-- </fb:filterGroupItems> -->
+                                                                    <!-- </fb:FilterBar> -->
+                                                                    <!-- </FlexBox> -->
+                                                        <!-- </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar> -->
+
+                                                <!-- <columns>
+                                                    <Column demandPopin="true" minScreenWidth="Small" width="14em">
+                                                        <Text text = "Request ID"></Text>
+                                                    </Column>
+                                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                                        <Text text = "Employee ID"></Text>
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Tablet">
+                                                        <Text text = "Name"></Text>
+                                                    </Column>
+                                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                                        <Text text = "Request Type"></Text>
+                                                    </Column>
+                                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                                        <Text text = "Requested Date"></Text>
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Desktop">
+                                                        <Text text = "Approved Date"></Text>
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Tablet">
+                                                        <Text text = "Status"></Text>
+                                                    </Column>
+                                                </columns>
+                                                
+                                                <items>
+                                                    <ColumnListItem type="Navigation" press="onPress">
+                                                        <cells>
+                                                            <Text text="{ApprlistModel>Reqid}"></Text>
+                                                            <Text text="{ApprlistModel>Pernr}"></Text>
+                                                            <Text text="{ApprlistModel>Ename}"></Text>
+                                                            <Text text="{ApprlistModel>Rqtxt}"></Text>
+                                                            <Text text="{path: 'ApprlistModel>Erdat', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"></Text>
+                                                            <Text text="{path: 'ApprlistModel>SaDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"></Text>
+                                                            <Text text="{ApprlistModel>StatusText}"></Text>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table> -->
+                                            
+                                            <t:Table id="idApprTable" rows="{ApprlistModel>/}" selectionMode="None" visibleRowCount="15" threshold="30" alternateRowColors="true" enableBusyIndicator="true" ariaLabelledBy="title">
+                                            
+                                                <t:columns>
+                                                    <t:Column sortProperty="Reqid" filterProperty="Reqid" autoResizable="true">
+                                                        <Label text="Request ID" wrapping="true"/>
+                                                        <t:template>
+                                                            <Text text="{ApprlistModel>Reqid}"></Text>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column sortProperty="Pernr" filterProperty="Pernr" autoResizable="true">
+                                                        <Label text="Employee ID" wrapping="true"/>
+                                                        <t:template>
+                                                            <Text text="{ApprlistModel>Pernr}"></Text>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column sortProperty="Ename" filterProperty="Ename" autoResizable="true">
+                                                        <Label text="Name" wrapping="true"/>
+                                                        <t:template>
+                                                            <Text text="{ApprlistModel>Ename}"></Text>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column sortProperty="Rqtxt" filterProperty="Rqtxt" autoResizable="true">
+                                                        <Label text="Request Type" wrapping="true"/>
+                                                        <t:template>
+                                                            <Text text="{ApprlistModel>Rqtxt}"></Text>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column sortProperty="Erdat" filterProperty="Erdat" autoResizable="true">
+                                                        <Label text="Requested Date" wrapping="true"/>
+                                                        <t:template>
+                                                            <Text text="{path: 'ApprlistModel>Erdat', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"></Text>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column sortProperty="SaDate" filterProperty="SaDate" autoResizable="true">
+                                                        <Label text="Approved Date" wrapping="true"/>
+                                                        <t:template>
+                                                            <Text text="{path: 'ApprlistModel>SaDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"></Text>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column sortProperty="StatusText" filterProperty="StatusText" autoResizable="true">
+                                                        <Label text="Status" wrapping="true"/>
+                                                        <t:template>
+                                                            <Text text="{ApprlistModel>StatusText}"></Text>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column autoResizable="true" width="3.2rem">
+                                                        <t:template>
+                                                            <Button icon="sap-icon://open-command-field" press="onPress" tooltip="Request Details"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                            </t:Table>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+            </Page>
+
+        </pages>
+    </App>
+</mvc:View>

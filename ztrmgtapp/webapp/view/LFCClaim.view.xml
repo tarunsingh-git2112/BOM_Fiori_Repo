@@ -1,0 +1,699 @@
+<mvc:View
+    controllerName="ztrmgtapp.controller.LFCClaim"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="App">
+        <pages>
+            <Page id="Page" title="LFC/LTC Claim" showHeader="true" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding" showNavButton="true" navButtonPress="onPressNavBack">
+                <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" visible="false" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="true" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name:  {oModelClaimTable>/ClaimToHeader/Name}" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name:  {oModelClaimTable>/ClaimToHeader/Name}" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {oModelClaimTable>/ClaimToHeader/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {oModelClaimTable>/ClaimToHeader/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre:  {oModelClaimTable>/ClaimToHeader/Cadre} ({oModelClaimTable>/ClaimToHeader/CadreText}) " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus12" text="Branch:  {oModelClaimTable>/ClaimToHeader/Branch} ({oModelClaimTable>/ClaimToHeader/BranchText}) " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox id="FlexBox22" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus2" text="Designation:  {oModelClaimTable>/ClaimToHeader/Designation} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus3" text="Department:  {oModelClaimTable>/ClaimToHeader/Department} ({oModelClaimTable>/ClaimToHeader/DepartmentText}) " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="OjectPageSubSection">
+                                    <VBox>
+                                        <f:SimpleForm
+                                            editable="true"
+                                            title=""
+                                            id="SalAdvForm"
+                                            layout="ColumnLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                        >
+                                            <f:content>
+                                                <Label text="Date of promotion as an officer" />
+                                                <Input
+                                                    id="idPresBranchDesc"
+                                                    value="{
+				                                                    path: 'oModelClaimTable>/ClaimToHeader/DateofPromotion',
+			                	                                    type: 'sap.ui.model.type.Date',
+				                                                    formatOptions: {
+				            	                                    style: 'medium'
+				                                                        }
+		                    	                                    }"
+                                                    editable="false"
+                                                />
+                                                <Label text="My Saving/ CC account no" />
+                                                <Input id="idSpecialistOfficer" value="{oModelClaimTable>/ClaimToHeader/Accountno}" editable="false" />
+                                                <Label text="Home Town" />
+                                                <Input id="idSpecialization" value="{oModelClaimTable>/ClaimToHeader/Hometown}" editable="false" />
+                                                <Label text="Date of joining the Bank on probation as Clerk / Sub staff / Officer" />
+                                                <Input
+                                                    id="idCasteCat"
+                                                    value="{
+				                                                    path: 'oModelClaimTable>/ClaimToHeader/DateJoining',
+			                	                                    type: 'sap.ui.model.type.Date',
+				                                                    formatOptions: {
+				            	                                    style: 'medium'
+				                                                        }
+		                    	                                    }"
+                                                    editable="false"
+                                                />
+                                            </f:content>
+                                        </f:SimpleForm>
+                                        <f:SimpleForm
+                                            editable="true"
+                                            title=""
+                                            id="idApplFor"
+                                            layout="ColumnLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                        >
+                                            <f:content>
+                                                <Label text="Application for" />
+                                                <Input id="idAppFor" value="{oModelClaimTable>/ApplicationFor}" editable="false" />
+                                                <Label text="Request ID" />
+                                                <Input id="idReqId" value="{oModelClaimTable>/Reqid}" editable="false" />
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <Table id="idParticularsTable" inset="false" growing="true" growingThreshold="10" items="{oModelClaim>/Particulars}" class="sapUiSizeCompact">
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <content>
+                                                        <Title text="" level="H2" />
+                                                    </content>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column>
+                                                    <Text text="Particulars" />
+                                                </Column>
+                                                <Column>
+                                                    <Text text="Start Date" />
+                                                </Column>
+                                                <Column>
+                                                    <Text text="End Date" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{oModelClaim>particulars}" />
+                                                        <DatePicker
+                                                            id="DP1"
+                                                            editable="{oModelClaim>edit}"
+                                                            value="{
+				                                                    path: 'oModelClaim>startDate',
+			                	                                    type: 'sap.ui.model.type.Date',
+				                                                    formatOptions: {
+				            	                                    style: 'medium'
+				                                                        }
+		                    	                                    }"
+                                                            placeholder="Enter Date"
+                                                            change="handleChangeDP1"
+                                                            class="sapUiSmallMarginBottom"
+                                                        />
+                                                        <DatePicker
+                                                            id="DP2"
+                                                            editable="{oModelClaim>edit}"
+                                                            value="{
+				                                                    path: 'oModelClaim>endDate',
+			                	                                    type: 'sap.ui.model.type.Date',
+				                                                    formatOptions: {
+				            	                                    style: 'medium'
+				                                                        }
+		                    	                                    }"
+                                                            placeholder="Enter Date"
+                                                            change="handleChangeDP2"
+                                                            class="sapUiSmallMarginBottom"
+                                                        />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+
+                                        <Table visible="true" id="idLeavesTable" inset="false" growing="true" growingThreshold="10" class="sapUiSizeCompact">
+                                            <headerToolbar>
+                                                <OverflowToolbar />
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column>
+                                                    <Text text="Actual Travel Days" />
+                                                </Column>
+                                                <Column>
+                                                    <Text text="Leave From Date" />
+                                                </Column>
+                                                <Column>
+                                                    <Text text="Leave To Date" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{oModelClaimTable>/ActualLeavePer}" />
+                                                        <DatePicker
+                                                            id="idLeaveFrm"
+                                                            value="{                                                    
+                                                                path: 'oModelClaimTable>/ActualLeaveSt',
+			                	                                    type: 'sap.ui.model.type.Date',
+				                                                    formatOptions: {
+				            	                                    style: 'medium'
+				                                                        }}"
+                                                            valueFormat="yyyy-MM-dd"
+                                                            displayFormat="long"
+                                                            editable="false"
+                                                            change="handleChangeLeaveDays"
+                                                            class="sapUiSmallMarginBottom"
+                                                        />
+                                                        <DatePicker
+                                                            id="idLeaveTo"
+                                                            value="{                                                    
+                                                                path: 'oModelClaimTable>/ActualLeaveEd',
+			                	                                    type: 'sap.ui.model.type.Date',
+				                                                    formatOptions: {
+				            	                                    style: 'medium'
+				                                                        }}"
+                                                            valueFormat="yyyy-MM-dd"
+                                                            displayFormat="long"
+                                                            editable="false"
+                                                            change="handleChangeLeaveDays"
+                                                            class="sapUiSmallMarginBottom"
+                                                        />
+
+                                                        <!-- <Input id="idLeaveFrm" value="{                                                    
+                                                                path: 'oModel>From',
+			                	                                    type: 'sap.ui.model.type.Date',
+				                                                    formatOptions: {
+				            	                                    style: 'medium'
+				                                                        }}" editable="true"/> -->
+                                                        <!-- <Text text="{oModel>To}"/> -->
+                                                        <!-- <Input id="idLeaveTo" value="{                                                    
+                                                                path: 'oModel>To',
+			                	                                    type: 'sap.ui.model.type.Date',
+				                                                    formatOptions: {
+				            	                                    style: 'medium'
+				                                                        }}" editable="true"/> -->
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+
+                                        <f:SimpleForm
+                                            editable="true"
+                                            title=""
+                                            id="idLeavndLFC"
+                                            layout="ColumnLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                        >
+                                            <f:content>
+                                                <!-- <Label text="Privilege Leave Encashment" />
+                                                <Input id="idPrevLeav" editable="false" value="{oModelClaimTable>/PrivilegeLeavEncash}" /> -->
+                                                <Label text="Requested Distance" />
+                                                <Input id="idDist" editable="false" value="{oModelClaimTable>/Distance}" />
+                                                <Label text="Approved Distance" />
+                                                <Input id="idApprDist" editable="false" change="onChangeApprDis" value="{oModelClaimTable>/ApprovedDistance}" />
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <Table id="idDependents" inset="false" growing="true" growingThreshold="10" items="{oModelClaim>/Dep}" class="sapUiSizeCompact">
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <content>
+                                                        <Title text="Dependents" level="H2" />
+                                                        <ToolbarSpacer />
+                                                    </content>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column width="7%">
+                                                    <Text text="Sr. No" />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="Dependent Name" />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="Relationship" />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="Age" />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="Income" />
+                                                </Column>
+                                                <!-- <Column demandPopin="true">
+                                                    <Text text="Attachment" />
+                                                </Column> -->
+                                                <!-- <Column demandPopin="true">
+                                                    <Text text="Attachment" />
+                                                </Column> -->
+                                                <Column demandPopin="true">
+                                                    <Text text="File Attached" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{oModelClaim>SrNo}" />
+                                                        <Input value="{oModelClaim>DependentsName}" editable="false" />
+                                                        <Input value="{oModelClaim>Relationship}" editable="false" />
+                                                        <Input value="{oModelClaim>Age}" editable="false" />
+                                                        <Input value="{oModelClaim>Income}" type="Number" editable="false" />
+                                                        <!-- <u:FileUploader id="idDepFileUploader" icon="sap-icon://attachment" name="myFileUpload" fileType="pdf,jpg" iconOnly="true" change="handleAttachmentDependent" tooltip="Upload your file" /> -->
+                                                        <!-- <Button width='30%' id="idDepAttchDnld" icon="sap-icon://download" type="Accept" text="" press="onDownmloadDepAttch" class="sapUiSizeCompact" /> -->
+                                                        <Link text="{oModelClaim>FileName}" press="handleLinkDependentPress" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+
+                                        <Table id="idCoPssngr" inset="false" growing="true" growingThreshold="10" items="{oModelClaim>/Copassenger}" class="sapUiSizeCompact">
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <content>
+                                                        <Title text="" level="H2" />
+                                                        <ToolbarSpacer />
+                                                        <!-- <Button visible="{= ${oModelClaim>/mode/create} || ${oModelClaim>/mode/edit}}" id="idBtnSAddCopssngr" icon="sap-icon://add-contact" type="Accept" text="Add dependents" press="onAddDependents" class="sapUiSizeCompact"/> -->
+                                                    </content>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column demandPopin="true">
+                                                    <Text text="Copassenger Name" />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="Relationship" />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="Age" />
+                                                </Column>
+                                                <!-- <Column demandPopin="true">
+                                                    <Text text="Attachment" />
+                                                </Column> -->
+                                                <Column demandPopin="true">
+                                                    <Text text="File Attached" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Input value="{oModelClaim>DependentsName}" editable="false" />
+                                                        <Input value="{oModelClaim>Relationship}" editable="false" />
+                                                        <Input value="{oModelClaim>Age}" editable="false" />
+                                                        <!-- <Button width='30%' id="idDepAttchDnldCoPssngr" icon="sap-icon://download" type="Accept" text="" press="onDownmloadCoppsnrAttch" class="sapUiSizeCompact" /> -->
+                                                        <Link text="{oModelClaim>FileName}" press="handleLinkCoPssngrPress" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+
+                                        <f:SimpleForm
+                                            id="SimpleFormChange3541"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            title=""
+                                            labelSpanXL="6"
+                                            labelSpanL="3"
+                                            labelSpanM="3"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="3"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="2"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                        >
+                                            <f:content>
+                                                <Label text="Spouse Working in BOM" />
+                                                <Input id="idSlctSpouse" editable="false" />
+                                                <Label text="PF Number" />
+                                                <Input id="idPrevLeav2" editable="false" />
+                                            </f:content>
+                                        </f:SimpleForm>
+                                        <f:SimpleForm
+                                            id="SimpleForm12"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            title=""
+                                            labelSpanXL="6"
+                                            labelSpanL="3"
+                                            labelSpanM="3"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="3"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="2"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                        >
+                                            <f:content>
+                                                <Label text="Advance Taken Rs" />
+                                                <Input id="idAdvTaken" editable="false" value="{oModelClaimTable>/ApprovedAdcAmt}" />
+                                                <Label text="Total Claim Amount" />
+                                                <Input id="idTotClaimAmt" editable="false" width="100%" value="{oModelClaimTable>/TotalClaimAmt}" />
+                                                <Label text="Total Sanctioned Expense Amount" />
+                                                <Input id="idTotExpAmt" editable="false" width="100%" />
+                                                 <Label text="Total Sanctioned PL Amount" />
+                                                <Input id="idTotPLAmt" editable="false" width="100%" />
+                                                <Label text="Total Sanctioned Amount" />
+                                                <Input id="idTotSanAmt" editable="false" value="{oModelClaimTable>/SanctionedAmt}" class="sapUiSizeCompact" />
+                                                <Label text="Net LFC Amount to be Credited / Recovered" />
+                                                <Input class="sapUiSizeCompact" value="{oModelClaimTable>/NetAmount}" editable="false" />
+                                                <!-- <Label text="Sanctioned Advanced Amount" required="true" />
+                                                <Input id="idSanctAdvAmt" valueState="Error" change="onChangeSancAmnt" editable="true" value="{oModelClaimTable>/ApprovedAdcAmt}"/> -->
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <Table id="idDateTable" inset="false" growing="true" growingThreshold="10" items="{oModelClaimExpense>/results}" class="sapUiSizeCompact">
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <content>
+                                                        <Title text="Expense Type Details" level="H2" />
+                                                        <ToolbarSpacer />
+                                                        <!-- <Button visible="{= ${oModelClaim>/mode/create} || ${oModelClaim>/mode/edit}}" id="idBtnSAddCopssngr" icon="sap-icon://add-contact" type="Accept" text="Add dependents" press="onAddDependents" class="sapUiSizeCompact"/> -->
+                                                    </content>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+                                            <columns>
+                                                <!-- <Column demandPopin="true" width="100px">
+                                                    <Text text="Journey Start Date" />
+                                                </Column> -->
+                                                <Column demandPopin="true" width="100px">
+                                                    <Text text="Journey Date" />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="No Of Tickets" />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="Journey By" />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="From" />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="To" />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="Fare Rs Ps " />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="Reservation Charge Rs Ps " />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="Total Rs Ps " />
+                                                </Column>
+                                                <Column demandPopin="true" width="100px">
+                                                    <Text text="Sanctioned Amount " />
+                                                </Column>
+                                                <!-- <Column demandPopin="true">
+                                                    <Text text="Attachment" />
+                                                </Column> -->
+                                                <Column demandPopin="true">
+                                                    <Text text="File Attached" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <!-- <Text text="{path:'oModelClaimExpense>JourneyStartDate', type: 'sap.ui.model.type.Date'}" wrapping="true" /> -->
+                                                        <Text text="{path:'oModelClaimExpense>JourneyEndDate', type: 'sap.ui.model.type.Date'}" wrapping="true" />
+                                                        <Text text="{oModelClaimExpense>NoOfTicket}" wrapping="true" />
+                                                        <Text text="{oModelClaimExpense>JourneyBy}" wrapping="true" />
+                                                        <Text text="{oModelClaimExpense>FromDestination}" wrapping="true" />
+                                                        <Text text="{oModelClaimExpense>ToDestination}" wrapping="true" />
+                                                        <Text text="{oModelClaimExpense>Fare}" wrapping="true" />
+                                                        <Text text="{oModelClaimExpense>ReservationCharges}" wrapping="true" />
+                                                        <Text text="{oModelClaimExpense>TotalExpense}" wrapping="true" />
+                                                        <Input id="idSanAmt" value="{oModelClaimExpense>SanctionedAmt}" editable="true" change="onChangeSanAmt" />
+                                                        <!-- <Button width='30%' icon="sap-icon://download" type="Accept" text="" press="onDownmloadCoppsnrAttchExp" class="sapUiSizeCompact" /> -->
+                                                        <Link text="{oModelClaimExpense>Attach/FileName}" press="handleLinkExpensePress" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+
+                                        <Table id="idPLEncashment" visible="true" inset="false" growing="true" growingThreshold="10" class="sapUiSizeCompact">
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <content>
+                                                        <Title text="PL Encashment" level="H2" />
+                                                        <ToolbarSpacer />
+                                                    </content>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column demandPopin="true">
+                                                    <Text text="Employee Salary" />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="PL Encashment Amount" />
+                                                </Column>
+                                                <Column demandPopin="true">
+                                                    <Text text="PL Encashment Days" />
+                                                </Column>
+                                                <Column demandPopin="true" hAlign="End">
+                                                    <Text text="Total PL Encashment Amount" />
+                                                </Column>
+                                                <Column demandPopin="true" hAlign="End">
+                                                    <Text text="Tax Slab" />
+                                                </Column>
+                                                <Column demandPopin="true" hAlign="End">
+                                                    <Text text="PL Tax Amount" />
+                                                </Column>
+                                                <Column demandPopin="true" hAlign="End">
+                                                    <Text text="Net PL Encashment Amount" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Input value="{oModelClaimTable>/PlSalary}" editable="false" />
+                                                        <Input value="{oModelClaimTable>/PlEncashAmt}" editable="false" />
+                                                        <Input value="{oModelClaimTable>/PlLeaveDays}" editable="false" />
+                                                        <Input value="{oModelClaimTable>/PlEncashTotAmt}" editable="false" />
+                                                        <Input value="{oModelClaimTable>/PlTaxSlab}" editable="false" />
+                                                        <Input value="{oModelClaimTable>/PlTaxAmt}" editable="false" />
+                                                        <Input value="{oModelClaimTable>/PlNetAmt}" editable="false" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+
+                                        <f:SimpleForm
+                                            id="idDecln"
+                                            editable="true"
+                                            layout="ResponsiveLayout"
+                                            title="Declaration"
+                                            labelSpanXL="6"
+                                            labelSpanL="3"
+                                            labelSpanM="3"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="3"
+                                            emptySpanL="4"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                        >
+                                            <f:content>
+                                                <VBox>
+                                                    <Text
+                                                        width="100%"
+                                                        text="I have incurred total claim amount as mentioned above for Single / Return journey details of which are given above and have attached relative tickets / vouchers issued by Railway /Road Transport / Airlines Travel Agents / Shipping Co"
+                                                    />
+                                                </VBox>
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <f:SimpleForm
+                                            id="ApprCommentId"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            title="Approver 1 Comments"
+                                            labelSpanXL="6"
+                                            labelSpanL="3"
+                                            labelSpanM="3"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="3"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="2"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                        >
+                                            <f:content>
+                                                <VBox>
+                                                    <Label text="Approver 1 Name" />
+                                                    <Input value="{oModelClaimTable>/Approver1Name}" editable="false" />
+                                                    <Label text="Approver 1 Comments" />
+                                                    <TextArea value="{oModelClaimTable>/Approver1Comments}" width="100%" editable="false" growing="true"/>
+                                                </VBox>
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <f:SimpleForm
+                                            id="ApprCommentId2"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            title="Approver 2 Comments"
+                                            labelSpanXL="6"
+                                            labelSpanL="3"
+                                            labelSpanM="3"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="3"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="2"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                        >
+                                            <f:content>
+                                                <VBox>
+                                                    <Label text="Approver 2 Name" />
+                                                    <Input value="{oModelClaimTable>/Approver2Name}" editable="false" />
+                                                    <Label text="Approver 2 Comments" />
+                                                    <TextArea value="{oModelClaimTable>/Approver2Comments}" width="100%" editable="false" growing="true"/>
+                                                </VBox>
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <f:SimpleForm
+                                            id="ApprCommentId3"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            title="Approver 1 Comments"
+                                            labelSpanXL="6"
+                                            labelSpanL="3"
+                                            labelSpanM="3"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="3"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="2"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                        >
+                                            <f:content>
+                                                <VBox>
+                                                    <Label text="Approver 3 Name" />
+                                                    <Input value="{oModelClaimTable>/Approver3Name}" editable="false" />
+                                                    <Label text="Approver 3 Comments" />
+                                                    <TextArea value="{oModelClaimTable>/Approver3Comments}" width="100%" editable="false" growing="true"/>
+                                                </VBox>
+                                            </f:content>
+                                        </f:SimpleForm>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idBtnRecom" type="Accept" text="Recommend" press="onPressRecom" class="sapUiSizeCompact" />
+                            <Button id="idBtnVerify" type="Accept" text="Verify" press="onPressVerified" class="sapUiSizeCompact" />
+                            <Button id="idBtnSanction" type="Accept" text="Sanction" press="onPressSanction" class="sapUiSizeCompact" />
+                            <Button id="idBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact" />
+                            <Button id="idBtnReturn" type="Emphasized" text="Return" press="onPressReturn" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

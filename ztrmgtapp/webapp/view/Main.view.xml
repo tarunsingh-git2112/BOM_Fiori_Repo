@@ -1,0 +1,13 @@
+<mvc:View controllerName="ztrmgtapp.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:semantic="sap.m.semantic">
+    
+    <semantic:MasterPage id="page" title="Travel Management" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <semantic:content>
+            <Button  visible="{oGlobalModel>/visible}"  id="idTravel" type="{MainLocalMDL>/Travel}" width="100%" press="onPressTour" text="Travel"></Button>
+            <Button   visible="{oGlobalModel>/visible}" id="idLFC" type="{MainLocalMDL>/LFC}" width="100%" press="onPressLFC" text="LFC"></Button>
+        </semantic:content>
+    </semantic:MasterPage>
+    
+</mvc:View>
