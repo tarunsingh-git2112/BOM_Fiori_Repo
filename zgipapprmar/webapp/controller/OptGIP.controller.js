@@ -9,14 +9,14 @@ sap.ui.define(
         'sap/m/Dialog',
         'sap/m/Button',
         'sap/m/Text',
-         "sap/m/library",
+        "sap/m/library",
     ],
 
     /**
     * @param {typeof sap.ui.core.mvc.Controller} Controller
     */
 
-    function (Controller, JSONModel, DateFormaty, MessageBox, MobileLibrary,MessageToast, PDFViewer, Dialog, Button, Text) {
+    function (Controller, JSONModel, DateFormaty, MessageBox, MobileLibrary, MessageToast, PDFViewer, Dialog, Button, Text) {
         "use strict";
         var ButtonType = MobileLibrary.ButtonType;
 
@@ -110,9 +110,9 @@ sap.ui.define(
                 var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
                 sPernr = fnGetuser.substring(2, 7);
 
-                // sPernr = "33343";
-                 //sPernr = "32990";
-                // sOtherpernr = "";
+                //sPernr = "33343";
+                //sPernr = "32990";
+                sOtherpernr = "";
 
                 var oBackEndModel = this.getOwnerComponent().getModel();
                 sap.ui.core.BusyIndicator.show();
@@ -192,17 +192,21 @@ sap.ui.define(
 
             },
 
+
             OnchangePolicy: function (oEvent) {
+
                 oSelectedkey = this.getView().byId("idPolicy").getSelectedKey();
-                // oSelectedItem.getKey();
+
+                if (!oSelectedkey) {
+                    sap.m.MessageBox.error("Please select Policy Type");
+                    return;
+                }
 
                 if (oSelectedkey == "Self") {
                     that.getView().byId("idObjectPageSubSection2").setVisible(false);
-                }
-                else {
+                } else {
                     that.getView().byId("idObjectPageSubSection2").setVisible(true);
                 }
-
 
                 this.getView().byId("idSum").setValue("");
                 this.getView().byId("idPremiumInclGST1").setValue("");
@@ -210,26 +214,62 @@ sap.ui.define(
                 var oBackEndModel = this.getOwnerComponent().getModel();
                 sap.ui.core.BusyIndicator.show();
 
-                if (sOtherpernr !== "") {
-                    oBackEndModel.read("/HeaderSet(Reqid='',Pernr='" + sPernr + "',Otherpernr='" + sOtherpernr + "',PolicyType='" + oSelectedkey + "')", {
-                        urlParameters: {
-                            "$expand": "Dependent,Premium"
-                        },
-                        success: (that._fGetDependentSuccess),
-                        error: (that._fBackEndInvocationError)
-                    });
-                }
-                else {
-                    oBackEndModel.read("/HeaderSet(Reqid='',Pernr='" + sPernr + "',Otherpernr='',PolicyType='" + oSelectedkey + "')", {
-                        urlParameters: {
-                            "$expand": "Dependent,Premium"
-                        },
-                        success: (that._fGetDependentSuccess),
-                        error: (that._fBackEndInvocationError)
-                    });
-                }
+                var sPath =
+                    "/HeaderSet(Reqid='',Pernr='" +
+                    sPernr +
+                    "',Otherpernr='" +
+                    (sOtherpernr || "") +
+                    "',PolicyType='" +
+                    oSelectedkey +
+                    "')";
 
+                oBackEndModel.read(sPath, {
+                    urlParameters: {
+                        "$expand": "Dependent,Premium"
+                    },
+                    success: that._fGetDependentSuccess,
+                    error: that._fBackEndInvocationError
+                });
             },
+
+            // OnchangePolicy: function (oEvent) {
+            //     oSelectedkey = this.getView().byId("idPolicy").getSelectedKey();
+            //     // oSelectedItem.getKey();  
+
+            //     if (oSelectedkey == "Self") {
+            //         that.getView().byId("idObjectPageSubSection2").setVisible(false);
+            //     }
+            //     else {
+            //         that.getView().byId("idObjectPageSubSection2").setVisible(true);
+            //     }
+
+
+            //     this.getView().byId("idSum").setValue("");
+            //     this.getView().byId("idPremiumInclGST1").setValue("");
+
+            //     var oBackEndModel = this.getOwnerComponent().getModel();
+            //     sap.ui.core.BusyIndicator.show();
+
+            //     if (sOtherpernr !== "") {
+            //         oBackEndModel.read("/HeaderSet(Reqid='',Pernr='" + sPernr + "',Otherpernr='" + sOtherpernr + "',PolicyType='" + oSelectedkey + "')", {
+            //             urlParameters: {
+            //                 "$expand": "Dependent,Premium"
+            //             },
+            //             success: (that._fGetDependentSuccess),
+            //             error: (that._fBackEndInvocationError)
+            //         });
+            //     }
+            //     else {
+            //         oBackEndModel.read("/HeaderSet(Reqid='',Pernr='" + sPernr + "',Otherpernr='',PolicyType='" + oSelectedkey + "')", {
+            //             urlParameters: {
+            //                 "$expand": "Dependent,Premium"
+            //             },
+            //             success: (that._fGetDependentSuccess),
+            //             error: (that._fBackEndInvocationError)
+            //         });
+            //     }
+
+            // },
 
             _fGetDependentSuccess: function (oData) {
                 sap.ui.core.BusyIndicator.hide();
@@ -348,13 +388,13 @@ sap.ui.define(
                 }
             },
 
-   InsDetchange: function () {
+            InsDetchange: function () {
                 // Premium Details
-    var oBackEndModel = this.getOwnerComponent().getModel();
-    sap.ui.core.BusyIndicator.show();
+                var oBackEndModel = this.getOwnerComponent().getModel();
+                sap.ui.core.BusyIndicator.show();
 
                 var PolicyType = this.getView().getModel("OptGIPHeaderMDL").getProperty("/PolicyType");
-    var SumInsured = this.getView().getModel("OptGIPHeaderMDL").getProperty("/SumInsured");
+                var SumInsured = this.getView().getModel("OptGIPHeaderMDL").getProperty("/SumInsured");
                 sum = parseFloat(SumInsured).toFixed(3);
 
                 if (sOtherpernr !== "") {
@@ -375,10 +415,10 @@ sap.ui.define(
                 else {
                     oBackEndModel.read("/PremiumSet(Pernr='" + sPernr + "',OtherPernr='" + sOtherpernr + "',SumInsured=" + sum + ",PolicyType='" + PolicyType + "',Zflag='')", {
                         success: (that._fGetPreSuccess),
-        error: (that._fBackEndInvocationError)
-    });
+                        error: (that._fBackEndInvocationError)
+                    });
                 }
-},
+            },
 
 
 
@@ -391,24 +431,72 @@ sap.ui.define(
             },
 
             _fGetPreSuccess: function (oData) {
-    sap.ui.core.BusyIndicator.hide();
+                sap.ui.core.BusyIndicator.hide();
                 that.getView().getModel("oPremiumModel").setData(oData);
                 that.getView().getModel("oPremiumModel").updateBindings();
 
                 // that.getView().getModel("oPremiumModel").setProperty("/TypeCode",TypeCode);
             },
+            _fBackEndInvocationError: function (oError) {
 
-
-            _fBackEndInvocationError: function (oData, response) {
                 sap.ui.core.BusyIndicator.hide();
-                var sMsg;
-                if (JSON.parse(oData.responseText).error.innererror.errordetails.length > 0) {
-                    sMsg = JSON.parse(oData.responseText).error.innererror.errordetails[0].message;
-    } else {
-                    sMsg = oData.responseText;
-        }
-    sap.m.MessageBox.error(sMsg);
-},
+
+                var sMsg = "Backend Error";
+
+                try {
+
+                    var oResponse = JSON.parse(oError.responseText);
+
+                    if (
+                        oResponse.error &&
+                        oResponse.error.innererror &&
+                        oResponse.error.innererror.errordetails &&
+                        oResponse.error.innererror.errordetails.length > 0
+                    ) {
+
+                        sMsg = oResponse.error.innererror.errordetails[0].message;
+
+                    } else if (
+                        oResponse.error &&
+                        oResponse.error.message
+                    ) {
+
+                        sMsg = oResponse.error.message.value || oResponse.error.message;
+                    }
+
+                } catch (e) {
+
+                    if (oError.responseText) {
+
+                        var parser = new DOMParser();
+                        var xmlDoc = parser.parseFromString(
+                            oError.responseText,
+                            "text/xml"
+                        );
+
+                        var msgNode = xmlDoc.getElementsByTagName("message");
+
+                        if (msgNode.length > 0) {
+                            sMsg = msgNode[0].textContent;
+                        } else {
+                            sMsg = oError.responseText;
+                        }
+                    }
+                }
+
+                sap.m.MessageBox.error(sMsg);
+            },
+
+            // _fBackEndInvocationError: function (oData, response) {
+            //     sap.ui.core.BusyIndicator.hide();
+            //     var sMsg;
+            //     if (JSON.parse(oData.responseText).error.innererror.errordetails.length > 0) {
+            //         sMsg = JSON.parse(oData.responseText).error.innererror.errordetails[0].message;
+            //     } else {
+            //         sMsg = oData.responseText;
+            //     }
+            //     sap.m.MessageBox.error(sMsg);
+            // },
 
 
             // Switch section

@@ -57,7 +57,7 @@ sap.ui.define(
                 sPernr = fnGetuser.substring(2, 7);
 
                 //sPernr = "32990";
-                // sPernr = "12144";
+                 sPernr = "33343";
                 sOtherpernr = "";
 
                 // var filter;
