@@ -1,0 +1,12 @@
+<mvc:View controllerName="zappraisalappr.controller.Master"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+     xmlns:semantic="sap.m.semantic">
+     
+    <semantic:MasterPage id="page" title="Performance Appraisal" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <semantic:content>
+            <Button visible="{oGlobalModel>/visible}"  id="idAPAR" type="{MainLocalMDL>/APARList}" width="100%" press="onPressAPAR" text="Appraisal"></Button>
+            <Button visible="{oGlobalModel>/visible}"  id="idRep" type="{MainLocalMDL>/RepList}" width="100%" press="onPressRep" text="Representation"></Button>
+        </semantic:content>
+    </semantic:MasterPage>
+</mvc:View>

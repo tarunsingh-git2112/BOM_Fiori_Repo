@@ -1,0 +1,275 @@
+<mvc:View
+    controllerName="zappraisalappr.controller.RepresentAward"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:commons="sap.suite.ui.commons"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+
+    <App id="app">
+        <pages>
+            <Page id="page" title="Representation AwardStaff Approver" showNavButton="true" showHeader="true" navButtonPress="onPressNavBack" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding" busy="{ViewModel>/busyPage}" busyIndicatorDelay="{ViewModel>/delayPage}">
+                <headerContent>
+                    <Button type="Accept" id="idFull1" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="true" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                             <uxap:actions>
+                                <Title id="idAppYear" text="Appraisal Year:" />
+                                <Text id="idButt" text="{ViewModel>/StartYear}-{ViewModel>/EndYear}" />
+                            </uxap:actions>
+                            <uxap:actions>
+                                <!-- <FlexBox id="FlexBoxSwitchUser"> -->
+                                    <Button id="idDownload" text="Download/Preview" type='Transparent' class="sapUiSizeCompact" press="onPressdownload" />
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {HeaderMDL>/Name}" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {HeaderMDL>/Name}" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <FlexBox justifyContent="SpaceBetween">
+                            <Text id="idAppYearMob" text="Appraisal Year" wrapping="true" visible="false"/>
+                            <Button id="idButMob" text="{ViewModel>/StartYear}-{ViewModel>/EndYear}" type="Transparent" enabled="false" visible="false"/>
+                        </FlexBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+
+                    <uxap:ObjectPageSection id="ObjectPageSection1" titleUppercase="false" title="Award Staff Representation" visible="true">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="OjectPageSubSection1" titleUppercase="false" title="Award Staff Representation" >
+                                    <VBox>
+                                        <Panel>
+                                            <f:SimpleForm
+                                                id="idRatingDetails"
+                                                layout="ColumnLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="3"
+                                                labelSpanM="3"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="true"
+                                                emptySpanXL="0"
+                                                emptySpanL="4"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="true"
+                                                editable="false"
+                                                busy="{oGlobalModel>/BusyIndicator}"
+                                                busyIndicatorDelay="{oGlobalModel>/BusyIndicatorDelay}"
+                                            >
+                                                <f:content>
+                                                    <Label 
+                                                        id="idRatName" 
+                                                        text="Rating Authority Name" 
+                                                        visible="true" />
+                                                    <Text 
+                                                        id="idRatName1" 
+                                                        text="{AppraisalDetailsMDL>/RatingName}" 
+                                                        visible="true"/>
+                                                        
+                                                    <Label 
+                                                        id="idRatPF" 
+                                                        text="Rating Authority PF"
+                                                        visible="true" />
+                                                    <Text
+                                                        id="idRatPF1" 
+                                                        text="{AppraisalDetailsMDL>/RatingPernr}" 
+                                                        visible="true" />
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </Panel>
+
+                                        <Panel>
+                                            <t:Table
+                                                id="idRatingTable"
+                                                rowSelectionChange="onSelRow"
+                                                rows="{RepRatingAuthMDL>/}"
+                                                class="sapUiSizeCompact"
+                                                enableSelectAll="false"
+                                                busy="{oGlobalModel>/BusyIndicator}"
+                                                busyIndicatorDelay="{oGlobalModel>/BusyIndicatorDelay}"
+                                                visibleRowCount="{ViewModel>/CommentAuthRowcount}"
+                                                visibleRowCountMode="Fixed"
+                                                selectionMode="None"
+                                            >
+                                                <t:columns>
+                                                    <t:Column width="50%" autoResizable="true">
+                                                        <Label text="Area of Assessment" />
+                                                        <t:template>
+                                                            <Text text="{RepRatingAuthMDL>ParameterDescription}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="25%" autoResizable="true">
+                                                        <Label text="Max Marks" />
+                                                        <t:template>
+                                                            <Text text="{RepRatingAuthMDL>MaxMarks}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="25%" autoResizable="true">
+                                                        <Label text="Marks" />
+                                                        <t:template>
+                                                            <Text text="{RepRatingAuthMDL>MarksAlloted}" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                                <t:footer>
+                                                <Toolbar>
+                                                    <Label text="Total Marks" width="50%"/>   <ToolbarSpacer/>
+                                                    <Text  text="{ViewModel>/MaxMarksofRating}" width="25%" visible="true" textAlign="Center"/>
+                                                    <Text  text="{AppraisalDetailsMDL>/RatingMarks}" width="25%" visible="true" textAlign="Center"/>
+                                                </Toolbar>
+                                            </t:footer> 
+                                            </t:Table>
+                                        </Panel>
+
+                                        <f:SimpleForm>
+                                            <Label text="Achived Marks out of 100"/>
+                                            <Input value="{AppraisalDetailsMDL>/AchievedMarks}" editable="false" width="40%"/>   
+                                            <Label id="idRatingComments" text="Comments of Award Staff" />
+                                            <TextArea value="{AppraisalDetailsMDL>/RepresentationComment}" width="80%" editable="false" growing="true"/>
+                                        </f:SimpleForm>
+
+                                        <Panel>
+                                           <UploadCollection
+                                            id="idUploadCollection3"
+                                            busy="{ViewModel>/BusyAttachment}"
+                                            maximumFilenameLength="60"
+                                            maximumFileSize="10"
+                                            multiple="false"
+                                            sameFilenameAllowed="true"
+                                            instantUpload="true"
+                                            fileType="pdf,jpg"
+                                            noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                            change="onAttachmentPress"
+                                            fileDeleted="onFileDeleted"
+                                            filenameLengthExceed="onFilenameLengthExceed"
+                                            fileSizeExceed="onFileSizeExceed"
+                                            typeMissmatch="onTypeMissmatch"
+                                            uploadComplete="onUploadComplete"
+                                            beforeUploadStarts="onBeforeUploadStarts1"
+                                            uploadButtonInvisible="true"
+                                            numberOfAttachmentsText="Appraisee Attachment"
+                                            items="{
+                                                path: 'ApprisaeeRatingAttachmentMDL>/',
+                                                templateShareable: false,
+                                                sorter: {
+                                                    path: 'AttachSectionText',
+                                                    descending: false,
+                                                    group: false
+                                                }
+                                            }">
+                                            <items>
+                                                <UploadCollectionItem 
+                                                    documentId="idUploadCollection" 
+                                                    press="onAttachItemOpen" 
+                                                    fileName="{ApprisaeeRatingAttachmentMDL>FileName}" 
+                                                    enableEdit="false" 
+                                                    enableDelete="false" 
+                                                    visibleDelete="false" 
+                                                    deletePress="onDeleteFileItem" 
+                                                    visibleEdit="false" 
+                                                    selected="false" />
+                                            </items>
+                                        </UploadCollection>
+                                        </Panel>
+
+                                        <f:SimpleForm>
+                                            <Label id="idAdminMarks" text="Admin Revised Marks out of 100" required="true" />
+                                            <Input id="idadminmarks" value="{AppraisalDetailsMDL>/AdminMarks}" width="80%" visible="true" editable="{ViewModel>/editable}" change="onChangeRevisedMarks"/>
+                                            <Label id="idAdimaction" text="Admin Action" required="true" />
+                                                <ComboBox id="idAdimAction1" selectedKey= "{AppraisalDetailsMDL>/AdminStatus}" width="80%" visible="true" editable="{ViewModel>/editable}">
+                                                        <core:Item key="ACCEPT" text="Accept Representation" />
+                                                        <core:Item key="REJECT" text="Reject Representation" />
+                                                </ComboBox>
+                                            <Label id="idAdminComment" text="Admin Comments" required="true" />
+                                            <TextArea id="idadminComment" value="{AppraisalDetailsMDL>/AdminComment}" width="80%" editable="{ViewModel>/editable}" growing="true"/>
+                                        </f:SimpleForm>
+                                        
+                                        <Panel>
+                                           <UploadCollection
+                                            id="idUploadCollection4"
+                                            busy="{ViewModel>/BusyAttachment}"
+                                            maximumFilenameLength="60"
+                                            maximumFileSize="10"
+                                            multiple="false"
+                                            sameFilenameAllowed="true"
+                                            instantUpload="true"
+                                            fileType="pdf,jpg"
+                                            noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                            change="onAttachmentPress"
+                                            fileDeleted="onFileDeleted"
+                                            filenameLengthExceed="onFilenameLengthExceed"
+                                            fileSizeExceed="onFileSizeExceed"
+                                            typeMissmatch="onTypeMissmatch"
+                                            uploadComplete="onUploadComplete"
+                                            beforeUploadStarts="onBeforeUploadStarts1"
+                                            uploadButtonInvisible="{ViewModel>/uploadButtonInvisible}"
+                                            items="{
+                                                path: 'AwardAttachmentMDL>/',
+                                                templateShareable: false,
+                                                sorter: {
+                                                    path: 'AttachSectionText',
+                                                    descending: false,
+                                                    group: true
+                                                }
+                                            }">
+                                            <items>
+                                                <UploadCollectionItem 
+                                                    documentId="idUploadCollection2" 
+                                                    press="onAttachItemOpen1" 
+                                                    fileName="{AwardAttachmentMDL>FileName}" 
+                                                    enableEdit="{ViewModel>/editable}" 
+                                                    enableDelete="{ViewModel>/editable}" 
+                                                    visibleDelete="{ViewModel>/editable}" 
+                                                    deletePress="onDeleteFileItem" 
+                                                    visibleEdit="false" 
+                                                    selected="false" />
+                                            </items>
+                                        </UploadCollection>
+                                        </Panel>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>                     
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentRight>
+                            <Button id="idSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" visible="true" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

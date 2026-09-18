@@ -1,0 +1,158 @@
+<mvc:View
+    controllerName="zappraisalappr.controller.RepList"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:commons="sap.suite.ui.commons"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+
+    <App id="App">
+        <pages>
+            <Page id="page" title="Representation" showHeader="true">
+                <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {HeaderMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {HeaderMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                            <uxap:actions />
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" title="Pending Request" showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Pending Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel>
+                                                <t:Table 
+                                                    id="idRepresentation" 
+                                                    rowSelectionChange="onPressNext" 
+                                                    rows="{ApproverListMDL>/}" 
+                                                    class="sapUiSizeCompact" 
+                                                    enableSelectAll="false" 
+                                                    visibleRowCountMode="Auto"
+                                                    alternateRowColors="false"
+                                                    selectionMode="None"
+                                                    editable="false"
+                                                    enableCellFilter="true"
+                                                    selectionBehavior="RowOnly"
+                                                    minAutoRowCount="10"
+                                                    rowActionCount="1"
+                                                    
+                                                >
+                                                <t:rowSettingsTemplate>
+                                                    <t:RowSettings 
+                                                        highlight="{ApproverListMDL>RowHighlight}" />
+                                                </t:rowSettingsTemplate>
+                                                    <t:columns>
+                                                        <t:Column width="15rem" autoResizable="true" sortProperty="FisicalYear" filterProperty="FisicalYear" >
+                                                            <Label text="Financial Year" />
+                                                            <t:template>
+                                                                <Text text="{ApproverListMDL>FisicalYear}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="20rem" autoResizable="true" sortProperty="RequestId" filterProperty="RequestId">
+                                                            <Label text="RequestId" />
+                                                            <t:template>
+                                                                <Text text="{ApproverListMDL>RequestId}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column id="idAppraiseePf" width="10rem" autoResizable="true" sortProperty="Pernr" filterProperty="Pernr">
+                                                            <Label text="PFID" />
+                                                            <t:template>
+                                                                <Text text="{ApproverListMDL>Pernr}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="25rem" autoResizable="true" sortProperty="Name" filterProperty="Name">
+                                                            <Label text="Name" />
+                                                            <t:template>
+                                                                <Text text="{ApproverListMDL>Name}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="30rem" autoResizable="true" filterProperty="Reqtx">
+                                                            <Label text="Status" />
+                                                            <t:template>
+                                                                <Text text="{ApproverListMDL>Reqtx}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="14rem" autoResizable="true" sortProperty="Reporting Review Status" filterProperty="Reporting Review Status" visible="false">
+                                                            <Label text="Reporting Review Status" />
+                                                            <t:template>
+                                                                <Text text="{ApproverListMDL>}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="14rem" autoResizable="true" sortProperty="Reviewing Authority Status" filterProperty="Reviewing Authority Status" visible="false">
+                                                            <Label text="Reviewing Authority Status" />
+                                                            <t:template>
+                                                                <Text text="{ApproverListMDL>}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="14rem" autoResizable="true" sortProperty="Accepting Authority Status" filterProperty="Accepting Authority Status" visible="false">
+                                                            <Label text="Accepting Authority Status" />
+                                                            <t:template>
+                                                                <Text text="{ApproverListMDL>}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                    </t:columns>
+                                                    <t:rowActionTemplate >
+                                                        <t:RowAction >
+                                                            <t:items >
+                                                                <t:RowActionItem 
+                                                                    type="Navigation"
+                                                                    text= 'Details'
+                                                                    icon= 'sap-icon://slim-arrow-right'
+                                                                    press= 'onPressNext'
+                                                                >
+                                                                </t:RowActionItem>
+                                                            </t:items>
+                                                        </t:RowAction>
+                                                    </t:rowActionTemplate>
+                                                </t:Table>
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <!-- <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idBtnNext" type="Accept" text="Next" press="onPressNext" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

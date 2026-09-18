@@ -1,0 +1,9 @@
+/* Warning Row Highlight - Light Orange */
+.sapUiTableRowHighlightWarning {
+    background-color: #FFE0B2 !important;
+}
+
+/* Optional: Slightly darker orange for the indicator */
+.sapUiTableRowHighlight.sapUiTableRowHighlightWarning {
+    background-color: #FFD580 !important;
+}

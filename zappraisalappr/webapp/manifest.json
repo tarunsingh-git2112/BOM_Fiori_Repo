@@ -1,0 +1,208 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zappraisalappr",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "78bc6ae5-80bb-4609-ba1f-520b606a89b2"
+    },
+    "dataSources": {
+			"mainService": {
+				"uri": "/sap/opu/odata/sap/ZAP_GW_APPRAISAL_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			}
+		}
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+       "sap.m": {},
+				"sap.ui.core": {},
+				"sap.f": {},
+				"sap.suite.ui.generic.template": {},
+				"sap.ui.comp": {},
+				"sap.ui.generic.app": {},
+				"sap.ui.table": {},
+				"sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zappraisalappr.i18n.i18n"
+        }
+      },
+      "oGlobalModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"preload": false
+			},
+			"": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {}
+			}
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+		"controlAggregation": "beginColumnPages",
+		"controlId": "layout",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "zappraisalappr.view",
+		"bypassed": {
+					"target": "Master"
+				}
+      },
+      "routes": [
+        {
+					"name": "Master",
+					"pattern": "",
+					"target": [
+						"Master"
+					]
+				},
+				{
+					"name": "APARList",
+					"pattern": "APARList",
+					"target": [
+						"Master",
+						"APARList"
+					]
+				},
+				{
+					"name": "RepList",
+					"pattern": "RepList",
+					"target": [
+						"Master",
+						"RepList"
+					]
+				},
+				{
+					"name": "Representation",
+					"pattern": "Representation/{RequestId}/{Pernr}/{FiscalYearBegda}/{FiscalYearEndda}",
+					"target": [
+						"Master",
+						"Representation"
+					]
+				},
+				{
+					"name": "APAR",
+					"pattern": "APAR/{RequestId}/{Pernr}/{FiscalYearBegda}/{FiscalYearEndda}/{sLoginAuthority}",
+					"target": [
+						"Master",
+						"APAR"
+					]
+				},
+				{
+					"name": "AwardStaff",
+					"pattern": "AwardStaff/{RequestId}/{Pernr}/{FiscalYearBegda}/{FiscalYearEndda}",
+					"target": [
+						"Master",
+						"AwardStaff"
+					]
+				},
+				{
+					"name": "RepresentAward",
+					"pattern": "RepresentAward/{RequestId}/{Pernr}/{FiscalYearBegda}/{FiscalYearEndda}",
+					"target": [
+						"Master",
+						"RepresentAward"
+          ]
+        }
+      ],
+      "targets": {
+        "Master": {
+					"viewLevel": 0,
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Master",
+					"viewName": "Master"
+				},
+				"APARList": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "APARList",
+					"viewName": "APARList"
+				},
+				"RepList": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "RepList",
+					"viewName": "RepList"
+				},
+				"Representation": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "Representation",
+					"viewName": "Representation"
+				},
+				"APAR": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "APAR",
+					"viewName": "APAR"
+				},
+				"AwardStaff": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "AwardStaff",
+					"viewName": "AwardStaff"
+				},
+				"RepresentAward": {
+					"controlAggregation": "midColumnPages",
+					"viewId": "RepresentAward",
+					"viewName": "RepresentAward"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zappraisalappr.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    },
+	"flexBundle": false
+  }
+}

@@ -1,0 +1,769 @@
+<mvc:View
+    controllerName="zappraisalappr.controller.Representation"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:commons="sap.suite.ui.commons"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page
+                id="page"
+                title="Representation Approver"
+                showNavButton="true"
+                showHeader="true"
+                navButtonPress="onPressNavBack"
+                class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding"
+                busy="{ViewModel>/busyPage}"
+                busyIndicatorDelay="{ViewModel>/delayPage}"
+            >
+                <headerContent>
+                    <Button
+                        type="Accept"
+                        id="idFull1"
+                        icon="sap-icon://full-screen"
+                        press="handleFullScreen"
+                        tooltip="Enter Full Screen Mode"
+                        enabled="{= ${device>/system/phone} ? false : true }"
+                    />
+                    <Button
+                        type="Accept"
+                        id="idExitFull"
+                        icon="sap-icon://exit-full-screen"
+                        press="handleExitFullScreen"
+                        tooltip="Exit Full Screen Mode"
+                        enabled="{= ${device>/system/phone} ? false : true }"
+                    />
+                    <Button
+                        type="Transparent"
+                        icon="sap-icon://decline"
+                        press="handleClose"
+                        tooltip="Close column"
+                        visible="{= ${device>/system/phone} ? true : false }"
+                    />
+                </headerContent>
+                <uxap:ObjectPageLayout
+                    id="ObjectPageLayout"
+                    showTitleInHeaderContent="true"
+                    alwaysShowContentHeader="false"
+                    useIconTabBar="true"
+                    preserveHeaderStateOnScroll="true"
+                    headerContentPinnable="true"
+                    isChildPage="true"
+                    enableLazyLoading="false"
+                >
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle
+                            id="ObjectPageDynamicHeaderTitle"
+                        >
+                            <uxap:actions>
+                                <Title
+                                    id="idAppYear"
+                                    text="Appraisal Year:"
+                                    wrapping="true"
+                                />
+                                <Text
+                                    id="idButt"
+                                    text="{ViewModel>/StartYear}-{ViewModel>/EndYear}"
+                                />
+                            </uxap:actions>
+                            <uxap:actions>
+                                <!-- <FlexBox id="FlexBoxSwitchUser"> -->
+                                <Button
+                                    id="idDownload"
+                                    text="Download/Preview"
+                                    type='Transparent'
+                                    class="sapUiSizeCompact"
+                                    press="onPressdownload"
+                                />
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox
+                                    id="FlexBox1"
+                                    wrap="Wrap"
+                                    fitContainer="true"
+                                    alignItems="Center"
+                                >
+                                    <Title
+                                        id="TitleName"
+                                        text="Name: {HeaderMDL>/Name}"
+                                        wrapping="true"
+                                    />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox
+                                    id="FlexBox11"
+                                    wrap="Wrap"
+                                    fitContainer="true"
+                                    alignItems="Center"
+                                >
+                                    <FlexBox
+                                        id="FlexBox12"
+                                        wrap="NoWrap"
+                                        fitContainer="true"
+                                        alignItems="Center"
+                                        class="sapUiTinyMarginEnd"
+                                    >
+                                        <Title
+                                            id="TitleName1"
+                                            text="Name: {HeaderMDL>/Name}"
+                                            wrapping="true"
+                                        />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title
+                                    id="TitlePF"
+                                    text="PF Number: {HeaderMDL>/Pernr}"
+                                    wrapping="true"
+                                />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title
+                                    id="TitlePF1"
+                                    text="PF Number: {HeaderMDL>/Pernr}"
+                                    wrapping="true"
+                                />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <FlexBox justifyContent="SpaceBetween">
+                            <Text
+                                id="idAppYearMob"
+                                text="Appraisal Year"
+                                wrapping="true"
+                                visible="false"
+                            />
+                            <Button
+                                id="idButMob"
+                                text="{ViewModel>/StartYear}-{ViewModel>/EndYear}"
+                                type="Transparent"
+                                enabled="false"
+                                visible="false"
+                            />
+                        </FlexBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection
+                            id="ObjectPageSection1"
+                            titleUppercase="false"
+                            visible="true"
+                        >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection
+                                    id="OjectPageSubSection1"
+                                    titleUppercase="false"
+                                    title="Officer Representation"
+                                    visible="true"
+                                >
+                                    <VBox>
+                                        <f:SimpleForm
+                                            id="idPastyearMarks"
+                                            title="Past 3 Years Appraisal Marks"
+                                            layout="ColumnLayout"
+                                            labelSpanXL="12"
+                                            labelSpanL="12"
+                                            labelSpanM="12"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="4"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="2"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="true"
+                                            editable="false"
+                                        >
+                                            <Label
+                                                text="{oPastyearmarksMDL>/results/0/Key}"
+                                            />
+                                            <Text
+                                                text="{oPastyearmarksMDL>/results/0/Value}"
+                                            />
+                                            <Label
+                                                text="{oPastyearmarksMDL>/results/1/Key}"
+                                            />
+                                            <Text
+                                                text="{oPastyearmarksMDL>/results/1/Value}"
+                                            />
+                                            <Label
+                                                text="{oPastyearmarksMDL>/results/2/Key}"
+                                            />
+                                            <Text
+                                                text="{oPastyearmarksMDL>/results/2/Value}"
+                                            />
+                                        </f:SimpleForm>
+                                        <Panel>
+                                            <f:SimpleForm
+                                                id="idAuthorityDetails"
+                                                title="AuthorityDetails"
+                                                layout="ColumnLayout"
+                                                labelSpanXL="12"
+                                                labelSpanL="12"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="4"
+                                                emptySpanL="4"
+                                                emptySpanM="4"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="true"
+                                                editable="false"
+                                            >
+                                                <f:content>
+                                                    <Label
+                                                        text="Reporting Authority PF"
+                                                    />
+                                                    <Text
+                                                        text=" {AppraisalDetailsMDL>/ReportingPernr}"
+                                                    />
+                                                    <Label
+                                                        text="Reviewing Authority PF"
+                                                    />
+                                                    <Text
+                                                        text="{AppraisalDetailsMDL>/ReviewingPernr}"
+                                                    />
+                                                    <Label
+                                                        text="Accepting Authority PF"
+                                                    />
+                                                    <Text
+                                                        text=" {AppraisalDetailsMDL>/AcceptingPernr}"
+                                                    />
+                                                    <Label
+                                                        text="Reporting Authority Name"
+                                                    />
+                                                    <Text
+                                                        text="{AppraisalDetailsMDL>/ReportingName}"
+                                                    />
+                                                    <Label
+                                                        text="Reviewing Authority Name"
+                                                    />
+                                                    <Text
+                                                        text="{AppraisalDetailsMDL>/ReviewingName}"
+                                                    />
+                                                    <Label
+                                                        text="Accepting Authority Name"
+                                                    />
+                                                    <Text
+                                                        text="{AppraisalDetailsMDL>/AcceptingName}"
+                                                    />
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </Panel>
+                                        <Panel>
+                                            <t:Table
+                                                id="idSummaryFeed"
+                                                rowSelectionChange="onSelRow"
+                                                class="sapUiSizeCompact"
+                                                enableSelectAll="false"
+                                                busy="{oGlobalModel>/BusyIndicator}"
+                                                busyIndicatorDelay="{oGlobalModel>/BusyIndicatorDelay}"
+                                                rows="{OverallSummaryMDL>/}"
+                                                selectionMode="None"
+                                                visibleRowCount="{ViewModel>/SummaryRowcount}"
+                                                visibleRowCountMode="Fixed"
+                                            >
+                                                <t:extension>
+                                                    <Title text="Summary" />
+                                                    <OverflowToolbar />
+                                                </t:extension>
+                                                <t:columns>
+                                                    <t:Column
+                                                        width="15rem"
+                                                        autoResizable="true"
+                                                    >
+                                                        <Label
+                                                            text="Description"
+                                                        />
+                                                        <t:template>
+                                                            <Text
+                                                                text="{OverallSummaryMDL>ParameterDescription}"
+                                                            />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column
+                                                        width="10rem"
+                                                        autoResizable="true"
+                                                    >
+                                                        <Label
+                                                            text="Branch Text"
+                                                        />
+                                                        <t:template>
+                                                            <Text
+                                                                text="{OverallSummaryMDL>BranchText}"
+                                                            />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column
+                                                        width="10rem"
+                                                        autoResizable="true"
+                                                    >
+                                                        <Label
+                                                            text="Branch Code"
+                                                        />
+                                                        <t:template>
+                                                            <Text
+                                                                text="{OverallSummaryMDL>BranchCode}"
+                                                            />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column
+                                                        width="10rem"
+                                                        autoResizable="true"
+                                                    >
+                                                        <Label
+                                                            text="Branch Start date"
+                                                        />
+                                                        <t:template>
+                                                            <Text
+                                                                text="{path: 'OverallSummaryMDL>BranchBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                            />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column
+                                                        width="10rem"
+                                                        autoResizable="true"
+                                                    >
+                                                        <Label
+                                                            text="Branch End date"
+                                                        />
+                                                        <t:template>
+                                                            <Text
+                                                                text="{path: 'OverallSummaryMDL>BranchEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                            />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column
+                                                        width="10rem"
+                                                        autoResizable="true"
+                                                    >
+                                                        <Label
+                                                            text="Maximum Marks"
+                                                        />
+                                                        <t:template>
+                                                            <Text
+                                                                text="{OverallSummaryMDL>MaxMarks}"
+                                                            />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column
+                                                        width="10rem"
+                                                        autoResizable="true"
+                                                        visible="true"
+                                                    >
+                                                        <Label
+                                                            text="Reporting Authority Marks"
+                                                        />
+                                                        <t:template>
+                                                            <Text
+                                                                text="{OverallSummaryMDL>ReportingMarks}"
+                                                            />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column
+                                                        width="10rem"
+                                                        autoResizable="true"
+                                                        visible="true"
+                                                    >
+                                                        <Label
+                                                            text="Reviewing Authority Marks"
+                                                        />
+                                                        <t:template>
+                                                            <Text
+                                                                text="{OverallSummaryMDL>ReviewingMarks}"
+                                                            />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column
+                                                        width="10rem"
+                                                        autoResizable="true"
+                                                        visible="true"
+                                                    >
+                                                        <Label
+                                                            text="Accepting Authority Marks"
+                                                        />
+                                                        <t:template>
+                                                            <Text
+                                                                text="{OverallSummaryMDL>AcceptingMarks}"
+                                                            />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column
+                                                        width="10rem"
+                                                        autoResizable="true"
+                                                        visible="true"
+                                                    >
+                                                        <Label
+                                                            text="Admin Marks"
+                                                        />
+                                                        <t:template>
+                                                            <Input
+                                                                value="{OverallSummaryMDL>AdminMarks}"
+                                                                editable="{ViewModel>/AdminMarks}"
+                                                                valueState="{OverallSummaryMDL>ErrorStateAdmin}"
+                                                                change="onChangeAdminMarks"
+                                                            />
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                                <!-- <t:footer>
+                                                        <Toolbar>
+                                                            <Label text="Total Marks" width="55%"/> 
+                                                            <Text  text="{ViewModel>/MaxMarks}" width="5%" visible="true" textAlign="Center" wrapping="true"/>
+                                                            <Text  text="{AppraisalDetailsMDL>/ReportingMarks}" width="5%" visible="true" textAlign="Center" wrapping="true"/>
+                                                            <Text  text="{AppraisalDetailsMDL>/ReviewingMarks}" visible="true" width="5%" textAlign="Center" wrapping="true"/>
+                                                            <Text  text="{AppraisalDetailsMDL>/ReviewingMarks}" visible="true" width="5%" textAlign="Center" wrapping="true"/>
+                                                            <Text  text="{AppraisalDetailsMDL>/AdminMarks}" visible="true" width="5%" textAlign="Center" wrapping="true"/>
+                                                        </Toolbar>
+                                                    </t:footer> -->
+                                                <!-- <t:footer>
+                                                        <Toolbar>
+                                                            <Label text="Total Marks" /> 
+                                                            <Text  text="{ViewModel>/MaxMarks}" visible="true" textAlign="Center" wrapping="true"/>
+                                                            <Text  text="{AppraisalDetailsMDL>/ReportingMarks}" visible="true" wrapping="true" />
+                                                            <Text  text="{AppraisalDetailsMDL>/ReviewingMarks}" visible="true" wrapping="true" />
+                                                            <Text  text="{AppraisalDetailsMDL>/ReviewingMarks}" visible="true" wrapping="true" />
+                                                            <Text  text="{AppraisalDetailsMDL>/AdminMarks}" visible="true" wrapping="true" />
+                                                        </Toolbar>
+                                                    </t:footer> -->
+
+                                                <!-- <t:footer>
+                                                    <Toolbar>
+                                                        <Label
+                                                            text="Total Marks"
+                                                            width="55rem"/>
+
+                                                        <Text
+                                                            text="{ViewModel>/MaxMarks}"
+                                                            width="10rem"
+                                                            textAlign="Center"
+                                                            wrapping="true"
+                                                            visible="true"
+                                                        />
+
+                                                        <Text
+                                                            text="{AppraisalDetailsMDL>/ReportingMarks}"
+                                                            width="10rem"
+                                                            textAlign="Center"
+                                                            wrapping="true"
+                                                            visible="true"
+                                                        />
+
+                                                        <Text
+                                                            text="{AppraisalDetailsMDL>/ReviewingMarks}"
+                                                            width="10rem"
+                                                            textAlign="Center"
+                                                            wrapping="true"
+                                                            visible="true"
+                                                        />
+
+                                                        <Text
+                                                            text="{AppraisalDetailsMDL>/AcceptingMarks}"
+                                                            width="10rem"
+                                                            textAlign="Center"
+                                                            wrapping="true"
+                                                            visible="true"
+                                                        />
+
+                                                        <Text
+                                                            text="{AppraisalDetailsMDL>/AdminMarks}"
+                                                            width="10rem"
+                                                            textAlign="Center"
+                                                            wrapping="true"
+                                                            visible="true"
+                                                        />
+                                                    </Toolbar>
+                                                </t:footer> -->
+                                                <t:footer>
+    <Toolbar>
+
+        <!-- Space for Branch Start Date + Branch End Date -->
+        <Label
+            text="Total Marks"
+            width="20rem" />
+
+        <!-- Maximum Marks -->
+        <Text
+            text="{ViewModel>/MaxMarks}"
+            width="10rem"
+            textAlign="Center"
+            wrapping="true" />
+
+        <!-- Reporting Authority Marks -->
+        <Text
+            text="{AppraisalDetailsMDL>/ReportingMarks}"
+            width="10rem"
+            textAlign="Center"
+            wrapping="true" />
+
+        <!-- Reviewing Authority Marks -->
+        <Text
+            text="{AppraisalDetailsMDL>/ReviewingMarks}"
+            width="10rem"
+            textAlign="Center"
+            wrapping="true" />
+
+        <!-- Accepting Authority Marks -->
+        <Text
+            text="{AppraisalDetailsMDL>/AcceptingMarks}"
+            width="10rem"
+            textAlign="Center"
+            wrapping="true" />
+
+        <!-- Admin Marks -->
+        <Text
+            text="{AppraisalDetailsMDL>/AdminMarks}"
+            width="10rem"
+            textAlign="Center"
+            wrapping="true" />
+
+    </Toolbar>
+</t:footer>
+                                            </t:Table>
+                                        </Panel>
+
+                                        <Panel>
+                                            <f:SimpleForm
+                                                id="idAchmark"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="3"
+                                                labelSpanM="3"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="true"
+                                                emptySpanXL="0"
+                                                emptySpanL="4"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="true"
+                                                editable="false"
+                                                busy="{oGlobalModel>/BusyIndicator}"
+                                                busyIndicatorDelay="{oGlobalModel>/BusyIndicatorDelay}"
+                                            >
+                                                <f:content>
+                                                    <Label
+                                                        text="Achived Marks out of 100 by Reporting Authority"
+                                                        visible="true"
+                                                    />
+                                                    <Input
+                                                        value="{AppraisalDetailsMDL>/ReportingMarks}"
+                                                        editable="false"
+                                                        visible="true"
+                                                        width="50%"
+                                                    />
+                                                    <Label
+                                                        text="Achived Marks out of 100 by Reviewing Authority"
+                                                        visible="true"
+                                                    />
+                                                    <Input
+                                                        value="{AppraisalDetailsMDL>/ReviewingMarks}"
+                                                        visible="true"
+                                                        editable="false"
+                                                        width="50%"
+                                                    />
+                                                    <Label
+                                                        text="Accepting Authority Marks"
+                                                        visible="true"
+                                                    />
+                                                    <Input
+                                                        value="{AppraisalDetailsMDL>/AcceptingMarks}"
+                                                        visible="true"
+                                                        width="50%"
+                                                        editable="false"
+                                                    />
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </Panel>
+
+                                        <f:SimpleForm>
+                                            <Label
+                                                id="idComments"
+                                                text="Appriasee Comments"
+                                            />
+                                            <TextArea
+                                                value="{AppraisalDetailsMDL>/RepresentationComment}"
+                                                width="80%"
+                                                editable="false"
+                                                growing="true"
+                                            />
+                                        </f:SimpleForm>
+
+                                        <Panel>
+                                            <UploadCollection
+                                                id="idUploadCollection"
+                                                busy="{ViewModel>/BusyAttachment}"
+                                                maximumFilenameLength="60"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="true"
+                                                fileType="pdf,jpg"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onAttachmentPress"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts1"
+                                                uploadButtonInvisible="true"
+                                                numberOfAttachmentsText="Appraisee Attachment"
+                                                items="{
+                                                path: 'AppriasaeeoffAttachmentMDL>/',
+                                                templateShareable: false,
+                                                sorter: {
+                                                    path: 'AttachSectionText',
+                                                    descending: false,
+                                                    group: false
+                                                }
+                                            }"
+                                            >
+                                                <items>
+                                                    <UploadCollectionItem
+                                                        documentId="idUploadCollection"
+                                                        press="onAttachItemOpen"
+                                                        fileName="{AppriasaeeoffAttachmentMDL>FileName}"
+                                                        enableEdit="false"
+                                                        enableDelete="false"
+                                                        visibleDelete="false"
+                                                        visibleEdit="false"
+                                                        selected="true"
+                                                    />
+                                                </items>
+                                            </UploadCollection>
+                                        </Panel>
+
+                                        <f:SimpleForm>
+                                            <Label
+                                                id="idAdimaction"
+                                                text="Admin Action"
+                                                required="true"
+                                            />
+                                            <ComboBox
+                                                id="idAdimAction1"
+                                                selectedKey="{AppraisalDetailsMDL>/AdminStatus}"
+                                                width="80%"
+                                                visible="true"
+                                                editable="{ViewModel>/AdminAction}"
+                                            >
+                                                <core:Item
+                                                    key="ACCEPT"
+                                                    text="Accept"
+                                                />
+                                                <core:Item
+                                                    key="REJECT"
+                                                    text="Reject"
+                                                />
+                                            </ComboBox>
+                                            <Label
+                                                id="idAdminComment"
+                                                text="Admin Comments"
+                                                required="true"
+                                            />
+                                            <TextArea
+                                                id="idadminComment"
+                                                value="{AppraisalDetailsMDL>/AdminComment}"
+                                                width="80%"
+                                                editable="{ViewModel>/AdminComments}"
+                                                maxLength="500"
+                                                growing="true"
+                                                showExceededText="true"
+                                                valueState="{= ${AppraisalDetailsMDL>/AdminComment}.length > 500 ? 'Error' : 'None' }"
+                                            />
+                                        </f:SimpleForm>
+                                        <Panel>
+                                            <UploadCollection
+                                                id="idUploadCollection2"
+                                                busy="{ViewModel>/BusyAttachment}"
+                                                maximumFilenameLength="60"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="true"
+                                                fileType="pdf,jpg"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onAttachmentPress"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts1"
+                                                uploadButtonInvisible="{= ${ViewModel>/uploadButtonInvisible} ? true : false}"
+                                                items="{
+                                                path: 'RepresentoffAttachmentMDL>/',
+                                                templateShareable: false,
+                                                sorter: {
+                                                    path: 'AttachSectionText',
+                                                    descending: false,
+                                                    group: false
+                                                }
+                                            }"
+                                            >
+                                                <items>
+                                                    <UploadCollectionItem
+                                                        documentId="idUploadCollection"
+                                                        press="onAttachItemOpen1"
+                                                        fileName="{RepresentoffAttachmentMDL>FileName}"
+                                                        enableEdit="{ViewModel>/attachmentEdit}"
+                                                        enableDelete="{ViewModel>/editable}"
+                                                        visibleDelete="{ViewModel>/editable}"
+                                                        deletePress="onDeleteFileItem"
+                                                        visibleEdit="false"
+                                                        selected="false"
+                                                    />
+                                                </items>
+                                            </UploadCollection>
+                                        </Panel>
+                                        <CheckBox
+                                            id="idDeclCheckBox"
+                                            wrapping="true"
+                                            text="The final allotted marks and final admin action has been verified before submission."
+                                        />
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                    <Bar
+                        id="bar"
+                        design="Auto"
+                    >
+                        <contentRight>
+                            <Button
+                                id="idSubmit"
+                                type="Accept"
+                                text="Submit"
+                                press="onPressSubmit"
+                                class="sapUiSizeCompact"
+                                visible="true"
+                                enabled="true"
+                            />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

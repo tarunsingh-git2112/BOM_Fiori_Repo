@@ -1,0 +1,29 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+<Dialog id="idValueHelpDialog" contentHeight="10rem" title="TargetCriteria" contentWidth="10rem">
+    <content>
+           <Table id="idtable" noDataText="{i18n>No Data}" growing="true" growingThreshold="20" growingScrollToLoad="true" items="{KRAforZoHoValueMDL>/}">
+                <columns>
+                    <Column width="5rem">
+                        <header>
+                            <Text text="Target Criteria"/>
+                        </header>
+                    </Column>
+                    <Column width="5rem">
+                        <header>
+                            <Text text="Mark Alloted"/>
+                        </header>
+                    </Column>
+                </columns>
+                <ColumnListItem press="onPressTargetCriteria" type="Active">
+                    <cells>
+                        <Text text="{KRAforZoHoValueMDL>Value}"/>
+                        <Text text="{KRAforZoHoValueMDL>Key}"/>
+                    </cells>
+                </ColumnListItem>
+            </Table>
+    </content>
+    <endButton>
+            <Button text="Close" type="Emphasized" press="onDialogClose"/>
+    </endButton>
+</Dialog>
+</core:FragmentDefinition>
