@@ -1,0 +1,189 @@
+<mvc:View
+    controllerName="zassetliabapr.controller.Shares"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <Shell id="shell">
+        <App >
+            <pages>
+                <Page  showHeader="true" title="Shares – Purchases / Sale Information" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <!-- <headerContent>
+          <Button visible="false"  type="Emphasized" text="Same as Last year" press="onSameLastYearPressed"  class="sapUiSizeCompact"/>
+         </headerContent> -->
+                         <headerContent>
+                        <Toolbar>
+                        <!-- <ToolbarSpacer/> -->
+       	                    <MenuButton text="Navigation">
+			                    <menu>
+				                    <Menu>
+                                        <MenuItem text="Land and Building"  press="onPressLand" />
+                                        <MenuItem text="Loans"  press="onPressLoans"/>
+                                        <MenuItem text="Vehicle"  press="onPressVeh" />
+                                        <MenuItem text="Insurance"  press="onPressIns" />
+                                        <MenuItem text="Jewellery"  press="onPressJew"/>
+                                        <MenuItem text="Shares"  press="onPressShares" />
+                                        <MenuItem text="Deposits"  press="onPressDep" />
+                                        <MenuItem text="Articles"  press="onPressArt"/>
+                                        <MenuItem text="Credit Card"  press="onPressCredit" />
+                                        <MenuItem text="Loans"  press="onPressLoans" />
+                                        <MenuItem text="Family"  press="onPressFamily"/>
+                                        <MenuItem text="Spouse Earning"  press="onPressEar" />
+                                        <MenuItem text="Sources"  press="onPressSources" />
+                                        <MenuItem text="Summary"  press="onPressSumm"/>			
+				                    </Menu>
+			                    </menu>
+		                    </MenuButton>
+                                    <!-- <Button visible="true"  type="Emphasized" press="onInstructionPopup" icon="sap-icon://message-information" class="sapUiSizeCompact"/> -->
+                                    <!-- <Button visible="true" type="Emphasized" text="Same as Last year" press="onSameLastYearPressed" class="sapUiSizeCompact" /> --> 
+                        </Toolbar>
+		        </headerContent>
+
+         <VBox >
+          <f:SimpleForm visible="false" editable="true"  layout="ColumnLayout" 
+           labelSpanXL="4"
+			labelSpanL="4"
+			labelSpanM="12"
+			labelSpanS="12"
+			emptySpanXL="0"
+			emptySpanL="0"
+			emptySpanM="0"
+			emptySpanS="0"
+			columnsXL="2"
+			columnsL="2"
+			columnsM="2"
+		 adjustLabelSpan="true" 
+         singleContainerFullSize="true" class="sapUiSizeCompact">
+         <f:content>
+         
+                 
+                
+                	<core:Title text="Shares – Purchases / Sale Information" />
+                    <Label text="All Shares Transaction" />
+                    <ComboBox id="idTransaction" items="" >
+                   <core:Item key="" text=""/>
+                       </ComboBox> 
+                    
+                         <Label text="Date of Sale" />
+                         <DatePicker id="idSaleDate" value=""    valueFormat="dd.MM.yyyy"  displayFormat="dd.MM.yyyy" />                       
+                    
+                          <Label text="No of Shares" />
+                         <Input id="idShares"></Input> 
+                         <Label text="Description"></Label>
+                         <Input id="idDes"></Input>
+                         <Label text="Purchase Value od Share"></Label>
+                         <Input id="idPurVal"></Input>
+                         <Label text="Sale Value of Share"></Label>
+                         <Input id="idSaleVal"></Input>
+                        
+                          <core:Title />
+                           <Label text="Name Of Company" />
+                         <Input id="idCompany"></Input>  
+                         <Label text="Held in Name of Self or Family Members" />
+                          <Input id="idHeldName"></Input>
+                          <Label text="Total Purchase Value of Shares"></Label>
+                         <Input id="idTotPurVal"></Input>
+                         <Label text="Total Income from Sale"></Label>
+                         <Input id="idTotIncome"></Input>
+                          <Label text="Total Sale Value of Shares"></Label>
+                         <Input id="idTotsalval"></Input>
+                          <Label />
+                          <Text />
+                           <Label />
+                          <Text ></Text>
+                         
+                        <Button text="Add" id="idAddBtn" visible="true" type="Default" press="onPressAdd" ></Button> 
+                             <Button text="Update" id="idUpdateBtn" visible="false" type="Default" press="onPressUpdate" ></Button> 
+                                <Button text="Cancel" id="idCancelBtn" visible="false" type="Default" press="OnPressCancel" ></Button> 
+                             </f:content>
+                    </f:SimpleForm>
+                 <core:Fragment fragmentName="zassetliabapr.fragments.Stock" type="XML"/>   
+         </VBox>
+
+                <Panel id="idAttachpanel" headerText="Attachments" visible="true">
+                                    <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                                       <columns>
+                                          <Column demandPopin="true">
+                                             <Text text="{i18n>FileName}" />
+                                          </Column>
+                                       </columns>
+                                       <items>
+                                          <ColumnListItem type="Inactive">
+                                             <cells>
+                                                <Link text="{AttachModel>FileName}" press="handleLinkPress" />
+                                             </cells>
+                                          </ColumnListItem>
+                                       </items>
+                                    </Table>
+                                </Panel>
+
+               <footer>
+                  <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                     <Button visible="true" id="idSHBack" type="Accept" text="Back" press="onPressBack" icon="sap-icon://sys-back" class="sapUiSizeCompact"/>
+				         <ToolbarSpacer/>
+                     <Button id="idShaRejRe" visible="true" type="Reject" text="Reject Reason" press="onPressRejectReason" class="sapUiSizeCompact" />
+                     <Button visible="true" id="bShaApp" type="Accept" text="Approve" press="onApprove"  icon="sap-icon://employee-approvals" class="sapUiSizeCompact"/>
+                     <Button visible="true" id="bShaRej" type="Reject" text="Reject" press="onReject" icon="sap-icon://employee-rejections"  class="sapUiSizeCompact"/>           	
+                     <Button visible="true" id="idSHBtnNext" type="Accept" text="Next" press="onPressNext" icon="sap-icon://open-command-field" class="sapUiSizeCompact"/>
+                  </OverflowToolbar>
+               </footer>
+
+                  
+             </Page>
+             <Page visible="false">
+
+             	<Dialog id="diaNotesShare" 
+			title="{i18n>bNotesT}">
+			<content>
+				<f:Form>
+					<f:layout>
+						<f:ResponsiveGridLayout columnsL="1"
+							columnsM="1">
+						</f:ResponsiveGridLayout>
+					</f:layout>
+
+					<f:formContainers>
+						<f:FormContainer>
+							<f:FormElement>
+								<TextArea id="taAttNotesShare" 
+									maxLength="100" visible="true" liveChange="fnlivechange"
+									enabled="true">
+								</TextArea>
+								<!-- <TextArea id="taAttNotesShare" 
+									maxLength="400" visible="true" liveChange="fnlivechange"
+									enabled="true">
+								</TextArea> -->
+
+
+
+							</f:FormElement>
+						</f:FormContainer>
+					</f:formContainers>
+				</f:Form>
+			</content>
+
+			<buttons>
+				<Button id="bSaveNoteShare" text="{i18N>SaveAtt}"
+					icon="sap-icon://save" visible="true" press="bSaveNoteAtt"
+					class="agreebtn">
+				</Button>
+
+				<Button id="bCloseNoteShare" text="{i18N>CloseAtt}"
+					icon="sap-icon://sys-cancel" visible="true" press="bCloseNoteAtt"
+					class="closebtn">
+				</Button>
+			</buttons>
+		</Dialog>
+	</Page>
+
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>
