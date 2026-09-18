@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZTR_GW_EXT_DEPUT_APPR_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="Header" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Empl./appl.name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreName" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneName" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchName" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Error" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Error" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Flag" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="Deputation" Relationship="ZTR_GW_EXT_DEPUT_APPR_SRV.HeaderToDeputation" FromRole="FromRole_HeaderToDeputation" ToRole="ToRole_HeaderToDeputation"/>
+            </EntityType>
+            <EntityType Name="Deputation" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Srno" Type="Edm.Int16" Nullable="false" sap:unicode="false" sap:label="Serial no" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Request Id" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AppStDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Application start dt" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AppEndDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Application end date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Empl./appl.name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CurrentCadre" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Cadre code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CurrZone" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Current zone" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CurrBranch" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Current branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AppDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Application date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrgName" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Applied organiz Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PositionName" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Position name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TypeOfDeput" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Type of deputation" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DeputedOrgUnit" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Deputed org unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DepStDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Deputation start dat" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DepEndDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Deputation end date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DeputPosCode" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Deputation pos code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Application Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Flag" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PayrollType" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Reason f.Action" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PayrollArea" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Payroll area" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="F4Values" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="CODE"/>
+                </Key>
+                <Property Name="CODE" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TEXT" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="TEXT" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="HeaderToDeputation" sap:content-version="1">
+                <End Type="ZTR_GW_EXT_DEPUT_APPR_SRV.Header" Multiplicity="1" Role="FromRole_HeaderToDeputation"/>
+                <End Type="ZTR_GW_EXT_DEPUT_APPR_SRV.Deputation" Multiplicity="*" Role="ToRole_HeaderToDeputation"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_HeaderToDeputation">
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_HeaderToDeputation">
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZTR_GW_EXT_DEPUT_APPR_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="HeaderSet" EntityType="ZTR_GW_EXT_DEPUT_APPR_SRV.Header" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="DeputationSet" EntityType="ZTR_GW_EXT_DEPUT_APPR_SRV.Deputation" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="F4ValuesSet" EntityType="ZTR_GW_EXT_DEPUT_APPR_SRV.F4Values" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <AssociationSet Name="HeaderToDeputationSet" Association="ZTR_GW_EXT_DEPUT_APPR_SRV.HeaderToDeputation" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="HeaderSet" Role="FromRole_HeaderToDeputation"/>
+                    <End EntitySet="DeputationSet" Role="ToRole_HeaderToDeputation"/>
+                </AssociationSet>
+                <FunctionImport Name="ValueHelp" ReturnType="Collection(ZTR_GW_EXT_DEPUT_APPR_SRV.F4Values)" EntitySet="F4ValuesSet" m:HttpMethod="GET">
+                    <Parameter Name="Search" Type="Edm.String" Mode="In" MaxLength="40"/>
+                    <Parameter Name="Department" Type="Edm.String" Mode="In" MaxLength="8"/>
+                </FunctionImport>
+            </EntityContainer>
+            <atom:link rel="self" href="http://sapbomdev:8000/sap/opu/odata/sap/ZTR_GW_EXT_DEPUT_APPR_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://sapbomdev:8000/sap/opu/odata/sap/ZTR_GW_EXT_DEPUT_APPR_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

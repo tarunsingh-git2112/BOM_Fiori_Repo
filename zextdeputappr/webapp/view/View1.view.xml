@@ -1,0 +1,234 @@
+<mvc:View controllerName="zextdeputappr.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" 
+     xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core"
+    displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:ui="sap.ui.table"
+    xmlns="sap.m">
+   <App id="app">
+    <pages>
+      <Page id="page" showHeader="true"  class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+           
+           <uxap:ObjectPageLayout id="IdObjectPageLayout" 	enableLazyLoading="true"
+		useIconTabBar="true"
+		showTitleInHeaderContent="true"
+		upperCaseAnchorBar="false" navigate="onNavigate">
+        <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}{RotationModel>/Name}"  />
+            </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text text="{RotationModel>/Pernr}"  />	
+            </HBox>
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped" text="{RotationModel>/Name}" class="sapMTextBold" />		
+            </uxap:snappedContent>
+         
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation" text="{RotationModel>/CadreName}"  />
+                </HBox>
+        <HBox >
+         <Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"  text="{RotationModel>/BranchName}" />
+                </HBox>
+                <HBox >
+                   <Text text="{i18n>Zone}" />
+				    <Text id="idZone" text="{RotationModel>/ZoneName}"  />
+
+                </HBox>
+
+              </VBox>
+        </FlexBox>
+       
+        </HBox>
+        
+           </uxap:headerContent>
+           
+             <uxap:sections>
+  
+
+     <uxap:ObjectPageSection title = "Apply" titleUppercase="false" showTitle="false">
+    <uxap:subSections>
+    <uxap:ObjectPageSubSection  >
+    <uxap:blocks>
+
+    <ui:Table id="idJobTable" rows="{HOTransferLocalMDL>/}" selectionMode="MultiToggle" visibleRowCountMode="Auto"  rowHeight="50" rowSelectionChange="fnCellClick" enableSelectAll="false">
+					
+                        	<ui:columns>
+                            	<ui:Column sortProperty="HOTransferLocalMDL>Srno" autoResizable="true" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>Srno", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>RequestId"}'/>
+									</ui:customData>
+									<Text text="{i18n>Sr no}"/>
+									<ui:template>
+										<Text text="{HOTransferLocalMDL>Srno}"/>
+									</ui:template>
+								</ui:Column>
+								<ui:Column sortProperty="HOTransferLocalMDL>RequestId" autoResizable="true" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>RequestId", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>RequestId"}'/>
+									</ui:customData>
+									<Text text="{i18n>Request Id}"/>
+									<ui:template>
+										<Text text="{HOTransferLocalMDL>RequestId}"/>
+									</ui:template>
+								</ui:Column>
+                                <ui:Column  sortProperty="HOTransferLocalMDL>Pernr"  autoResizable="true" width="19rem">
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>Name", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>Name"}'/>
+									</ui:customData>
+									<Text text="{i18n>Employee Name}"/>
+									<ui:template>
+										<Text text="{HOTransferLocalMDL>Name}({HOTransferLocalMDL>Pernr})"/>
+									</ui:template>
+								</ui:Column>
+                                <ui:Column   sortProperty="HOTransferLocalMDL>CurrZone"  autoResizable="true" width="12rem">
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>CurrZone"}'/>
+									</ui:customData>
+									<Text text="Current Zone"/>
+									<ui:template>
+										<Text text="{HOTransferLocalMDL>CurrZone}"/>
+									</ui:template>
+								</ui:Column>  
+                                <ui:Column   sortProperty="HOTransferLocalMDL>CurrBranch" autoResizable="true" width="12rem">
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>CurrBranch"}'/>
+									</ui:customData>
+									<Text text="{i18n>Current Branch}"/>
+									<ui:template>
+                                    	<Text text="{HOTransferLocalMDL>CurrBranch}"/>								
+									</ui:template>
+								</ui:Column>      
+                                <ui:Column   sortProperty="HOTransferLocalMDL>CurrentCadre" autoResizable="true" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>CurrentCadre"}'/>
+									</ui:customData>
+									<Text text="{i18n>Current Cadre}"/>
+									<ui:template>
+                                    	<Text text="{HOTransferLocalMDL>CurrentCadre}"/>
+									</ui:template>
+								</ui:Column>      
+                                 <ui:Column   sortProperty="HOTransferLocalMDL>AppDate"  autoResizable="true" width="12rem" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>AppDate"}'/>
+									</ui:customData>
+									<Text text="Application Date"/>
+									<ui:template>
+										<Text text="{path:'HOTransferLocalMDL>AppDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+									</ui:template>
+								</ui:Column>  
+                                 <ui:Column   sortProperty="HOTransferLocalMDL>OrgName" autoResizable="true" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>DeputEndDt"}'/>
+									</ui:customData>
+									<Text text="Organization Name"/>
+									<ui:template>
+										<Text text="{HOTransferLocalMDL>OrgName}({HOTransferLocalMDL>DeputedOrgUnit})"/>
+									</ui:template>
+								</ui:Column> 
+                                 <ui:Column   sortProperty="HOTransferLocalMDL>TypeOfDeput"  autoResizable="true" width="12rem">
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>TypeOfDeput"}'/>
+									</ui:customData>
+									<Text text="Deputation Type"/>
+									<ui:template>
+										<Text text="{HOTransferLocalMDL>TypeOfDeput}"/>
+									</ui:template>
+								</ui:Column>  
+                                 <ui:Column   sortProperty="HOTransferLocalMDL>PayrollType" autoResizable="true"  width="12rem">
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>PayrollType"}'/>
+									</ui:customData>
+									<Text text="Payroll Type"/>
+									<ui:template>
+										<Text text="{HOTransferLocalMDL>PayrollType}"/>
+									</ui:template>
+								</ui:Column> 
+                                  <ui:Column   sortProperty="HOTransferLocalMDL>PayrollArea" autoResizable="true"  width="12rem">
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>PayrollType"}'/>
+									</ui:customData>
+									<Text text="Payroll Area"/>
+									<ui:template>
+										<Text text="{HOTransferLocalMDL>PayrollArea}"/>
+									</ui:template>
+								</ui:Column> 
+                                 <ui:Column   sortProperty="HOTransferLocalMDL>PositionName" autoResizable="true"  width="12rem">
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>PositionName"}'/>
+									</ui:customData>
+									<Text text="Position Name"/>
+									<ui:template>
+										<Text text="{HOTransferLocalMDL>PositionName}"/>
+									</ui:template>
+								</ui:Column> 
+                                  <ui:Column   sortProperty="HOTransferLocalMDL>DeputPosCode" visible="{HOTransferLocalMDL>/Edit}" autoResizable="true"  width="12rem">
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>DeputPosCode"}'/>
+									</ui:customData>
+									<Text text="Deputed Position"/>
+									<ui:template>
+										<Input value="{HOTransferLocalMDL>DeputPosCode}" showValueHelp="true" valueHelpRequest="handleValueHelp"/>
+									</ui:template>
+								</ui:Column> 
+                                 <ui:Column   visible="{HOTransferLocalMDL>/Edit}" sortProperty="HOTransferLocalMDL>DepStDate"  autoResizable="true" width="12rem">
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>DeputEndDt"}'/>
+									</ui:customData>
+									<Text text="Deputation Start Date"/>
+									<ui:template>
+										<DatePicker  value="{path:'HOTransferLocalMDL>DepStDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" change="fnChangeStartDate"/>
+									</ui:template>
+								</ui:Column> 
+                                 <ui:Column   sortProperty="HOTransferLocalMDL>DepEndDate" visible="{HOTransferLocalMDL>/Edit}"  autoResizable="true" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "HOTransferLocalMDL>DeputEndDt"}'/>
+									</ui:customData>
+									<Text text="Deputation End Date"/>
+									<ui:template>
+										<DatePicker  value="{path:'HOTransferLocalMDL>DepEndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" change="fnChangeEndDate"/>
+									</ui:template>
+								</ui:Column>  
+                                
+                            </ui:columns>
+						</ui:Table>
+     </uxap:blocks>
+    </uxap:ObjectPageSubSection>
+    </uxap:subSections>
+    </uxap:ObjectPageSection> 
+    </uxap:sections>
+
+
+           </uxap:ObjectPageLayout>
+           	<footer>
+			<OverflowToolbar id="otbFooter">
+				<ToolbarSpacer/>
+				<Button id="idAccept" type="Accept" text="Accept" press="fnPressApply">
+					<layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+				</Button>
+				<Button id="idReject" type="Reject" text="Reject" press="fnPressReject">
+					<layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+				</Button>
+                <Button id="idRelease" type="Reject" text="Release" press="fnPressRelease">
+					<layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+				</Button>
+				
+
+			</OverflowToolbar>
+		</footer>
+            </Page>
+    </pages>
+  </App>
+</mvc:View>
