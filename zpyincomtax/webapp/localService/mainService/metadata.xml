@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZPY_GW_INVESTMENT_DEC_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="Header" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="OtherPernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OtherPernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReqId" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="ReqId" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReqTp" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Request Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Empl./appl.name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zcadre" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Cadre Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cadredesignation" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbranch" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbranchtext" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzone" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzonetext" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ModifiedDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Modified Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApprovedDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Approved Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RegimeSelected" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Regime" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TotalSize" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Total Size" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FinYr" Type="Edm.Int16" Nullable="false" sap:unicode="false" sap:label="Financial year" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RegimeStdt" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Regime Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RegimeEddt" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Regime End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DeclEddt" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Declaration End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DeclStdt" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Declaration Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AppStdt" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Approval Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AppEddt" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Approval End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ClaimStatus" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Approval Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZlicFlag" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Zlic Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActualFlag" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Actual Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approver" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Approver" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverName" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Approver" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AccountNumber" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Bank Account Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="Zlic" Relationship="ZPY_GW_INVESTMENT_DEC_SRV.HeadertoLic" FromRole="FromRole_HeadertoLic" ToRole="ToRole_HeadertoLic"/>
+                <NavigationProperty Name="z_581" Relationship="ZPY_GW_INVESTMENT_DEC_SRV.Headerto581Assoc" FromRole="FromRole_Headerto581Assoc" ToRole="ToRole_Headerto581Assoc"/>
+                <NavigationProperty Name="Z_584" Relationship="ZPY_GW_INVESTMENT_DEC_SRV.Headerto584Assoc" FromRole="FromRole_Headerto584Assoc" ToRole="ToRole_Headerto584Assoc"/>
+                <NavigationProperty Name="Attachment" Relationship="ZPY_GW_INVESTMENT_DEC_SRV.HeadertoAttachAssoc" FromRole="FromRole_HeadertoAttachAssoc" ToRole="ToRole_HeadertoAttachAssoc"/>
+                <NavigationProperty Name="z80c586" Relationship="ZPY_GW_INVESTMENT_DEC_SRV.Headerto586Assoc" FromRole="FromRole_Headerto586Assoc" ToRole="ToRole_Headerto586Assoc"/>
+                <NavigationProperty Name="z80d585" Relationship="ZPY_GW_INVESTMENT_DEC_SRV.Headerto585Assoc" FromRole="FromRole_Headerto585Assoc" ToRole="ToRole_Headerto585Assoc"/>
+            </EntityType>
+            <EntityType Name="Z80D_585" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReqId" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="ReqId" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Aedtm" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Changed On" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Particular" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Particulars" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sbs" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Sub sec code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sbd" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Division no." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pcn" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2" sap:unicode="false" sap:label="Proposed Contr." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Acn" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2" sap:unicode="false" sap:label="Actual Contr." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApprovalAmt" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2" sap:unicode="false" sap:label="Approval Amt" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RejectionReason" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Rejction Reason" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Limit" Type="Edm.Decimal" Nullable="false" Precision="9" Scale="2" sap:unicode="false" sap:label="Limit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RowNo" Type="Edm.Int16" Nullable="false" sap:unicode="false" sap:label="Row" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DetFlag" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Details Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActualFlag" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Actual Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AppStatus" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Approval Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="z80c_586" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReqId" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="ReqId" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Aedtm" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Changed On" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Particulars" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Particulars" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Itc" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Investment Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pin" Type="Edm.Decimal" Nullable="false" Precision="9" Scale="2" sap:unicode="false" sap:label="Proposed Investment" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ain" Type="Edm.Decimal" Nullable="false" Precision="9" Scale="2" sap:unicode="false" sap:label="Actual Investment" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApprovalAmt" Type="Edm.Decimal" Nullable="false" Precision="9" Scale="2" sap:unicode="false" sap:label="Approval Amt" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RejectionReason" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Rejection Reason" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Limit" Type="Edm.Decimal" Nullable="false" Precision="9" Scale="2" sap:unicode="false" sap:label="Limit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RowNo" Type="Edm.Int16" Nullable="false" sap:unicode="false" sap:label="Row" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DetFlag" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Details Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActualFlag" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Actual Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AppStatus" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Approval Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Attachment" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="ReqId"/>
+                    <PropertyRef Name="DocType"/>
+                    <PropertyRef Name="Identifier"/>
+                    <PropertyRef Name="Flag"/>
+                    <PropertyRef Name="FileName"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReqId" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Request ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DocType" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="DocType" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Identifier" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Identifier" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Flag" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileName" Type="Edm.String" Nullable="false" MaxLength="75" sap:unicode="false" sap:label="File Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Field of type TIMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value" Type="Edm.Binary" Nullable="false" sap:unicode="false" sap:label="Binary String" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MimeType" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Mime Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Url" Type="Edm.String" Nullable="false" MaxLength="250" sap:unicode="false" sap:label="Url" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zsize" Type="Edm.Decimal" Nullable="false" Precision="2" Scale="2" sap:unicode="false" sap:label="Size" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="z584" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="Rento"/>
+                    <PropertyRef Name="RowNo"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReqId" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="ReqId" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Subty" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Subtype" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Objps" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Object ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sprps" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Lock indicator" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Endda" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Begda" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Seqnr" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="IT record no." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Aedtm" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Changed On" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Uname" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Changed by" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Histo" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Historical rec." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Itxex" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Text exists" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Refex" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Ref. exists" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ordex" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Conf.fields ex." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Itbld" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Screen control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Preas" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Change Reason" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Flag1" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Reserved Field/Unused Field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Flag2" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Reserved Field/Unused Field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Flag3" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Reserved Field/Unused Field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Flag4" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Reserved Field/Unused Field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Rese1" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Reserved Field/Unused Field of Length 2" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Rese2" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Reserved Field/Unused Field of Length 2" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Grpvl" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Grouping Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Rento" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="House rented" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RowNo" Type="Edm.Int16" Nullable="false" sap:unicode="false" sap:label="Row" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Letvl" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:unicode="false" sap:label="Final Lettable Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sec23" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2" sap:unicode="false" sap:label="Deduction u/s23" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Int24" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2" sap:unicode="false" sap:label="Ded.-Interest u/s 24" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Rep24" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2" sap:unicode="false" sap:label="Deduc-Repairs u/s 24" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Oth24" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2" sap:unicode="false" sap:label="Deduc-Others u/s 24" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Bspft" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:unicode="false" sap:label="Business profts" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cpgln" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:unicode="false" sap:label="Cap. Gains - Normal" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cpgls" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:unicode="false" sap:label="Cap. Gians - Special" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cpgns" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:unicode="false" sap:label="Short Term Cap. Gain" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cpgss" Type="Edm.Decimal" Nullable="false" Precision="14" Scale="2" sap:unicode="false" sap:label="Short Term Cap. Gain" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Dvdnd" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2" sap:unicode="false" sap:label="Income from Dividend" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Intrs" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2" sap:unicode="false" sap:label="Income from Interest" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Unspi" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:unicode="false" sap:label="Other Income" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tdsot" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2" sap:unicode="false" sap:label="TDS on Other Income" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tdsat" Type="Edm.Decimal" Nullable="false" Precision="14" Scale="2" sap:unicode="false" sap:label="TDS at Source" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Waehi" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Intyp" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Income Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Dlart" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Loan type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Dlarn" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Loan Sequence Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Lsper" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Interest from Period" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Leper" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Interest to Period" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Llmit" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Interest Limit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Lenam" Type="Edm.String" Nullable="false" MaxLength="75" sap:unicode="false" sap:label="Lender's Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Lead1" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Lender's Address" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Lead2" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Lender's Address" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Lead3" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Lender's Address" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Lepan" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Identity Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Letyp" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Lender's Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Dvded" Type="Edm.Decimal" Nullable="false" Precision="14" Scale="2" sap:unicode="false" sap:label="Income from Dividend" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Intst" Type="Edm.Decimal" Nullable="false" Precision="14" Scale="2" sap:unicode="false" sap:label="Income from Interest" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Dedin" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Eligible for 80EEA" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Posob" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Possesion Obtained" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Address" Type="Edm.String" Nullable="false" MaxLength="120" sap:unicode="false" sap:label="Address" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Loan_pur" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Loan Purpose" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActualFlag" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Actual Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AppStatus" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Approval Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RejectionReason" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Rejection Reason" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="z581" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReqId" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="ReqId" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Subty" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Subtype" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Objps" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Object ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sprps" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Lock indicator" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Endda" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Begda" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Seqnr" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="IT record no." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Aedtm" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Changed On" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Uname" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Changed by" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Histo" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Historical rec." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Itxex" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Text exists" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Refex" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Ref. exists" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ordex" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Conf.fields ex." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Itbld" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Screen control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Preas" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Change Reason" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Flag1" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Reserved Field/Unused Field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Flag2" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Reserved Field/Unused Field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Flag3" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Reserved Field/Unused Field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Flag4" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Reserved Field/Unused Field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Rese1" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Reserved Field/Unused Field of Length 2" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Rese2" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Reserved Field/Unused Field of Length 2" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Grpvl" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Grouping Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Metro" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="City Category" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Hrtxe" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="HRA to Be Tax Exempt" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Elgmt" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:unicode="false" sap:label="Eligible amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Elgwt" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Wage Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Rtamt" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:unicode="false" sap:label="Rent Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Accom" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Housing Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Hlpmn" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Number of Helpers" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Waehi" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tfurv" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2" sap:unicode="false" sap:label="Furniture Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Hcfur" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2" sap:unicode="false" sap:label="Furniture Hirng Chrg" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Framt" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:unicode="false" sap:label="FRV Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ldad1" Type="Edm.String" Nullable="false" MaxLength="35" sap:unicode="false" sap:label="Landlord's Address" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ldad2" Type="Edm.String" Nullable="false" MaxLength="35" sap:unicode="false" sap:label="Landlord's Address" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ldad3" Type="Edm.String" Nullable="false" MaxLength="35" sap:unicode="false" sap:label="Landlord's Address" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Hlamt" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:unicode="false" sap:label="Helper Cost" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ldaid" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Identity Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ldade" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Declaration Prov" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tfrvl" Type="Edm.Decimal" Nullable="false" Precision="16" Scale="2" sap:unicode="false" sap:label="Furniture Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Hrcfr" Type="Edm.Decimal" Nullable="false" Precision="16" Scale="2" sap:unicode="false" sap:label="Furniture Hirng Chrg" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ldnam" Type="Edm.String" Nullable="false" MaxLength="75" sap:unicode="false" sap:label="Landlord's Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Evdnc" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="Particulars" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Regime" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="OtherPernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OtherPernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EndDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RegimeSelected" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Taxation option" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DispFlag" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Display Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RegimeStdt" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Regime Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RegimeEddt" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Regime End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Zlic" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="ReqId"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReqId" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Request Id" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RowNo" Type="Edm.Int16" Nullable="false" sap:unicode="false" sap:label="Row" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SrNo" Type="Edm.Int16" Nullable="false" sap:unicode="false" sap:label="Serial Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Invtype" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Invetment Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Invdate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Invetment Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Invno" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Investment Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Invholdname" Type="Edm.String" Nullable="false" MaxLength="65" sap:unicode="false" sap:label="Invest Holder Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Relationship" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Relationship" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pramt" Type="Edm.Decimal" Nullable="false" Precision="9" Scale="2" sap:unicode="false" sap:label="Premium Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Actpramt" Type="Edm.Decimal" Nullable="false" Precision="9" Scale="2" sap:unicode="false" sap:label="Actual Premium Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="OTP" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="OTP_val"/>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="OTP_val" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="OTP value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel no." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="Headerto586Assoc" sap:content-version="1">
+                <End Type="ZPY_GW_INVESTMENT_DEC_SRV.Header" Multiplicity="1" Role="FromRole_Headerto586Assoc"/>
+                <End Type="ZPY_GW_INVESTMENT_DEC_SRV.z80c_586" Multiplicity="*" Role="ToRole_Headerto586Assoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_Headerto586Assoc">
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_Headerto586Assoc">
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="HeadertoAttachAssoc" sap:content-version="1">
+                <End Type="ZPY_GW_INVESTMENT_DEC_SRV.Header" Multiplicity="1" Role="FromRole_HeadertoAttachAssoc"/>
+                <End Type="ZPY_GW_INVESTMENT_DEC_SRV.Attachment" Multiplicity="*" Role="ToRole_HeadertoAttachAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_HeadertoAttachAssoc">
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_HeadertoAttachAssoc">
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Headerto584Assoc" sap:content-version="1">
+                <End Type="ZPY_GW_INVESTMENT_DEC_SRV.Header" Multiplicity="1" Role="FromRole_Headerto584Assoc"/>
+                <End Type="ZPY_GW_INVESTMENT_DEC_SRV.z584" Multiplicity="*" Role="ToRole_Headerto584Assoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_Headerto584Assoc">
+                        <PropertyRef Name="OtherPernr"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_Headerto584Assoc">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Headerto581Assoc" sap:content-version="1">
+                <End Type="ZPY_GW_INVESTMENT_DEC_SRV.Header" Multiplicity="1" Role="FromRole_Headerto581Assoc"/>
+                <End Type="ZPY_GW_INVESTMENT_DEC_SRV.z581" Multiplicity="1" Role="ToRole_Headerto581Assoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_Headerto581Assoc">
+                        <PropertyRef Name="OtherPernr"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_Headerto581Assoc">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="HeadertoLic" sap:content-version="1">
+                <End Type="ZPY_GW_INVESTMENT_DEC_SRV.Header" Multiplicity="1" Role="FromRole_HeadertoLic"/>
+                <End Type="ZPY_GW_INVESTMENT_DEC_SRV.Zlic" Multiplicity="*" Role="ToRole_HeadertoLic"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_HeadertoLic">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="OtherPernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_HeadertoLic">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Headerto585Assoc" sap:content-version="1">
+                <End Type="ZPY_GW_INVESTMENT_DEC_SRV.Header" Multiplicity="1" Role="FromRole_Headerto585Assoc"/>
+                <End Type="ZPY_GW_INVESTMENT_DEC_SRV.Z80D_585" Multiplicity="*" Role="ToRole_Headerto585Assoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_Headerto585Assoc">
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_Headerto585Assoc">
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZPY_GW_INVESTMENT_DEC_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="HeaderSet" EntityType="ZPY_GW_INVESTMENT_DEC_SRV.Header" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="Z80D_585Set" EntityType="ZPY_GW_INVESTMENT_DEC_SRV.Z80D_585" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="z80c_586Set" EntityType="ZPY_GW_INVESTMENT_DEC_SRV.z80c_586" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="AttachmentSet" EntityType="ZPY_GW_INVESTMENT_DEC_SRV.Attachment" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="z584Set" EntityType="ZPY_GW_INVESTMENT_DEC_SRV.z584" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="z581Set" EntityType="ZPY_GW_INVESTMENT_DEC_SRV.z581" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="RegimeSet" EntityType="ZPY_GW_INVESTMENT_DEC_SRV.Regime" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ZlicSet" EntityType="ZPY_GW_INVESTMENT_DEC_SRV.Zlic" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="OTPSet" EntityType="ZPY_GW_INVESTMENT_DEC_SRV.OTP" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <AssociationSet Name="HeadertoLicSet" Association="ZPY_GW_INVESTMENT_DEC_SRV.HeadertoLic" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="HeaderSet" Role="FromRole_HeadertoLic"/>
+                    <End EntitySet="ZlicSet" Role="ToRole_HeadertoLic"/>
+                </AssociationSet>
+                <AssociationSet Name="Headerto581AssocSet" Association="ZPY_GW_INVESTMENT_DEC_SRV.Headerto581Assoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="HeaderSet" Role="FromRole_Headerto581Assoc"/>
+                    <End EntitySet="z581Set" Role="ToRole_Headerto581Assoc"/>
+                </AssociationSet>
+                <AssociationSet Name="Headerto584AssocSet" Association="ZPY_GW_INVESTMENT_DEC_SRV.Headerto584Assoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="HeaderSet" Role="FromRole_Headerto584Assoc"/>
+                    <End EntitySet="z584Set" Role="ToRole_Headerto584Assoc"/>
+                </AssociationSet>
+                <AssociationSet Name="Headerto585AssocSet" Association="ZPY_GW_INVESTMENT_DEC_SRV.Headerto585Assoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="HeaderSet" Role="FromRole_Headerto585Assoc"/>
+                    <End EntitySet="Z80D_585Set" Role="ToRole_Headerto585Assoc"/>
+                </AssociationSet>
+                <AssociationSet Name="Headerto586AssocSet" Association="ZPY_GW_INVESTMENT_DEC_SRV.Headerto586Assoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="HeaderSet" Role="FromRole_Headerto586Assoc"/>
+                    <End EntitySet="z80c_586Set" Role="ToRole_Headerto586Assoc"/>
+                </AssociationSet>
+                <AssociationSet Name="HeadertoAttachAssocSet" Association="ZPY_GW_INVESTMENT_DEC_SRV.HeadertoAttachAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="HeaderSet" Role="FromRole_HeadertoAttachAssoc"/>
+                    <End EntitySet="AttachmentSet" Role="ToRole_HeadertoAttachAssoc"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="/sap/opu/odata/sap/ZPY_GW_INVESTMENT_DEC_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="/sap/opu/odata/sap/ZPY_GW_INVESTMENT_DEC_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

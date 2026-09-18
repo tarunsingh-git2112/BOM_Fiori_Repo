@@ -1,0 +1,17 @@
+<mvc:View controllerName="zpyincomtax.controller.Master"
+  xmlns="sap.m"
+  xmlns:semantic="sap.m.semantic"
+  xmlns:mvc="sap.ui.core.mvc">
+  <semantic:MasterPage id="page" title="Income Tax" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+    <semantic:content>
+      <Button id="btnOldN" visible="true" width="100%" press="onPressRegime" text="{i18n>tTaxOld}"></Button>   
+      <Button id="btnTaxD" visible="{oGlobalModel>/visible}" width="100%" press="onPressTaxD" text="{i18n>tTaxDecl}"></Button>
+      <Button id="btnTaxC" visible="{oGlobalModel>/visible}" width="100%" press="onPressTaxCon" text="{i18n>tTaxCon}"></Button>
+      <Button id="btnPerk"  visible="{oGlobalModel>/visible}"  width="100%" press="onPressPerk" text="{i18n>tPerk}"></Button>
+      <Button id="btnTaxP" visible="true"  width="100%" press="onPressTaxP" text="{i18n>tTaxP}"></Button>
+      <Button id="btnfm16" visible="true"  width="100%" press="onPressForm16" text="{i18n>tForm16}"></Button>
+      <Button id="btnfm10"  visible="{oGlobalModel>/visible}" width="100%" press="onPressForm10E" text="{i18n>tForm10E}"></Button>
+   
+    </semantic:content>
+  </semantic:MasterPage>
+</mvc:View>

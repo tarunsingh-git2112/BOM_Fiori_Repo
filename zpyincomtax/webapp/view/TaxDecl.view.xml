@@ -1,0 +1,1613 @@
+<mvc:View controllerName="zpyincomtax.controller.TaxDecl" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:u="sap.uxap" xmlns:uni="sap.ui.unified" xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core">
+    <App id="appTaxD">
+        <pages>
+            <Page id="pgTaxDecl" showHeader="true" title="{i18n>tTaxDecl}" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                    <Button id="btnfScreen" type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="{i18n>tEnFmode}" visible="true" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button id="btnEScreen" type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="{i18n>tEnFmode}" visible="false" enabled="{= ${device>/system/phone} ? false : true }" />
+                </headerContent>
+                <FlexBox width="100%">
+                    <core:HTML id="idScrollText" />
+                </FlexBox>
+
+                <Panel id="dmHPan" expandable="true" backgroundDesign="Transparent" expanded="true" visible="true">
+                    <u:ObjectPageHeaderContent>
+                        <u:content>
+                            <l:VerticalLayout>
+                                <l:HorizontalLayout>
+                                    <Label text="Name: {TaxHeader>/Name}" design="Bold" />
+                                </l:HorizontalLayout>
+                                <l:HorizontalLayout>
+                                    <Label text="Current Status: {=${TaxHeader>/RegimeSelected}==='1' ? 'Old Regime' : 'New Regime'}" design="Bold" wrapping="true" />
+                                </l:HorizontalLayout>
+                            </l:VerticalLayout>
+                            <l:VerticalLayout>
+                                <l:HorizontalLayout>
+                                    <Label id="lEmpNo" text="Employee No: {path:'TaxHeader>/Pernr',constraints : {isDigitSequence : true}}" design="Bold" wrapping="true" />
+                                </l:HorizontalLayout>
+                                <l:HorizontalLayout>
+                                    <Label text="{i18n>tLastMod}" design="Bold" />
+                                    <Label id="tMofDt" text="" design="Bold" />
+                                    <DatePicker visible="false" dateValue="{path: 'TaxHeader>/ModifiedDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}" valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy" editable="false" />
+                                </l:HorizontalLayout>
+                            </l:VerticalLayout>
+                            <l:VerticalLayout>
+                                <l:HorizontalLayout>
+                                    <Label text="{i18n>tLastApp}" design="Bold" />
+                                    <Label design="Bold" text="{path:'TaxHeader>/ApprovedDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}" />
+                                </l:HorizontalLayout>
+                                <l:HorizontalLayout>
+                                    <Label text="{i18n>Approval Status:}" design="Bold" />
+                                    <Label text=" {TaxHeader>/ClaimStatus}" design="Bold" />
+                                </l:HorizontalLayout>
+                            </l:VerticalLayout>
+                            <l:VerticalLayout>
+                                <l:HorizontalLayout>
+                                    <Label text="{i18n>tApprPf}" design="Bold" />
+                                    <Label text=" {TaxHeader>/Approver}" design="Bold" />
+                                </l:HorizontalLayout>
+                                <l:HorizontalLayout>
+                                    <Label text="{i18n>tApprName}" design="Bold" />
+                                    <Label text=" {TaxHeader>/ApproverName}" design="Bold" />
+                                </l:HorizontalLayout>
+                            </l:VerticalLayout>
+                        </u:content>
+                    </u:ObjectPageHeaderContent>
+                </Panel>
+                <Panel>
+                    <Toolbar>
+                        <Text text="{i18n>Attachment}" class="bold" textAlign="Center" />
+                        <ProgressIndicator id="progInd" class="" percentValue="" displayValue="" showValue="true" state="Success" visible="true" width="80%" />
+                    </Toolbar>
+                    <!-- class="myCustomButton" -->
+                    <IconTabBar id="itbTaxdecl" expandable="false" selectedKey="tab1" expanded="true" class="sapUiResponsiveContentPadding myWidth" visible="true" select="onTabSelect">
+                        <items>
+                            <IconTabFilter id="itftab1" key="tab1" icon="sap-icon://create-form" text="80-C Section" visible="true" design="Horizontal">
+                                <content>
+                                    <VBox>
+                                        <Label text="80-C Section" design="Bold" />
+                                        <ScrollContainer horizontal="true">
+                                            <Table id="Tblinfo3" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" visible="true" items="{TaxHeader>/z80c586/results}">
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="{i18n>col1}" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="{i18n>col2}" wrapping="true" width="100%" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="{i18n>col3}" wrapping="true" width="100%" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" visible="true" demandPopin="true">
+                                                        <Text text="{i18n>AppStatus}" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="{i18n>col5}" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="{i18n>col7}" wrapping="true" />
+                                                    </Column>
+                                                    <Column visible="false" minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="{i18n>col8}" wrapping="true" />
+                                                    </Column>
+                                                    <Column id="tb1col8vi" minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="{i18n>col9}" wrapping="true" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <Label id="ltb1scol1" text="{TaxHeader>Particulars}" width="100%" wrapping="true" />
+                                                            <Input
+                                                                id="ltb1scol2"
+                                                                value="{path : 'TaxHeader>Pin', type : 'sap.ui.model.type.Float',
+               					                                formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				                                minIntegerDigits: 1 }}"
+                                                                change="fnProposedAmount"
+                                                                enabled="{=${TaxHeader>ActualFlag}==='P' ? true : false}"
+                                                            />
+                                                            <Input
+                                                                id="ltb1scol3"
+                                                                enabled="{=${TaxHeader>ActualFlag}==='A' ? true : false}"
+                                                                value="{path : 'TaxHeader>Ain', type : 'sap.ui.model.type.Float',
+               					                                formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				                                minIntegerDigits: 1 }}" 
+                                                                change="fnChangeActualAmount"
+                                                                editable="{oGlobalModel>/EditApprove}"
+                                                                tooltip="Actual Amount"
+                                                            />
+
+                                                            <ComboBox id="Cbtb1col4" enabled="false" selectedKey="{TaxHeader>AppStatus}">
+                                                                <items>
+                                                                    <core:Item key="APPROVED" text="APPROVED" />
+                                                                    <core:Item key="REJECTED" text="REJECTED" />
+                                                                </items>
+                                                            </ComboBox>
+
+                                                            <Input id="ltb1scol5" value="{TaxHeader>RejectionReason}" enabled="false" />
+                                                            <Button icon="sap-icon://attachment" id="ltb1scol7" press="fnAttachmentDia" enabled="{=${TaxHeader>ActualFlag}==='A' ? true : false}" />
+                                                            <Label id="ltb1scol8" visible="false" text="{TaxHeader>Limit}" />
+                                                            <Button icon="sap-icon://enter-more" visible="{=${TaxHeader>DetFlag}==='1' ? true : false}" id="ltb1scol9" press="fnLic" enabled="{oGlobalModel>/EditApprove}" />
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </ScrollContainer>
+                                    </VBox>
+                                </content>
+                            </IconTabFilter>
+
+                            <IconTabSeparator id="iconSep1" icon="sap-icon://abc" />
+                            <!-- class="sapMITBFilterIcon sapMITBHead" -->
+                            <IconTabFilter text="Other 80 Sections" id="itftab2" key="tab2" icon="sap-icon://create-form" enabled="true" design="Horizontal" visible="true">
+                                <content>
+                                    <VBox>
+                                        <Label text="Other 80 Sections" design="Bold" />
+                                        <ScrollContainer horizontal="true">
+                                            <Table id="Tblinfo2" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" items="{TaxHeader>/z80d585/results}">
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                        <Text text="{i18n>col1}" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                        <Text text="{i18n>col2}" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                        <Text text="{i18n>col3}" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                        <Text text="{i18n>AppStatus}" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                        <Text text="{i18n>col5}" wrapping="true" />
+                                                    </Column>
+
+                                                    <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                        <Text text="{i18n>col7}" wrapping="true" />
+                                                    </Column>
+                                                    <Column id="tb2col8vi" minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="{i18n>col9}" wrapping="true" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <Label id="ltb2col1" text="{TaxHeader>Particular}" width="100%" wrapping="true" />
+                                                            <Input
+                                                                id="ltb2col2"
+                                                                change="fnProposedAmount"
+                                                                enabled="{=${TaxHeader>ActualFlag}==='P' ? true : false}"
+                                                                value="{path: 'TaxHeader>Pcn',type: 'sap.ui.model.type.Float', 
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                            />
+                                                            <Input
+                                                                id="ltb2col3"
+                                                                enabled="{=${TaxHeader>ActualFlag}==='A' ? true : false}"
+                                                                value="{path : 'TaxHeader>Acn', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                change="fnChangeother80cSecActualAmnt"
+                                                                editable="{oGlobalModel>/EditApprove}"
+                                                                tooltip="Actual Amount"
+
+                                                            />
+                                                            <ComboBox id="Cbtb2col4" enabled="false" selectedKey="{TaxHeader>AppStatus}">
+                                                                <items>
+                                                                    <core:Item key="APPROVED" text="APPROVED" />
+                                                                    <core:Item key="REJECTED" text="REJECTED" />
+                                                                </items>
+                                                            </ComboBox>
+
+                                                            <!-- <Label  id="ltb2col4" text="{TaxHeader>ApprovalAmt}"  /> -->
+                                                            <Input id="ltb2col5" value="{TaxHeader>RejectionReason}" enabled="false" />
+                                                            <Button icon="sap-icon://attachment" id="ltb2col7" enabled="{=${TaxHeader>ActualFlag}==='A' ? true : false}" press="fnAttachmentDia" />
+                                                            <Button icon="sap-icon://enter-more" visible="{=${TaxHeader>DetFlag}==='1' ? true : false}" id="ltb2scol9" press="fnLic" enabled="{oGlobalModel>/EditApprove}" />
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </ScrollContainer>
+                                    </VBox>
+                                </content>
+                            </IconTabFilter>
+
+                            <IconTabSeparator id="iconSep2" icon="sap-icon://abc" />
+                            <!-- class="zsapMITBFilterIcon sapUiSmallMargin sapMITBHead" -->
+                            <IconTabFilter text="{i18n>tTab3Head}" id="itftab3" key="tab3" icon="sap-icon://addresses" enabled="true" design="Horizontal" visible="true">
+                                <content>
+                                    <VBox>
+                                        <Label text="{i18n>tTab3Head}" wrapping="true" design="Bold" class="" />
+                                        <Label text="{i18n>tTabPT}" wrapping="true" class="sapUiSmallMarginTop" />
+
+                                        <CheckBox id="rA301" text="{i18n>tab3r1}" select="fnChangeRB" selected="{=${TaxHeader>/Z_584/results/0/Rento} === '1' ? false : true}" />
+
+                                        <!-- Self -->
+                                        <f:SimpleForm
+                                            id="sfDT3form1"
+                                            editable="true"
+                                            visible="{=${TaxHeader>/Z_584/results/0/Rento} === '1' ? false : true}"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="4"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                            class="formHiddenTitle"
+                                        >
+                                            <f:content>
+                                                <ScrollContainer horizontal="true">
+                                                    <Table id="tbl3SelP" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact">
+                                                        <columns>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Sr.No" wrapping="true" />
+                                                            </Column>
+                                                            <!-- <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Sanction Date" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Sanctioned amount" wrapping="true" />
+                                                            </Column> 
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Date of disb" wrapping="true"/>
+                                                            </Column> -->
+
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Lender's Name" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Lender's Address" wrapping="true" width="100%"/>
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Lender's PAN No." wrapping="true" width="100%"/>
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Lender's Type" wrapping="true" width="100%"/>
+                                                            </Column>
+                                                            <!-- <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Disb amt" wrapping="true" />
+                                                            </Column> -->
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Loan purpose" wrapping="true" width="100%"/>
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Ded.-Interest u/s 24" wrapping="true" width="100%"/>
+                                                            </Column>
+
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Possession Obtained" wrapping="true" width="100%"/>
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" visible="false" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Eligible for 80EEA" wrapping="true" width="100%"/>
+                                                            </Column>
+
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Loan Type" wrapping="true" width="100%"/>
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Loan Sequence No." wrapping="true" width="100%"/>
+                                                            </Column>
+
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Deduction Int Start A/C Month" wrapping="true" width="100%"/>
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Deduction Int End A/C Month" wrapping="true" width="100%"/>
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Interest Limit" wrapping="true" width="100%"/>
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Approval Status" wrapping="true" width="100%"/>
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Rejection Reason" wrapping="true" width="100%"/>
+                                                            </Column>
+                                                        </columns>
+                                                        <items>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Input id="col1R1tbl1" enabled="false" value="{TaxHeader>/Z_584/results/0/RowNo}" width="100%" />
+                                                                    <!-- <DatePicker  id="col2R1tbl1"           
+                                                                    value="{path: 'TaxHeader>Pcn',type: 'sap.ui.model.type.Float', 
+                                                                    formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                                                                        minIntegerDigits: 1 }}"/>
+                                                                    <Input  id="col3R1tbl1" enabled="false"  
+                                                                    value="{path : 'TaxHeader>Acn', type : 'sap.ui.model.type.Float',
+                                                                        formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                                                                        minIntegerDigits: 1 }}" change="" />
+                                                                    <Input  id="col4R1tbl1" value="{TaxHeader>ApprovalAmt}" /> -->
+                                                                    <Input id="col5R1tbl1" value="{TaxHeader>/Z_584/results/0/Lenam}" liveChange="fnAmountChange" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <TextArea id="col6R1tbl1" value="{TaxHeader>/Z_584/results/0/Address}" enabled="true" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <Input id="col7R1tbl1" value="{TaxHeader>/Z_584/results/0/Lepan}" change="fnAmountChangePan" maxLength="10" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <ComboBox id="col8R1tbl1" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/0/Letyp}" width="10rem" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="(a)" text="FI/Bank" />
+                                                                            <core:Item key="(b)" text="BOM" />
+                                                                            <!-- <core:Item key="(c)" text="Others" /> -->
+                                                                        </items>
+                                                                    </ComboBox>
+
+                                                                    <ComboBox id="col9R1tbl1" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/0/Loan_pur}" width="10rem" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="a" text="New" />
+                                                                            <core:Item key="b" text="Repair" />
+                                                                        </items>
+                                                                    </ComboBox>
+
+                                                                    <!-- <Input  id="col9R1tbl1" enabled="false"  
+                                                                    value="{path : '{TaxHeader>/Z_584/results/0/Lead1}', type : 'sap.ui.model.type.Float',
+                                                                        formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                                                                        minIntegerDigits: 1 }}" change="" /> -->
+                                                                    <!-- <Input  id="col10R1tbl1" value="{TaxHeader>/Z_584/results/0/Lead1}" /> -->
+                                                                    <Input
+                                                                        id="col11R1tbl1"
+                                                                        change="fnAmountChangeR0T1"
+                                                                        width="100%"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/0/Int24', type : 'sap.ui.model.type.Float',
+                                                                        formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                                                                        minIntegerDigits: 1 }}"
+                                                                    />
+
+                                                                    <ComboBox id="col12R1tbl1" change="fnAmountChange" width="100%" selectedKey="{TaxHeader>/Z_584/results/0/Posob}" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="1" text="Yes" />
+                                                                            <core:Item key="2" text="No" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <CheckBox id="col13R1tbl1" wrapping="true" selected="{=${TaxHeader>/Z_584/results/0/Dedin} === 'X' ? true : false}" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <Input id="col14R1tbl1" enabled="false" value="{TaxHeader>/Z_584/results/0/Dlart}" width="100%" />
+                                                                    <Input id="col15R1tbl1" enabled="false" value="{TaxHeader>/Z_584/results/0/Dlarn}" width="100%" />
+                                                                    <Input id="col16R1tbl1" enabled="false" value="{TaxHeader>/Z_584/results/0/Lsper}" width="100%"/>
+                                                                    <Input id="col17R1tbl1" enabled="false" value="{TaxHeader>/Z_584/results/0/Leper}" width="100%"/>
+                                                                    <ComboBox id="col18R1tbl1" change="onDD_change" enabled="true" selectedKey="{TaxHeader>/Z_584/results/0/Llmit}" width="10rem" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="LNS01" text="30000.00" />
+                                                                            <core:Item key="LNS02" text="750000.00" />
+                                                                            <core:Item key="LNS03" text="100000.00" />
+                                                                            <core:Item key="LNS04" text="150000.00" />
+                                                                            <core:Item key="LNS05" text="200000.00" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <ComboBox id="col19R1bl1" enabled="false" selectedKey="{TaxHeader>/Z_584/results/0/AppStatus}" width="10rem" >
+                                                                        <items>
+                                                                            <core:Item key="APPROVED" text="APPROVED" />
+                                                                            <core:Item key="REJECTED" text="REJECTED" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <Input id="col19R1bl2" value="{TaxHeader>/Z_584/results/0/RejectionReason}" enabled="false" width="10rem"/>
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Input id="col1R2tbl1" enabled="false" value="{TaxHeader>/Z_584/results/1/RowNo}" width="100%" />
+                                                                    <!-- <DatePicker  id="col2R1tbl1"           
+                              value="{path: 'TaxHeader>Pcn',type: 'sap.ui.model.type.Float', 
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"/>
+                              <Input  id="col3R1tbl1" enabled="false"  
+                               value="{path : 'TaxHeader>Acn', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}" change="" />
+                              <Input  id="col4R1tbl1" value="{TaxHeader>ApprovalAmt}" /> -->
+                                                                    <Input id="col5R2tbl1" value="{TaxHeader>/Z_584/results/1/Lenam}" liveChange="fnAmountChange" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <TextArea id="col6R2tbl1" value="{TaxHeader>/Z_584/results/1/Address}" enabled="true" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <Input id="col7R2tbl1" value="{TaxHeader>/Z_584/results/1/Lepan}" change="fnAmountChangePan" maxLength="10" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <ComboBox id="col8R2tbl1" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/1/Letyp}" width="10rem" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="(a)" text="FI/Bank" />
+                                                                            <core:Item key="(b)" text="BOM" />
+                                                                            <!-- <core:Item key="(c)" text="Others" /> -->
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <ComboBox id="col9R2tbl1" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/1/Loan_pur}" width="10rem" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="a" text="New" />
+                                                                            <core:Item key="b" text="Repair" />
+                                                                        </items>
+                                                                    </ComboBox>
+
+                                                                    <!-- <Input  id="col8R2tbl1"           
+                              value="{path: '{TaxHeader>/Z_584/results/1/Letyp}',type: 'sap.ui.model.type.Float', 
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"/> -->
+                                                                    <!-- <Input  id="col9R1tbl1" enabled="false"  
+                               value="{path : '{TaxHeader>/Z_584/results/0/Lead1}', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}" change="" /> -->
+                                                                    <!-- <Input  id="col10R1tbl1" value="{TaxHeader>/Z_584/results/0/Lead1}" /> -->
+                                                                    <Input
+                                                                        id="col11R2tbl1"
+                                                                        change="fnAmountChangeR1T1"
+                                                                        width="100%"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/1/Int24', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+
+                                                                    <ComboBox id="col12R2tbl1" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/1/Posob}" width="100%" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="1" text="Yes" />
+                                                                            <core:Item key="2" text="No" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <CheckBox id="col13R2tbl1" wrapping="true" selected="{=${TaxHeader>/Z_584/results/1/Dedin} === 'X' ? true : false}" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <Input id="col14R2tbl1" enabled="false" value="{TaxHeader>/Z_584/results/1/Dlart}" width="100%"/>
+                                                                    <Input id="col15R2tbl1" enabled="false" value="{TaxHeader>/Z_584/results/1/Dlarn}" width="100%"/>
+                                                                    <Input id="col16R2tbl1" enabled="false" value="{TaxHeader>/Z_584/results/1/Lsper}" width="100%"/>
+                                                                    <Input id="col17R2bl1" enabled="false" value="{TaxHeader>/Z_584/results/1/Leper}" width="100%"/>
+                                                                    <ComboBox id="col18R2tbl1" enabled="true" change="onDD_change" selectedKey="{TaxHeader>/Z_584/results/1/Llmit}" width="10rem" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="LNS01" text="30000.00" />
+                                                                            <core:Item key="LNS02" text="750000.00" />
+                                                                            <core:Item key="LNS03" text="100000.00" />
+                                                                            <core:Item key="LNS04" text="150000.00" />
+                                                                            <core:Item key="LNS05" text="200000.00" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <ComboBox id="col19R2bl1" enabled="false" selectedKey="{TaxHeader>/Z_584/results/1/AppStatus}" width="10rem">
+                                                                        <items>
+                                                                            <core:Item key="APPROVED" text="APPROVED" />
+                                                                            <core:Item key="REJECTED" text="REJECTED" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <Input id="col19R2bl2" value="{TaxHeader>/Z_584/results/1/RejectionReason}" enabled="false" width="10rem"/>
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                        </items>
+                                                    </Table>
+                                                </ScrollContainer>
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <CheckBox id="rA302" text="{i18n>tab3r2}" select="fnChangeRB" selected="{=${TaxHeader>/Z_584/results/2/Rento} === '2' ? false : true}" />
+
+                                        <!-- Partial -->
+                                        <f:SimpleForm
+                                            id="sfDT3form2"
+                                            editable="true"
+                                            visible="{=${TaxHeader>/Z_584/results/2/Rento} === '2' ? false : true}"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="4"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                            class="formHiddenTitle"
+                                        >
+                                            <f:content>
+                                                <ScrollContainer horizontal="true">
+                                                    <Table id="tbl3PartP" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact">
+                                                        <columns>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="S.No." wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Annual Rent" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Ded.-Interest u/s 24" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Deduc-Others u/s 24" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="TDS on other income" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Lender's Name" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Lender's Address" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Lender's PAN No." wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Lender's Type" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Possession Obtained" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" visible="false" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Eligible for 80EEA" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Approval Status" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Rejection Reason" wrapping="true" />
+                                                            </Column>
+                                                        </columns>
+                                                        <items>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Input id="col1R1tbl2" enabled="false" value="{TaxHeader>/Z_584/results/2/RowNo}" width="100%" />
+                                                                    <Input
+                                                                        id="col2R1tbl2"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path: 'TaxHeader>/Z_584/results/2/Letvl',type: 'sap.ui.model.type.Float', 
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                        change="fnChangeAnnualRent1"
+                                                                    />
+                                                                    <Input
+                                                                        id="col3R1tbl2"
+                                                                        enabled="true"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/2/Int24', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                        liveChange="fnAmountChangeR2T2"
+                                                                    />
+                                                                    <Input
+                                                                        id="col4R1tbl2"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path: 'TaxHeader>/Z_584/results/2/Oth24',type: 'sap.ui.model.type.Float', 
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input
+                                                                        id="col5R1tbl2"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path: 'TaxHeader>/Z_584/results/2/Tdsot',type: 'sap.ui.model.type.Float', 
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input id="col6R1tbl2" enabled="true" value="{TaxHeader>/Z_584/results/2/Lenam}" liveChange="fnAmountChange" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <TextArea id="col7R1tbl2" value="{TaxHeader>/Z_584/results/2/Address}" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <Input id="col8R1tbl2" value="{path: 'TaxHeader>/Z_584/results/2/Lepan'}" change="fnAmountChangePan" maxLength="10" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <!-- <Input  id="col9R1tbl2" enabled="false"  
+                               value="{path : '{TaxHeader>/Z_584/results/2/Letyp}'}" change="" /> -->
+                                                                    <ComboBox id="col9R1tbl2" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/2/Letyp}" width="10rem" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="(a)" text="FI/Bank" />
+                                                                            <core:Item key="(b)" text="BOM" />
+                                                                            <!-- <core:Item key="(c)" text="Others" /> -->
+                                                                        </items>
+                                                                    </ComboBox>
+
+                                                                    <ComboBox id="col11R1tbl2" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/2/Posob}" width="100%" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="1" text="Yes" />
+                                                                            <core:Item key="2" text="No" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <CheckBox id="col12R1tbl2" wrapping="true" selected="{=${TaxHeader>/Z_584/results/2/Dedin} === 'X' ? true : false}" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <ComboBox enabled="false" selectedKey="{TaxHeader>/Z_584/results/2/AppStatus}" width="10rem" >
+                                                                        <items>
+                                                                            <core:Item key="APPROVED" text="APPROVED" />
+                                                                            <core:Item key="REJECTED" text="REJECTED" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <Input value="{TaxHeader>/Z_584/results/8/RejectionReason}" enabled="false" width="10rem"/>
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Input id="col1R2tbl2" enabled="false" value="{TaxHeader>/Z_584/results/3/RowNo}" width="100%" />
+                                                                    <Input
+                                                                        id="col2R2tbl2"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path: 'TaxHeader>/Z_584/results/3/Letvl',type: 'sap.ui.model.type.Float', 
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                        change="fnChangeAnnualRent2"
+                                                                    />
+                                                                    <Input
+                                                                        id="col3R2tbl2"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        enabled="true"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/3/Int24', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                        liveChange="fnAmountChangeR3T2"
+                                                                    />
+                                                                    <Input
+                                                                        id="col4R2tbl2"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/3/Oth24', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input
+                                                                        id="col5R2tbl2"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/3/Tdsot', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <!-- Mandatory validation removed for Lender details (Name, Pan and type) 16/02/23\\\\\\\\\\\\\\\\\\\\\\\\-->
+                                                                    <Input id="col6R2tbl2" enabled="true" value="{TaxHeader>/Z_584/results/3/Lenam}" liveChange="fnAmountChange" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <TextArea id="col7R2tbl2" value="{TaxHeader>/Z_584/results/3/Address}" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <Input id="col8R2tbl2" value="{path: 'TaxHeader>/Z_584/results/3/Lepan'}" change="fnAmountChangePan" maxLength="10" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <ComboBox id="col9R2tbl2" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/3/Letyp}" width="10rem" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="(a)" text="FI/Bank" />
+                                                                            <core:Item key="(b)" text="BOM" />
+                                                                            <!-- <core:Item key="(c)" text="Others" /> -->
+                                                                        </items>
+                                                                    </ComboBox>
+
+                                                                    <ComboBox id="col10R2tbl2" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/3/Posob}" width="100%" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="1" text="Yes" />
+                                                                            <core:Item key="2" text="No" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <CheckBox id="col11Rtbl2" wrapping="true" selected="{=${TaxHeader>/Z_584/results/3/Dedin} === 'X' ? true : false}" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <ComboBox enabled="false" selectedKey="{TaxHeader>/Z_584/results/3/AppStatus}" width="10rem" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="APPROVED" text="APPROVED" />
+                                                                            <core:Item key="REJECTED" text="REJECTED" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <Input id="col11Rtbl4" value="{TaxHeader>/Z_584/results/3/RejectionReason}" enabled="false" width="10rem" />
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Input id="col1R3tbl2" enabled="false" value="{TaxHeader>/Z_584/results/4/RowNo}" width="100%" />
+                                                                    <Input
+                                                                        id="col2R3tbl2"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path: 'TaxHeader>/Z_584/results/4/Letvl',type: 'sap.ui.model.type.Float', 
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                        change="fnChangeAnnualRent3"
+                                                                    />
+                                                                    <Input
+                                                                        id="col3R3tbl2"
+                                                                        enabled="true"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        change="fnAmountChangeR4T2"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/4/Int24', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input
+                                                                        id="col4R3tbl2"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/4/Oth24', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input
+                                                                        id="col5R3tbl2"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/4/Tdsot', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input id="col6R3tbl2" enabled="true" value="{TaxHeader>/Z_584/results/4/Lenam}" liveChange="fnAmountChange" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <TextArea id="col7R3tbl2" value="{TaxHeader>/Z_584/results/4/Address}" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <Input id="col8R3tbl2" value="{path: 'TaxHeader>/Z_584/results/4/Lepan'}" change="fnAmountChangePan" maxLength="10" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <ComboBox id="col9R3tbl2" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/4/Letyp}" width="10rem" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="(a)" text="FI/Bank" />
+                                                                            <core:Item key="(b)" text="BOM" />
+                                                                            <!-- <core:Item key="(c)" text="Others" /> -->
+                                                                        </items>
+                                                                    </ComboBox>
+
+                                                                    <ComboBox id="col10R3tbl2" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/4/Posob}" width="100%" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="1" text="Yes" />
+                                                                            <core:Item key="2" text="No" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <CheckBox id="col11R3tbl2" wrapping="true" selected="{=${TaxHeader>/Z_584/results/4/Dedin} === 'X' ? true : false}" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <ComboBox enabled="false" selectedKey="{TaxHeader>/Z_584/results/4/AppStatus}" width="10rem" >
+                                                                        <items>
+                                                                            <core:Item key="APPROVED" text="APPROVED" />
+                                                                            <core:Item key="REJECTED" text="REJECTED" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <Input id="col11R3tbl5" value="{TaxHeader>/Z_584/results/4/RejectionReason}" enabled="false" width="10rem"/>
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                        </items>
+                                                    </Table>
+                                                </ScrollContainer>
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <CheckBox id="rA303" text="{i18n>tab3r3}" select="fnChangeRB" selected="{=${TaxHeader>/Z_584/results/5/Rento} === '3' ? false : true}" />
+
+                                        <!-- Whole -->
+                                        <f:SimpleForm
+                                            id="sfDT3form3"
+                                            editable="true"
+                                            visible="{=${TaxHeader>/Z_584/results/5/Rento} === '3' ? false : true}"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="4"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                            class="formHiddenTitle"
+                                        >
+                                            <f:content>
+                                                <ScrollContainer horizontal="true">
+                                                    <Table id="tbl3wholeP" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact">
+                                                        <columns>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="S.No." wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Annual Rent" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Ded.-Interest u/s 24" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Deduc-Others u/s 24" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="TDS on other income" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Lender's Name" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Lender's Address" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Lender's PAN No." wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Lender's Type" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Possession Obtained" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" visible="false" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Eligible for 80EEA" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Approval Status" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" class="zColumnheader">
+                                                                <Text text="Rejection Reason" wrapping="true" />
+                                                            </Column>
+                                                        </columns>
+                                                        <items>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Input id="col1R3tbl3" enabled="false" value="{TaxHeader>/Z_584/results/5/RowNo}" width="100%" />
+                                                                    <Input
+                                                                        id="col2R3tbl3"
+                                                                        width="10rem"
+                                                                        enabled="true"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path: 'TaxHeader>/Z_584/results/5/Letvl',type: 'sap.ui.model.type.Float', 
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input
+                                                                        id="col3R3tbl3"
+                                                                        width="10rem"
+                                                                        enabled="true"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/5/Int24', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                        change="fnAmountChangeR5T3"
+                                                                    />
+                                                                    <Input
+                                                                        id="col4R3tbl3"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/5/Oth24', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input
+                                                                        id="col5R3tbl3"
+                                                                        width="10rem"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/5/Tdsot', type : 'sap.ui.model.type.Float',
+                                                                        formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                                                                        minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input id="col6R3tbl3" enabled="true" value="{TaxHeader>/Z_584/results/5/Lenam}" liveChange="fnAmountChange" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <TextArea id="col7R3tbl3" value="{TaxHeader>/Z_584/results/5/Address}" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <Input id="col8R3tbl3" value="{path: 'TaxHeader>/Z_584/results/5/Lepan'}" change="fnAmountChangePan" maxLength="10" width="10rem" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <ComboBox id="col9R3tbl3" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/5/Letyp}" width="10rem" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="(a)" text="FI/Bank" />
+                                                                            <core:Item key="(b)" text="BOM" />
+                                                                            <!-- <core:Item key="(c)" text="Others" /> -->
+                                                                        </items>
+                                                                    </ComboBox>
+
+                                                                    <ComboBox id="col10R3tbl3" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/5/Posob}" width="100%" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="1" text="Yes" />
+                                                                            <core:Item key="2" text="No" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <CheckBox id="col11R3tbl3" wrapping="true" selected="{=${TaxHeader>/Z_584/results/5/Dedin} === 'X' ? true : false}" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <ComboBox enabled="false" selectedKey="{TaxHeader>/Z_584/results/5/AppStatus}" width="10rem">
+                                                                        <items>
+                                                                            <core:Item key="APPROVED" text="APPROVED" />
+                                                                            <core:Item key="REJECTED" text="REJECTED" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <Input id="col11R3tbl4" value="{TaxHeader>/Z_584/results/5/RejectionReason}" enabled="false" width="10rem"/>
+                                                                </cells>
+                                                            </ColumnListItem>
+
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Input id="col1R1tbl3" enabled="false" value="{TaxHeader>/Z_584/results/6/RowNo}" width="100%" />
+                                                                    <Input
+                                                                        id="col2R1tbl3"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path: 'TaxHeader>/Z_584/results/6/Letvl',type: 'sap.ui.model.type.Float', 
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input
+                                                                        id="col3R1tbl3"
+                                                                        enabled="true"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/6/Int24', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                        change="fnAmountChangeR6T3"
+                                                                    />
+                                                                    <Input
+                                                                        id="col4R1tbl3"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/6/Oth24', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input
+                                                                        id="col5R1tbl3"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/6/Tdsot', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input id="col6R1tbl3" enabled="true" value="{TaxHeader>/Z_584/results/6/Lenam}" liveChange="fnAmountChange" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <TextArea id="col7R1tbl3" value="{TaxHeader>/Z_584/results/6/Address}" width="100%" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <Input id="col8R1tbl3" value="{path: 'TaxHeader>/Z_584/results/6/Lepan'}" change="fnAmountChangePan" maxLength="10" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <ComboBox id="col9R1tbl3" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/6/Letyp}" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="(a)" text="FI/Bank" />
+                                                                            <core:Item key="(b)" text="BOM" />
+                                                                            <!-- <core:Item key="(c)" text="Others" /> -->
+                                                                        </items>
+                                                                    </ComboBox>
+
+                                                                    <ComboBox id="col11R1tbl3" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/6/Posob}" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="1" text="Yes" />
+                                                                            <core:Item key="2" text="No" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <CheckBox id="col12R1tbl3" wrapping="true" selected="{=${TaxHeader>/Z_584/results/6/Dedin} === 'X' ? true : false}" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <ComboBox enabled="false" selectedKey="{TaxHeader>/Z_584/results/6/AppStatus}" >
+                                                                        <items>
+                                                                            <core:Item key="APPROVED" text="APPROVED" />
+                                                                            <core:Item key="REJECTED" text="REJECTED" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <Input id="col12R1tbl4" value="{TaxHeader>/Z_584/results/6/RejectionReason}" enabled="false" />
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Input id="col1R2tbl3" enabled="false" value="{TaxHeader>/Z_584/results/7/RowNo}" width="100%" />
+                                                                    <Input
+                                                                        id="col2R2tbl3"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path: 'TaxHeader>/Z_584/results/7/Letvl',type: 'sap.ui.model.type.Float', 
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input
+                                                                        id="col3R2tbl3"
+                                                                        enabled="true"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        change="fnAmountChangeR7T3"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/7/Int24', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input
+                                                                        id="col4R2tbl3"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/7/Oth24', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input
+                                                                        id="col5R2tbl3"
+                                                                        editable="{oGlobalModel>/EditApprove}"
+                                                                        value="{path : 'TaxHeader>/Z_584/results/7/Tdsot', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                                    />
+                                                                    <Input id="col6R2tbl3" enabled="true" value="{TaxHeader>/Z_584/results/7/Lenam}" liveChange="fnAmountChange" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <TextArea id="col7R2tbl3" value="{TaxHeader>/Z_584/results/7/Address}" width="100%" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <Input id="col8R2tbl3" value="{path: 'TaxHeader>/Z_584/results/7/Lepan'}" change="fnAmountChangePan" maxLength="10" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <ComboBox id="col9R2tbl3" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/7/Letyp}" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="(a)" text="FI/Bank" />
+                                                                            <core:Item key="(b)" text="BOM" />
+                                                                            <!-- <core:Item key="(c)" text="Others" /> -->
+                                                                        </items>
+                                                                    </ComboBox>
+
+                                                                    <ComboBox id="col10R2tbl3" change="fnAmountChange" selectedKey="{TaxHeader>/Z_584/results/7/Posob}" editable="{oGlobalModel>/EditApprove}">
+                                                                        <items>
+                                                                            <core:Item key="" text="" />
+                                                                            <core:Item key="1" text="Yes" />
+                                                                            <core:Item key="2" text="No" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <CheckBox id="col11Rtbl3" wrapping="true" selected="{=${TaxHeader>/Z_584/results/7/Dedin} === 'X' ? true : false}" editable="{oGlobalModel>/EditApprove}"/>
+                                                                    <ComboBox enabled="false" selectedKey="{TaxHeader>/Z_584/results/7/AppStatus}" >
+                                                                        <items>
+                                                                            <core:Item key="APPROVED" text="APPROVED" />
+                                                                            <core:Item key="REJECTED" text="REJECTED" />
+                                                                        </items>
+                                                                    </ComboBox>
+                                                                    <Input id="col11R1tbl4" value="{TaxHeader>/Z_584/results/7/RejectionReason}" enabled="false" />
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                        </items>
+                                                    </Table>
+                                                </ScrollContainer>
+                                            </f:content>
+                                        </f:SimpleForm>
+                                        <VBox alignItems="End">
+                                            <Button id="btnAtTab3" text="Attachment" enabled="{=${TaxHeader>/ActualFlag}==='A' ? true : false}" icon="sap-icon://attachment" press="fnAttachmentTab3" />
+                                            <!-- <uni:FileUploader
+			id="futb3"
+			name="myFileUpload"
+			uploadUrl="upload/"
+            change="changeFileUploader"
+            placeholder="Choose a file for Upload"
+			tooltip="Upload your file to the local server"
+			uploadComplete="handleUploadComplete"/> -->
+                                        </VBox>
+                                    </VBox>
+                                </content>
+                            </IconTabFilter>
+
+                            <IconTabSeparator id="iconSep3" icon="sap-icon://abc" />
+                            <!-- class="sapUiSmallMargin zsapMITBFilterIcon sapMITBHead" -->
+                            <IconTabFilter text="{i18n>toth}" id="itftab4" key="tab4" icon="sap-icon://add-product" enabled="true" design="Horizontal" visible="true">
+                            <!-- <IconTabFilter text="{i18n>toth}" id="itftab4" key="tab4" icon="sap-icon://add-product" enabled="true" design="Horizontal" visible="false"> -->
+                                <content>
+                                    <VBox>
+                                        <Label text="{i18n>toth}" design="Bold" wrapping="true" />
+                                        <f:SimpleForm
+                                            id="sfDetailsform4"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="4
+                    "
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                            class="formHiddenTitle"
+                                        >
+                                            <f:content>
+                                                <Label text="Approval Status" wrapping="true" />
+
+                                                <ComboBox width="14.3rem" enabled="false" selectedKey="{TaxHeader>/Z_584/results/8/AppStatus}">
+                                                    <items>
+                                                        <core:Item key="APPROVED" text="APPROVED" />
+                                                        <core:Item key="REJECTED" text="REJECTED" />
+                                                    </items>
+                                                </ComboBox>
+                                                <Label text="Rejection Reason" wrapping="true" />
+                                                <Input value="{TaxHeader>/Z_584/results/8/RejectionReason}" width="14.3rem" enabled="false" />
+
+                                                <Label text="{i18n>tBP}" wrapping="true" />
+                                                <Input
+                                                    id="i00BP"
+                                                    value="{path : 'TaxHeader>/Z_584/results/8/Bspft', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                    editable="{oGlobalModel>/EditApprove}"
+                                                    change="fnChangeBusinessProfit"
+                                                />
+                                                <Text text="Normal Rate" visible="false" wrapping="true" />
+                                                <Label text="{i18n>tLCG}" wrapping="true" />
+                                                <Input
+                                                    id="itLCGN"
+                                                    value="{path : 'TaxHeader>/Z_584/results/8/Cpgln', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                    editable="{oGlobalModel>/EditApprove}"
+                                                    change="fnLongtermSpecial"
+                                                />
+                                                <Text text="Normal Rate" wrapping="true" />
+
+                                                <Label text="{i18n>tLCG}" wrapping="true" />
+                                                <Input
+                                                    id="itLCGS"
+                                                    value="{path : 'TaxHeader>/Z_584/results/8/Cpgls', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                    editable="{oGlobalModel>/EditApprove}"
+                                                    change="fnLongtermNormal"
+                                                />
+                                                <Text text="Special Rate" wrapping="true" />
+                                                <Label text="{i18n>tSCG}" wrapping="true" />
+                                                <Input
+                                                    id="itSCG"
+                                                    value="{path : 'TaxHeader>/Z_584/results/8/Cpgns', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                    editable="{oGlobalModel>/EditApprove}"
+                                                    change="fnChangShortCg"
+                                                />
+                                                <Text text="Normal Rate" visible="false" wrapping="true" />
+                                                <Label text="{i18n>tSCG}" wrapping="true" />
+                                                <Input
+                                                    id="itSCGL"
+                                                    value="{path : 'TaxHeader>/Z_584/results/8/Cpgss', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                    editable="{oGlobalModel>/EditApprove}"
+                                                    change="fnChangShortCgNom"
+                                                />
+                                                <Text text="Listed Securities" wrapping="true" />
+                                                <Label text="{i18n>tIFD}" wrapping="true" />
+                                                <Input
+                                                    id="itIFD"
+                                                    value="{path : 'TaxHeader>/Z_584/results/8/Dvded', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                    editable="{oGlobalModel>/EditApprove}"
+                                                    change="fnChngDvded"
+                                                />
+                                                <Text text="Normal Rate" visible="false" wrapping="true" />
+                                                <Label text="{i18n>tIFI}" wrapping="true" />
+                                                <Input
+                                                    id="itIFI"
+                                                    value="{path : 'TaxHeader>/Z_584/results/8/Intst', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                    editable="{oGlobalModel>/EditApprove}"
+                                                    change="fnChngIntst"
+                                                />
+                                                <Text text="Normal Rate" visible="false" wrapping="true" />
+                                                <Label text="{i18n>tOI}" wrapping="true" />
+                                                <Input
+                                                    id="i0tOI"
+                                                    value="{path : 'TaxHeader>/Z_584/results/8/Unspi', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                    editable="{oGlobalModel>/EditApprove}"
+                                                    change="fnChngUnspi"
+                                                />
+                                                <Text text="Normal Rate" visible="false" wrapping="true" />
+                                                <Label text="{i18n>tTDS}" wrapping="true" />
+                                                <Input
+                                                    id="itTDS"
+                                                    value="{path : 'TaxHeader>/Z_584/results/8/Tdsat', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                    editable="{oGlobalModel>/EditApprove}"
+                                                    change="fnChngTdsat"
+                                                />
+
+                                                <Text text="Normal Rate" visible="false" wrapping="true" />
+                                            </f:content>
+                                        </f:SimpleForm>
+                                        <VBox alignItems="End">
+                                            <Button id="btnAtTab4" text="Attachment" enabled="{=${TaxHeader>/ActualFlag}==='A' ? true : false}" icon="sap-icon://attachment" press="fnAttachmentTab4" />
+                                            <!-- <uni:FileUploader
+			id="futb4"
+			name="myFileUpload"
+            placeholder="Choose a file for Upload"
+			uploadUrl="upload/"
+            change="changeFileUploader"
+			tooltip="Upload your file to the local server"
+			uploadComplete="handleUploadComplete"/> -->
+                                        </VBox>
+                                    </VBox>
+                                </content>
+                            </IconTabFilter>
+
+                            <IconTabSeparator id="iconSep4" icon="sap-icon://abc" />
+                            <!-- class="sapUiSmallMargin zsapMITBFilterIcon sapMITBHead" -->
+                            <!-- <IconTabFilter text="{i18n>tHous}" id="itftab5" key="tab5" icon="sap-icon://insurance-house" enabled="true" design="Horizontal" visible="true"> -->
+                            <IconTabFilter text="{i18n>tHous}" id="itftab5" key="tab5" icon="sap-icon://insurance-house" enabled="true" design="Horizontal" visible="false">
+                                <content>
+                                    <VBox>
+                                        <Label text="{i18n>tHous}" wrapping="true" design="Bold" class="" />
+
+                                        <Label text="{i18n>tHoDet}" wrapping="true" class="sapUiSmallMarginTop" />
+
+                                        <f:SimpleForm
+                                            id="sfDT5form1"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="4
+                    "
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                            class="formHiddenTitle"
+                                        >
+                                            <f:content>
+                                                <Label text="{i18n>tAcctp}" wrapping="true" />
+                                                <!-- <ComboBox id="CbAcc" selectedKey="{/z_581/Accom}"
+							change="onDD_change"
+							items="{ path: 'Accomodation>/Acc', templateShareable:false }"
+							>
+							<items>
+                            <core:Item key=""
+								text="{Accomodation>Text}" />
+						</items>
+						</ComboBox> -->
+                                                <ComboBox id="CbAcc" selectedKey="{TaxHeader>/z_581/Accom}" change="onDD_change" enabled="false">
+                                                    <items>
+                                                        <core:Item key="" text="" />
+                                                        <core:Item key="1" text="Rented Accom." />
+                                                        <core:Item key="2" text="Bank quarter" />
+                                                        <core:Item key="3" text="Company Owned(old)" />
+                                                        <core:Item key="4" text="Own accom." />
+                                                        <core:Item key="5" text="Company leased" />
+                                                        <core:Item key="6" text="Company owned" />
+                                                        <core:Item key="7" text="Perkeble Hotel Accom" />
+                                                        <core:Item key="8" text="Non Perkeble Hotel accom" />
+                                                        <core:Item key="9" text="Company owened (Fy 2007)" />
+                                                        <core:Item key="A" text="HRA Flat Rate" />
+                                                    </items>
+                                                </ComboBox>
+                                                <!-- <Input value="{InvPension>/ApplicantDept}" editable="false"/> -->
+                                                <Label text="{i18n>tcity}" wrapping="true" />
+                                                <!-- <ComboBox id="CbCit"
+							change="onDD_change" selectedKey="{/z_581/Metro}"
+							items="{ path: 'city>/Type', templateShareable:false }"
+							>
+							<items>
+                            <core:Item key="{city>/Key}"
+								text="{city>Text}" />
+						</items>
+						</ComboBox> -->
+                                                <ComboBox id="CbCit" enabled="false" change="onDD_change" selectedKey="{TaxHeader>/z_581/Metro}">
+                                                    <items>
+                                                        <core:Item key="" text="" />
+                                                        <core:Item key="0" text="Metro" />
+                                                        <core:Item key="1" text="NonMetro" />
+                                                    </items>
+                                                </ComboBox>
+
+                                                <Label text="{i18n>trent}" wrapping="true" />
+                                                <Input
+                                                    id="iRent"
+                                                    enabled="false"
+                                                    value="{path : 'TaxHeader>/z_581/Rtamt', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                    editable="true"
+                                                />
+                                                <CheckBox id="cbtex" enabled="false" selected="{=${TaxHeader>/z_581/Hrtxe} === '1' ? true : false}" text="{i18n>thtex}" />
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <Label text="{i18n>thelper}" wrapping="true" />
+                                        <f:SimpleForm
+                                            id="sfDt5form2"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="4
+                    "
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                            class="formHiddenTitle"
+                                        >
+                                            <f:content>
+                                                <Label text="{i18n>tnoH}" wrapping="true" />
+                                                <Input id="iTnoh" enabled="false" class="fraction" value="{TaxHeader>/z_581/Hlpmn}" editable="true" />
+                                                <Label text="{i18n>tHCon}" wrapping="true" />
+                                                <Input
+                                                    id="iHCon"
+                                                    enabled="false"
+                                                    value="{path : 'TaxHeader>/z_581/Hlamt', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                    editable="true"
+                                                />
+                                                <Label text="{i18n>tFur}" wrapping="true" />
+                                                <Input
+                                                    id="itFur"
+                                                    enabled="false"
+                                                    value="{path : 'TaxHeader>/z_581/Tfurv', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                    editable="true"
+                                                />
+                                                <Label text="{i18n>tFurH}" wrapping="true" />
+                                                <Input
+                                                    id="iFurH"
+                                                    enabled="false"
+                                                    value="{path : 'TaxHeader>/z_581/Hrcfr', type : 'sap.ui.model.type.Float',
+               					formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                  				minIntegerDigits: 1 }}"
+                                                    editable="true"
+                                                />
+                                            </f:content>
+                                        </f:SimpleForm>
+                                        <Label text="{i18n>tLandet}" wrapping="true" class="sapUiLargeMarginTop" required="true" />
+                                        <f:SimpleForm
+                                            id="sfDt5form3"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="4
+                    "
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                            class="formHiddenTitle"
+                                        >
+                                            <f:content>
+                                                <Label text="{i18n>tLanNm}" wrapping="true" />
+                                                <Input id="iLanN" value="{TaxHeader>/z_581/Ldnam}" enabled="false" />
+                                                <Label text="{i18n>tLanAdd}" wrapping="true" />
+                                                <TextArea id="taLAd" enabled="false" value="{TaxHeader>/z_581/Ldad1}{TaxHeader>/z_581/Ldad2}{TaxHeader>/z_581/Ldad3}" editable="true" />
+
+                                                <Label text="{i18n>tPan}" wrapping="true" />
+                                                <Input id="itPan" enabled="false" value="{TaxHeader>/z_581/Ldaid}" />
+                                                <CheckBox id="cbdec" enabled="false" text="{i18n>tDec}" selected="{=${TaxHeader>/z_581/Ldade} === '1' ? true : false}" />
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <VBox alignItems="End">
+                                            <!-- <Button id="btnAtTab5" text="Attachment" enabled="false" icon="sap-icon://attachment" press="fnAttachmentTab5"/> -->
+                                        </VBox>
+                                    </VBox>
+                                </content>
+                            </IconTabFilter>
+                        </items>
+                    </IconTabBar>
+                </Panel>
+                <footer>
+                    <Toolbar>
+                        <Button id="btnPrev" text="{i18n>Btn_Prev}" press="fnPrevStep" visible="false" />
+                        <ToolbarSpacer />
+
+                        <Button id="btnNext" text="{i18n>Btn_Next}" press="fnNextStep" visible="true" />
+                        <Button id="btnSave" text="{i18n>Btn_Save}" press="onSave" visible="{oGlobalModel>/EditApprove}"/>
+                        <Button id="btnSubmit" text="{i18n>Btn_Submit}" press="onSubmit" enabled="false" visible="{oGlobalModel>/EditApprove}"/>
+                    </Toolbar>
+                </footer>
+            </Page>
+            <Page visible="false">
+                <Label id="ErrFlag" visible="false" />
+                <Label id="docType" visible="false" />
+                <Label id="fNameU" visible="false" />
+                <Label id="fTypeU" visible="false" />
+                <Label id="zsize" visible="false" />
+                <Label id="SchSave" visible="false" />
+                <Label id="dSave" visible="false" />
+                <DatePicker id="dpRegimeStdt" visible="false" dateValue="{path: 'TaxHeader>/RegimeStdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}" valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy" editable="false" />
+                <DatePicker id="dpRegimeEddt" visible="false" dateValue="{path: 'TaxHeader>/RegimeEddt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}" valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy" editable="false" />
+                <DatePicker id="dpDeclEddt" visible="false" dateValue="{path: 'TaxHeader>/DeclEddt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}" valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy" editable="false" />
+                <DatePicker id="dpDeclStdt" visible="false" dateValue="{path: 'TaxHeader>/DeclStdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}" valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy" editable="false" />
+                <DatePicker id="dpAppStdt" visible="false" dateValue="{path: 'TaxHeader>/AppStdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}" valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy" editable="false" />
+                <DatePicker id="dpAppEddt" visible="false" dateValue="{path: 'TaxHeader>/AppEddt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}" valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy" editable="false" />
+
+                <Dialog id="dAtt" title="Upload Attachment">
+                    <content>
+                        <f:Form id="oFrmVersion">
+                            <f:layout>
+                                <f:ResponsiveGridLayout columnsL="2" columnsM="2" />
+                            </f:layout>
+                            <f:FormContainer>
+                                <f:FormElement>
+                                    <Text id="attText1" text="Files allowed:PDF,JPEG" wrapping="true" />
+                                </f:FormElement>
+                                <f:FormElement>
+                                    <Text id="attText2" text="Files name should not be more than 50 char." />
+                                </f:FormElement>
+                                <f:FormElement />
+                                <f:FormElement>
+                                    <UploadCollection id="fAttColHdr" items="{AttModel>/items}" uploadUrl="" change="fChangeUpload" uploadComplete="fCompUpload" fileDeleted="aDele" multiple="false" showSeparators="All" mode="SingleSelectMaster" fileType="[Jpg,Pdf,Jpeg,jpg,pdf,jpeg,JPG,PDF,JPEG]">
+                                        <UploadCollectionItem id="aItemHdr" documentId="{AttModel>Identifier}" visibleEdit="false" fileName="{AttModel>fileName}" mimeType="{AttModel>mimeType}" visibleDelete="{visibleDelete}" url="{AttModel>url}" />
+                                    </UploadCollection>
+                                </f:FormElement>
+                                <f:FormElement>
+                                    <Button text="Close" press="onCloseAttach" />
+                                </f:FormElement>
+                            </f:FormContainer>
+                        </f:Form>
+                    </content>
+                </Dialog>
+
+                <Dialog id="dAttC" title="Upload Attachment">
+                    <content>
+                        <f:Form id="oFrmVersionC">
+                            <f:layout>
+                                <f:ResponsiveGridLayout columnsL="1" columnsM="1" />
+                            </f:layout>
+                            <f:FormContainer>
+                                <f:FormElement>
+                                    <Text id="attText1C" text="Files allowed:PDF,Jpeg" wrapping="true" />
+
+                                    <UploadCollection
+                                        id="fAttColHdrC"
+                                        items="{AttModel>/items}"
+                                        uploadUrl=""
+                                        change="fChangeUploadC"
+                                        uploadComplete="fCompUploadC"
+                                        fileDeleted="aDeleCHdrC"
+                                        multiple="false"
+                                        showSeparators="All"
+                                        mode="SingleSelectMaster"
+                                        fileType="[Doc,Docx,Jpg ,Pdf,Jpeg,doc,docx,jpg,pdf,jpeg,DOC,DOCX,JPG,PDF,JPEG,Xls,Xlsx,xls,xlsx,XLSX,XLS]"
+                                    >
+                                        <UploadCollectionItem
+                                            id="aItemHdrC"
+                                            documentId="{AttModel>Identifier}"
+                                            fileName="{AttModel>fileName}"
+                                            mimeType="{AttModel>mimeType}"
+                                            enableEdit="{AttModel>enableEdit}"
+                                            enableDelete="{AttModel>enableDelete}"
+                                            visibleEdit="{AttModel>visibleEdit}"
+                                            visibleDelete="{AttModel>visibleDelete}"
+                                            url="{AttModel>url}"
+                                        />
+                                    </UploadCollection>
+                                </f:FormElement>
+                                <f:FormElement>
+                                    <Button text="Close" press="onCloseAttachHdrc" />
+                                </f:FormElement>
+                            </f:FormContainer>
+                        </f:Form>
+                    </content>
+                </Dialog>
+
+                <Dialog id="dAttCTab4" title="Upload Attachment">
+                    <content>
+                        <f:Form id="oFrmVersionCTab4">
+                            <f:layout>
+                                <f:ResponsiveGridLayout columnsL="1" columnsM="1" />
+                            </f:layout>
+                            <f:FormContainer>
+                                <f:FormElement>
+                                    <Text id="attText1CTab4" text="Files allowed:PDF,Jpeg" wrapping="true" />
+
+                                    <UploadCollection
+                                        id="fAttColHdrTab4"
+                                        items="{AttModel>/items}"
+                                        uploadUrl=""
+                                        change="fChangeUploadCTab4"
+                                        uploadComplete="fCompUploadCTab4"
+                                        fileDeleted="aDeleCTab4"
+                                        multiple="false"
+                                        showSeparators="All"
+                                        mode="SingleSelectMaster"
+                                        fileType="[Doc,Docx,Jpg ,Pdf,Jpeg,doc,docx,jpg,pdf,jpeg,DOC,DOCX,JPG,PDF,JPEG,Xls,Xlsx,xls,xlsx,XLSX,XLS]"
+                                    >
+                                        <UploadCollectionItem
+                                            id="aItemHdrCTab4"
+                                            documentId="{AttModel>Identifier}"
+                                            fileName="{AttModel>fileName}"
+                                            mimeType="{AttModel>mimeType}"
+                                            enableEdit="{AttModel>enableEdit}"
+                                            enableDelete="{AttModel>enableDelete}"
+                                            visibleEdit="{AttModel>visibleEdit}"
+                                            visibleDelete="{AttModel>visibleDelete}"
+                                            url="{AttModel>url}"
+                                        />
+                                    </UploadCollection>
+                                </f:FormElement>
+                                <f:FormElement>
+                                    <Button text="Close" press="onCloseAttachHdrcTab4" />
+                                </f:FormElement>
+                            </f:FormContainer>
+                        </f:Form>
+                    </content>
+                </Dialog>
+            </Page>
+        </pages>
+
+        <!-- <Dialog id="SchDia" title="" contentWidth="100%" stretch="true"
+			contentHeight="100%">
+			<content>
+				<MessageStrip id="diaStrip" text="" />
+				<Toolbar id="diaToolBar">
+					<ToolbarSpacer></ToolbarSpacer>
+				</Toolbar>
+				<Panel height="100%"  id="SchScroll">
+					<content>
+					</content>
+				</Panel>
+			</content>
+			<buttons>
+				
+				<Button id="dia_Save" text="Save"
+					press="onCommSchSave"  />
+				<Button id="dia_close" text="Close"
+					press="closeSchDia"  />			
+			</buttons>
+		</Dialog> -->
+        <!-- <ScrollContainer id="scRowNo1" width="100%"
+			visible="true" horizontal="true" vertical="true">
+            <HBox width="100%" >
+								<Button id="bAddd_2018" icon="sap-icon://add"
+									press="on2018_AddRow" />
+								<Button id="bDele_2018" icon="sap-icon://sys-cancel"
+									press="on2018_DelRow" />
+							</HBox>
+
+			<Table id="tlic" class="sapUiSizeCompact"
+				items="">
+				<columns>
+					<Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						<Text text="S.No" />
+					</Column>
+					<Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						<ObjectIdentifier title="Investment Type" />
+					</Column>
+					<Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						<ObjectIdentifier title="Investment Date" />
+					</Column>
+					<Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						<ObjectIdentifier title="Investment No" />
+					</Column>
+					<Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline" >
+						<ObjectIdentifier title="Investment holder name" />
+					</Column>
+                    <Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						<ObjectIdentifier title="Relationship" />
+					</Column>
+					<Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						<ObjectIdentifier title="Premium Amt." />
+					</Column>
+                    <Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						<ObjectIdentifier title="Actual Premium Amt." />
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<Input id="iT1R1c1" value="{}" enabled="false"
+								textAlign="Right" />
+							<Input id="iT1R1c2" liveChange=""
+								textAlign="Right"
+								value="{path : 'CitCarryLoss', type : 'sap.ui.model.type.Float',                                                                                                                                  formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2 }}"
+								enabled="true" />
+							<DatePicker id="dT1R1c3" visible="false" dateValue="{path: 'TaxHeader>/ModifiedDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}"
+                                       valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy" editable="false"  /> 
+							<Input id="iT1R1c4" liveChange=""
+								enabled="false" textAlign="Right"
+								value="{path :'LossDedCyr' , type : 'sap.ui.model.type.Float',                                                                                                                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2 }}" />
+							<Input id="iT1R1c5" liveChange=""
+								value="{path : 'EndYrbal' , type : 'sap.ui.model.type.Float',                                                                                                                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2 }}"
+								maxLength="19" enabled="false" textAlign="Right" />
+                            <Input id="iT1R1c6" liveChange=""
+								textAlign="Right"
+								value="{path :'AdjDeclProfit' , type : 'sap.ui.model.type.Float',                                                                                                                              formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2 }}"
+								enabled="true" />
+							<Input id="iT1R1c7" liveChange=""
+								enabled="false" textAlign="Right"
+								value="{path :'LossDedCyr' , type : 'sap.ui.model.type.Float',                                                                                                                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2 }}" />
+							<Input id="iT1R1c8" liveChange=""
+								value="{path : 'EndYrbal' , type : 'sap.ui.model.type.Float',                                                                                                                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2 }}"
+								maxLength="19" enabled="false" textAlign="Right" />
+						</cells>
+					</ColumnListItem>
+
+				</items>
+			</Table>
+
+		</ScrollContainer> -->
+    </App>
+</mvc:View>
