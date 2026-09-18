@@ -614,7 +614,6 @@ sap.ui.define([
         var aFilter = [];
         var orFilter = [];
         var sValue = oEvent.getParameters().newValue.trim();
-        // orFilter.push(new sap.ui.model.Filter("Workdate", sap.ui.model.FilterOperator.Contains, sValue));
         orFilter.push(new sap.ui.model.Filter("Pernr", sap.ui.model.FilterOperator.Contains, sValue));
         orFilter.push(new sap.ui.model.Filter("Ename", sap.ui.model.FilterOperator.Contains, sValue));
         //orFilter.push(new sap.ui.model.Filter("RequestedDate", sap.ui.model.FilterOperator.Contains, sValue));
