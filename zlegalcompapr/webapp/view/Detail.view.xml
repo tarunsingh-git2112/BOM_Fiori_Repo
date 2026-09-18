@@ -1,0 +1,292 @@
+<mvc:View controllerName="zlegalcompapr.controller.Detail" xmlns:mvc="sap.ui.core.mvc" xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core" displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:ui="sap.ui.table" xmlns="sap.m">
+    <App id="app">
+        <pages>
+            <Page id="page" title="{i18n>title}" showHeader="false">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name:{HeaderMDL>/Name}" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name:{HeaderMDL>/Name}" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number:{HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number:{HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                            <uxap:actions />
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <!-- <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre:{HeaderMDL>/Cadre}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus2" text="Zone:{HeaderMDL>/ZoneName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox> -->
+
+                        <FlexBox id="FlexBox2" justifyContent="End">
+                            <!-- <ObjectStatus id="ObjectStatus3" text="Designation:{HeaderMDL>/Zposition}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" /> -->
+                            <ObjectStatus text="Date:{path:'HeaderMDL>/CompliDate',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'dd-MM-yyyy'}}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                        <!-- <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus4" text="Branch:{HeaderMDL>/BranchName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox> -->
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" class="sapUiTinyMarginTop" titleUppercase="false" title="Pending Request" showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Pending Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <!-- <Panel> -->
+                                            <HBox justifyContent="Center" class="sapUiSmallMarginBottom sapUiSmallMarginBegin">
+                                                <Label text="Legal Compliance Certificate" design="Bold" />
+                                            </HBox>
+                                            <VBox>
+                                                <HBox justifyContent="Center" class="sapUiSmallMarginBottom">
+                                                    <Input value="{HeaderMDL>/CircularNum1} " class="sapUiTinyMarginBottom sapUiNoMarginBegin sapUiTinyMarginEnd sapUiTinyMarginTop" enabled="false" />
+                                                    <Text text="Dated:" class="sapUiTinyMarginBegin sapUiTinyMarginEnd sapUiSmallMarginTop" />
+                                                    <DatePicker
+                                                        width="70%"
+                                                        id="idCompDate"
+                                                        change="onCompDateChange"
+                                                        value="{path:'HeaderMDL>/CircularDate1',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'dd-MM-yyyy'}}"
+                                                        enabled="false"
+                                                        class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiTinyMarginTop sapUiNoMarginEnd"
+                                                    />
+                                                </HBox>
+                                                <Text text="To," class="sapUiTinyMarginTop sapUiTinyMarginBottom " />
+                                                <Text text="The Deputy General Manager" />
+                                                <Text text="Inspection And Audit" />
+                                                <Text text="Bank of Maharashtra" />
+                                                <Text text="Head Office, Pune." />
+                                                <Text text="Sir/Madam" class="sapUiSmallMarginTop sapUiTinyMarginBottom" />
+                                                <HBox>
+                                                    <Label text="Sub:- Legal Compliance Certificate for the month of  " design="Bold" class="sapUiTinyMarginTop" />
+                                                    <DatePicker id="idMonth" change="onMonthChange" width="70%" enabled="false" class="sapUiTinyMarginBegin" displayFormat="MM-y" valueFormat="MM-y" dateValue="{HeaderMDL>/MonYearClone}" />
+                                                </HBox>
+                                                <HBox>
+                                                    <Text text="I hereby confirm and certify that all the transactions authorized by me during the period from " class="sapUiTinyMarginTop" />
+                                                    <DatePicker
+                                                        id="idFromDate"
+                                                        width="90%"
+                                                        enabled="false"
+                                                        class="sapUiTinyMarginBegin"
+                                                        displayFormat="dd-MM-yyyy"
+                                                        valueFormat="dd-MM-yyyy"
+                                                        value="{path:'HeaderMDL>/PDate1',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'dd-MM-yyyy'}}"
+                                                        change="OnFromDateChange"
+                                                    />
+                                                    <Text text="To" class="sapUiTinyMarginTop" />
+                                                    <DatePicker
+                                                        id="idToDate"
+                                                        width="90%"
+                                                        enabled="false"
+                                                        class="sapUiTinyMarginBegin"
+                                                        displayFormat="dd-MM-yyyy"
+                                                        value="{path:'HeaderMDL>/PDate2',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'dd-MM-yyyy'}}"
+                                                        change="onToDateChange"
+                                                        minDate="{oMDL>/oFromDate}"
+                                                    />
+                                                </HBox>
+                                                <Text class="sapUiTinyMarginTop" text="are strictly in conformity with the guidelines, systems and procedure prescribed by the Bank from time to time." />
+                                                <Text class="sapUiTinyMarginTop" text=" The deviation or instances of excesses over the cut off level if any, with the reasoning/ justification and follow up action thereof are as stated below:" />
+                                            </VBox>
+                                            <!-- </Panel> -->
+                                            <!-- <Text text="{oTableMDL>/DeviationOccur}"/> -->
+
+                                            <!-- <ui:Table id="idAprTable" class="sapUiSmallMarginTop" rows="{oTableMDL>/}" selectionMode="None" visibleRowCountMode="Auto" rowHeight="50" rowSelectionChange="">
+                                                <ui:extension>
+                                                    <OverflowToolbar class="sapUiSmallMarginBottom">
+                                                        <content>
+                                                            <ToolbarSpacer />
+                                                            <ToolbarSpacer />
+                                                            <Button text="Add" icon="sap-icon://add" class="sapUiSmallMarginBegin"  type="Emphasized" press="onPressAdd" />
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </ui:extension>
+                                                <ui:columns>
+                                                    <ui:Column width="4rem">
+                                                        <ui:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "oTableMDL>SrNo", "maxLength": "","columnIndex":"0", "leadingProperty": "oTableMDL>SrNo"}' />
+                                                        </ui:customData>
+                                                        <Text text="SrNo" />
+                                                        <ui:template>
+                                                            <Text text="{oTableMDL>ZserialNo}" />
+                                                        </ui:template>
+                                                    </ui:Column>
+
+                                                    <ui:Column>
+                                                        <ui:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "oTableMDL>particulers", "maxLength": "","columnIndex":"0", "leadingProperty": "oTableMDL>particulers"}' />
+                                                        </ui:customData>
+                                                        <Text text="Particulars of instances/transactions" />
+                                                        <ui:template>
+                                                            <Input value="{oTableMDL>Ztransaction}" editable="false" />
+                                                        </ui:template>
+                                                    </ui:Column>
+
+                                                    <ui:Column>
+                                                        <ui:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "oTableMDL>date", "maxLength": "","columnIndex":"0", "leadingProperty": "oTableMDL>date}' />
+                                                        </ui:customData>
+                                                        <Text text="Date of instance" />
+                                                        <ui:template>
+                                                            <DatePicker enabled="false" value="{path:'oTableMDL>InstanceDate',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'dd-MM-yyyy'}}" valueState="{oMDL>/State}" change="onDateChange" />
+                                                        </ui:template>
+                                                    </ui:Column>
+
+                                                    <ui:Column>
+                                                        <ui:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "oTableMDL>Deviation", "maxLength": "","columnIndex":"0", "leadingProperty": "oTableMDL>Deviation"}' />
+                                                        </ui:customData>
+                                                        <Text text="Deviations Occurred" />
+                                                        <ui:template>
+                                                            <Input value="{oTableMDL>DeviationOccur}" editable="false" />
+                                                        </ui:template>
+                                                    </ui:Column>
+
+                                                    <ui:Column>
+                                                        <ui:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "oTableMDL>Reason", "maxLength": "","columnIndex":"0", "leadingProperty": "oTableMDL>Reason"}' />
+                                                        </ui:customData>
+                                                        <Text text="Deviations Occurred	Reasons or justification for deviation" />
+                                                        <ui:template>
+                                                            <Input value="{oTableMDL>Justification}" editable="false" />
+                                                        </ui:template>
+                                                    </ui:Column>
+
+                                                    <ui:Column>
+                                                        <ui:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "oTableMDL>Action", "maxLength": "","columnIndex":"0", "leadingProperty": "oTableMDL>Action}' />
+                                                        </ui:customData>
+                                                        <Text text="Follow up action taken" />
+                                                        <ui:template>
+                                                            <Input value="{oTableMDL>FollowupAction}" editable="false" />
+                                                        </ui:template>
+                                                    </ui:Column>
+                                                    <ui:Column width="3.2rem">
+                                                        <ui:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "oTableMDL>Action", "maxLength": "","columnIndex":"0", "leadingProperty": "oTableMDL>Action}' />
+                                                        </ui:customData>
+                                                        <Text text="" />
+                                                        <ui:template>
+                                                            <Button icon="sap-icon://delete"  press="onPressDelete"/>
+                                                        </ui:template>
+                                                    </ui:Column>
+                                                </ui:columns>
+                                            </ui:Table> -->
+
+                                            <uxap:ObjectPageSubSection>
+                                                <uxap:blocks>
+                                                    <Panel>
+                                                        <Table id="idAprTable" inset="false" items="{oTableMDL>/}" growing="true" visible="true">
+                                                            <headerToolbar>
+                                                                <!-- <OverflowToolbar>
+                                                                    <content>
+                                                                        <Title level="H2" />
+                                                                        <ToolbarSpacer />
+                                                                        <Button text="Add" type="Accept" icon="sap-icon://add" press="onAddItem" />
+                                                                        <Button text="Delete" type="Reject" icon="sap-icon://delete" press="onDeleteItem" />
+                                                                    </content>
+                                                                </OverflowToolbar> -->
+                                                            </headerToolbar>
+                                                            <columns>
+                                                                <Column minScreenWidth="Tablet" demandPopin="true" width="3rem">
+                                                                    <Text text="SerialNo" />
+                                                                </Column>
+                                                                <Column minScreenWidth="Tablet" demandPopin="true" width="8rem">
+                                                                    <Text text="Particulars of instances/transactions" />
+                                                                </Column>
+                                                                <Column minScreenWidth="Tablet" demandPopin="true" width="8rem">
+                                                                    <Text text="Date of instance" />
+                                                                </Column>
+                                                                <Column minScreenWidth="Tablet" demandPopin="true" width="8rem">
+                                                                    <Text text="Deviations Occurred" />
+                                                                </Column>
+                                                                <Column minScreenWidth="Tablet" demandPopin="true" width="8rem">
+                                                                    <Text text="Deviations Occurred	Reasons or justification for deviation" />
+                                                                </Column>
+                                                                <Column minScreenWidth="Tablet" demandPopin="true" width="8rem">
+                                                                    <Text text="Follow up action taken" />
+                                                                </Column>
+                                                            </columns>
+                                                            <items>
+                                                                <ColumnListItem>
+                                                                    <cells>
+                                                                        <Input value="{oTableMDL>ZserialNo}" editable="false" />
+                                                                        <TextArea value="{oTableMDL>Ztransaction}" editable="false" />
+                                                                        <DatePicker maxDate="{oMDL>/oDate}" valueState="{oMDL>/State}" value="{path:'oTableMDL>InstanceDate',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'dd-MM-yyyy'}}" editable="false" change="onDateChange" />
+                                                                        <TextArea value="{oTableMDL>DeviationOccur}" editable="false" />
+                                                                        <TextArea value="{oTableMDL>Justification}" editable="false" />
+                                                                        <TextArea value="{oTableMDL>FollowupAction}" editable="false" />
+                                                                    </cells>
+                                                                </ColumnListItem>
+                                                            </items>
+                                                        </Table>
+                                                    </Panel>
+                                                </uxap:blocks>
+                                            </uxap:ObjectPageSubSection>
+
+                                            <Text text="Yours faithfully," class="sapUiSmallMarginTop" />
+                                            <Input id="idName" editable="false" value="{HeaderMDL>/SenderName}" class="sapUiSmallMarginTop" width="20%" />
+                                            <Input id="idCadre" editable="false" value="{HeaderMDL>/SenderDesignation}" width="20%" />
+                                            <Input id="idOff" value="H.R.M." width="20%" editable="false" class="sapUiSmallMarginBottom" />
+
+                                            <UploadCollection
+                                                id="UploadCollection"
+                                                maximumFilenameLength="50"
+                                                items=""
+                                                maximumFileSize="10"
+                                                multiple="true"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="true"
+                                                uploadUrl="/sap/opu/odata/sap/ZLG_GW_INSPECTION_MOD_SRV/AttachmentSet"
+                                                fileType="[Jpg ,Pdf,Jpeg,jpg,pdf,jpeg,JPG,PDF,JPEG,docx,doc,DOCX,DOC]"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onChange"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadEnabled="true"
+                                                class="sapUiSmallMarginTop"
+                                                visible="false"
+                                            >
+                                                <items>
+                                                    <UploadCollectionItem documentId="" deletePress="onDeleteFileItem" press="onAttachItemOpen" fileName="{AttachModel>FileName}" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                </items>
+                                            </UploadCollection>
+                                            <Link text="{AttachModel>/FileName}" press="onAttachItemOpen" />
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idPreview" icon="sap-icon://action" type="Emphasized" text="Preview" press="onPressPreview" class="sapUiSizeCompact" />
+                            <Button id="idBtnApprove" enabled="false" type="Accept" text="Approve" visible="false" press="onPressApprove" class="sapUiSizeCompact" />
+                            <Button id="idBtnReject" enabled="false" type="Reject" visible="false" text="Reject" press="onPressReject" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

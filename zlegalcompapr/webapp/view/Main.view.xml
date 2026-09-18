@@ -1,0 +1,156 @@
+<mvc:View controllerName="zlegalcompapr.controller.Main" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns="sap.m" xmlns:uxap="sap.uxap" xmlns:u="sap.ui.unified" xmlns:h="sap.ui.commons">
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" title="Legal Compliance" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <Button id="idVisible" text="Create New Form" visible="false" press="onPressCreate" type="Emphasized" />
+                            </uxap:actions>
+                            <uxap:actions />
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" title="Legal Compliance Certificate">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Legal Compliance Approver" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Toolbar ariaLabelledBy="Title2" class="sapUiTinyMarginBottom">
+                                                <!-- <SearchField id="idRefNo" placeholder="Reference No / Year /PF Number" showSearchButton="false" liveChange="onLiveSearchTable" width="17rem" /> -->
+                                                <!-- <Input id="idRef" placeholder=" Search By Reference No / Year" value="" width="24%"></Input>
+                    <Input id="idPf" placeholder=" Search By PF number" value="" width="24%"></Input>
+                   <Input id="idMonth" placeholder=" Search By Month Year" value="" width="24%"></Input>
+                   <Button type="Emphasized" text="GO" press="onSearchTable"></Button> -->
+
+                                                <SearchField id="idRef" placeholder="Search By Reference No / Year" showSearchButton="false" search="onSearchTable" width="24%" />
+                                                <!-- <Input id="idRef" placeholder=" Search By Reference No / Year" value="" width="24%"></Input> -->
+                                                <SearchField id="idPf" placeholder=" Search By PF No" search="onSearchTable" showSearchButton="false" width="24%" />
+                                                <SearchField id="idMonth" placeholder=" Search By Month Year" search="onSearchTable" showSearchButton="false" width="24%" />
+                                                <!-- <Button type="Emphasized" text="GO" press="onSearchTable"></Button> -->
+
+                                                <ToolbarSpacer />
+                                                <!-- <Button text="Create New Form" press="onPressCreate" type="Emphasized" /> -->
+                                            </Toolbar>
+
+                                            <Table id="idTable" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="None" items="{MainLocalMDL>/}" sticky="ColumnHeaders">
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Reference No." wrapping="true" width="10rem" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="PF Number." wrapping="true" width="10rem" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="EMP Name." wrapping="true" width="10rem" />
+                                                    </Column>
+
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Letter Date" wrapping="true" width="6rem" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Status" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Month Year" wrapping="true" />
+                                                    </Column>
+
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Comment" wrapping="true" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Navigation" press="onDisplayForm">
+                                                        <cells>
+                                                            <Text text="{MainLocalMDL>RefNo}" width="10rem" />
+                                                            <Text text="{MainLocalMDL>Pernr}" width="8rem" />
+                                                            <Text text="{MainLocalMDL>Name}" width="10rem" />
+
+                                                            <Text width="6rem" text="{path: 'MainLocalMDL>LetterDate', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                            <Text text="{MainLocalMDL>ApproverHoStatus}" />
+                                                            <Text text="{MainLocalMDL>MonthYear}" width="8rem" />
+                                                            <Text text="{MainLocalMDL>ApproverComments}" />
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection1" titleUppercase="false" title="Legal Consolidate">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection1" title="Legal compliance certificate " titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Toolbar ariaLabelledBy="Title2" class="sapUiTinyMarginBottom">
+                                                <!-- <SearchField id="idConsolidateSearch" placeholder="Reference No" showSearchButton="false" liveChange="onTableSearch" width="17rem" /> -->
+                                                <!-- <Input id="idRef1" placeholder=" Search By Reference No / year" value="" width="24%"></Input>
+                    <Input id="idPf1" placeholder=" Search By PF number" value="" width="24%"></Input>
+                   <Input id="idMonth1" placeholder=" Search By Month Year" value="" width="24%"></Input>
+                   <Button type="Emphasized" text="GO" press="onSearchTable1"></Button> -->
+
+                                                <SearchField id="idRef1" placeholder="Search By Reference No / Year" showSearchButton="false" search="onSearchTable1" width="24%" />
+                                                <SearchField id="idPf1" placeholder=" Search By PF number" search="onSearchTable1" showSearchButton="false" width="24%" />
+                                                <SearchField id="idMonth1" placeholder=" Search By Month Year" search="onSearchTable1" showSearchButton="false" width="24%" />
+
+                                                <ToolbarSpacer />
+                                                <!-- <Button text="Create New Form" press="onPressCreate" type="Emphasized" /> -->
+                                            </Toolbar>
+
+                                            <Table id="TableId" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="None" items="{ConsolidateMDL>/}" sticky="ColumnHeaders">
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Reference Number." wrapping="true" width="10rem" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="PF Number" wrapping="true" width="10rem" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text=" EMP Name" wrapping="true" width="10rem" />
+                                                    </Column>
+
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Letter Date" wrapping="true" width="6rem" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Status" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text=" Month Year" wrapping="true" width="10rem" />
+                                                    </Column>
+
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Comment" wrapping="true" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Navigation" press="onDisplayConsolidateForm">
+                                                        <cells>
+                                                            <Text text="{ConsolidateMDL>RefNo}" width="10rem" />
+                                                            <Text text="{ConsolidateMDL>Pernr}" width="10rem" />
+                                                            <Text text="{ConsolidateMDL>Name}" width="10rem" />
+
+                                                            <Text width="6rem" text="{path: 'ConsolidateMDL>LetterDate', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                            <Text text="{ConsolidateMDL>ApproverHoStatus}" />
+                                                            <Text text="{ConsolidateMDL>/MonthYear}" width="10rem" />
+                                                            <Text text="{ConsolidateMDL>ApproverComments}" />
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

@@ -1,0 +1,193 @@
+<mvc:View controllerName="zlegalcompapr.controller.Consolidatedetail" xmlns:mvc="sap.ui.core.mvc" xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core" displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:ui="sap.ui.table" xmlns="sap.m">
+    <App id="app">
+        <pages>
+            <Page id="page" title="{i18n>title}" showHeader="false">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name:{HeaderMDL>/Name}" />
+                                    <!--<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+                                    <!--</FlexBox>-->
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name:{HeaderMDL>/Name} " />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number:{HeaderMDL>/Pernr} " wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number:{HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                            <uxap:actions />
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus5" text="Cadre:{HeaderMDL>/CadreText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus2" text="Zone:{HeaderMDL>/ZoneName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox> -->
+
+                        <FlexBox id="FlexBox2" justifyContent="End">
+                            <ObjectStatus text="Date:{path:'HeaderMDL>/LetterDate',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'dd-MM-yyyy'}}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiTinyMarginEnd" />
+                            <!-- <HBox >
+                           <Label text="Date:" class="sapUiTinyMarginTop sapUiTinyMarginEnd"/>
+                            <DatePicker value="{path:'HeaderMDL>/LetterDate',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'dd-MM-yyyy'}}"></DatePicker>
+                            </HBox> -->
+                        </FlexBox>
+
+                        <!-- <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus4" text="Branch:{HeaderMDL>/BranchName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox> -->
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" class="sapUiTinyMarginTop" titleUppercase="false" title="Pending Request" showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Pending Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel>
+                                                <HBox justifyContent="Center" class="sapUiSmallMarginBottom sapUiSmallMarginBegin">
+                                                    <Label text="Legal Compliance Certificate" design="Bold" />
+                                                </HBox>
+                                                <VBox>
+                                                    <HBox justifyContent="Center" class="sapUiSmallMarginBottom">
+                                                        <Input id="idCircnum2" value="{HeaderMDL>/CircularNum2} " class="sapUiTinyMarginBottom sapUiNoMarginBegin sapUiTinyMarginEnd sapUiTinyMarginTop" />
+                                                        <Text text="Dated:" class="sapUiTinyMarginBegin sapUiTinyMarginEnd sapUiSmallMarginTop" />
+                                                        <DatePicker
+                                                            width="70%"
+                                                            id="idLetterDate"
+                                                            change="onDateChange($event,'L')"
+                                                            value="{path:'HeaderMDL>/CircularDate2',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'dd-MM-yyyy'}}"
+                                                            class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiTinyMarginTop sapUiNoMarginEnd"
+                                                        />
+                                                    </HBox>
+                                                    <Text text="To," class="sapUiTinyMarginTop sapUiTinyMarginBottom " />
+                                                    <Text text="The Deputy General Manager" />
+                                                    <Text text="Inspection And Audit" />
+                                                    <Text text="Bank of Maharashtra" />
+                                                    <Text text="Head Office, Pune." />
+                                                    <Text text="Sir/Madam" class="sapUiSmallMarginTop sapUiTinyMarginBottom" />
+                                                    <HBox>
+                                                        <Label text="Sub:- Consolidated status of submission of Legal Compliance Certificate[LCC] for the quarter ended on " design="Bold" class="sapUiTinyMarginTop" />
+                                                        <DatePicker
+                                                            id="idCompliDate"
+                                                            change="onDateChange($event,'C')"
+                                                            width="70%"
+                                                            class="sapUiTinyMarginBegin"
+                                                            displayFormat="dd-MM-yyyy"
+                                                            value="{path:'HeaderMDL>/CompliDate',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'dd-MM-yyyy'}}"
+                                                        />
+                                                    </HBox>
+                                                    <HBox>
+                                                        <!-- <Text text="We hereby certify that as on " class="sapUiTinyMarginTop" /> -->
+                                                        <Text text="We further confirm and certify that during the quarter ending " class="sapUiTinyMarginTop" />
+                                                        <DatePicker
+                                                            id="idComplitByDate"
+                                                            width="90%"
+                                                            change="onDateChange($event,'B')"
+                                                            class="sapUiTinyMarginBegin"
+                                                            displayFormat="dd-MM-yyyy"
+                                                            value="{path:'HeaderMDL>/CompliLatestByDt',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'dd-MM-yyyy'}}"
+                                                        />
+                                                        <!-- <Text text="There were  " class="sapUiTinyMarginTop" />
+                                                       <Input  id="idNoOfOff" width="90%"  value='{HeaderMDL>/NoOfOfficers}' type="Number" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+                                                    <Text text=" officers working in the department in the above quarter, " class="sapUiTinyMarginTop" /> -->
+                                                    </HBox>
+                                                    <!-- <HBox class="sapUiTinyMarginTop" >
+                                                    <Input id="idTransferred" width="90%" value='{HeaderMDL>/Transferred}' type="Number" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+                                                    <Text  class="sapUiTinyMarginTop" text=" officers transferred and  "  />
+                                                    <Input id="idSuperanuuation" width="90%" value='{HeaderMDL>/Superannuation}' type="Number" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+                                                     <Text  class="sapUiTinyMarginTop" text=" officer superannuated in the month of "  />
+
+                                                  <DatePicker id="idMonthYear" width="60%" change="onDateChange($event,'M')" class="sapUiTinyMarginBegin" displayFormat="MM-y" valueFormat="MM-y" value="{path:'HeaderMDL>/MonYearClone',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'MM-y'}}" />
+                                                   </HBox> -->
+                                                    <HBox class="sapUiTinyMarginTop">
+                                                        <Text class="sapUiTinyMarginTop" text="All officers who were required to submit the LCC in terms of circular No " />
+                                                        <Input id="idCircularNum1" width="20rem" value="{HeaderMDL>/CircularNum1}" class="sapUiTinyMarginBegin" />
+                                                        <Text class="sapUiSmallMarginBegin sapUiTinyMarginTop" text="Dated" />
+                                                        <DatePicker
+                                                            id="idCircularDate2"
+                                                            change="onDateChange($event,'D')"
+                                                            class="sapUiTinyMarginBegin"
+                                                            displayFormat="dd-MM-yyyy"
+                                                            value="{path:'HeaderMDL>/CircularDate2',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'dd-MM-yyyy'}}"
+                                                        />
+                                                    </HBox>
+                                                    <HBox class="sapUiTinyMarginTop">
+                                                        <!-- <Text class="sapUiTinyMarginTop" text="We further confirm and certify that during the quarter ending " />
+                                                        <DatePicker class="sapUiTinyMarginBegin" id="CompliLatestByDt2" change="onDateChange($event,'B')" width="95%" displayFormat="dd-MM-yyyy" value="{path:'HeaderMDL>/CompliLatestByDt',type:'sap.ui.model.type.DateTime',formatOptions:{UTC:true,pattern:'dd-MM-yyyy'}}" /> -->
+                                                        <Text class="sapUiTinyMarginTop" text="to the undersigned and the undersigned have submitted the same and kept on record for audit purpose whenever required." />
+                                                    </HBox>
+                                                    <!-- <Text class="sapUiTinyMarginBegin sapUiTinyMarginTop" text="to the undersigned and the undersigned  " />
+                                                    <Text  text=" have submitted the same and kept on record for audit purpose whenever required. " class="sapUiTinyMarginTop sapUiTinyMarginEnd"/> -->
+
+                                                    <Text text="Yours faithfully," class="sapUiSmallMarginTop" />
+                                                    <Input value="{HeaderMDL>/SenderName}" width="24%" />
+                                                    <Input value="{HeaderMDL>/SenderDesignation}" width="24%" />
+                                                    <Text text="H.R.M." />
+                                                </VBox>
+                                            </Panel>
+                                            <UploadCollection
+                                                id="UploadCollection"
+                                                visible="{path:'HeaderMDL>/ApproverHoStatus',formatter:'.myFormatter'}"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                uploadUrl="/sap/opu/odata/sap/ZLG_GW_INSPECTION_MOD_SRV/ConsAttachmentSet"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="true"
+                                                fileType="[Jpg ,Pdf,Jpeg,jpg,pdf,jpeg,JPG,PDF,JPEG,docx,doc,DOCX,DOC]"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onChange"
+                                                items="{AttachModel>/}"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadEnabled="true"
+                                            >
+                                                <items>
+                                                    <UploadCollectionItem documentId="" deletePress="onDeleteFileItem" press="onAttachItemOpen" fileName="{AttachModel>FileName}" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                </items>
+                                            </UploadCollection>
+                                            <!-- <HBox class="sapUiTinyMarginTop">
+                             <core:Icon size="3rem" src="{path:'AttachModel>/MimeType', formatter:'.AttachmentIcon'}"  class="sapUiTinyMarginEnd"/>
+                            <Link text="{AttachModel>/FileName}" press="onAttachItemOpen" class="sapUiSmallMarginTop" ></Link>
+                            </HBox> -->
+                            <f:SimpleForm>
+                                            <Label id="idlab" text="Comments" visible="{oGlobalModel>/ApproverComment1}" />
+                                            <TextArea id="idComm1" value="{HeaderMDL>/ApproverComments}" width="80%" visible="{oGlobalModel>/ApproverComment1}" editable="false" />
+                                        </f:SimpleForm>
+                                        </VBox>
+                                        
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idPreview" icon="sap-icon://action" type="Emphasized" text="Preview" press="onPressPreview" class="sapUiSizeCompact" />
+                            <Button id="idBtnSubmit" enabled="false" icon="sap-icon://save" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" />
+                            <Button id="idBtnSave" enabled="false" icon="sap-icon://save" type="Reject" text="Save" press="onPressSave" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
