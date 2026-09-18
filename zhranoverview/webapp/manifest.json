@@ -1,0 +1,325 @@
+{
+    "_version": "1.17.0",
+    "sap.app": {
+        "id": "zhranoverview",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "resources": "resources.json",
+        "sourceTemplate": {
+            "id": "@sap/generator-fiori:ovp",
+            "version": "1.9.6",
+            "toolsId": "23b3d366-e4b6-42ee-a173-33baa9495feb"
+        },
+        "dataSources": {
+    "mainService": {
+        "uri": "/sap/opu/odata/sap/ZHR_C_GENDER_COUNT_CDS/",
+        "type": "OData",
+        "settings": {
+            "annotations": [
+                "annotation"
+            ],
+            "localUri": "localService/mainService/metadata.xml",
+            "odataVersion": "2.0"
+        }
+    },
+
+    "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+            "localUri": "annotations/annotation.xml"
+        }
+    },
+
+    "ZHR_C_CAT_GENDER_COUNT_CDS": {
+        "uri": "/sap/opu/odata/sap/ZHR_C_CAT_GENDER_COUNT_CDS",
+        "type": "OData",
+        "settings": {
+            "annotations": [
+                "annotation1"
+            ],
+            "localUri": "localService/ZHR_C_CAT_GENDER_COUNT_CDS/metadata.xml",
+            "odataVersion": "2.0"
+        }
+    },
+
+    "annotation1": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation1.xml",
+        "settings": {
+            "localUri": "annotations/annotation1.xml"
+        }
+    },
+
+    "ZHR_C_AREAWISE_COUNT_CDS": {
+        "uri": "/sap/opu/odata/sap/ZHR_C_AREAWISE_COUNT_CDS",
+        "type": "OData",
+        "settings": {
+            "annotations": [
+                "annotation2"
+            ],
+            "localUri": "localService/ZHR_C_AREAWISE_COUNT_CDS/metadata.xml",
+            "odataVersion": "2.0"
+        }
+    },
+
+    "annotation2": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation2.xml",
+        "settings": {
+            "localUri": "annotations/annotation2.xml"
+        }
+    },
+
+    "ZHR_C_LEAVE_CDS": {
+        "uri": "/sap/opu/odata/sap/ZHR_C_LEAVE_CDS",
+        "type": "OData",
+        "settings": {
+            "annotations": [
+                "annotation3"
+            ],
+            "localUri": "localService/ZHR_C_LEAVE_CDS/metadata.xml",
+            "odataVersion": "2.0"
+        }
+    },
+
+    "annotation3": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation3.xml",
+        "settings": {
+            "localUri": "annotations/annotation3.xml"
+        }
+    },
+
+    "ZHR_C_EDUCATION_DETAILS_CDS": {
+        "uri": "/sap/opu/odata/sap/ZHR_C_EDUCATION_DETAILS_CDS",
+        "type": "OData",
+        "settings": {
+            "annotations": [
+                "annotation4"
+            ],
+            "localUri": "localService/ZHR_C_EDUCATION_DETAILS_CDS/metadata.xml",
+            "odataVersion": "2.0"
+        }
+    },
+
+    "annotation4": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation4.xml",
+        "settings": {
+            "localUri": "annotations/annotation4.xml"
+        }
+    },
+
+    "ZFA_C_AREAWISE_COUNT_CDS": {
+        "uri": "/sap/opu/odata/sap/ZFA_C_AREAWISE_COUNT_CDS",
+        "type": "OData",
+        "settings": {
+            "annotations": [
+                "annotation5"
+            ],
+            "localUri": "localService/ZFA_C_AREAWISE_COUNT_CDS/metadata.xml",
+            "odataVersion": "2.0"
+        }
+    },
+
+    "annotation5": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation5.xml",
+        "settings": {
+            "localUri": "annotations/annotation5.xml"
+        }
+    }
+}
+
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": true,
+        "dependencies": {
+            "minUI5Version": "1.71.2",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.ushell": {},
+                "sap.f": {},
+                "sap.ui.comp": {},
+                "sap.ui.generic.app": {},
+                "sap.suite.ui.generic.template": {},
+                "sap.ovp": {},
+                "sap.ui.rta": {},
+                "sap.ui.layout": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "zhranoverview.i18n.i18n"
+                }
+            },
+            "mainModel": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {
+                    "defaultBindingMode": "TwoWay",
+                    "defaultCountMode": "Inline",
+                    "refreshAfterChange": false,
+                    "metadataUrlParams": {
+                        "sap-value-list": "none"
+                    }
+                }
+            },
+            "@i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "uri": "i18n/i18n.properties"
+            },
+            "ZHR_C_CAT_GENDER_COUNT_CDS": {
+                "dataSource": "ZHR_C_CAT_GENDER_COUNT_CDS",
+                "preload": true,
+                "settings": {
+                    "defaultCountMode": "Inline"
+                }
+            },
+            "ZHR_C_AREAWISE_COUNT_CDS": {
+                "dataSource": "ZHR_C_AREAWISE_COUNT_CDS",
+                "preload": true,
+                "settings": {
+                    "defaultCountMode": "Inline"
+                }
+            },
+            "ZHR_C_LEAVE_CDS": {
+                "dataSource": "ZHR_C_LEAVE_CDS",
+                "preload": true,
+                "settings": {
+                    "defaultCountMode": "Inline"
+                }
+            },
+            "ZHR_C_EDUCATION_DETAILS_CDS": {
+                "dataSource": "ZHR_C_EDUCATION_DETAILS_CDS",
+                "preload": true,
+                "settings": {
+                    "defaultCountMode": "Inline"
+                }
+            },
+            "ZFA_C_AREAWISE_COUNT_CDS": {
+                "dataSource": "ZFA_C_AREAWISE_COUNT_CDS",
+                "preload": true,
+                "settings": {
+                    "defaultCountMode": "Inline"
+                }
+            }
+        },
+        "resources": {
+            "css": []
+        },
+        "routing": {
+            "config": {},
+            "routes": [],
+            "targets": {}
+        }
+    },
+    "sap.ovp": {
+        "globalFilterModel": "mainModel",
+        "globalFilterEntityType": "ZHR_C_GENDER_COUNTResult",
+        "chartSettings": {
+            "showDataLabel": true
+        },
+        "containerLayout": "resizable",
+        "enableLiveFilter": true,
+        "considerAnalyticalParameters": true,
+        "cards": {
+            "card1": {
+                "model": "mainModel",
+                "template": "sap.ovp.cards.charts.analytical",
+                "settings": {
+                    "title": "Gender Count",
+                    "entitySet": "ZHR_C_GENDER_COUNTResults",
+                    "addODataSelect": true,
+                    "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ZGENDER",
+                    "selectionAnnotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#ZSGENDER",
+                    "identificationAnnotationPath": "com.sap.vocabularies.UI.v1.Identification#ZIGENDER"
+                }
+            },
+            "card2": {
+                "model": "ZHR_C_CAT_GENDER_COUNT_CDS",
+                "template": "sap.ovp.cards.charts.analytical",
+                "settings": {
+                    "title": "Gender Category Count",
+                    "entitySet": "ZHR_C_CAT_GENDER_COUNTResults",
+                    "addODataSelect": true,
+                    "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ZGENCAT",
+                    "selectionAnnotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#ZSGENCAT",
+                    "identificationAnnotationPath": "com.sap.vocabularies.UI.v1.Identification#ZIGENCAT"
+                }
+            },
+            
+            "card4": {
+                "model": "ZHR_C_LEAVE_CDS",
+                "template": "sap.ovp.cards.charts.analytical",
+                "settings": {
+                    "title": "Leave Type Count",
+                    "entitySet": "ZHR_C_LEAVE",
+                    "addODataSelect": true,
+                    "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ZLEAVE",
+                    "identificationAnnotationPath": "com.sap.vocabularies.UI.v1.Identification#ZILEAVE"
+                }
+            },
+            "card5": {
+                "model": "ZHR_C_EDUCATION_DETAILS_CDS",
+                "template": "sap.ovp.cards.charts.analytical",
+                "settings": {
+                    "title": "Education Details Count",
+                    "entitySet": "ZHR_C_EDUCATION_DETAILSResults",
+                    "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ZEDUCATE",
+                    "identificationAnnotationPath": "com.sap.vocabularies.UI.v1.Identification#ZIEDUCATE",
+                    "addODataSelect": true,
+                    "selectionAnnotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#ZSEDUCATE"
+                }
+            },
+            "card6": {
+                "model": "ZFA_C_AREAWISE_COUNT_CDS",
+                "template": "sap.ovp.cards.charts.analytical",
+                "settings": {
+                    "title": "Areawise Count",
+                    "entitySet": "ZFA_C_AREAWISE_CountResults",
+                    "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ZFAAREACOUNT",
+                    "identificationAnnotationPath": "com.sap.vocabularies.UI.v1.Identification#ZFAAREACOUNT",
+                    "addODataSelect": true,
+                    "selectionAnnotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#ZFAAREACOUNT"
+                }
+            }
+        }
+    },
+    "sap.fiori": {
+        "registrationIds": [],
+        "archeType": "analytical"
+    },
+    "sap.ui.generic.app": {
+        "settings": {}
+    }
+}

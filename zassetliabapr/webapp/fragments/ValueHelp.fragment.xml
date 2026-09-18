@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		id="idSelectDialog"
+		title="Employee Id"
+		class="sapUiPopupWithPadding"
+		items="{AppListModel>/PendingList/results}"
+		search="_handleValueHelpSearch"
+		confirm="_handleValueHelpSelect"
+		cancel="_handleValueHelpClose"
+		multiSelect="true">
+		<StandardListItem
+			title="{AppListModel>Pernr}"/>
+	</SelectDialog>
+</core:FragmentDefinition>

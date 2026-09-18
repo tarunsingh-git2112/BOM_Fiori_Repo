@@ -1,0 +1,53 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+  <Panel>
+    <ScrollContainer vertical="true">
+     <Table id="idTable" inset="true" items="{MainAppModel>/CreditCard/results}" mode="None" selectionChange="onTableRowSelect">
+        <headerToolbar>
+            <OverflowToolbar>
+              <content>
+                  <Title text="Credit Card   Details" level="H2"/>
+              </content>
+              <ToolbarSpacer />
+                <!-- <Button id="idDeleteItem" text="Delete" press="onDeleteItem" enabled="false" visible="true" icon="sap-icon://delete" type="Reject"/> -->                     
+            </OverflowToolbar>
+          </headerToolbar>
+          <columns>
+            <Column demandPopin="true" width="8em">
+              <Text text = "Name Of Bank" ></Text>
+            </Column>
+            <Column demandPopin="true" width="8em">
+              <Text text = "Credit Limit" ></Text>
+            </Column>
+            <Column demandPopin="true" width="8em">
+              <Text text = "Balance Outstanding" ></Text>
+            </Column>
+            <Column demandPopin="true" width="8em">
+              <Text text = "Date of Expiry" ></Text>
+            </Column>
+          </columns>
+          <items>
+            <ColumnListItem type="Inactive" >
+              <cells>
+                <Input maxLength="20" editable="false" value="{MainAppModel>BankName}"></Input>
+                <Input maxLength="20" editable="false" value="{MainAppModel>CreditLimit}"></Input> 
+                <Input maxLength="12" editable="false" value="{MainAppModel>OutstandBalance}"></Input> 
+                <Input maxLength="12" editable="false" value="{path: 'MainAppModel>ExpiryDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"></Input>
+              </cells>
+            </ColumnListItem>
+          </items>
+      </Table>
+		</ScrollContainer>	
+  </Panel>
+
+
+</core:FragmentDefinition>

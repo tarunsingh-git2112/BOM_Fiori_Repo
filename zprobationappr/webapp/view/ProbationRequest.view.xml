@@ -1,0 +1,1344 @@
+<mvc:View
+    controllerName="zprobationappr.controller.ProbationRequest"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:upload="sap.m.upload"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:toolbar="sap.ui.core.Toolbar"
+    xmlns:uxap="sap.uxap"
+    xmlns:table="sap.ui.table"
+    xmlns:unified="sap.ui.unified"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+    xmlns:u="sap.ui.unified">
+    <App id="app">
+        <Page id="page" title="{i18n>title}" busy="{requestView>/busyPage}" busyIndicatorDelay="{requestView>/delayPage}">
+            <uxap:ObjectPageLayout
+                id="ObjectPageLayout"
+                showTitleInHeaderContent="true"
+                alwaysShowContentHeader="false"
+                useIconTabBar="false"
+                preserveHeaderStateOnScroll="false"
+                headerContentPinnable="true"
+                isChildPage="true"
+                enableLazyLoading="false"
+                navigate="onChangeSection"
+                upperCaseAnchorBar="false">
+                <uxap:headerTitle>
+                    <uxap:ObjectPageDynamicHeaderTitle 
+                        id="ObjectPageDynamicHeaderTitle">
+                        <uxap:expandedHeading>
+                            <FlexBox 
+                                id="FlexBoxExpandedHeading" 
+                                wrap="Wrap" 
+                                fitContainer="true" 
+                                alignItems="Center">
+                                <Title 
+                                    id="TitleExapandedHeading" 
+                                    text="{headerData>/Name}" 
+                                    wrapping="true" 
+                                    class="sapUiTinyMarginEnd sapUiTinyMarginTop" />
+                            </FlexBox>
+                        </uxap:expandedHeading>
+
+                        <uxap:snappedHeading>
+                            <FlexBox 
+                                id="FlexBoxSnappedHeading" 
+                                wrap="Wrap" 
+                                fitContainer="true" 
+                                alignItems="Center">
+                                <FlexBox 
+                                    id="FlexBoxSnappedHeadingConent" 
+                                    wrap="NoWrap" 
+                                    fitContainer="true" 
+                                    alignItems="Center" 
+                                    class="sapUiTinyMarginEnd">
+                                    <!-- <f:Avatar id="AvatarSnappedHeading" 
+                                        initials="DK"
+                                        displaySize="S"
+                                        class="sapUiTinyMarginEnd"/> -->
+                                    <layout:VerticalLayout 
+                                        id="headingVerticalLayout">
+                                        <Title 
+                                            id="TitleSnappedHeading" 
+                                            text="{headerData>/Name}" 
+                                            wrapping="true" 
+                                            class="sapUiTinyMarginEnd" />
+                                        <ObjectStatus 
+                                            id="snappedHeadingPernr" 
+                                            title="Personnel Number" 
+                                            text="{headerData>/Pernr}" />
+                                    </layout:VerticalLayout>
+                                </FlexBox>
+                            </FlexBox>
+                        </uxap:snappedHeading>
+
+                        <uxap:expandedContent>
+                            <ObjectStatus 
+                                id="expandedContentPernr" 
+                                title="Personnel Number" 
+                                text="{headerData>/Pernr}" />
+                        </uxap:expandedContent>
+                    </uxap:ObjectPageDynamicHeaderTitle>
+                </uxap:headerTitle>
+                <uxap:headerContent>
+                    <FlexBox 
+                        id="FlexBoxHeaderContent" 
+                        wrap="Wrap" 
+                        fitContainer="true" 
+                        alignItems="Stretch">
+                        <!-- <f:Avatar
+                            id="AvatarHeaderContent" 
+                            class="sapUiSmallMarginEnd sapUiSmallMarginTop"
+                            initials="DK"
+                            displaySize="L"/> -->
+                        <layout:VerticalLayout 
+                            id="vertivalLayoutZone" 
+                            class="sapUiSmallMarginEnd">
+                            <ObjectStatus 
+                                id="objectStatusZone" 
+                                title="Zone" 
+                                text="{headerData>/ZoneText} ({headerData>/ZoneCode})" />
+                            <ObjectStatus 
+                                id="objectStatusBranch" 
+                                title="Branch" 
+                                text="{headerData>/BranchText} ({headerData>/BranchCode})" />
+                        </layout:VerticalLayout>
+                        <layout:VerticalLayout 
+                            id="verticalLayoutCadre" 
+                            class="sapUiSmallMarginEnd">
+                            <ObjectStatus 
+                                id="objectStatusCadre" 
+                                title="Cadre" 
+                                text="{headerData>/CadreText} ({headerData>/CadreCode})" />
+                            <ObjectStatus 
+                                id="objectStatusPosition" 
+                                title="Position" 
+                                text="{headerData>/PositionText} ({headerData>/PositionCode})" />
+                        </layout:VerticalLayout>
+                    </FlexBox>
+                </uxap:headerContent>
+                <uxap:sections>
+                    <uxap:ObjectPageSection 
+                        id="ObjectPageSectionEmployeeInfo" 
+                        titleUppercase="false" 
+                        title="Employee Information">
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection 
+                                id="ObjectPageSubSectionEmployeeInfo" 
+                                title="Personal Information" 
+                                titleUppercase="false">
+                                <uxap:blocks>
+                                    <VBox>
+                                        <form:SimpleForm
+                                            id="EmployeePersonalInfo"
+                                            busy="{requestView>/personalInfo/busy}"
+                                            busyIndicatorDelay="{requestView>/personalInfo/delay}"
+                                            editable="false"
+                                            layout="ColumnLayout"
+                                            labelSpanXL="4"
+                                            labelSpanL="3"
+                                            labelSpanM="3"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="4"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="2"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="true">
+                                            <form:content>
+                                                <Label text="Employee Name" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/Name}" />
+
+                                                <Label 
+                                                    text="Region Code" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/ZoneText}({employeeInfoData>/personalInfo/ZoneCode})" />
+
+                                                <Label 
+                                                    text="Branch/Dept" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/BranchText}({employeeInfoData>/personalInfo/Branch})" />
+
+                                                <Label 
+                                                    text="Date of Birth" design="Bold"/>
+                                                <Text
+                                                    text="{
+                                                        path: 'employeeInfoData>/personalInfo/DateOfBirth', 
+                                                        type: 'sap.ui.model.type.Date', 
+                                                        formatOptions: {
+                                                            pattern: 'dd/MM/yyyy', 
+                                                            strictParsing: true, 
+                                                            UTC: true
+                                                        }
+                                                    }"
+                                                />
+
+                                                <Label 
+                                                    text="Age" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/AgeYears} Years {employeeInfoData>/personalInfo/AgeMonths} Months" />
+
+                                                <Label 
+                                                    text="Caste" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/CasteText}({employeeInfoData>/personalInfo/CasteCode})" />
+
+                                                <Label 
+                                                    text="Ex-Serviceman" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/ExServiceman}" />
+
+                                                <Label 
+                                                    text="Physical Handicap" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/PhysicalHandicap}" />
+
+                                                <Label 
+                                                    text="Present Designation" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/CadreDesignation}" />
+
+                                                <Label 
+                                                    text="Scale" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/CadreAbbreviation}" />
+
+                                                <Label 
+                                                    text="Designation Since" design="Bold"/>
+                                                <Text
+                                                    text="{
+                                                        path: 'employeeInfoData>/personalInfo/DesignationSince', 
+                                                        type: 'sap.ui.model.type.Date', 
+                                                        formatOptions: {
+                                                            pattern: 'dd/MM/yyyy', 
+                                                            strictParsing: true, 
+                                                            UTC: true
+                                                        }
+                                                    }"
+                                                />
+
+                                                <Label 
+                                                    text="Specialist/Generalist" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/Category}" />
+
+                                                <Label 
+                                                    text="Speciality" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/SpecialityText}({employeeInfoData>/personalInfo/SpecialityCode})" />
+
+                                                <Label 
+                                                    text="Speciality Text" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/SpecialityCommnet}" />
+
+                                                <Label 
+                                                    text="Current Assignment" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/CurrentAssignmentText}({employeeInfoData>/personalInfo/CurrentAssignmentCode})" />
+
+                                                <Label 
+                                                    text="Current Assignment Since" design="Bold"/>
+                                                <Text
+                                                    text="{
+                                                        path: 'employeeInfoData>/personalInfo/CurrentAssignmentDate', 
+                                                        type: 'sap.ui.model.type.Date', 
+                                                        formatOptions: {
+                                                            pattern: 'dd/MM/yyyy', 
+                                                            strictParsing: true, 
+                                                            UTC: true
+                                                        }
+                                                    }"
+                                                />
+
+                                                <Label 
+                                                    text="Joined bank as" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/JoinedCadreDesignation}({employeeInfoData>/personalInfo/JoinedCadreCode})" />
+
+                                                <Label 
+                                                    text="Joined bank on" design="Bold"/>
+                                                <Text
+                                                    text="{
+                                                        path: 'employeeInfoData>/personalInfo/JoinedDate', 
+                                                        type: 'sap.ui.model.type.Date', 
+                                                        formatOptions: {
+                                                            pattern: 'dd/MM/yyyy', 
+                                                            strictParsing: true, 
+                                                            UTC: true
+                                                        }
+                                                    }"
+                                                />
+
+                                                <Label 
+                                                    text="Disciplinary Action" design="Bold"/>
+                                                <Text 
+                                                    text="{employeeInfoData>/personalInfo/DisciplinaryAction}" />
+                                            </form:content>
+                                        </form:SimpleForm>
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                            <uxap:ObjectPageSubSection 
+                                id="ObjectPageSubSectionAssignment" 
+                                title="Previous Assignment Details" 
+                                titleUppercase="false">
+                                <ScrollContainer vertical="true">
+                                    <Table 
+                                        id="EmployeeAssignmentDetails"
+                                        busy="{requestView>/assignments/busy}" 
+                                        busyIndicatorDelay="{requestView>/assignments/delay}" 
+                                        inset="false" 
+                                        growing="true" 
+                                        growingThreshold="10" 
+                                        items="{employeeInfoData>/assignments/results/}" 
+                                        mode="None" 
+                                        class="sapUiSizeCompact" 
+                                        sticky="HeaderToolbar">
+                                        <columns>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="20rem">
+                                                <Text 
+                                                    text="Position" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="8rem">
+                                                <Text 
+                                                    text="Scale" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="10rem">
+                                                <Text 
+                                                    text="Zone" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="10rem">
+                                                <Text 
+                                                    text="Branch" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="8rem">
+                                                <Text 
+                                                    text="From Date" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="8rem">
+                                                <Text  
+                                                    text="To Date" 
+                                                    wrapping="true" />
+                                            </Column>
+                                        </columns>
+
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Text 
+                                                        text="{employeeInfoData>CadreDesignation}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        text="{employeeInfoData>CadreAbbreviation}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        text="{employeeInfoData>ZoneText}({employeeInfoData>ZoneCode})" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        text="{employeeInfoData>BranchText}({employeeInfoData>Branch})" 
+                                                        wrapping="true" />
+                                                    <Text
+                                                        text="{
+                                                            path: 'employeeInfoData>StartDate', 
+                                                            type: 'sap.ui.model.type.Date', 
+                                                            formatOptions: {
+                                                                pattern: 'dd/MM/yyyy', 
+                                                                strictParsing: true, 
+                                                                UTC: true
+                                                            }
+                                                        }"
+                                                        wrapping="true"
+                                                    />
+                                                    <Text
+                                                        text="{
+                                                        path: 'employeeInfoData>EndDate', 
+                                                        type: 'sap.ui.model.type.Date', 
+                                                        formatOptions: {
+                                                            pattern: 'dd/MM/yyyy', 
+                                                            strictParsing: true, 
+                                                            UTC: true
+                                                            }}"
+                                                        wrapping="true"
+                                                    />
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+                            </uxap:ObjectPageSubSection>
+                            <uxap:ObjectPageSubSection 
+                                id="ObjectPageSubSectionTraining" 
+                                title="Training Details" 
+                                titleUppercase="false">
+                                <ScrollContainer vertical="true">
+                                    <Table 
+                                        id="EmployeeTrainingDetails"
+                                        inset="false" 
+                                        growing="true" 
+                                        busy="{requestView>/training/busy}" 
+                                        busyIndicatorDelay="{requestView>/training/delay}" 
+                                        growingThreshold="10" 
+                                        items="{employeeInfoData>/training/results/}" 
+                                        mode="None" 
+                                        class="sapUiSizeCompact" 
+                                        sticky="HeaderToolbar">
+                                        <columns>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="15rem">
+                                                <Text 
+                                                    text="Course Name" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="10rem">
+                                                <Text 
+                                                    text="Subject" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="10rem">
+                                                <Text 
+                                                    text="Institute" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="8rem">
+                                                <Text 
+                                                    text="Month" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="8rem">
+                                                <Text 
+                                                    text="Year" 
+                                                    wrapping="true" />
+                                            </Column>
+                                        </columns>
+
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Text 
+                                                        text="{employeeInfoData>CourseName}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        text="{employeeInfoData>Subject}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        text="{employeeInfoData>Institute}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        text="{employeeInfoData>TMonth}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        text="{employeeInfoData>TYear}" 
+                                                        wrapping="true" />
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+                            </uxap:ObjectPageSubSection>
+                            <uxap:ObjectPageSubSection 
+                                id="ObjectPageSubSectionLeave" 
+                                title="Leave Details" 
+                                titleUppercase="false">
+                                <ScrollContainer vertical="true">
+                                    <Table 
+                                        id="EmployeeLeaveDetails"
+                                        inset="false" 
+                                        growing="true" 
+                                        busy="{requestView>/leave/busy}" 
+                                        busyIndicatorDelay="{requestView>/leave/delay}" 
+                                        growingThreshold="10" 
+                                        items="{employeeInfoData>/leaves/results/}" 
+                                        mode="None" 
+                                        class="sapUiSizeCompact" 
+                                        sticky="HeaderToolbar">
+                                        <columns>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="20rem">
+                                                <Text 
+                                                    text="Leave Type Code" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="10rem">
+                                                <Text 
+                                                    text="Leave Type Name" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="10rem">
+                                                <Text 
+                                                    text="No. of Leaves Availed" 
+                                                    wrapping="true" />
+                                            </Column>
+                                        </columns>
+
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Text 
+                                                        text="{employeeInfoData>LeaveType}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        text="{employeeInfoData>LeaveText}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        text="{employeeInfoData>LeavesAvailed}" 
+                                                        wrapping="true" />
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+                            </uxap:ObjectPageSubSection>
+                            <uxap:ObjectPageSubSection 
+                                id="ObjectPageSubSectionQualification" 
+                                title="Qualification Details" 
+                                titleUppercase="false">
+                                <ScrollContainer vertical="true">
+                                    <Table 
+                                        id="EmployeeQualificationDetails"
+                                        inset="false" 
+                                        growing="true" 
+                                        busy="{requestView>/qualification/busy}" 
+                                        busyIndicatorDelay="{requestView>/qualification/delay}" 
+                                        growingThreshold="10" 
+                                        items="{employeeInfoData>/qualifications/results/}" 
+                                        mode="None" 
+                                        class="sapUiSizeCompact" 
+                                        sticky="HeaderToolbar">
+                                        <columns>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="20rem">
+                                                <Text 
+                                                    text="Completion Year" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="10rem">
+                                                <Text 
+                                                    text="Course Name" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="10rem">
+                                                <Text 
+                                                    text="Specialisation Details" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="10rem">
+                                                <Text 
+                                                    text="Institute" 
+                                                    wrapping="true" />
+                                            </Column>
+                                        </columns>
+
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Text
+                                                        text="{
+                                                            path: 'employeeInfoData>Endda', 
+                                                            type: 'sap.ui.model.type.Date', 
+                                                            formatOptions: {
+                                                                pattern: 'yyyy', 
+                                                                strictParsing: true, 
+                                                                UTC: true
+                                                            }
+                                                        }"
+                                                        wrapping="true"
+                                                    />
+                                                    <Text 
+                                                        text="{employeeInfoData>CourseText}({employeeInfoData>CourseCode})" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        text="{employeeInfoData>SpecialisationDetails}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        text="{employeeInfoData>Institute}" 
+                                                        wrapping="true" />
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+                            </uxap:ObjectPageSubSection>
+                            <uxap:ObjectPageSubSection 
+                                id="ObjectPageSubSectionJob" 
+                                title="Job Details" 
+                                titleUppercase="false">
+                                 <ScrollContainer vertical="true">
+                                        <Table  
+                                            id="EmployeeJobDetails"
+                                            inset="false" 
+                                            growing="true" 
+                                            busy="{requestView>/jobs/busy}" 
+                                            busyIndicatorDelay="{requestView>/jobs/delay}" 
+                                            growingThreshold="10" 
+                                            items="{employeeInfoData>/jobs/results/}" 
+                                            mode="None" 
+                                            class="sapUiSizeCompact" 
+                                            sticky="HeaderToolbar">
+                                            <columns>
+                                                <Column 
+                                                    minScreenWidth="Phone" 
+                                                    demandPopin="true" 
+                                                    width="12rem">
+                                                    <Text 
+                                                        text="Job Start Date" 
+                                                        wrapping="true" />
+                                                </Column>
+                                                <Column 
+                                                    minScreenWidth="Phone" 
+                                                    demandPopin="true" 
+                                                    width="8rem">
+                                                    <Text 
+                                                        text="Job End Date" 
+                                                        wrapping="true" />
+                                                </Column>
+                                                <Column 
+                                                    minScreenWidth="Phone" 
+                                                    demandPopin="true" 
+                                                    width="8rem">
+                                                    <Text 
+                                                        text="Job Code" 
+                                                        wrapping="true" />
+                                                </Column>
+                                                <Column 
+                                                    minScreenWidth="Phone" 
+                                                    demandPopin="true" 
+                                                    width="8rem">
+                                                    <Text 
+                                                        text="Job Description" 
+                                                        wrapping="true" />
+                                                </Column>
+                                            </columns>
+
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text
+                                                            text="{
+                                                                path: 'employeeInfoData>Begda', 
+                                                                type: 'sap.ui.model.type.Date', 
+                                                                formatOptions: {
+                                                                    pattern: 'dd/MM/yyyy', 
+                                                                    strictParsing: true, 
+                                                                    UTC: true
+                                                                }
+                                                            }"
+                                                            wrapping="true"
+                                                        />
+                                                        <Text
+                                                            text="{
+                                                                path: 'employeeInfoData>Endda', 
+                                                                type: 'sap.ui.model.type.Date', 
+                                                                formatOptions: {
+                                                                    pattern: 'dd/MM/yyyy', 
+                                                                    strictParsing: true, 
+                                                                    UTC: true
+                                                                }
+                                                            }"
+                                                            wrapping="true"
+                                                        />
+                                                        <Text 
+                                                            text="{employeeInfoData>JobCode}" 
+                                                            wrapping="true" />
+                                                        <Text 
+                                                            text="{employeeInfoData>JobRole}" 
+                                                            wrapping="true" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                </ScrollContainer>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+                    <uxap:ObjectPageSection 
+                        id="ObjectPageSectionSelfEvaluation" 
+                        title="Employee Self Evaluation" 
+                        titleUppercase="false">
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection 
+                                id="ObjectPageSubSectionSelfEvaluation" 
+                                title="Employee Self Evaluation">
+                                <uxap:blocks>
+                                    <VBox>
+                                        <form:SimpleForm
+                                            id="SelfEvalForm"
+                                            busy="{requestView>/selfEvaluation/busy}"
+                                            busyIndicatorDelay="{requestView>/selfEvaluation/delay}"
+                                            editable="false"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="3"
+                                            labelSpanL="3"
+                                            labelSpanM="3"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="4"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="true">
+                                            <form:content>
+                                                <Label 
+                                                    text="Areas of Self Improvement" />
+                                                <TextArea
+                                                    value="{selfEvaluationData>/SelfImporveAreas}"
+                                                    growing="true"
+                                                    editable="false"
+                                                    maxLength="300"
+                                                />
+                                                <Label 
+                                                    text="Future Expectations" />
+                                                <TextArea
+                                                    value="{selfEvaluationData>/FutureExpectations}"
+                                                    growing="true"
+                                                    editable="false"
+                                                    maxLength="300"
+                                                />
+                                            </form:content>
+                                        </form:SimpleForm>
+
+                                        <UploadCollection
+                                            id="UploadCollection"
+                                            busy="{requestView>/selfEvaluation/busy}"
+                                            busyIndicatorDelay="{requestView>/selfEvaluation/delay}"
+                                            maximumFilenameLength="60"
+                                            maximumFileSize="10"
+                                            multiple="true"
+                                            sameFilenameAllowed="false"
+                                            instantUpload="false"
+                                            fileType="pdf,jpg,jpeg,png"
+                                            noDataDescription="No Attachments"
+                                            change="onAttachmentPress"
+                                            fileDeleted="onFileDeleted"
+                                            filenameLengthExceed="onFilenameLengthExceed"
+                                            fileSizeExceed="onFileSizeExceed"
+                                            typeMissmatch="onTypeMissmatch"
+                                            uploadComplete="onUploadComplete"
+                                            beforeUploadStarts="onBeforeUploadStarts"
+                                            uploadEnabled="false"
+                                            uploadButtonInvisible="true"
+                                            items="{selfEvaluationData>/Attachments/results}">
+                                            <items>
+                                                <UploadCollectionItem 
+                                                    documentId="UploadCollection" 
+                                                    press="onAttachItemOpen" 
+                                                    fileName="{selfEvaluationData>FileName}" 
+                                                    enableEdit="false" 
+                                                    enableDelete="false" 
+                                                    visibleDelete="false" 
+                                                    deletePress="onDeleteFileItem" 
+                                                    visibleEdit="false" 
+                                                    selected="true" />
+                                            </items>
+                                        </UploadCollection>
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+                    <uxap:ObjectPageSection 
+                        id="ObjectPageSectionEmployeeRating" 
+                        titleUppercase="false" 
+                        title="Employee Rating">
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection 
+                                id="ObjectPageSubSectionEmployeeRating" 
+                                title="Employee Rating" 
+                                titleUppercase="false">
+                                <uxap:blocks>
+                                    <VBox>
+                                        
+                                            <table:Table
+                                                id="tableProbationRating"
+                                                busy="{requestView>/rating/busy}"
+                                                busyIndicatorDelay="{requestView>/rating/delay}"
+                                                alternateRowColors="false"
+                                                editable="false"
+                                                enableBusyIndicator="{requestView>/rating/busy}"
+                                                enableColumnReordering="false"
+                                                enableCellFilter="false"
+                                                enableSelectAll="false"
+                                                selectionMode="None"
+                                                selectionBehavior="RowSelector"
+                                                visibleRowCount="{requestView>/rating/visibleRowCount}"
+                                                rowActionCount="0"
+                                                rows="{probationData>/Rating/results/}"
+                                                ariaLabelledBy="title">
+                                                <table:columns>
+                                                    <table:Column 
+                                                        width="10%" 
+                                                        filterProperty="ParameterCode" 
+                                                        resizable="false" 
+                                                        visible="false"
+                                                        autoResizable="true">
+                                                        <Label 
+                                                            text="Parameter Code" 
+                                                            textAlign="Center" 
+                                                            width="100%" />
+                                                        <table:template>
+                                                            <Text 
+                                                                text="{probationData>ParameterCode}" 
+                                                                wrapping="true" />
+                                                        </table:template>
+                                                    </table:Column>
+                                                    <table:Column 
+                                                        width="30%" 
+                                                        filterProperty="ParameterText" 
+                                                        resizable="false" 
+                                                        autoResizable="true">
+                                                        <Label 
+                                                            text="Parameter Text" 
+                                                            textAlign="Center" 
+                                                            width="100%" />
+                                                        <table:template>
+                                                            <Text 
+                                                                text="{probationData>ParameterText}" 
+                                                                wrapping="true" />
+                                                        </table:template>
+                                                    </table:Column>
+                                                    <table:Column 
+                                                        id="ratingTableColumnReporting" 
+                                                        width="20%" 
+                                                        filterProperty="RatingReportAuthority" 
+                                                        visible="{requestView>/rating/visibleReporting}" 
+                                                        resizable="false" 
+                                                        autoResizable="true" 
+                                                        headerSpan="3">
+                                                        <table:multiLabels>
+                                                            <Label 
+                                                                text="Rating (Marks)" 
+                                                                textAlign="Center" 
+                                                                width="100%" />
+                                                            <Label 
+                                                                text="Reporting Authority" 
+                                                                textAlign="Center" 
+                                                                width="100%" />
+                                                            <Text id="idReportingName" text="{oProbationModel>ReportingName}" textAlign="Center" width="100%"/>
+                                                        </table:multiLabels>
+                                                        <table:template>
+                                                            <Input 
+                                                                type="Text" 
+                                                                value="{probationData>RatingReportAuthority}" 
+                                                                editable="{requestView>/rating/editReporting}"
+                                                                change="onReportingMarkChange"
+                                                                showValueHelp="true" 
+                                                                valueHelpOnly="true" 
+                                                                valueHelpRequest="onParameterMarks" 
+                                                                width="100%" />
+                                                        </table:template>
+                                                    </table:Column>
+                                                    <table:Column 
+                                                        id="ratingTableColumnReviewing" 
+                                                        width="20%" 
+                                                        filterProperty="RatingReviewAuthority" 
+                                                        visible="{requestView>/rating/visibleReviewing}" 
+                                                        resizable="false" 
+                                                        autoResizable="true">
+                                                        <table:multiLabels>
+                                                            <Label 
+                                                                text="Rating" />
+                                                            <Label 
+                                                                text="Reviewing Authority" 
+                                                                textAlign="Center" 
+                                                                width="100%" />
+                                                            <Text id="idReviewingName"  textAlign="Center" width="100%"/>
+                                                        </table:multiLabels>
+                                                        <table:template>
+                                                            <Input 
+                                                                type="Text" 
+                                                                value="{probationData>RatingReviewAuthority}" 
+                                                                editable="{requestView>/rating/editReviewing}"
+                                                                change="onReviewingMarkChange"
+                                                                showValueHelp="true" 
+                                                                valueHelpOnly="true" 
+                                                                valueHelpRequest="onParameterMarks" 
+                                                                width="100%" />
+                                                        </table:template>
+                                                    </table:Column>
+                                                    <!-- <table:Column 
+                                                        id="ratingTableColumnAccepting" 
+                                                        width="20%" 
+                                                        filterProperty="RatingAcceptAuthority" 
+                                                        visible="{requestView>/rating/visibleAccepting}" 
+                                                        resizable="false" 
+                                                        autoResizable="true">
+                                                        <table:multiLabels>
+                                                            <Label 
+                                                                text="Rating" />
+                                                            <Label 
+                                                                text="Accepting Authority" 
+                                                                textAlign="Center" 
+                                                                width="100%" />
+                                                        </table:multiLabels>
+                                                        <table:template>
+                                                            <Input 
+                                                                type="Text" 
+                                                                value="{probationData>RatingAcceptAuthority}" 
+                                                                editable="{requestView>/rating/editAccepting}"
+                                                                change="onAcceptingMarkChange"
+                                                                showValueHelp="true" 
+                                                                valueHelpOnly="true" 
+                                                                valueHelpRequest="onParameterMarks" 
+                                                                width="100%" />
+                                                        </table:template>
+                                                    </table:Column> -->
+                                                </table:columns>
+                                                <table:footer>
+                                                    <Toolbar>
+                                                        <Label 
+                                                            text="Total Marks Achieved" 
+                                                            width="55%"/>
+                                                        <ToolbarSpacer/>
+                                                        <Text 
+                                                            text="{probationData>/ReportingMarks}"  
+                                                            width="15%" 
+                                                            visible="{requestView>/rating/visibleReporting}"/>
+                                                        <Text 
+                                                            text="{probationData>/ReviewingMarks}"  
+                                                            width="15%" 
+                                                            visible="{requestView>/rating/visibleReviewing}"/>
+                                                        <!-- <Text 
+                                                            text="{probationData>/AcceptingMarks}"  
+                                                            width="15%" 
+                                                            visible="{requestView>/rating/visibleAccepting}"/> -->
+                                                    </Toolbar>
+                                                </table:footer>
+                                            </table:Table>
+
+                                        <UploadCollection
+                                            id="UploadCollectionRating"
+                                            maximumFilenameLength="60"
+                                            maximumFileSize="10"
+                                            multiple="false"
+                                            sameFilenameAllowed="true"
+                                            instantUpload="false"
+                                            fileType="pdf,jpg"
+                                            noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                            change="onAttachmentPress"
+                                            fileDeleted="onFileDeleted"
+                                            filenameLengthExceed="onFilenameLengthExceed"
+                                            fileSizeExceed="onFileSizeExceed"
+                                            typeMissmatch="onTypeMissmatch"
+                                            uploadComplete="onUploadComplete"
+                                            beforeUploadStarts="onBeforeUploadStarts"
+                                            uploadButtonInvisible="{= ${requestView>/rating/uploadButtonInvisible} ? true : false}"
+                                            uploadEnabled="{= ${requestView>/rating/uploadEnabled} ? true : false}"
+                                            items="{
+                                                path: 'probationData>/Attachments/results',
+                                                templateShareable: false,
+                                                sorter: {
+                                                    path: 'AttachSection',
+                                                    descending: false,
+                                                    group: true
+                                                }
+                                            }">
+                                            <items>
+                                                <UploadCollectionItem 
+                                                    documentId="UploadCollection" 
+                                                    press="onRatingAttachItemOpen" 
+                                                    fileName="{probationData>FileName}" 
+                                                    enableEdit="{requestView>/rating/attachmentEdit}" 
+                                                    enableDelete="true" 
+                                                    visibleDelete="true" 
+                                                    deletePress="onDeleteFileItem" 
+                                                    visibleEdit="true" 
+                                                    selected="false" />
+                                            </items>
+                                        </UploadCollection>
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                            <uxap:ObjectPageSubSection 
+                                id="ObjectPageSubSectionReportingAuthority" 
+                                title="Reporting Authority" 
+                                visible="{requestView>/rating/visibleReporting}" 
+                                titleUppercase="false">
+                                <uxap:blocks>
+                                    <VBox>
+                                        <form:SimpleForm
+                                            id="ReportingAuthorityForm"
+                                            busy="{requestView>/reporting/busy}"
+                                            busyIndicatorDelay="{requestView>/reporting/delay}"
+                                            editable="{requestView>/rating/editReporting}"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="3"
+                                            labelSpanL="3"
+                                            labelSpanM="3"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="4"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="true">
+                                            <form:content>
+                                                <Label 
+                                                    text="Recommendation" />
+                                                <Select
+                                                    forceSelection="false"
+                                                    editable="{requestView>/rating/editReporting}"
+                                                    selectedKey="{probationData>/ReportingJudgement}">
+                                                    <core:ListItem 
+                                                        key="Confirmation" 
+                                                        text="Confirmation" />
+                                                    <core:ListItem 
+                                                        key="Extend Probation" 
+                                                        text="Extend Probation" />
+                                                    <core:ListItem 
+                                                        key="Unfit For Confirmation" 
+                                                        text="Unfit For Confirmation" />    
+                                                </Select>
+                                                <Label 
+                                                    text="Comments" />
+                                                <TextArea
+                                                    value="{probationData>/ReportingComment}"
+                                                    editable="{requestView>/rating/editReporting}"
+                                                    growing="true"
+                                                    maxLength="300"
+                                                    showExceededText="true"
+                                                    valueLiveUpdate="true"
+                                                    valueStateText="{i18n>vsErrorMsg}"
+                                                    valueState="{= ${probationData>/ReportingComment}.length > 300 ? 'Error' : 'None' }"/>
+                                            </form:content>
+                                        </form:SimpleForm>
+                                        <HBox>
+                                            <Text text="Note : Attachment of supporting documents is mandatory in case of any disciplinary action contemplated/initiated."/>
+                                        </HBox>
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                            <uxap:ObjectPageSubSection 
+                                id="ObjectPageSubSectionReviewingAuthority" 
+                                title="Reviewing Authority" 
+                                visible="{requestView>/rating/visibleReviewing}" 
+                                titleUppercase="false">
+                                <uxap:blocks>
+                                    <VBox>
+                                        <form:SimpleForm
+                                            id="ReviewingAuthorityForm"
+                                            busy="{requestView>/reviewing/busy}"
+                                            busyIndicatorDelay="{requestView>/reviewing/delay}"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="3"
+                                            labelSpanL="3"
+                                            labelSpanM="3"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="4"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="true">
+                                            <form:content>
+                                                <Label 
+                                                    text="Recommendation" />
+                                                <Select
+                                                    forceSelection="false"
+                                                    editable="{requestView>/rating/editReviewing}"
+                                                    selectedKey="{probationData>/ReviewingJudgement}">
+                                                    <core:ListItem 
+                                                        key="Confirmation" 
+                                                        text="Confirmation" />
+                                                    <core:ListItem 
+                                                        key="Extend Probation" 
+                                                        text="Extend Probation" />
+                                                    <core:ListItem 
+                                                        key="Unfit For Confirmation" 
+                                                        text="Unfit For Confirmation" />    
+                                                </Select>
+                                                <Label 
+                                                    text="Comments" />
+                                                <TextArea
+                                                    value="{probationData>/ReviewingComment}"
+                                                    editable="{requestView>/rating/editReviewing}"
+                                                    growing="true"
+                                                    maxLength="300"
+                                                    showExceededText="true"
+                                                    valueLiveUpdate="true"
+                                                    valueStateText="{i18n>vsErrorMsg}"
+                                                    valueState="{= ${probationData>/ReviewingComment}.length > 300 ? 'Error' : 'None' }"/>
+                                            </form:content>
+                                        </form:SimpleForm>
+                                        <HBox>
+                                            <Text text="Note : Attachment of supporting documents is mandatory in case of any disciplinary action contemplated/initiated."/>
+                                        </HBox>
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                            <uxap:ObjectPageSubSection 
+                                id="ObjectPageSubSectionAcceptingAuthority" 
+                                title="Accepting Authority" 
+                                visible="{requestView>/rating/visibleAccepting}" 
+                                titleUppercase="false">
+                                <uxap:blocks>
+                                    <VBox>
+                                        <form:SimpleForm
+                                            id="AcceptingAuthorityForm"
+                                            busy="{requestView>/accepting/busy}"
+                                            busyIndicatorDelay="{requestView>/accepting/delay}"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="3"
+                                            labelSpanL="3"
+                                            labelSpanM="3"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="4"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="true">
+                                            <form:content>
+                                                <Label 
+                                                    text="Final Recommendation" />
+                                                <Select
+                                                    forceSelection="false"
+                                                    change="onChangeFinalRecommendation"
+                                                    editable="{requestView>/rating/editAccepting}"
+                                                    selectedKey="{probationData>/AcceptingJudgement}">
+                                                    <core:ListItem 
+                                                        key="Confirmation" 
+                                                        text="Confirmation" />
+                                                    <core:ListItem 
+                                                        key="Extend Probation" 
+                                                        text="Extend Probation" />
+                                                    <core:ListItem 
+                                                        key="Unfit For Confirmation" 
+                                                        text="Unfit For Confirmation" />    
+                                                </Select>
+                                                 <!-- <Link text="Generate Order" press="handleLinkPress" class="sapUiSizeCompact sapUiTinyMarginTop"/> -->
+                                                <Label
+                                                    text="Confirmation Date" />
+                                                <!-- <DatePicker 
+                                                    dateValue="{probationData>/ProbationActionDate}"  
+                                                    valueFormat="dd/MM/yyyy" 
+                                                    displayFormat="dd/MM/yyyy" 
+                                                    editable="{requestView>/rating/editAccepting}"/> -->
+                                                <DatePicker 
+                                                    editable="{requestView>/rating/editAccepting}"
+                                                    value="{path: 'probationData>/ProbationActionDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" 
+                                                />
+                                                <!-- <Label
+                                                    text="Upload Order for Employee" /> -->
+                                                <!-- <u:FileUploader
+                                                    id="uploadForm"
+                                                    name="uploadForm"
+                                                    width="100%"
+                                                    fileType="pdf,jpg"
+                                                    icon="sap-icon://attachment"
+                                                    iconOnly="true"
+                                                    change="onFileUploadPress"
+                                                    enabled="{requestView>/rating/editAccepting}"
+                                                    visible="{requestView>/rating/visibleUploadForm}"
+                                                    tooltip="Upload your file to the local server"
+                                                    uploadComplete="handleUploadComplete"/> -->
+                                                <!-- <Button
+                                                    text="Upload File"
+                                                    visible="{requestView>/rating/visibleUploadFormBtn}"
+                                                    press="handleUploadPress"/> -->
+                                                <Label
+                                                    text="Upload Signatory Authority Signature" />
+                                                <u:FileUploader
+                                                    id="uploadSign"
+                                                    name="uploadSign"
+                                                    width="100%"
+                                                    fileType="pdf,jpg"
+                                                    icon="sap-icon://attachment"
+                                                    iconOnly="true"
+                                                    change="onFileUploadPress"
+                                                    visible="{requestView>/rating/visibleUploadSign}"
+                                                    tooltip="Upload your file to the local server"
+                                                    uploadComplete="handleUploadComplete"/>
+                                                <!-- <Button
+                                                    text="Upload File"
+                                                    visible="{requestView>/rating/visibleUploadSignBtn}"
+                                                    press="handleUploadPress"/> -->
+                                                <Label
+                                                    text="Signatory Authority Name" />
+                                                <Input 
+                                                    type="Text" 
+                                                    visible="{requestView>/rating/visibleUploadSignAuthorityName}"
+                                                    editable="{requestView>/rating/editAccepting}"
+                                                    value="{probationData>/SignatoryAuthorityName}" 
+                                                    width="100%" />
+                                                <Label
+                                                    text="Signatory Authority Zone/Office" />
+                                                <Input 
+                                                    type="Text" 
+                                                    visible="{requestView>/rating/visibleUploadSignAuthorityZone}"
+                                                    editable="{requestView>/rating/editAccepting}"
+                                                    value="{probationData>/SignatoryAuthorityZone}" 
+                                                    width="100%" />
+                                                <Label text="Comments" />
+                                                <TextArea
+                                                    value="{probationData>/AcceptingComment}"
+                                                    editable="{requestView>/rating/editAccepting}"
+                                                    growing="true"
+                                                    maxLength="300"
+                                                    showExceededText="true"
+                                                    valueLiveUpdate="true"
+                                                    valueStateText="{i18n>vsErrorMsg}"
+                                                    valueState="{= ${probationData>/AcceptingComment}.length > 300 ? 'Error' : 'None' }"/>
+                                            </form:content>
+                                        </form:SimpleForm>
+                                        <HBox>
+                                            <Text text="Note : Attachment of supporting documents is mandatory in case of any disciplinary action contemplated/initiated."/>
+                                            <!-- <Text text="Kindly Click on 'Genarate Order' to seamlessly create the Probation Confirmation Letter."/> -->
+                                        </HBox>
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+                    <uxap:ObjectPageSection
+                        title="Test Upload Set"
+                        titleUppercase="false"
+                        visible="false">
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection>
+                                <uxap:blocks>
+                                    <upload:UploadSet
+                                        id="UploadSet"
+                                        fileTypes="txt,doc,png,pdf"
+                                        instantUpload="true"
+                                        maxFileNameLength="60"
+                                        maxFileSize="200"
+                                        mediaTypes="text/plain,application/msword,image/jpeg,application/pdf"
+                                        showIcons="true"
+                                        terminationEnabled="true"
+                                        uploadEnabled="true"
+                                        fileTypeMismatch="onFileTypeMismatch"
+                                        fileSizeExceeded="onFileSizeExceeded"
+                                        beforeUploadStarts="onBeforeUploadStarts"
+                                        uploadCompleted="onUploadCompleted"
+                                        uploadUrl="/sap/opu/odata/sap/ZPB_GW_PROBATION_CNF_SRV/AttachmentSet"
+                                        items="{testSectionData>/}">
+                                        <upload:items>
+                                            <upload:UploadSetItem
+                                                fileName="{testSectionData>fileName}"
+                                                mediaType="{testSectionData>MimeType}"
+                                                uploadState="{testSectionData>uploadSate}">
+                                                <!-- <upload:attributes>
+                                                    <ObjectAttribute
+                                                        title="{title}"
+                                                        text="{text}"
+                                                        active="{active}"/>
+                                                </upload:attributes>
+                                                <upload:markers>
+                                                    <ObjectMarker
+                                                        type="{type}"
+                                                        visibility="{visibility}"/>
+                                                </upload:markers>
+                                                <upload:statuses>
+                                                    <ObjectStatus
+                                                        title="{title}"
+                                                        text="{text}"
+                                                        state="{state}"
+                                                        icon="{icon}"
+                                                        active="{active}"/>
+                                                </upload:statuses> -->
+                                            </upload:UploadSetItem>
+                                        </upload:items>
+                                    </upload:UploadSet>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+                </uxap:sections>
+            </uxap:ObjectPageLayout>
+            <footer>
+                <Bar 
+                    id="bar" 
+                    design="Auto">
+                    <contentMiddle />
+                    <contentRight>
+                        <Button 
+                            id="idBtnAction" 
+                            type="Accept" 
+                            text="{requestView>/footer/buttonText}" 
+                            visible="{requestView>/footer/buttonVisible}"
+                            press="onPressActionButton" 
+                            class="sapUiSizeCompact" />
+                        <!-- <Button id="idBtnCancel" type="Reject" text="Cancel" press="" class="sapUiSizeCompact" /> -->
+                    </contentRight>
+                </Bar>
+            </footer>
+        </Page>
+    </App>
+</mvc:View>

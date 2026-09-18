@@ -1,0 +1,185 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zbankqf",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "2fa9a4cd-7cd3-4b77-b054-0f09b178b150"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZSQ_STAFF_QUARTERS_REQUEST_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+				"sap.suite.ui.generic.template": {},
+				"sap.ui.comp": {},
+				"sap.ui.generic.app": {},
+				"sap.ui.table": {},
+				"sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zbankqf.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "oGlobalModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"preload": false
+			}
+		
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zbankqf.view",
+        "async": true,
+        "viewPath": "zbankqf.view"
+      },
+      "routes": [
+       {
+					"name": "HomeBankQuarter",
+					"pattern": "",
+					"target": [
+						"TargetHomeBankQuarter"
+					]
+				},
+				{
+					"name": "RequestBankQuarter",
+					"pattern": "RequestBankQuarterView/{sPernr}",
+					"target": [
+						"TargetRequestBankQuarter"
+					]
+				},
+				{
+					"name": "RequestVacateQuarter",
+					"pattern": "RequestVacateQuarter/{sPernr}",
+					"target": [
+						"TargetRequestVacateQuarter"
+					]
+				},
+				{
+					"name": "RequestEditBankQuarter",
+					"pattern": "RequestEditBankQuarterView/{sPernr}/{SReqid}",
+					"target": [
+						"TargetRequestEditBankQuarter"
+					]
+				},
+				{
+					"name": "MyNotification",
+					"pattern": "MyNotification/{sPernr}",
+					"target": [
+						"TargetMyNotification"
+					]
+				}
+      ],
+      "targets": {
+       "TargetHomeBankQuarter": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "HomeBankQuarter",
+					"viewName": "HomeBankQuarter"
+				},
+				"TargetRequestBankQuarter": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "RequestBankQuarter",
+					"viewName": "RequestBankQuarter"
+				},
+				"TargetRequestVacateQuarter": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "RequestVacateQuarter",
+					"viewName": "RequestVacateQuarter"
+				},
+				"TargetRequestEditBankQuarter": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "RequestEditBankQuarter",
+					"viewName": "RequestEditBankQuarter"
+				},
+				"TargetMyNotification": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "MyNotification",
+					"viewName": "MyNotification"
+				}
+			}
+    },
+    "rootView": {
+      "viewName": "zbankqf.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

@@ -1,0 +1,83 @@
+<mvc:View controllerName="zlabanneappr.controller.Annexure12"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" title="Annexure12" showHeader="true">
+                <content>
+                    <Title textAlign="Center" width="100%" text="Proforma for sending half yearly compliance report by Regional Office to HRM Deptt., C.O., regarding the Payment of Gratuity Act, 1972." />
+                    <Text text="" width="30%" />
+                    <VBox>
+                        <Text textAlign="Center" width="100%" text="BANK OF MAHARASHTRA" class="sapUiTinyMarginBegin" />
+                    </VBox>
+                    <Text textAlign="Center" text="{Annexure12>/ZoneText}" id="idZone" width="100%" class=" sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+                </content>
+                <FlexBox justifyContent="SpaceBetween">
+                    <Text text="The Dy. General Manager," class="SpaceBetween" />
+                    <ObjectStatus id="idDate" text="Date: {path:'Annexure12>/LetterDate',type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" class="sapUiNoMarginBottom sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+                <VBox>
+                    <Text text="Bank of Maharashtra," />
+                    <Text text="Head Office,'Lokmangal' " />
+                    <Text text="1501, Shivajinagar, Pune 411005." />
+                    <Text text="Sir/Madam," class="sapUiSmallMarginTop sapUiTinyMarginBottom" />
+                </VBox>
+                <HBox>
+                    <Label text="Sub:- Compliance of various provisions of Payment of Gratuity Act,1972, as " wrapping="true" wrappingType="Hyphenated" class="sapUiTinyMarginTop" />
+                    <DatePicker id="idDate4" editable="false" width="70%" class="sapUiTinyMarginBegin" value="{path: 'Annexure12>/CompliDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                </HBox>
+                <FlexBox>
+                    <Text text="In accordance with the Circular No." class="sapUiTinyMarginTop" />
+                    <Input id="idCirNo1"  value="{Annexure12>/CircularNum1}" width="11rem" editable="false" class="sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                    <Text text="dated" class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                    <DatePicker id="idDate1"  value="{path: 'Annexure12>/CircularDate1', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="8rem" editable="false" class="sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                    <Text text="of Head Office, HRM Department, Pune, we have ensured that all branches / offices under our control, " class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+                <FlexBox>
+                    <Text text="(including branches / offices which are located within the geographical  area of the zone which are not under our administrative control), have complied with the requirements of the" class="sapUiTinyMarginEnd" />
+                    <!-- <Text text="Payment of Gratuity Act, 1972 / Rules, 1972, as on" class="sapUiTinyMarginBegin sapUiTinyMarginEnd"/> -->
+                    <DatePicker id="idDate2"  value="{path: 'Annexure12>/CompliDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="8rem" editable="false" class="sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+                <Text text="The details of compliance made are as under;" />
+                <VBox>
+                    <Text text="(1)	All branches / offices under the Region have been holding in their record the office copy of Form �A� under the Payment of Gratuity Act, 1972." class="sapUiTinyMarginBegin sapUiTinyMarginBottom" />
+                    <Text
+                        text="(2)	All branches / offices under the Region have filed notice in Form �B� under the Payment of Gratuity Act, 1972, before the Asst. Labour Commissioner(C) / Regional Labour Commissioner (C) to report necessary changes as of date and the Branches / Offices have been holding the acknowledgements in their record."
+                        class="sapUiTinyMarginBegin sapUiTinyMarginBottom"
+                    />
+                    <Text
+                        text="(3)	All branches / offices under the Region have displayed notice in �Annexure 10� in English and regional language in the Branch / Office premises, at a conspicuous place, specifying the name of the officer with designation, authorized by the Bank to receive notices on behalf of the Bank under the Payment of Gratuity Act, 1972."
+                        class="sapUiTinyMarginBegin sapUiTinyMarginBottom"
+                    />
+                    <Text text="(4)	All branches / offices under the Region have displayed an abstract of the Payment of Gratuity Act, 1972, in �Form U� in English and the regional languages at a conspicuous place in the Branch / Office premises." class="sapUiTinyMarginBegin sapUiTinyMarginBottom" />
+                </VBox>
+                <Text text="The Zonal Office has confirmed the compliance made by the branches / offices under its control by physical verification in the course of visits / inspection / surprise verification of cash etc." class="sapUiTinyMarginBegin sapUiTinyMarginBottom" />
+                <Text text="We have also noted the instructions for reporting / displaying changes in Form �B� and Annexure 10 as and when necessary.  The branches / offices have been given instructions in this behalf." class="sapUiTinyMarginBegin sapUiTinyMarginBottom" />
+                <VBox>
+                    <Text textAlign="Right" width="100%" text="Yours faithfully," />
+                    <Text textAlign="Right" width="100%" text="Zonal Head" />
+                    <Text textAlign="Right" width="100%" text="{Annexure12>/ZoneText}" />
+                </VBox>
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="{oGlobalModel>/PreviewStatus}" id="idPreview"  type="Ghost" text="Preview" press="onPressPreview" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/ApproverStatus}" id="idBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/rejectedStatus}" id="idBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

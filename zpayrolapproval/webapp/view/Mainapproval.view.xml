@@ -1,0 +1,157 @@
+<mvc:View
+    controllerName="zpayrolapproval.controller.Mainapproval"
+   xmlns:mvc="sap.ui.core.mvc"  xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core"
+    displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:ui="sap.ui.table"
+    xmlns="sap.m" >
+    <Shell id="shell">
+	
+        <App>
+            <pages>
+    		<Page id="page" title="{i18n>title}" showHeader="false">
+    <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" navigate="onNavigate">
+     <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}" />
+             
+            </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text id="idempAppId"   />	
+            </HBox>          
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped"  class="sapMTextBold" />		
+            </uxap:snappedContent>
+          
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation"   />
+                </HBox>
+        <HBox >
+          <Text text="{i18n>Accountno}" />
+				<Text id="idAccount"   />
+                </HBox>
+              </VBox>
+        </FlexBox>
+        <FlexBox justifyContent="End" alignItems="End">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Zone}" />
+				<Text id="idZone"   />
+                </HBox>
+        
+                <HBox >
+				<Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"   />
+                </HBox>
+                </VBox>
+        </FlexBox>
+        </HBox>
+           </uxap:headerContent>
+             <uxap:sections>
+  
+
+     <uxap:ObjectPageSection title = "" titleUppercase="false" showTitle="false">
+    <uxap:subSections>
+    <uxap:ObjectPageSubSection  >
+    <uxap:blocks>
+
+    <ui:Table id="idApprTable" rows="{oApprlistModel>/}" selectionMode="None" visibleRowCountMode="Auto"  rowHeight="50" rowSelectionChange = "">
+					<ui:extension>
+			<OverflowToolbar>
+				<content>
+					
+					<ToolbarSpacer />
+					<SearchField width="30%" liveChange="onLiveSearchTable"></SearchField>
+				</content>
+			</OverflowToolbar>
+		</ui:extension>
+                        	<ui:columns>
+								<ui:Column  sortProperty="RequestId"  filterProperty="RequestId" defaultFilterOperator="Contains">
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "oApprlistModel>RequestId", "maxLength": "","columnIndex":"0", "leadingProperty": "oApprlistModel>RequestId"}'/>
+									</ui:customData>
+									<Text text="{i18n>RequestID}"/>
+									<ui:template>
+										<Text text="{oApprlistModel>RequestId}"/>
+									</ui:template>
+								</ui:Column>
+
+                                <ui:Column  sortProperty="RequestorPfNo" filterProperty="RequestorPfNo" defaultFilterOperator="Contains">
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "oApprlistModel>RequestorPfNo", "maxLength": "","columnIndex":"0", "leadingProperty": "oApprlistModel>RequestorPfNo"}'/>
+									</ui:customData>
+									<Text text="{i18n>EmployeeID}"/>
+									<ui:template>
+										<Text text="{oApprlistModel>RequestorPfNo}"/>
+									</ui:template>
+								</ui:Column>
+
+                                <ui:Column  sortProperty="Name" filterProperty="Name" defaultFilterOperator="Contains" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "oApprlistModel>Name", "maxLength": "","columnIndex":"0", "leadingProperty": "oApprlistModel>Name"}'/>
+									</ui:customData>
+									<Text text="{i18n>Name}"/>
+									<ui:template>
+										<Text text="{oApprlistModel>Name}"/>
+									</ui:template>
+								</ui:Column>
+
+                                <ui:Column  sortProperty="ClaimDate" filterProperty="ClaimDate" defaultFilterOperator="Contains" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "oApprlistModel>ClaimDate", "maxLength": "","columnIndex":"0", "leadingProperty": "oApprlistModel>ClaimDate"}'/>
+									</ui:customData>
+									<Text text="{i18n>Date}"/>
+									<ui:template>
+										<Text text="{oApprlistModel>ClaimDate}"/>
+									</ui:template>
+								</ui:Column>
+
+                                <ui:Column  sortProperty="AllowType" filterProperty="AllowType" defaultFilterOperator="Contains">
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "oApprlistModel>AllowType", "maxLength": "","columnIndex":"0", "leadingProperty": "oApprlistModel>AllowType"}'/>
+									</ui:customData>
+									<Text text="{i18n>ReimbursementType}"/>
+									<ui:template>
+										<Text text="{oApprlistModel>AllowType}"/>
+									</ui:template>
+								</ui:Column>
+
+                                <ui:Column  sortProperty="ClaimAmnt" filterProperty="ClaimAmnt" defaultFilterOperator="Contains" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "oApprlistModel>ClaimAmnt", "maxLength": "","columnIndex":"0", "leadingProperty": "oApprlistModel>ClaimAmnt"}'/>
+									</ui:customData>
+									<Text text="{i18n>BillAmount}"/>
+									<ui:template>
+										<Text text="{oApprlistModel>ClaimAmnt}"/>
+									</ui:template>
+								</ui:Column>
+                                <ui:Column  width="3.2rem">
+									<Text text=""/>
+									<ui:template>
+										<Button icon="sap-icon://open-command-field" press="onPress" tooltip="Details"/>
+									</ui:template>
+								</ui:Column>
+                                	</ui:columns>
+						</ui:Table>
+     </uxap:blocks>
+    </uxap:ObjectPageSubSection>
+    </uxap:subSections>
+    </uxap:ObjectPageSection>
+    </uxap:sections>
+           </uxap:ObjectPageLayout>
+				</Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

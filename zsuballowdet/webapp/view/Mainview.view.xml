@@ -1,0 +1,74 @@
+<mvc:View controllerName="zsuballowdet.controller.Mainview"
+     xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:uxap="sap.uxap"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:semantic="sap.f.semantic">
+  <App id="app">
+    <pages>
+                <Page id="page" title="{i18n>title}">
+                      
+        <IconTabBar>
+          <items>
+            <IconTabFilter text="Application Request" key="Request">
+              <VBox id="idEnterPF">
+                <f:SimpleForm id="idPensionTypeform" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4
+                    " labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                  <f:content>
+                    <Label text="Employee PF No" wrapping="true"/>
+                    <Input id="idPFNo" type="Number"  width="40%" maxLength="8"  editable="true"/>
+                  </f:content>
+                </f:SimpleForm>
+                <VBox alignContent="Center" alignItems="Center" justifyContent="Center">
+                  <Button id="idApply" text="Submit" press="onPressApply" type="Emphasized" class="sapUiSizeCompact" />
+                </VBox>
+              </VBox>
+              
+                  </IconTabFilter>
+                
+            <IconTabFilter text="Request History" key="History">
+              <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{HistoryModel>/}">
+                                            <columns>
+                                                <Column >
+                                                    <Text text="{i18n>ReqID}" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="{i18n>PFnumber}" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="{i18n>AllowanceTypeName}" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="{i18n>Approvalstatus}" />
+                                                </Column>
+                                                <Column >
+                                                    <Text text="{i18n>Request}" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="{i18n>RejectReason}" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{HistoryModel>RequestId}"></Text>
+                                                        <Text text="{HistoryModel>Pernr}"></Text>
+                                                        <Text text="{HistoryModel>Type}"></Text>
+                                                        <Text text="{path:'HistoryModel>ReqStatus',formatter: '.onStatuschange'}"></Text>
+                                                        <Text text="{HistoryModel>ReqMonth}"></Text>
+                                                        <Text text="{HistoryModel>Reason}"></Text>
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+            </IconTabFilter>
+          </items>
+        </IconTabBar> 
+       
+                </Page>
+            </pages>
+        </App>
+    
+</mvc:View>

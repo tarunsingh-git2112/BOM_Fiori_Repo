@@ -1,0 +1,196 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zholidareq",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "cd4cab7d-b126-4207-990b-dda3eaa0cd29"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZHH_HOLIDAY_HOME_REQUEST_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ValueHelpData": {
+        "uri": "/sap/opu/odata/sap/ZCDS_C_HR_PERNR_F4_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZCDS_C_HR_PERNR_F4_CDS_VAN"
+          ],
+          "localUri": "localService/ValueHelpData/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ApproverOdata": {
+        "uri": "/sap/opu/odata/sap/ZHH_HOLIDAY_HOME_APPROVER_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/ApproverOdata/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZCDS_C_HR_PERNR_F4_CDS_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZCDS_C_HR_PERNR_F4_CDS_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/ValueHelpData/ZCDS_C_HR_PERNR_F4_CDS_VAN.xml"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zholidareq.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "oGlobalModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {},
+        "preload": false
+      },
+      "ValueHelpData": {
+        "dataSource": "ValueHelpData",
+        "preload": true,
+        "settings": {}
+      },
+      "ApproverOdata": {
+        "dataSource": "ApproverOdata",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zholidareq.view",
+        "async": true,
+        "viewPath": "zholidareq.view"
+      },
+      "routes": [
+        {
+          "name": "Dashboard",
+          "pattern": "",
+          "target": [
+            "Dashboard"
+          ]
+        },
+        {
+          "name": "Booking",
+          "pattern": "Booking/{Pernr}/{HotelId}/{SuperUser}",
+          "target": [
+            "Dashboard",
+            "Booking"
+          ]
+        },
+        {
+          "name": "Rebooking",
+          "pattern": "Rebooking/{Pernr}/{HotelId}/{SuperUser}/:TripId:",
+          "target": [
+            "Dashboard",
+            "Rebooking"
+          ]
+        }
+      ],
+      "targets": {
+        "Dashboard": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Dashboard",
+          "viewName": "Dashboard"
+        },
+        "Booking": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Booking",
+          "viewName": "Booking"
+        },
+        "Rebooking": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Rebooking",
+          "viewName": "Rebooking"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zholidareq.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    },
+    "flexBundle": false
+  }
+}

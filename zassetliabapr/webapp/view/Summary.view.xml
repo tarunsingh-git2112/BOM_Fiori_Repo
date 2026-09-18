@@ -1,0 +1,133 @@
+<mvc:View
+    controllerName="zassetliabapr.controller.Summary"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+   <Shell id="shell">
+        <App >
+            <pages>
+                                
+                <Page  showHeader="true" title="Summary" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+
+                                <headerContent>
+                        <Toolbar>
+                        <!-- <ToolbarSpacer/> -->
+       	                    <MenuButton text="Navigation">
+			                    <menu>
+				                    <Menu>
+                                        <MenuItem text="Land and Building"  press="onPressLand" />
+                                        <MenuItem text="Loans"  press="onPressLoans"/>
+                                        <MenuItem text="Vehicle"  press="onPressVeh" />
+                                        <MenuItem text="Insurance"  press="onPressIns" />
+                                        <MenuItem text="Jewellery"  press="onPressJew"/>
+                                        <MenuItem text="Shares"  press="onPressShares" />
+                                        <MenuItem text="Deposits"  press="onPressDep" />
+                                        <MenuItem text="Articles"  press="onPressArt"/>
+                                        <MenuItem text="Credit Card"  press="onPressCredit" />
+                                        <MenuItem text="Loans"  press="onPressLoans" />
+                                        <MenuItem text="Family"  press="onPressFamily"/>
+                                        <MenuItem text="Spouse Earning"  press="onPressEar" />
+                                        <MenuItem text="Sources"  press="onPressSources" />
+                                        <MenuItem text="Summary"  press="onPressSumm"/>			
+				                    </Menu>
+			                    </menu>
+		                    </MenuButton>
+                                    <!-- <Button visible="true"  type="Emphasized" press="onInstructionPopup" icon="sap-icon://message-information" class="sapUiSizeCompact"/> -->
+                                    <!-- <Button visible="true" type="Emphasized" text="Same as Last year" press="onSameLastYearPressed" class="sapUiSizeCompact" /> --> 
+                        </Toolbar>
+		        </headerContent>
+               <ScrollContainer vertical="true">
+                  <Table id="idTable" inset="true" selectionChange="onTableRowSelect" items="{MainAppModel>/Summary/results}">
+                     <headerToolbar>
+                              <OverflowToolbar>
+                                 <content>
+                                    <Title text="Request Id: {MainAppModel>/Reqid}" level="H2" />
+                                 </content>
+                              </OverflowToolbar>
+                           </headerToolbar>
+                           <columns>
+                              <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                                 <Text text = "Asset and Liability Name" wrapping="true"></Text>
+                              </Column>
+                              <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                                 <Text text = "Last FY Value" wrapping="true"></Text>
+                              </Column>
+                              <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                                 <Text text = "Current FY Value" wrapping="true"></Text>
+                              </Column>
+                              <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                                 <Text text = "Profit/Loss" wrapping="true"></Text>
+                              </Column>
+                           </columns>
+                           <items>
+                              <ColumnListItem type="Inactive" >
+                                 <cells>
+                                    <Input editable="false" value="{MainAppModel>AssetLiabilityName}" width="8rem"></Input>
+                                    <Input editable="false" value="{MainAppModel>LastFyValue}" width="8rem"></Input>
+                                    <Input editable="false" value="{MainAppModel>ThisFyValue}" width="8rem"></Input>
+                                    <Input editable="false" value="{MainAppModel>ProfitLoss}" width="8rem"></Input>
+                                 </cells>
+                              </ColumnListItem>
+                           </items>
+                  </Table>
+               </ScrollContainer>            
+                  <footer>
+                     <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <Button visible="true" id="idSBack" type="Accept" text="Back" press="onPressBack" icon="sap-icon://sys-back" class="sapUiSizeCompact"/>
+                        <ToolbarSpacer/>
+                        <Button id="idRejRea" visible="false" type="Reject" text="Reject Reason" press="onPressRejectReason" />
+                        <Button visible="false"  id="btnFApprove" type="Emphasized" text="Final Approve" press="fnFinalApp"  class="sapUiSizeCompact"/>
+                        <Button visible="false" id="btnFReject" type="Emphasized" text="Final Reject" press="fnFinalRej"  class="sapUiSizeCompact"/>
+                     </OverflowToolbar>
+                  </footer>                  
+             </Page>
+              <Page visible="false">
+
+             	<Dialog id="diaNotesSum" 
+			title="{i18n>bNotesT}">
+			<content>
+				<f:Form>
+					<f:layout>
+						<f:ResponsiveGridLayout columnsL="1"
+							columnsM="1">
+						</f:ResponsiveGridLayout>
+					</f:layout>
+
+					<f:formContainers>
+						<f:FormContainer>
+							<f:FormElement>
+								<TextArea id="taAttNotesSum" 
+									maxLength="100" visible="true" liveChange="fnlivechange"
+									enabled="true">
+								</TextArea>
+							</f:FormElement>
+						</f:FormContainer>
+					</f:formContainers>
+				</f:Form>
+			</content>
+			<buttons>
+				<Button id="bSaveNoteSum" text="{i18N>SaveAtt}"
+					icon="sap-icon://save" visible="true" press="bSaveNoteAtt"
+					class="agreebtn">
+				</Button>
+
+				<Button id="bCloseNoteSum" text="{i18N>CloseAtt}"
+					icon="sap-icon://sys-cancel" visible="true" press="bCloseNoteAtt"
+					class="closebtn">
+				</Button>
+			</buttons>
+		</Dialog>
+	</Page>
+   </pages>
+   </App>
+   </Shell>
+
+</mvc:View>

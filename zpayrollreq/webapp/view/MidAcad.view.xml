@@ -1,0 +1,212 @@
+<mvc:View
+    controllerName="zpayrollreq.controller.MidAcad"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+    
+        <pages>
+            <Page id="page" showHeader="true" title="Mid Academic Allowance Request Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{midAcadLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{midAcadLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" navigate="onNavigate" preserveHeaderStateOnScroll="false" alwaysShowContentHeader="false" useIconTabBar="true" headerContentPinnable="true" isChildPage="true">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:actions>
+                                <!-- <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser"></Button> -->
+                                <!-- <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser"></Button> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {midAcadCreateLocalMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {midAcadCreateLocalMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title text="PF Number: {midAcadCreateLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF Number: {midAcadCreateLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Cadre: {midAcadCreateLocalMDL>/CadreText} ({midAcadCreateLocalMDL>/CadreCode})" />
+                            <ObjectStatus text="Zone: {midAcadCreateLocalMDL>/ZoneText} ({midAcadCreateLocalMDL>/ZoneCode})" />
+                        </FlexBox>
+
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Account No: {midAcadCreateLocalMDL>/AccountNo} ({midAcadCreateLocalMDL>/AccountType})" />
+                            <ObjectStatus text="Branch: {midAcadCreateLocalMDL>/BranchText} ({midAcadCreateLocalMDL>/BranchCode})" />
+                        </FlexBox>
+                    </uxap:headerContent>
+                    <!-- <uxap:headerContent>
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Cadre: {midAcadCreateLocalMDL>/CadreText} ({midAcadCreateLocalMDL>/CadreCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus text="Zone: {midAcadCreateLocalMDL>/ZoneText} ({midAcadCreateLocalMDL>/ZoneCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Account No: {midAcadCreateLocalMDL>/AccountNo} ({midAcadCreateLocalMDL>/AccountType})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus text="Branch: {midAcadCreateLocalMDL>/BranchText} ({midAcadCreateLocalMDL>/BranchCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                    </uxap:headerContent> -->
+                    <uxap:sections>
+                        <uxap:ObjectPageSection title="CREATE REQUEST" titleUppercase="true">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="CREATE REQUEST">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm
+                                                id="iSalAdvForm"
+                                                editable="true"
+                                                layout="ColumnLayout"
+                                                labelSpanXL="2"
+                                                labelSpanL="2"
+                                                labelSpanM="4"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="4"
+                                                emptySpanL="4"
+                                                emptySpanM="4"
+                                                emptySpanS="4"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                                class="sapUiSizeCompact"
+                                            >
+                                                <!-- <f:SimpleForm editable="true" id="SalAdvForm" layout="ColumnLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2" singleContainerFullSize="false" class="sapUiSizeCompact">  -->
+                                                <f:content>
+                                                    <Label text="Start Date" required="true" />
+                                                    <DatePicker id="idstartdate" valueFormat="yyyy-MM-dd" value="" displayFormat="dd-MM-yyyy" change="onActionstartdate" />
+
+                                                    <Label text="End Date" />
+                                                    <DatePicker id="idenddate" valueFormat="yyyy-MM-dd" value="" displayFormat="dd-MM-yyyy" change="onActionSalDate" editable="false" />
+                                                    <Label text="No of Child" required="true" />
+                                                    <Input id="idnoofchild" value="{midAcadCreateLocalMDL>/NoofChild}" liveChange="onhandledchild" maxLength="2" />
+                                                    <Label text="Amount" />
+                                                    <Input id="idamount" value="1650" editable="false" />
+
+                                                    <Label text="Reason" required="true" />
+                                                    <TextArea id="idReason" placeholder="Enter Text" growing="true" value="{midAcadCreateLocalMDL>/Reason}" width="100%" rows="3" maxLength="40" change="onActionSalReason" />
+                                                    <Label text="" />
+                                                    <!-- <CheckBox text="The Information provided above is True" wrapping="true" selected="false" id="idcheck" select="onChangeBox"/> -->
+                                                </f:content>
+                                            </f:SimpleForm>
+                                            <CheckBox text="The information provided above is true to my knowledge" wrapping="true" selected="false" id="idcheck" valueState="Information" select="onChangeBox" />
+                                            <Text text="" />
+
+                                            <UploadCollection
+                                                id="UploadCollection"
+                                                maximumFilenameLength="55"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onAttachmentPress"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadEnabled="true"
+                                                visible="true"
+                                            />
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection titleUppercase="true" title="HISTORY">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="HISTORY">
+                                    <uxap:blocks>
+                                        <ScrollContainer vertical="true">
+                                            <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{midAcadClaimHistoryModel>/}">
+                                                <columns>
+                                                    <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                        <Text text="Request ID" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Req Punched Date" />
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Req For Date" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Req For Amount" />
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Reason" />
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Approval/Rejection Date" />
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Remarks" />
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Final Status" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <Text text="{path: 'midAcadClaimHistoryModel>ReqId'}" wrapping="true"/>
+                                                            <Text text="{path: 'midAcadClaimHistoryModel>ReqPunchdate'}" wrapping="true"/>
+                                                            <Text text="{path: 'midAcadClaimHistoryModel>StartDate'}" wrapping="true"/>
+                                                            <Text text="{path: 'midAcadClaimHistoryModel>Amount'}" wrapping="true"/>
+                                                            <Text text="{path: 'midAcadClaimHistoryModel>Reason'}" wrapping="true"/>
+                                                            <Text text="{path: 'midAcadClaimHistoryModel>ApprejDate'}" wrapping="true"/>
+                                                            <Text text="{path: 'midAcadClaimHistoryModel>Remarks'}" wrapping="true"/>
+                                                            <Text text="{path: 'midAcadClaimHistoryModel>Status',formatter: '.onStatuschange'}" wrapping="true"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </ScrollContainer>    
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+               <footer>
+  <Bar id="bar" design="Auto">
+    <contentMiddle />
+    <contentRight>
+      <Button visible="true" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" />
+      <Button visible="true" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" />
+    </contentRight>
+  </Bar>
+</footer>
+
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

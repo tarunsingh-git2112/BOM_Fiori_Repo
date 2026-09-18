@@ -1,0 +1,188 @@
+<mvc:View controllerName="zatattreg.controller.View1"
+  xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns:uxap="sap.uxap"
+  xmlns:layout="sap.ui.layout"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:core="sap.ui.core">
+  <App id="app">
+    <pages>
+      <Page id="page" showHeader="true" title="Attendance Approval" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <uxap:ObjectPageLayout id="ObjectPageLayout" enableLazyLoading="true" useIconTabBar="true" showTitleInHeaderContent="true" upperCaseAnchorBar="false" navigate="changeSection" class="sapUiSizeCompact">
+          <uxap:headerTitle >
+            <uxap:ObjectPageDynamicHeaderTitle id="idheader">
+              <uxap:expandedHeading>
+                <Title id="idEmpApptext" text="Name: {Ename}" />
+              </uxap:expandedHeading>
+              <uxap:snappedHeading>
+                <FlexBox fitContainer="true" alignItems="Center">
+                  <Title text="{Ename}" wrapping="true" />
+                </FlexBox>
+              </uxap:snappedHeading>
+              <uxap:expandedContent>
+                <Text id="idempAppId" text="PF Number: "/>
+              </uxap:expandedContent>
+              <uxap:snappedContent>
+                <ObjectStatus title="PF Number" text="{path:'Pernr',formatter: '.formatter.fnPfNo'}"/>
+              </uxap:snappedContent>
+            </uxap:ObjectPageDynamicHeaderTitle>
+          </uxap:headerTitle>
+          <uxap:headerContent>
+            <FlexBox fitContainer="true" alignItems="Center">
+              <VBox >
+                <HBox >
+                  <Text text ="{i18n>Designation}" />
+                  <Text id="idDesignation" />
+                </HBox>
+                <HBox >
+                  <Text text ="{i18n>BankBranchCode}" />
+                  <Text id="idBankBranchCode" />
+                </HBox>
+              </VBox>
+            </FlexBox>
+          </uxap:headerContent>
+          <uxap:sections>
+            <uxap:ObjectPageSection titleUppercase="false" title="Approve Attendance Requests" showTitle="true">
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection title="General Information" titleUppercase="false">
+                  <uxap:blocks>
+                    <VBox id="idFragmentView">
+                      <Toolbar >
+                        <Bar>
+                          <contentRight>
+                          <SearchField width="350PX" class="sapUiSmallMarginEnd" placeholder="Search by Name/Emp No" liveChange="onLiveSearchTable"/>
+                          <DatePicker id="idSdate" width="350PX" class="sapUiSmallMarginEnd" valueFormat="yyyyMMdd" displayFormat="yyyy-MM-dd" change="onLiveSearchDateTable" placeholder="Search by Date (yyyy-MM-dd)"/>
+                            <Button id="idApprove" text="{i18n>Approve}" type="Accept" press="onPressApprove" />
+                            <Button id="idAttendanceReport" text="{i18n>AttendanceReport}" type="Emphasized" press="onPressAttendanceReport" />
+                          </contentRight>
+                        </Bar>
+                      </Toolbar>
+                      <Table id="idApproveList" mode="MultiSelect" items="{oAttendanceListModel>/}">
+                        <columns>
+                          <Column width="6em" hAlign="Center">
+                            <Text text="{i18n>EmployeeNumber}" wrapping="true"/>
+                          </Column>
+                          <Column width="7em" hAlign="Center">
+                            <Text text="{i18n>Name}" wrapping="true" />
+                          </Column>
+                          <Column width="6em" hAlign="Center">
+                            <Text text="{i18n>Date}" />
+                          </Column>
+                          <Column width="8em" hAlign="Center">
+                            <Text text="{i18n>CheckInTime}" />
+                          </Column>
+                          <Column width="9em" hAlign="Center">
+                            <Text text="{i18n>Attendance}" />
+                          </Column>
+                          <Column width="12em" hAlign="Center">
+                            <Text text="{i18n>Type}" />
+                          </Column>
+                          <Column width="6em" hAlign="Center">
+                            <Text text="{i18n>Deputation}" />
+                          </Column>
+                          <Column width="5em" hAlign="Center">
+                            <Text text="{i18n>Branch}" />
+                          </Column>
+                          <Column width="21em" hAlign="Center">
+                            <Text text="{i18n>Comments}" textAlign="Center" />
+                          </Column>
+                        </columns>
+                        <items>
+                          <ColumnListItem>
+                            <cells>
+                              <Text width="6em" text="{oAttendanceListModel>Pernr}" />
+                              <Text width="7em" text="{oAttendanceListModel>Ename}" wrapping="true"/>
+                              <Text width="6em" text="{path: 'oAttendanceListModel>Workdate',type: 'sap.ui.model.type.Date',formatOptions: {source: {pattern: 'yyyy-MM-ddTHH:mm:ss'},pattern: 'yyyy-MM-dd'}}" />
+                              <TimePicker value="{oAttendanceListModel>P10in}" width="8em" valueFormat="HH:mm:ss" displayFormat="HH:mm:ss" />
+                              <!-- <Select selectedKey="{oAttendanceListModel>Attendance}" forceSelection="false" width="9em">
+                                <core:Item key="Present" text="Present" />
+                                <core:Item key="Absent" text="Absent" />
+                              </Select> -->
+                              <Text width="9em" text="{oAttendanceListModel>Attendance}"/>
+                              <Text width="12em" text="{oAttendanceListModel>Alttype}"/>
+                              <!-- <Select forceSelection="false" selectedKey="{oAttendanceListModel>Alttype}" width="12em">
+                                <core:Item key="LEAVEAPPRO" text="Leave Approved" />
+                                <core:Item key="LEAVE INFO" text="Leave Informed" />
+                                <core:Item key="TRANING" text="Training" />
+                                <core:Item key="TOUR" text="Tour" />
+                                <core:Item key="ABSCOND" text="Abscond" />
+                                <core:Item key="STRIKE" text="Strike" />
+                                <core:Item key="DEPUTATION" text="Deputation" />
+                              </Select> -->
+                              <Select selectedKey="{oAttendanceListModel>Deputation}" forceSelection="false" width="40%">
+                                <core:Item key="YES" text="Yes" />
+                                <core:Item key="NO" text="No" />
+                              </Select>
+                              <Input width="5em" value="{oAttendanceListModel>Branchcode}"/>
+                              <Input width="21em" value="{oAttendanceListModel>Ucomments}" maxLength="35"/>
+                            </cells>
+                          </ColumnListItem>
+                        </items>
+                      </Table>
+                    </VBox>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+            <uxap:ObjectPageSection titleUppercase="false" title="Attendance Register" showTitle="true">
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection>
+                  <uxap:blocks>
+                    <VBox >
+                      <f:SimpleForm id="idAttendanceRegister" editable="true" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                        <f:content>
+                          <Label text="{i18n>EmployeeId}" required="true"></Label>
+                          <Input id="idEmployeeid" editable="{oAttendanceModel>/EmpPf}" width="35%"></Input>
+                          <Label text="{i18n>Name}" visible="{oAttendanceModel>/visible}"></Label>
+                          <Input id="idEname" visible="{oAttendanceModel>/visible}" editable="false" width="35%"/>
+                          <Label text="{i18n>SystemDate}" required="true" />
+                          <DatePicker id="idsysDate" valueFormat="yyyyMMdd" displayFormat="dd/MM/yyyy" change="onDateChange" width="35%" value="{path: 'oAttendanceModel>/Date',type: 'sap.ui.model.type.Date',formatOptions: {source: {pattern: 'yyyy-MM-ddTHH:mm:ss'},pattern: 'dd/MM/yyyy'}}"/>
+                          <Label text="{i18n>System Time}" required="true" visible="{oAttendanceModel>/visible}"/>
+                          <TimePicker id="idsystime" visible="{oAttendanceModel>/visible}" width="35%" valueFormat="HHmmss" displayFormat="HH:mm:ss" editable="false"/>
+                          <Label text="{i18n>Attendance}" visible="{oAttendanceModel>/visible}"/>
+                          <Select id="idAttendance" forceSelection="false" width="40%" visible="{oAttendanceModel>/visible}" change="onAttendanceChange">
+                            <core:Item key="Present" text="Present" />
+                            <core:Item key="Absent" text="Absent" />
+                          </Select>
+                          <Label id="idType" text="{i18n>Type}" visible="{oAttendanceModel>/visible}"/>
+                          <Select id="idAttendanceType" change="onChangeType" forceSelection="false" width="40%" visible="{oAttendanceModel>/visible}">
+                            <!-- <core:Item key="LEAVEAPPRO" text="Leave Approved" enabled="{oAttendanceModel>/AbsentVisible}"/> -->
+                            <core:Item key="LEAVE INFO" text="Leave Informed" enabled="{oAttendanceModel>/AbsentVisible}"/>
+                            <core:Item key="TRAINING" text="Training" enabled="{oAttendanceModel>/PresentVisible}" />
+                            <core:Item key="TOUR" text="Tour" enabled="{oAttendanceModel>/PresentVisible}"/>
+                            <core:Item key="ABSCOND" text="Abscond" enabled="{oAttendanceModel>/AbsentVisible}" />
+                            <core:Item key="STRIKE" text="Strike" enabled="{oAttendanceModel>/AbsentVisible}"/>
+                            <core:Item key="UNAUTH" text="Unauthorised Absence" enabled="{oAttendanceModel>/AbsentVisible}"/>
+                            <core:Item key="LWPAY" text="Leave Without Pay" enabled="{oAttendanceModel>/AbsentVisible}"/>
+                            <core:Item key="DEPUTATION" text="Deputation" enabled="{oAttendanceModel>/PresentVisible}"/>
+                            <core:Item key="WEEKLYOFF" text="Weekly Off" enabled="{oAttendanceModel>/AbsentVisibleWeekly}"/>
+                            <!-- <core:Item key="WEEKLYOFF" text="Weekly Off" enabled="{oAttendanceModel>/AbsentVisible}"/> -->
+                          </Select>
+                          <Label id="idStartDate" text="{i18n>StartDate}"></Label>
+                          <DatePicker id="idstartDate" valueFormat="yyyyMMdd" displayFormat="dd/MM/yyyy" enabled="{oAttendanceModel>/AbsentVisible}" visible="{oAttendanceModel>/visible}" width="35%" dateValue="{oAttendanceModel>/StartDate}"/>
+                           <Label id="idEndDate" text="{i18n>EndDate}"></Label>
+                          <DatePicker id="idendDate" valueFormat="yyyyMMdd" displayFormat="dd/MM/yyyy" enabled="{oAttendanceModel>/AbsentVisible}" visible="{oAttendanceModel>/visible}" width="35%" dateValue="{oAttendanceModel>/EndDate}"/>
+                          <Label text ="{i18n>Deputation}"/>
+                          <CheckBox id="idDeputationcheck" visible="false" select="onSelectDeputation"></CheckBox>
+                          <Label text="{i18n>Branch}" visible="{oAttendanceModel>/visible}" />
+                          <Input id="idBranch" width="35%" visible="{oAttendanceModel>/visible}" />
+                          <Label text="{i18n>Comments}" visible="{oAttendanceModel>/visible}"/>
+                          <TextArea id="idComments" maxLength="35" width="50%" visible="{oAttendanceModel>/visible}"/>
+                        </f:content>
+                      </f:SimpleForm>
+                      <FlexBox alignItems="Center" justifyContent="Center">
+                        <Button class="Left" id="idGetAttendance" text="Get Attendance" type="Emphasized" press="onGetAttendance" visible="{oAttendanceModel>/Attendancevisible}"/>
+                        <Button id="idSubmit" class="Left" text="{i18n>Submit}" type="Emphasized" press="onPressSubmit" visible="{oAttendanceModel>/visible}" />
+                        <Button class="CancelLeft" text="{i18n>Cancel}" type="Emphasized" press="onPressCancel" visible="{oAttendanceModel>/visible}" />
+                      </FlexBox>
+                    </VBox>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+          </uxap:sections>
+        </uxap:ObjectPageLayout>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>

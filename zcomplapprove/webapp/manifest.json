@@ -1,0 +1,183 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zcomplapprove",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "903ea6a8-a8df-4b86-9095-ec54eb6c2ebc"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZLG_HRM_COMPLNTSECTION_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zcomplapprove.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zcomplapprove.view",
+        "async": true,
+        "viewPath": "zcomplapprove.view"
+      },
+      "routes": [
+       {
+          "name": "Home",
+          "pattern": "",
+          "target": [
+            "Home"
+          ]
+        },
+        {
+          "name": "CreateReq",
+          "pattern": "CreateReq/:Cmpno:/{Appty}/:Mode:",
+          "target": [
+            "Home",
+            "CreateReq"
+          ]
+        },
+        {
+          "name": "FirstAppeal",
+          "pattern": "FirstAppeal/{Cmpno}/{Appty}/{Mode}",
+          "target": [
+            "Home",
+            "FirstAppeal"
+          ]
+        },
+        {
+          "name": "SecondAppeal",
+          "pattern": "SecondAppeal/{Cmpno}/{Appty}/{Mode}",
+          "target": [
+            "Home",
+            "SecondAppeal"
+          ]
+        },
+        {
+          "name": "ThirdAppeal",
+          "pattern": "ThirdAppeal/{Cmpno}/{Appty}/{Mode}",
+          "target": [
+            "Home",
+            "ThirdAppeal"
+          ]
+        }
+      ],
+      "targets": {
+        "Home": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Home",
+          "viewName": "Home"
+        },
+        "CreateReq": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "CreateReq",
+          "viewName": "CreateReq"
+        },
+        "FirstAppeal": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "FirstAppeal",
+          "viewName": "FirstAppeal"
+        },
+        "SecondAppeal": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "SecondAppeal",
+          "viewName": "SecondAppeal"
+        },
+        "ThirdAppeal": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "ThirdAppeal",
+          "viewName": "ThirdAppeal"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zcomplapprove.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

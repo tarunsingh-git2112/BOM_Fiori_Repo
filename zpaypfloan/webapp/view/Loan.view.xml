@@ -1,0 +1,290 @@
+<mvc:View controllerName="zpaypfloan.controller.Loan" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:uxap="sap.uxap" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:semantic="sap.f.semantic">
+    <App id="app">
+        <pages>
+            <Page id="page" title="{i18n>title}">
+                <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{PLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{PLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <uxap:ObjectPageLayout
+                    useIconTabBar="true"
+                    id="ObjectPageLayout"
+                    navigate="onChangeSection"
+                    class="sapUiSizeCompact"
+                    showTitleInHeaderContent="true"
+                    alwaysShowContentHeader="false"
+                    preserveHeaderStateOnScroll="false"
+                    headerContentPinnable="true"
+                    isChildPage="true"
+                    enableLazyLoading="false"
+                >
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:actions>
+                                <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                                <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {oLoanMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {oLoanMDL>/Name}" class="color" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title text="PF NUMBER: {oLoanMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF NUMBER: {oLoanMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                            <uxap:actions />
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <HBox justifyContent="SpaceBetween">
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="Designation: {oLoanMDL>/CadreDesignation}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Branch: {oLoanMDL>/BranchText}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Mobile No: {oLoanMDL>/MobileNumber}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                            <FlexBox justifyContent="End" alignItems="End">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="Zone: {oLoanMDL>/ZoneText}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Account No: {oLoanMDL>/AccountNo}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Account Type: {oLoanMDL>/AccountType}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Date of Joining: {path: 'oLoanMDL>/Doj', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                      
+                              
+
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </HBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection showTitle="true" title="Create Request">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection>
+                                    <VBox>
+                                        <f:SimpleForm
+                                            editable="true"
+                                            labelSpanXL="4"
+                                            labelSpanL="4"
+                                            labelSpanM="12"
+                                            labelSpanS="12"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="2"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            adjustLabelSpan="true"
+                                            singleContainerFullSize="true"
+                                            class="sapUiSizeCompact"
+                                        >
+                                            <f:content>
+                                                <!-- <HBox> -->
+                                                <Label text="Application Month" />
+                                                <DatePicker id="idAppDate" displayFormat="MM/yyyy" editable="false" valueFormat="yyyyMM" dateValue="{oLoanMDL>/ApplicationDate}" />
+                                                <Label text="Reason for Loan" required="true" />
+                                                <Select id="idLoanReason" width="auto" autoAdjustWidth="false" change="onChangeReasonType" selectedKey="{oLoanMDL>/PfLoanReasonKey}" forceSelection="true">
+                                                    <core:Item key="" text="" />
+                                                    <core:Item key="Marriage" text="Marriage Ceremony" />
+                                                    <core:Item key="Religious" text="Other Religious Function" />
+                                                    <core:Item key="Medical" text="For Medical Expenses" />
+                                                    <core:Item key="Education" text="For Higher Education" />
+                                                    <core:Item key="Travel" text="For Foreign Travel" />
+                                                </Select>
+                                                <Label text="Years of Service" visible="{oGlobalModel>/visible}" />
+                                                <Input editable="false" value="{oLoanMDL>/ServiceYears}" visible="{oGlobalModel>/visible}" />
+                                                <Label text="Date of Superannuation" visible="{oGlobalModel>/visible}" />
+                                                <DatePicker dateValue="{oLoanMDL>/SuperannuationDate}" displayFormat="dd/MM/yyyy" editable="false" visible="{oGlobalModel>/visible}" />
+                                                <Label text="Total Deduction other than savings" visible="{oGlobalModel>/visible}" />
+                                                <Input editable="false" value="{oLoanMDL>/TotalDeduction}" visible="{oGlobalModel>/visible}" />
+                                                <Label text="PF Loan Eligibility Amount" visible="{oGlobalModel>/visible}" />
+                                                <Input value="{oLoanMDL>/EligibilityAmount}" editable="false" visible="{oGlobalModel>/visible}" />
+                                                <Label text="PF Loan Amount" visible="{oGlobalModel>/visible}" />
+                                                <Input id="idAmount" value="{oLoanMDL>/Amount}" visible="{oGlobalModel>/visible}" change="onChangeAmount" />
+                                                <Label text="PF Loan Repayment Months" visible="{oGlobalModel>/visible}" />
+                                                <Input value="{oLoanMDL>/RepaymentMonths}" editable="false" visible="{oGlobalModel>/visible}" />
+                                                <Label text="Monthly Prinicipal Repayment amount" visible="{oGlobalModel>/visible}" />
+                                                <Input value="{oLoanMDL>/MonthlyRepayAmount}" editable="false" visible="{oGlobalModel>/visible}" />
+                                                <Label text="Equated monthly interest instalment" visible="{oGlobalModel>/visible}" />
+                                                <Input value="{oLoanMDL>/InterestAmount}" editable="false" visible="{oGlobalModel>/visible}" />
+                                                <Label text="% of Deduction" visible="{oGlobalModel>/visible}" />
+                                                <Input value="{oLoanMDL>/DeductionPercentage}" editable="false" visible="{oGlobalModel>/visible}" />
+                                                <Label text="Gross Amount for Month" visible="{oGlobalModel>/visible}" />
+                                                <Input value="{oLoanMDL>/GrossAmtformonth}" editable="false" visible="{oGlobalModel>/visible}" />
+                                                <Label text="Notional Interest on ECC" visible="{oGlobalModel>/visible}" />
+                                                <Input id="idInterest" value="{oLoanMDL>/NotionalInterestonECC}" editable="true" maxLength="10" visible="{oGlobalModel>/visible}" change="onChangeInterest" />
+                                                <Label text="Current Interest Rate" visible="{oGlobalModel>/visible}" />
+                                                <Input value="{oLoanMDL>/RateOfInterest}" editable="false" visible="{oGlobalModel>/visible}" />
+                                                <Label text="Repayment Start date" visible="{oGlobalModel>/visible}" />
+                                                <DatePicker dateValue="{oLoanMDL>/StartDate}" displayFormat="dd/MM/yyyy" editable="false" visible="{oGlobalModel>/visible}" />
+                                                <Label text="Repayment end date" visible="{oGlobalModel>/visible}" />
+                                                <DatePicker dateValue="{oLoanMDL>/RepaymentDate}" displayFormat="dd/MM/yyyy" editable="false" visible="{oGlobalModel>/visible}" />
+                                                <Label text="Projected Interest Payable Start date" visible="{oGlobalModel>/visible}" />
+                                                <DatePicker dateValue="{oLoanMDL>/InterestBegda}" displayFormat="dd/MM/yyyy" editable="false" visible="{oGlobalModel>/visible}" />
+                                                <Label text="Projected Interest Payable end date" visible="{oGlobalModel>/visible}" />
+                                                <DatePicker dateValue="{oLoanMDL>/InterestEndda}" displayFormat="dd/MM/yyyy" editable="false" visible="{oGlobalModel>/visible}" />
+                                                <Label text="Reason" visible="{oGlobalModel>/visible}" />
+                                                <Input id="idReason" required="true" value="{oLoanMDL>/Reason}" change="onChangeReason" visible="{oGlobalModel>/visible}" />
+                                            </f:content>
+                                        </f:SimpleForm>
+                                        <VBox id="_IDBox">
+                                            <CheckBox
+                                                id="idCheckBox"
+                                                wrapping="true"
+                                                text="The above information is true and correct to the best of my knowledge and belief. I have gone through the rules for availment of refundable PF loan mentioned in the circular no. AX1/FMA/Cir.17/2012 dated 24.11.2012 and modifications thereof from time to time. The Rules are binding on me and I request you to consider my application favorably. I have attached PF loan application duly filled, signed and recommended by Forwarding authority. I understand that non-compliance of same may lead to rejection of my application."
+                                                select="onChangeBox"
+                                                visible="{oGlobalModel>/visible}"
+                                            />
+                                        </VBox>
+                                        <VBox id="idGetLoan" alignContent="Center" alignItems="Center" justifyContent="Center">
+                                            <Button type="Emphasized" text="Get Loan Eligibility" press="onPressGetLoan" class="sapUiSizeCompact" />
+                                        </VBox>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                                <uxap:ObjectPageSubSection visible="{oGlobalModel>/visible}">
+                                    <UploadCollection
+                                        id="UploadCollection"
+                                        maximumFilenameLength="55"
+                                        maximumFileSize="10"
+                                        multiple="false"
+                                        sameFilenameAllowed="true"
+                                        instantUpload="false"
+                                        fileType="pdf,jpg,docx"
+                                        noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                        change="onChange"
+                                        fileDeleted="onFileDeleted"
+                                        filenameLengthExceed="onFilenameLengthExceed"
+                                        fileSizeExceed="onFileSizeExceed"
+                                        typeMissmatch="onTypeMissmatch"
+                                        uploadComplete="onUploadComplete"
+                                        beforeUploadStarts="onBeforeUploadStarts"
+                                        uploadEnabled="true"
+                                        items="{FestAdvModel>/AttachmentSet}"
+                                    >
+                                        <items>
+                                            <UploadCollectionItem documentId="" fileName="" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" press="onAttachmentPress" />
+                                        </items>
+                                    </UploadCollection>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                        <uxap:ObjectPageSection titleUppercase="false" title="Request History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection>
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel>
+                                                <ScrollContainer width="100%" horizontal="true" vertical="true" focusable="true">
+                                                    <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{oHistoryModel>/}" width="75rem">
+                                                        <columns>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="12rem">
+                                                                <Text text="Request ID" wrapping="true"/>
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Eligible Amount" wrapping="true" />
+                                                            </Column>
+
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Requested Loan Amount" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Approved Loan Amount" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Interest Amount" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Application Date" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Repayment End Date" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Loan Status" wrapping="true" />
+                                                            </Column>
+                                                            <Column id="_IDGenColumn12" demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                                <Text id="_IDGenText199" wrapping="true" text="Approver PF No" />
+                                                            </Column>
+
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Comments" wrapping="true" />
+                                                            </Column>
+
+                                                            <Column id="_IDGenColumn13" demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                                <Text id="_IDGenText1000" text="Sanction Letter" wrapping="true" />
+                                                            </Column>
+                                                        </columns>
+                                                        <items>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Text text="{oHistoryModel>RequestId}" wrapping="true" width="12rem"/>
+                                                                    <Text text="{oHistoryModel>EligibilityAmount}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{oHistoryModel>Amount}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{oHistoryModel>ApprovedAmount}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{oHistoryModel>InterestAmount}" wrapping="true" width="8rem"/>
+                                                                    <Text wrapping="true" text="{ path: 'oHistoryModel>ApplicationDate', formatter: 'zpaypfloan.model.formatter.dateFormat'}" width="8rem"/>
+                                                                    <Text wrapping="true" text="{ path: 'oHistoryModel>RepaymentDate', formatter: 'zpaypfloan.model.formatter.dateFormat'}" width="8rem"/>
+                                                                    <Text text="{oHistoryModel>StatusText}" wrapping="true" width="8rem"/>
+                                                                    <Text  text="{oHistoryModel>ApproverPernr}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{oHistoryModel>ApproverComments}" wrapping="true" width="8rem"/>
+                                                                    <Button id="iddownload" press="onPressDownload" icon="sap-icon://download" visible="{=${oHistoryModel>StatusText}==='Approved' ? true : false}" />
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                        </items>
+                                                    </Table>
+                                                </ScrollContainer>
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <!-- <footer>
+                    <Bar design="Auto" visible="{oGlobalModel>/FooterVisible}">
+                        <contentRight>
+                            <Button id="idSubmit" text="{i18n>Submit}" type="Emphasized" press="onPressSubmit" />
+                            <Button id="idCancel" text="{i18n>Cancel}" type="Emphasized" press="onPressCancel" />
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button visible="{oGlobalModel>/Submit}" id="idSubmit" text="{i18n>Submit}" type="Emphasized" press="onPressSubmit" />
+                            <Button visible="{oGlobalModel>/Submit}" id="idCancel" text="{i18n>Cancel}" type="Emphasized" press="onPressCancel" />
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

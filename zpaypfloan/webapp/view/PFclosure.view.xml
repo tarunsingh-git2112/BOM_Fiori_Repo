@@ -1,0 +1,232 @@
+<mvc:View controllerName="zpaypfloan.controller.PFclosure" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:uxap="sap.uxap" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:semantic="sap.f.semantic">
+    <App id="app">
+        <pages>
+            <Page id="page" title="PF Loan Pre-closure">
+                <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <uxap:ObjectPageLayout
+                    useIconTabBar="true"
+                    id="ObjectPageLayout"
+                    navigate="onChangeSection"
+                    class="sapUiSizeCompact"
+                    showTitleInHeaderContent="true"
+                    alwaysShowContentHeader="false"
+                    preserveHeaderStateOnScroll="false"
+                    headerContentPinnable="true"
+                    isChildPage="true"
+                    enableLazyLoading="false"
+                >
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:actions>
+                                <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                                <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {oClosureMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {oClosureMDL>/Name}" class="color" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title text="PF NUMBER: {oClosureMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF NUMBER: {oClosureMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                            <uxap:actions />
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <HBox justifyContent="SpaceBetween">
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="Designation: {oClosureMDL>/CadreDesignation}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Branch: {oClosureMDL>/BranchText}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Mobile No: {oClosureMDL>/MobileNumber}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                            <FlexBox justifyContent="End" alignItems="End">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="Zone: {oClosureMDL>/ZoneText}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Account No: {oClosureMDL>/AccountNo}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Account Type: {oClosureMDL>/AccountType}" />
+                                    </HBox>
+                                    <!-- <HBox >
+                                        <Text text="Date of Joining: {oClosureMDL>/Doj}" />
+                                    </HBox> -->
+                                </VBox>
+                            </FlexBox>
+                        </HBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection showTitle="true" title="Create Request" id="idSection1">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="idSub1">
+                                    <f:SimpleForm
+                                        editable="true"
+                                        labelSpanXL="4"
+                                        labelSpanL="4"
+                                        labelSpanM="12"
+                                        labelSpanS="12"
+                                        emptySpanXL="0"
+                                        emptySpanL="0"
+                                        emptySpanM="0"
+                                        emptySpanS="0"
+                                        columnsXL="2"
+                                        columnsL="2"
+                                        columnsM="2"
+                                        adjustLabelSpan="true"
+                                        singleContainerFullSize="true"
+                                        class="sapUiSizeCompact"
+                                    >
+                                        <f:content>
+                                            <Label text="Declared PF Loan" required="true" />
+                                            <Input editable="false" value="{oClosureMDL>/PfLoanReason}" />
+                                            <Label text="Pre Closure Date" />
+                                            <DatePicker id="idPreCloseDate" dateValue="{oClosureMDL>/PreclosureDate}" editable="false" displayFormat="dd/MM/yyyy" />
+                                            <Label text="Outstanding Principal Amount" />
+                                            <Input value="{oClosureMDL>/OutstandingPrincipal}" editable="false" />
+                                            <Label text="Outstanding Interest Amount" />
+                                            <Input value="{oClosureMDL>/OutstandingInterest}" editable="false" />
+                                            <Label text="Deducted Amount" />
+                                            <Input value="{oClosureMDL>/DeductedAmount}" editable="false" />
+                                            <Label text="Remaining Amount" />
+                                            <Input value="{oClosureMDL>/BalanceAmount}" editable="false" />
+                                            <Label text="Reason" />
+                                            <Input value="{oClosureMDL>/Reason}" editable="false" />
+                                            <Label text="Loan Repayment Start Date" />
+                                            <DatePicker dateValue="{oClosureMDL>/RepaymentBegda}" displayFormat="dd/MM/yyyy" editable="false" />
+                                            <Label text="Loan Repayment End Date" />
+                                            <DatePicker dateValue="{oClosureMDL>/RepaymentEndda}" displayFormat="dd/MM/yyyy" editable="false" />
+                                            <Label text="Interest Start Date" />
+                                            <DatePicker dateValue="{oClosureMDL>/InterestBegda}" displayFormat="dd/MM/yyyy" editable="false" />
+                                            <Label text="Interest End Date" />
+                                            <DatePicker dateValue="{oClosureMDL>/InterestEndda}" displayFormat="dd/MM/yyyy" editable="false" />
+                                        </f:content>
+                                    </f:SimpleForm>
+                                </uxap:ObjectPageSubSection>
+                                <uxap:ObjectPageSubSection id="idSub2">
+                                    <UploadCollection
+                                        id="UploadCollection"
+                                        maximumFilenameLength="55"
+                                        maximumFileSize="10"
+                                        multiple="false"
+                                        sameFilenameAllowed="true"
+                                        instantUpload="false"
+                                        fileType="pdf,jpg,docx"
+                                        noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                        change="onChange"
+                                        fileDeleted="onFileDeleted"
+                                        filenameLengthExceed="onFilenameLengthExceed"
+                                        fileSizeExceed="onFileSizeExceed"
+                                        typeMissmatch="onTypeMissmatch"
+                                        uploadComplete="onUploadComplete"
+                                        beforeUploadStarts="onBeforeUploadStarts"
+                                        uploadEnabled="true"
+                                        items="{FestAdvModel>/AttachmentSet}"
+                                    >
+                                        <items>
+                                            <UploadCollectionItem documentId="" fileName="" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" press="onAttachmentPress" />
+                                        </items>
+                                    </UploadCollection>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                        <uxap:ObjectPageSection titleUppercase="false" title="Request History" id="idSection2">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection>
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel>
+                                                <ScrollContainer vertical="true">
+                                                    <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{oHistoryModel>/}">
+                                                        <columns>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="12rem">
+                                                                <Text text="Request ID" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="PF Loan Reason" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Pre closure Amount" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Pre Closure Date" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Deducted Amount" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Outstanding Principal" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Outstanding Interest" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Request Status" wrapping="true" />
+                                                            </Column>
+                                                        </columns>
+                                                        <items>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Text text="{oHistoryModel>RequestId}" wrapping="true" width="12rem"/>
+                                                                    <Text text="{oHistoryModel>PfLoanReason}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{oHistoryModel>PreClosureAmount}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{ path: 'oHistoryModel>PreclosureDate', formatter: 'zpaypfloan.model.formatter.dateFormat'}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{oHistoryModel>DeductedAmount}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{oHistoryModel>OutstandingPrincipal}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{oHistoryModel>OutstandingInterest}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{oHistoryModel>Status}" wrapping="true" width="8rem"/>
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                        </items>
+                                                    </Table>
+                                                </ScrollContainer>
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <!-- <footer>
+                    <Bar design="Auto">
+                        <contentRight>
+                            <Button id="idClose" text="{i18n>Close}" type="Emphasized" press="onPressClose" />
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                           <Button visible="{oGlobalModel>/Submit}" id="idClose" text="{i18n>Close}" type="Emphasized" press="onPressClose" />
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

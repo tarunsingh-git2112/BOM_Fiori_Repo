@@ -1,0 +1,306 @@
+<mvc:View
+    controllerName="zloansub.controller.Union"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Union Subscription Request Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button id="fullScreen" type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{unionLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button id="exitfullScreen" type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{unionLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button id="close" type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <!-- <FlexBox id="FlexBoxSwitchUser"> -->
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <HBox>
+                                        <Title text="{i18n>Name}" />
+                                        <Title text="{UnionHeaderModel>/Name}" wrapping="true"/>
+                                    </HBox>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <HBox>
+                                            <Title text="{i18n>Name}" />
+                                            <Title text="{UnionHeaderModel>/Name}" wrapping="true"/>
+                                        </HBox>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <HBox>
+                                    <Title text="{i18n>PFNumber}" />
+                                    <Title text="{path:'UnionHeaderModel>/PfNo',formatter:'.formatter.removeLeadingZeros'}" />
+                                </HBox>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <HBox>
+                                    <Title text="{i18n>PFNumber}" />
+                                    <Title text="{path:'UnionHeaderModel>/PfNo',formatter:'.formatter.removeLeadingZeros'}" />
+                                </HBox>
+
+                                <!-- <Title text="PF Number:{detaills>/pfNumber} " wrapping="true"/> -->
+                            </uxap:snappedContent>
+                            <!-- <uxap:expandedContent>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                      <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                      <HBox >
+                                    <Title text="{i18n>Designation}"/>
+                                    <Title text="{UnionHeaderModel>/CadreTxt}"/>
+                                    </HBox>
+                                     </FlexBox>
+                                </FlexBox>
+				           </uxap:expandedContent>
+
+				<uxap:snappedContent>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                      <HBox >
+                                    <Title text="{i18n>Designation}"/>
+                                    <Title text="{UnionHeaderModel>/CadreTxt}"/>
+                                    </HBox>
+                                    </FlexBox>
+                                </FlexBox>
+				</uxap:snappedContent> -->
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+                        <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="{i18n>Designation}{UnionHeaderModel>/CadreTxt}({UnionHeaderModel>/Cadre})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus2" text="{i18n>Zone}{UnionHeaderModel>/ZoneTxt}({UnionHeaderModel>/Zzone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                        <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus4" text="{i18n>Branch}{UnionHeaderModel>/BranchTxt}({UnionHeaderModel>/Branch})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus3" text="{i18n>AccountNo}{UnionHeaderModel>/AccountNo}({UnionHeaderModel>/AccountType})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <!-- </layout:VerticalLayout> -->
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" title="Create Request">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Create Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox id="VBox">
+                                            <f:SimpleForm
+                                                id="idClaimform"
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="2"
+                                                labelSpanL="6"
+                                                labelSpanM="4"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="0"
+                                                emptySpanL="0"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="false"
+                                                class="formHiddenTitle"
+                                            >
+                                                <f:content>
+                                                    <Label id="Label_MonthYear" text="Select Month-Year" required="true" />
+                                                    <DatePicker id="idMonthYear" value="{path:'date>/myDate',type:'sap.ui.model.type.DateTime',formatOptions: { UTC:true, pattern: 'dd-MM-yyyy'}}" valueFormat="MM-yyyy" displayFormat="MM-YYYY" change="_onMonthYearSelect" editable="false" />
+                                                    <Label text="{i18n>Reason}" required="true" />
+                                                    <TextArea placeholder="Enter Text" value="" maxLength="20" showExceededText="true" liveChange="onTextAreaChange" id="reasonId" />
+                                                </f:content>
+                                            </f:SimpleForm>
+                                            <ScrollContainer vertical="true">
+                                                <Table id="idSubscriptionTable" inset="false" class="sapUiSizeCompact" mode="None" items="{UnionHeaderModel>/HeaderToItem/results}">
+                                                    <headerToolbar>
+                                                        <OverflowToolbar id="OverflowToolbar">
+                                                            <content>
+                                                                <Title id="Title" text="" level="H4" />
+                                                                <ToolbarSpacer id="ToolbarSpacer" />
+                                                                <Button id="add" text="Add/Modify" icon="sap-icon://add" press="_onAddSubscriptionTabRow" type="Ghost" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                                    <layoutData>
+                                                                        <FlexItemData id="FlexItemData" growFactor="1" />
+                                                                    </layoutData>
+                                                                </Button>
+                                                                <!-- <Button id="delete" text="Delete" icon="sap-icon://delete" press="_onDeleteSubscriptionTabRow" type="Reject" class="sapUiContentPadding"></Button> -->
+                                                            </content>
+                                                        </OverflowToolbar>
+                                                    </headerToolbar>
+                                                    <columns>
+                                                        <Column minScreenWidth="Phone" width="15rem">
+                                                            <header>
+                                                                <Label text="Union List" />
+                                                            </header>
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" width="10rem">
+                                                            <Text text="Union Subscription" />
+                                                        </Column>
+                                                        <!-- <Column id="Column2">
+                                                            <Text id="Text_Membership" text="Membership" />
+                                                        </Column> -->
+                                                        <Column minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Subscription Amount" />
+                                                        </Column>
+                                                        <Column width="3rem" minScreenWidth="Phone">
+                                                            <Text text="" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem id="ColumnListItem">
+                                                            <cells>
+                                                                <ComboBox selectedKey="{UnionHeaderModel>Subtype}" change="onUnionListChange" items="{path:'UnionListModel>/',sorter:{path:'groupName', descending:true, group:true}}" editable="{=${UnionHeaderModel>unionSub}==='Y'?false:true}" width="85%">
+                                                                    <core:Item text="{UnionListModel>Stext}" key="{UnionListModel>Subtype}" />
+                                                                </ComboBox>
+                                                                <ComboBox items="{unionSubModel>/unionMDL}" selectedKey="{UnionHeaderModel>unionSub}" editable="false" width="85%">
+                                                                    <core:Item text="{unionSubModel>text}" key="{unionSubModel>}" />
+                                                                </ComboBox>
+                                                                <Input id="idAmount" value="{UnionHeaderModel>Amount}" editable="false" />
+                                                                <Button icon="sap-icon://delete" press="_onDeleteSubscriptionTabRow" type="Reject" visible="{=${UnionHeaderModel>unionSub}==='Y'?false:true}" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </ScrollContainer>
+                                            <HBox class="sapUiMediumMarginTop">
+                                                <Title text="Declaration:To Download the Declaration file" level="H4" class="sapUiTinyMarginEnd" />
+                                                <Link text="Click Here" press="onLinkPress" wrapping="true"/>
+                                            </HBox>
+                                            <UploadCollection
+                                                id="UploadCollection"
+                                                visible="true"
+                                                maximumFilenameLength="55"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="false"
+                                                instantUpload="false"
+                                                fileType="pdf"
+                                                uploadUrl="/sap/opu/odata/sap/Zpy_gw_union_subs_srv/AttachmentSet"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onChange"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadEnabled="true"
+                                            />
+                                        </VBox>
+                                        <!-- <Input id="Subscription" value="{SubscriptionTabModel>Subscription}"></Input>
+      <DatePicker id="BillDate" displayFormat="dd-MM-yyyy" valueFormat="dd.MM.yyyy" change="_onFuelDateValidate" value="{SubscriptionTabModel>BillDate}"></DatePicker>  -->
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection1" titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection1" title="Claim History" titleUppercase="false">
+                                    <uxap:blocks>
+                                    <ScrollContainer vertical="true">
+                                        <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{HistoryModel>/}">
+                                            <columns>
+                                                <Column minScreenWidth="Phone" width="15rem">
+                                                    <Text text="{i18n>ReqID}" wrapping="true"/>
+                                                </Column>
+                                                <Column minScreenWidth="Phone" width="6rem" demandPopin="true">
+                                                    <Text text="{i18n>PFNo}" wrapping="true"/>
+                                                </Column>
+                                                <Column minScreenWidth="Phone" width="8rem">
+                                                    <Text text="{i18n>RequesterName}" wrapping="true"/>
+                                                </Column>
+
+                                                <Column minScreenWidth="Phone" width="10rem" demandPopin="true">
+                                                    <Text text="{i18n>ClaimRaiseDate}" wrapping="true"/>
+                                                </Column>
+                                                <Column minScreenWidth="Phone" width="10rem">
+                                                    <Text text="{i18n>SanctionedAmount}" wrapping="true"/>
+                                                </Column>
+                                                <Column minScreenWidth="Phone" width="10rem">
+                                                    <Text text="Union Name" wrapping="true"/>
+                                                </Column>
+                                                <!-- <Column id="Column12" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text id="Text7" text="{i18n>AprovalDate}" />
+                                                </Column> -->
+                                                <Column minScreenWidth="Phone" width="10rem" demandPopin="true">
+                                                    <Text id="Text9" text="{i18n>Remarks}" wrapping="true"/>
+                                                </Column>
+                                                <!-- <Column  minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text id="Text8" text="{i18n>Status}" />
+                                                </Column>  -->
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem id="ColumnListItem1">
+                                                    <cells>
+                                                        <Text text="{HistoryModel>RequestId}" width="15rem" wrapping="true"/>
+                                                        <!-- <Text text="{path: 'SalAdvClaimHistoryModel>RequestDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}"></Text> -->
+                                                        <Text text="{path:'HistoryModel>PfNo',formatter:'.formatter.removeLeadingZeros'}" width="10rem" wrapping="true"/>
+                                                        <Text text="{HistoryModel>Name}" width="10rem" wrapping="true"/>
+
+                                                        <Text width="10rem" text="{path: 'HistoryModel>Requestdate',type:'sap.ui.model.type.DateTime', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}}" wrapping="true"/>
+                                                        <!-- <Text id="MonthYear" text="{path: 'SalAdvClaimHistoryModel>MonthYear', formatter: 'payrollrequest.model.formatter.claimMonth'}"></Text>
+                                                        <Text id="ReqstAdvSalary" text="{SalAdvClaimHistoryModel>ReqstAdvSalary}"></Text> -->
+                                                        <Text text="{HistoryModel>Amount}" width="10rem" wrapping="true"/>
+                                                        <Text text="{HistoryModel>Stext}" width="10rem" wrapping="true"/>
+                                                        <!-- <Text id="ApprovalDate" text="{path: 'SalAdvClaimHistoryModel>ApprovalDate', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}"></Text> -->
+                                                        <!-- <Text id="RejectReason" text="{SalAdvClaimHistoryModel>RejectReason}"></Text> -->
+                                                        <Text text="{HistoryModel>ReqReason}" width="10rem" wrapping="true"/>
+                                                        <!-- <Text id="CbsStatus" text="{ HistoryModel>ReqStatus}"></Text> -->
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                    </ScrollContainer>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <!-- <footer>
+                    <Bar id="idBar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button  id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" enabled="{SocietyCreateLocalMDL>/SubmitEnable}" />
+                            <Button  id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" /> -->
+                            <!-- <Button visible="true" id="idBtnSubmit" type="Accept" text="{i18n>Submit}" press="onPressSubmit" class="sapUiSizeCompact"/>
+                            <Button visible="true" id="idBtnCancel" type="Reject" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact"/>
+                            <Button visible="false" id="idBtnSubmitt" type="Accept" text="{i18n>Submit}" press="onPressSubmitt" class="sapUiSizeCompact"/>
+                            <Button visible="false" id="idBtnCancell" type="Reject" text="{i18n>Cancel}" press="onPressCancelt" class="sapUiSizeCompact"/> -->
+                        <!-- </contentRight>
+                    </Bar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                                <Button visible="{oGlobalModel>/Submit}" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" enabled="{SocietyCreateLocalMDL>/SubmitEnable}" />
+                                <Button visible="{oGlobalModel>/Submit}" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" />
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

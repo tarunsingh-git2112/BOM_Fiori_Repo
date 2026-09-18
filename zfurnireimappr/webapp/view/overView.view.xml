@@ -1,0 +1,325 @@
+<mvc:View controllerName="zfurnireimappr.controller.overView"
+   xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:t="sap.ui.table"
+    xmlns:u="sap.ui.unified"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="false" navButtonPress="onPressNavBack" title="Furniture Reimbursement Approver" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <!-- <uxap:actions>
+                                <FlexBox id="FlexBoxSwitchUser">
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"/>
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"/>
+                                </FlexBox>
+                            </uxap:actions> -->
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <!-- <Title id="TitleNameOL" text="Name:{oDataModel>/Name}" class="sapUiSmallMarginEnd"/> -->
+                                    <Title id="TitleName" text="Name: {oDataModel>/Name}" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <!-- <Title id="TitleName1OL" text="Name:{oDataModel>/Name}" class="sapUiSmallMarginEnd"/> -->
+                                        <Title id="TitleName1" text="Name: {oDataModel>/Name}"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePFOL" text="PF Number:" wrapping="true" class="sapUiSmallMarginEnd"/>
+                                <Title id="TitlePF" text="{oDataModel>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1L" text="PF Number:" wrapping="true" class="sapUiSmallMarginEnd"/>
+                                <Title id="TitlePF1" text="{oDataModel>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre: {oDataModel>/CadreName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            <ObjectStatus id="ObjectStatus2" text="Branch: {oDataModel>/BranchName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                        </FlexBox>
+
+                        <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus3" text="Department: {oDataModel>/Department}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            <ObjectStatus id="ObjectStatus4" text="Zone: {oDataModel>/ZoneName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="idRmList" title="REIMBURSEMENTS LIST" showTitle="true" visible="true">
+                            <uxap:subSections >
+                                <uxap:ObjectPageSubSection title="">
+                                    <uxap:blocks>
+                                        <Panel>
+                                            <f:SimpleForm id="simpleForm" editable="true" layout="ColumnLayout" visible="true" columnsM="2" columnsL="3" columnsXL="4">
+                                                <f:content>
+                                                    <Label />
+                                                    <SearchField id="idReqID" placeholder="Request Id" search="fnSearch" showSearchButton="false" />
+                                                    <Label />
+                                                    <!-- <SearchField id="idPernr" placeholder="Employee Code" search="fnSearch" showSearchButton="false"/>
+                                                    <Label />
+                                                    <SearchField id="idOfZone" placeholder="Officer Zone" search="fnSearch" showSearchButton="false"/>
+
+                                                    <Label />
+                                                    <SearchField id="idEmpZone" placeholder="Employee Zone" search="fnSearch" showSearchButton="false"/>
+                                                    <Label /> -->
+                                                    <MultiComboBox id="idAppTp" placeholder="Application Type" selectionChange="fnSearch">
+                                                        <items>
+                                                            <core:Item key="HD" text="Historical Data" />
+                                                            <core:Item key="BR" text="Bill Reimbursement" />
+                                                            <core:Item key="QU" text="Quotation" />
+                                                            <core:Item key="DR" text="Declare Restoration" />
+                                                            <!-- <core:Item key="DP" text="Declare Previously Availed Furniture" /> -->
+                                                            <core:Item key="VRS" text="VRS/Resignation" />
+                                                        </items>
+                                                    </MultiComboBox>
+                                                    <Label />
+                                                    <!-- <SearchField id="idCaseTp" placeholder="Request Type" search="fnSearch"/>
+                                                    <Label/> -->
+                                                    <!-- <SearchField id="idStatusTp" placeholder="Request Status" search="fnSearch"/> -->
+                                                    <MultiComboBox id="idStatusTp" placeholder="Request Status" selectionChange="fnSearch">
+                                                        <items>
+                                                            <core:Item key="PENDING" text="PENDING"/>
+                                                            <core:Item key="APPROVED" text="APPROVED"/>
+                                                            <core:Item key="REJECTED" text="REJECTED"/>
+                                                        </items>
+                                                    </MultiComboBox>
+                                                    <Label/>
+                                                    <!-- <Button icon="sap-icon://search" width="6rem" text="Search" type="Emphasized" press="fnSearch">
+                                                        <layoutData>
+                                                            <l:GridData span="XL2 M3 S4" />
+                                                        </layoutData>
+                                                    </Button> -->
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <Table id="idTable" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="None" items="{oHisModel>/}" sticky="ColumnHeaders">
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Request Id" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="PF Number" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Name" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Application Type" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Request Status" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Claim Date" wrapping="true" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Navigation" press="onDisplayCase">
+                                                        <cells>
+                                                            <Text text="{oHisModel>Reqid}"/>
+                                                            <Text text="{oHisModel>Pernr}"/>
+                                                            <Text text="{oHisModel>Name}"/>
+                                                            <Text text="{path: 'oHisModel>ReqType', formatter: 'zfurnireimappr.model.formatter.fnReqType'}"/>
+                                                            <Text text="{oHisModel>ClaimStatus}"/>
+                                                            <Text text="{path:'oHisModel>ClaimDate', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </Panel>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                        <uxap:ObjectPageSection id="idUpList" title="UPDATE PAYMENT LIST" showTitle="true" visible="true">
+                            <uxap:subSections >
+                                <uxap:ObjectPageSubSection title="">
+                                    <uxap:blocks>
+                                        <Panel>
+                                            <f:SimpleForm id="simpleForm2" editable="true" layout="ColumnLayout" visible="true" columnsM="2" columnsL="3" columnsXL="4">
+                                                <f:content>
+                                                    <Label />
+                                                    <SearchField id="idReqID2" placeholder="Request Id" search="fnSearch" showSearchButton="false" />
+                                                    <Label />
+                                                    <!-- <SearchField id="idPernr" placeholder="Employee Code" search="fnSearch" showSearchButton="false"/>
+                                                    <Label />
+                                                    <SearchField id="idOfZone" placeholder="Officer Zone" search="fnSearch" showSearchButton="false"/>
+
+                                                    <Label />
+                                                    <SearchField id="idEmpZone" placeholder="Employee Zone" search="fnSearch" showSearchButton="false"/>
+                                                    <Label /> -->
+                                                    <MultiComboBox id="idAppTp2" placeholder="Application Type" selectionChange="fnSearch">
+                                                        <items>
+                                                            <core:Item key="BR" text="Bill Reimbursement" />
+                                                            <core:Item key="QU" text="Quotation" />
+                                                            <core:Item key="DR" text="Declare Restoration" />
+                                                            <!-- <core:Item key="DP" text="Declare Previously Availed Furniture" /> -->
+                                                            <core:Item key="VRS" text="VRS/Resignation" />
+                                                        </items>
+                                                    </MultiComboBox>
+                                                    <Label />
+                                                    <!-- <SearchField id="idCaseTp" placeholder="Request Type" search="fnSearch"/>
+                                                    <Label/> -->
+                                                    <!-- <SearchField id="idStatusTp" placeholder="Request Status" search="fnSearch"/> -->
+                                                    <MultiComboBox id="idStatusTp2" placeholder="Request Status" selectionChange="fnSearch">
+                                                        <items>
+                                                            <core:Item key="PENDING" text="PENDING"/>
+                                                            <core:Item key="APPROVED" text="APPROVED"/>
+                                                            <core:Item key="REJECTED" text="REJECTED"/>
+                                                        </items>
+                                                    </MultiComboBox>
+                                                    <Label/>
+                                                    <!-- <Button icon="sap-icon://search" width="6rem" text="Search" type="Emphasized" press="fnSearch">
+                                                        <layoutData>
+                                                            <l:GridData span="XL2 M3 S4" />
+                                                        </layoutData>
+                                                    </Button> -->
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <Table id="idTable1" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="None" items="{oHisModel>/}" sticky="ColumnHeaders">
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Request Id" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="PF Number" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Name" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Application Type" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Request Status" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Claim Date" wrapping="true" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Navigation" press="onDisplayCase">
+                                                        <cells>
+                                                            <Text text="{oHisModel>Reqid}"/>
+                                                            <Text text="{oHisModel>Pernr}"/>
+                                                            <Text text="{oHisModel>Name}"/>
+                                                            <Text text="{path: 'oHisModel>ReqType', formatter: 'zfurnireimappr.model.formatter.fnReqType'}"/>
+                                                            <Text text="{oHisModel>ClaimStatus}"/>
+                                                            <Text text="{path:'oHisModel>ClaimDate', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </Panel>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                        <uxap:ObjectPageSection id="idHiList" title="HISTORY" showTitle="true" visible="true">
+                            <uxap:subSections >
+                                <uxap:ObjectPageSubSection title="">
+                                    <uxap:blocks>
+                                        <Panel>
+                                            <f:SimpleForm id="simpleForm3" editable="true" layout="ColumnLayout" visible="true" columnsM="2" columnsL="3" columnsXL="4">
+                                                <f:content>
+                                                    <Label />
+                                                    <SearchField id="idReqID3" placeholder="Request Id" search="fnSearch" showSearchButton="false" />
+                                                    <Label />
+                                                    <!-- <SearchField id="idPernr" placeholder="Employee Code" search="fnSearch" showSearchButton="false"/>
+                                                    <Label />
+                                                    <SearchField id="idOfZone" placeholder="Officer Zone" search="fnSearch" showSearchButton="false"/>
+
+                                                    <Label />
+                                                    <SearchField id="idEmpZone" placeholder="Employee Zone" search="fnSearch" showSearchButton="false"/>
+                                                    <Label /> -->
+                                                    <MultiComboBox id="idAppTp3" placeholder="Application Type" selectionChange="fnSearch">
+                                                        <items>
+                                                            <core:Item key="HD" text="Historical Data" />
+                                                            <core:Item key="BR" text="Bill Reimbursement" />
+                                                            <core:Item key="QU" text="Quotation" />
+                                                            <core:Item key="DR" text="Declare Restoration" />
+                                                            <!-- <core:Item key="DP" text="Declare Previously Availed Furniture" /> -->
+                                                            <core:Item key="VRS" text="Settlement During Exit" />
+                                                        </items>
+                                                    </MultiComboBox>
+                                                    <Label />
+                                                    <!-- <SearchField id="idCaseTp" placeholder="Request Type" search="fnSearch"/>
+                                                    <Label/> -->
+                                                    <!-- <SearchField id="idStatusTp" placeholder="Request Status" search="fnSearch"/> -->
+                                                    <MultiComboBox id="idStatusTp3" placeholder="Request Status" selectionChange="fnSearch">
+                                                        <items>
+                                                            <core:Item key="PENDING" text="PENDING"/>
+                                                            <core:Item key="APPROVED" text="APPROVED"/>
+                                                            <core:Item key="REJECTED" text="REJECTED"/>
+                                                        </items>
+                                                    </MultiComboBox>
+                                                    <Label/>
+                                                    <!-- <Button icon="sap-icon://search" width="6rem" text="Search" type="Emphasized" press="fnSearch">
+                                                        <layoutData>
+                                                            <l:GridData span="XL2 M3 S4" />
+                                                        </layoutData>
+                                                    </Button> -->
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <Table id="idTable3" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="None" items="{oHisModel>/}" sticky="ColumnHeaders">
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Request Id" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="PF Number" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Name" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Application Type" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Request Status" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Claim Date" wrapping="true" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Inactive" press="onDisplayCase">
+                                                        <cells>
+                                                            <Text text="{oHisModel>Reqid}"/>
+                                                            <Text text="{oHisModel>Pernr}"/>
+                                                            <Text text="{oHisModel>Name}"/>
+                                                            <Text text="{path: 'oHisModel>ReqType', formatter: 'zfurnireimappr.model.formatter.fnReqType'}"/>
+                                                            <Text text="{oHisModel>ClaimStatus}"/>
+                                                            <Text text="{path:'oHisModel>ClaimDate', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </Panel>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

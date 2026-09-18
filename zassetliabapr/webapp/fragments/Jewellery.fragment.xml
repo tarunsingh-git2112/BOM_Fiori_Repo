@@ -1,0 +1,92 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+<Panel>
+    <ScrollContainer vertical="true">
+        <Table id="idJewelleryTable" inset="true"  items="{MainAppModel>/Jewellery/results}" mode="None" selectionChange="onTableRowSelect">
+        <headerToolbar>
+                <OverflowToolbar>
+                    <content>
+                        <Title text="Jewellery Details" level="H2"/>
+                            </content>
+                            <ToolbarSpacer />
+                            <!-- <Button enabled="false" id="idModifyBtn" text="Modify"  press="handleModifyJewelleryItem" icon="sap-icon://edit" type="Accept"/>
+                        <Button enabled="false" id="idDeleteItem" text="Delete" press="onDeleteItem" visible="true" icon="sap-icon://delete" type="Reject"/>
+                                                                                        -->
+                </OverflowToolbar>
+            </headerToolbar>
+        <columns>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Jewellery Status" />
+                    </Column>
+
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Date of Purchase / Inheritance" />
+                    </Column>
+
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Approx Total Weight" />
+                    </Column>
+
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Description" />
+                    </Column>
+
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Weight of Jewellery Sold" />
+                    </Column>
+
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Value at time purchase / inheritance" />
+                    </Column>
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Source of Funding" />
+                    </Column>
+
+                    <Column demandPopin="true" width="8em">
+                        <Text text="other Sources" />
+                    </Column>
+
+                    <!-- <Column demandPopin="true" width="8em">
+                        <Text text="any Jewellery Sold" />
+                    </Column> -->
+
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Selling Price" />
+                    </Column>
+
+                    <Column demandPopin="true" width="8em">
+                        <Text text="Profit/Loss" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Inactive">
+                        <cells>
+                            <Input editable="false" value="{MainAppModel>JewelleryStatus}" />
+                            <DatePicker value="{path: 'MainAppModel>DateOfPurchase', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" displayFormat="dd/MM/yyyy" editable="false" />
+                            <Input editable="false" value="{MainAppModel>Weight}" />
+                            <Input editable="false" value="{MainAppModel>JewelleryDesc}" />
+                            <Input editable="false" value="{MainAppModel>SoldJewelleryWeight}" />
+                            <Input editable="false" value="{MainAppModel>ValuePurchaseTime}" />
+                            <Input editable="false" value="{MainAppModel>FundsSource}" />
+                            <Input editable="false" value="{MainAppModel>OtherSource}" />
+                            <!-- <Input editable="false" value="{MainAppModel>JewellerySold}" /> -->
+                            <Input editable="false" value="{MainAppModel>SellingPrice}" />
+                            <Input editable="false" value="{MainAppModel>SaleProfitLoss}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </ScrollContainer >
+    </Panel>
+
+
+</core:FragmentDefinition>

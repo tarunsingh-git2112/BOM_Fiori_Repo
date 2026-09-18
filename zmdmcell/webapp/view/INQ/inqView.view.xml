@@ -1,0 +1,494 @@
+<mvc:View controllerName="zmdmcell.controller.INQ.inqView"
+    xmlns:uxap="sap.uxap"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:h="sap.ui.commons">
+     <App id="mApp">
+        <pages>
+            <Page id="page" title="Inquiry Stage" showHeader="true" showNavButton="true" navButtonPress="onPressBack">
+             <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" visible="false" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <uxap:ObjectPageLayout height="30%" id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="false" preserveHeaderStateOnScroll="false" alwaysShowContentHeader="false" headerContentPinnable="true" isChildPage="false">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:expandedHeading>
+                                <Title id="idUPRNtext" text="{InquiryData>/Uprn}" />
+                            </uxap:expandedHeading>
+                            <uxap:snappedContent>
+                                <Text text="{InquiryData>/Uprn}" />
+                                <Text id="idEmpApptextsnapped" class="sapMTextBold" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <HBox justifyContent="SpaceBetween">
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="Name" />
+                                        <Text text=": {InquiryData>/Name}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="PF Id " />
+                                        <Text text=": {InquiryData>/Pernr}" />
+                                    </HBox>
+
+                                    <HBox>
+                                        <Text text="Case Id " />
+                                        <Text text=": {InquiryData>/CaseId}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                            <FlexBox justifyContent="End" alignItems="End">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="Current Grade " />
+                                        <Text id="idGrade" text=": {InquiryData>/CurrentGrade}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Position" />
+                                        <Text text=": {InquiryData>/Position}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Case Status " />
+                                        <Text text=": {InquiryData>/CaseStatus}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </HBox>
+                    </uxap:headerContent>
+                </uxap:ObjectPageLayout>
+
+                <VBox>
+                    <f:SimpleForm
+                        id="SimpleForm2"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="12"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="3"
+                        emptySpanL="3"
+                        emptySpanM="3"
+                        emptySpanS="3"
+                        columnsXL="1"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                    >
+                        <!-- <f:SimpleForm id="SimpleForm2" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false"> -->
+                        <f:content>
+                            <Toolbar ariaLabelledBy="Title2">
+                                <Title text="IA PO Appointment and Inquiry Proceeding Process" />
+                                <ToolbarSpacer />
+                            </Toolbar>
+                            <Label id="lcssid" text="Case ID" required="false" />
+                            <Input id="icid" enabled="true" editable="false" value="{InquiryData>/CaseId}" showValueHelp="true" valueHelpRequest="onValueHelpCase" />
+                            <Label text="Inquiring Authority" required="true" />
+                            <!-- <RadioButtonGroup id="foc1" selectedIndex="-1"> -->
+                            <RadioButton id="rInternal" text="Internal" select="fnChnageRev" selected="{=${InquiryData>/InqAuthority} === '1' ? true : false}" groupName="foc1" editable="{oGlobalModel>/editable}"/>
+                            <RadioButton id="rExternal" text="External" select="fnChnageRev" selected="{=${InquiryData>/InqAuthority} === '2' ? true : false}" groupName="foc1" editable="{oGlobalModel>/editable}"/>
+                            <!-- </RadioButtonGroup> -->
+                            <!-- <Label id="lpfid" text="External IA Name and Details" visible="true" />
+			    <Input id="ipfd" enabled="true" visible="true" value="{InquiryData>/ExtAuthInformation}" change="fnChangeStateI"/>
+                <Label id= "lpfid1" text="External Authority Start Date of Appointment" visible="true"/>
+			      <DatePicker id="dEsd" displayFormat="dd/MM/yyyy" editable="true" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/ExtStartDateAppointment}" change="fnCheckFutDate1"/>
+                
+                 <Label id="lexdt" text="External Authority End Date of Appointment" />
+
+			  <DatePicker id="dEed" displayFormat="dd/MM/yyyy" editable="true" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/ExtEndDateAppointment}" change="fnCheckFutDate1"/> -->
+                        </f:content>
+                    </f:SimpleForm>
+                </VBox>
+
+                <Toolbar id="tb1" ariaLabelledBy="Title2">
+                    <Title text="Internal Authority IA Name and details" />
+                    <ToolbarSpacer />
+                </Toolbar>
+
+                <Panel id="pDisAction1" visible="true" expandable="true" expanded="false">
+                    <Button id="baddrow1" text="Add Row" press="fnAddRow1" />
+                    <ScrollContainer height="100%" width="100%" horizontal="true" vertical="true" focusable="true">
+                        <Table id="tActiontable1" inset="true" items="{InquiryData>/InqAuthSet/results}" visible="true">
+                            <columns>
+                                <Column demandPopin="true">
+                                    <Text text="PFID" />
+                                </Column>
+                                <Column demandPopin="true" width="15%">
+                                    <Text text="Name of employee" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="CADRE" />
+                                </Column>
+                                <Column width="8rem" demandPopin="true">
+                                    <Text text="Contact Number" />
+                                </Column>
+
+                                <Column demandPopin="true">
+                                    <Text text="Current Branch" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Zone" />
+                                </Column>
+                                <Column demandPopin="true" width="15%">
+                                    <Text text="Start date of IA appointment" />
+                                </Column>
+                                <Column demandPopin="true" width="15%">
+                                    <Text text="End Date of IA Appointment" />
+                                </Column>
+
+                                <Column demandPopin="true" />
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Input id="iCol1" value="{InquiryData>Pernr}" change="fnGetPFData" />
+                                        <TextArea id="iCol2" value="{InquiryData>Ename}" tooltip="{InquiryData>Ename}" enabled="false" />
+                                        <Input id="iCol3" value="{InquiryData>Cadre}" enabled="false" />
+                                        <Input id="iCol4" value="{InquiryData>Telnr}" enabled="true" change="fnValueStateNone" />
+                                        <Input id="iCol5" value="{InquiryData>Branch}" enabled="false" tooltip="{InquiryData>BranchText}" />
+                                        <Input id="iCol6" value="{InquiryData>IaZone}" enabled="false" tooltip="{InquiryData>ZoneText}" />
+                                        <DatePicker id="dCol7" displayFormat="dd/MM/yyyy" editable="true" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>StartDate}" change="fnCheckFutDate" />
+                                        <DatePicker id="dCol8" maxDate="{oGlobalModel>/maxDateMonthYr}" displayFormat="dd/MM/yyyy" editable="true" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>EndDate}" change="fnCheckFutDate" />
+
+                                        <Button id="bCol9" icon="sap-icon://delete" press="fnDelRow1" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </ScrollContainer>
+
+                    <UploadCollection
+                        maximumFilenameLength="55"
+                        maximumFileSize="10"
+                        multiple="false"
+                        sameFilenameAllowed="false"
+                        instantUpload="false"
+                        fileType="pdf,jpg,docx"
+                        noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                        change="onChange"
+                        fileDeleted="onFileDeleted"
+                        filenameLengthExceed="onFilenameLengthExceed"
+                        fileSizeExceed="onFileSizeExceed"
+                        typeMissmatch="onTypeMissmatch"
+                        uploadComplete="onUploadComplete"
+                        beforeUploadStarts="onBeforeUploadStarts"
+                        uploadEnabled="true"
+                        items="{AttachModel1>/}"
+                    >
+                        <items>
+                            <UploadCollectionItem fileName="{AttachModel1>FileName}" url="{AttachModel1>Uri}" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" press="onAttachItemOpen1" deletePress="onFileDeleted" />
+                        </items>
+                    </UploadCollection>
+                </Panel>
+                <!--functions for external authority new changes SOA:PD: 4-10-2022-->
+                <Toolbar id="tb3" ariaLabelledBy="Title2">
+                    <Title text="External IA Name and details" />
+                    <ToolbarSpacer />
+                </Toolbar>
+
+                <Panel id="pDisAction3" visible="true" expandable="true" expanded="false">
+                    <Button id="baddrow3" text="Add Row" press="fnAddRow3" />
+                    <ScrollContainer height="100%" width="100%" horizontal="true" vertical="true" focusable="true">
+                        <Table id="tActiontable3" inset="true" items="{InquiryData>/ExternalSet/results}" visible="true">
+                            <columns>
+                                <!-- <Column demandPopin="true">
+                                    <Text text="PFID" />
+                                </Column> -->
+                                <Column demandPopin="true">
+                                    <Text text="Name of External Authority" />
+                                </Column>
+                                <!-- <Column demandPopin="true">
+                                    <Text text="CADRE" />
+                                </Column> -->
+                                <!-- <Column demandPopin="true">
+                                    <Text text="Contact Number" />
+                                </Column> -->
+
+                                <!-- <Column demandPopin="true">
+                                    <Text text="Current Branch" />
+                                </Column> -->
+                                <!-- <Column demandPopin="true">
+                                    <Text text="Zone" />
+                                </Column> -->
+                                <Column demandPopin="true">
+                                    <Text text="Start date of EA appointment" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="End Date of EA Appointment" />
+                                </Column>
+
+                                <Column demandPopin="true" />
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <!-- <Input id="iCoE1" value="{InquiryData>Pernr}" change="fnGetPFData"/> -->
+                                        <Input id="iCoE2" value="{InquiryData>ExtIaname}" tooltip="{InquiryData>ExtIaname}" />
+                                        <!-- <Input id="iCoE3" value="{InquiryData>Cadre}" enabled="false" /> -->
+                                        <!-- <Input id="iCoE4" value="{InquiryData>Telnr}" enabled="true" /> -->
+                                        <!-- <Input id="iCoE5" value="{InquiryData>Branch}" enabled="false" tooltip="{InquiryData>BranchText}"/> -->
+                                        <!-- <Input id="iCoE6" value="{InquiryData>IaZone}" enabled="false" tooltip="{InquiryData>ZoneText}"/> -->
+                                        <DatePicker id="dEsd" displayFormat="dd/MM/yyyy" maxDate="{oGlobalModel>/maxDateMonthYr}" editable="true" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>ExtStartDateAppntmnt}" change="fnCheckFutDate1" />
+                                        <DatePicker id="dEed" displayFormat="dd/MM/yyyy" maxDate="{oGlobalModel>/maxDateMonthYr}" editable="true" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>ExtEndDateAppntmnt}" change="fnCheckFutDate1" />
+
+                                        <Button id="bCoE9" icon="sap-icon://delete" press="fnDelRow3" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </ScrollContainer>
+
+                    <UploadCollection
+                        maximumFilenameLength="55"
+                        maximumFileSize="10"
+                        multiple="false"
+                        sameFilenameAllowed="false"
+                        instantUpload="false"
+                        fileType="pdf,jpg,docx"
+                        noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                        change="onChange"
+                        fileDeleted="onFileDeleted"
+                        filenameLengthExceed="onFilenameLengthExceed"
+                        fileSizeExceed="onFileSizeExceed"
+                        typeMissmatch="onTypeMissmatch"
+                        uploadComplete="onUploadComplete"
+                        beforeUploadStarts="onBeforeUploadStarts"
+                        uploadEnabled="true"
+                        items="{AttachModel2>/}"
+                    >
+                        <items>
+                            <UploadCollectionItem fileName="{AttachModel2>FileName}" url="{AttachModel2>Uri}" enableEdit="false" enableDelete="true" visibleDelete="true" deletePress="onFileDeleted" visibleEdit="false" selected="false" press="onAttachItemOpen2" />
+                        </items>
+                    </UploadCollection>
+                </Panel>
+
+                <!--functions for external authority new changes EOA:PD: 4-10-2022-->
+                <Toolbar ariaLabelledBy="Title2">
+                    <Title text="Presenting Officer PO Name and details" />
+                    <ToolbarSpacer />
+                </Toolbar>
+
+                <Panel id="pDisAction2" visible="true" expandable="true" expanded="false">
+                    <Button id="baddrow2" text="Add Row" press="fnAddRow2" />
+                    <ScrollContainer>
+                        <Table id="tActiontable2" inset="true" items="{InquiryData>/PresenterSet/results}" visible="true">
+                            <columns>
+                                <Column demandPopin="true">
+                                    <Text text="PFID" />
+                                </Column>
+                                <Column demandPopin="true" width="15%">
+                                    <Text text="Name of employee" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="CADRE" />
+                                </Column>
+                                <Column width="8rem" demandPopin="true">
+                                    <Text text="Contact Number" />
+                                </Column>
+
+                                <Column demandPopin="true">
+                                    <Text text="Current Branch" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Zone" />
+                                </Column>
+                                <Column demandPopin="true" width="15%">
+                                    <Text text="Start date of PO appointment" />
+                                </Column>
+                                <Column demandPopin="true" width="15%">
+                                    <Text text="End Date of PO Appointment" />
+                                </Column>
+
+                                <Column demandPopin="true" />
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Input id="iCot1" value="{InquiryData>Pernr}" change="fnGetPFData" />
+                                        <TextArea id="iCot2" value="{InquiryData>Ename}" enabled="false" tooltip="{InquiryData>Ename}" />
+                                        <Input id="iCot3" value="{InquiryData>Cadre}" enabled="false" />
+                                        <Input id="iCot4" value="{InquiryData>Telnr}" enabled="true" change="fnValueStateNone" />
+                                        <Input id="iCot5" value="{InquiryData>Branch}" tooltip="{InquiryData>BranchText}" enabled="false" />
+                                        <Input id="iCot6" value="{InquiryData>PrZone}" tooltip="{InquiryData>ZoneText}" enabled="false" />
+                                        <DatePicker id="dCot7" displayFormat="dd/MM/yyyy" maxDate="{oGlobalModel>/maxDateMonthYr}" editable="true" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>StartDate}" change="fnCheckFutDate2" />
+                                        <DatePicker id="dCot8" displayFormat="dd/MM/yyyy" maxDate="{oGlobalModel>/maxDateMonthYr}" editable="true" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>EndDate}" change="fnCheckFutDate2" />
+
+                                        <Button id="bCot9" icon="sap-icon://delete" press="fnDelRow2" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </ScrollContainer>
+                    <UploadCollection
+                        maximumFilenameLength="55"
+                        maximumFileSize="10"
+                        multiple="false"
+                        sameFilenameAllowed="false"
+                        instantUpload="false"
+                        fileType="pdf,jpg,docx"
+                        noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                        change="onChange"
+                        fileDeleted="onFileDeleted"
+                        filenameLengthExceed="onFilenameLengthExceed"
+                        fileSizeExceed="onFileSizeExceed"
+                        typeMissmatch="onTypeMissmatch"
+                        uploadComplete="onUploadComplete"
+                        beforeUploadStarts="onBeforeUploadStarts"
+                        uploadEnabled="true"
+                        items="{AttachModel3>/}"
+                    >
+                        <items>
+                            <UploadCollectionItem fileName="{AttachModel3>FileName}" url="{AttachModel3>Uri}" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" press="onAttachItemOpen3" deletePress="onFileDeleted" />
+                        </items>
+                    </UploadCollection>
+                </Panel>
+                <VBox class="sapUiSmallMargin">
+                    <!-- <f:SimpleForm id="SimpleForm3" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false"> -->
+                    <f:SimpleForm
+                        id="SimpleForm3"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="12"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="3"
+                        emptySpanL="3"
+                        emptySpanM="3"
+                        emptySpanS="3"
+                        columnsXL="1"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                    >
+                        <f:content>
+                            <Title text="Date for Every Stage" />
+                            <!-- <RadioButton id="rInl" text="a) Preliminary Hearing" select="fnChnageRev" selected="{=${InquiryData>/PreliminaryHearing} === 'X' ? true : false}" groupName="foc" /> -->
+                            <Label id="rInl" class="sapUiSmallMarginEnd" text="Preliminary Hearing" />
+                            <DatePicker id="dpAD5" displayFormat="dd/MM/yyyy" maxDate="{oGlobalModel>/maxDateMonthYr}"  valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/PreliminaryHearingDate}" change="validateDateValuePreli" editable="{oGlobalModel>/editable}"/>
+
+                            <!-- <Label text="" visible="false"/>
+                            <Text ></Text> -->
+                            <!-- <RadioButton id="rInh2" class="sapUiSmallMarginEnd" text="" selected="{=${InquiryData>/InqInProgress} === 'X' ? true : false}" groupName="foc" visible="false"/> -->
+
+                            <Label id="PreHear" text="Previous Hearing Date / Number of Hearing" />
+                            <Input id="dpDh1" editable="false" value="{path:'InquiryData>/LastHearingDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" />
+
+                            <Input id="PreHeNo" enabled="true" editable="false" value="{InquiryData>/LastHearingNo}" width="5rem" />
+                            <!-- <DatePicker id="dpDh1" displayFormat="dd/MM/yyyy" editable="false" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/LastHearingDate}" change="fnChangeStateI"/> -->
+
+                            <!-- <Label text="" visible="false"/>                             -->
+                            <!-- <RadioButton id="rInh1" class="sapUiSmallMarginEnd" text="b) Next Hearing Date" select="fnChnageRev" selected="{=${InquiryData>/InqInProgress} === 'X' ? true : false}" groupName="foc" /> -->
+                            <Label id="rInh1" class="sapUiSmallMarginEnd" text="Next Hearing Date" />
+                            <DatePicker id="dpDh2" editable="{oGlobalModel>/editable}" displayFormat="dd/MM/yyyy" maxDate="{oGlobalModel>/maxDateMonthYr}"  valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/NextHearingDate}" change="validateDateValue" />
+
+                            <!-- </f:content>
+                            </f:SimpleForm>
+
+                            <f:SimpleForm id="SimpleForm4" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3" emptySpanS="3" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+
+                            <f:content>
+                             -->
+                            <!-- <Label text="" id="lInh1" visible="false"/>
+
+                            <RadioButton id="rInh1" class="sapUiSmallMarginEnd" text="b) Inquiry in Progress (Hearing 1)" select="fnChnageRev" selected="{=${InquiryData>/InqInProgress} === 'X' ? true : false}" groupName="foc" />
+                           
+                            <DatePicker id="dpDh1" displayFormat="dd/MM/yyyy" editable="true" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/InqInProgressDate1}" change="fnChangeStateI"/>
+                            
+                            <Label text="" id="lInh2" visible="true"/>
+                            <RadioButton id="rInh2" class="sapUiSmallMarginEnd" visible="true" text="b) Inquiry in Progress (Hearing 2)" />
+                            <DatePicker id="dpDh2" displayFormat="dd/MM/yyyy" visible="true" editable="true" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/InqInProgressDate2}" change="fnChangeStateI"/>
+
+                            <Label text="" id="lInh3" visible="true"/>
+                            <RadioButton id="rInh3" class="sapUiSmallMarginEnd" visible="true" text="b) Inquiry in Progress (Hearing 3)" />
+                            <DatePicker id="dpDh3" displayFormat="dd/MM/yyyy" visible="true" editable="true" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/InqInProgressDate3}" change="fnChangeStateI"/>
+
+                            <Label text="" id="lInh4" visible="true"/>
+                            <RadioButton id="rInh4" class="sapUiSmallMarginEnd" visible="true" text="b) Inquiry in Progress (Hearing 4)" />
+                            <DatePicker id="dpDh4" displayFormat="dd/MM/yyyy" visible="true" editable="true" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/InqInProgressDate4}" change="fnChangeStateI"/>
+
+                            <Label text="" id="lInh5" visible="true"/>
+                            <RadioButton id="rInh5" class="sapUiSmallMarginEnd" visible="true" text="b) Inquiry in Progress (Hearing 5)" />
+                            <DatePicker id="dpDh5" displayFormat="dd/MM/yyyy" visible="true" editable="true" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/InqInProgressDate5}" change="fnChangeStateI"/> -->
+
+                            <Label text="" />
+                            <RadioButton id="rInl2" editable="{oGlobalModel>/editable}" class="sapUiSmallMarginEnd" text="Operational Part Over" select="fnChnageRevInt" selected="{=${InquiryData>/OperatnPartOver} === 'X' ? true : false}" groupName="foc" />
+                            <DatePicker id="dpADt3" editable="{oGlobalModel>/editable}" maxDate="{oGlobalModel>/maxDateMonthYr}" displayFormat="dd/MM/yyyy"  valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/OperatnPartOverDate}" change="validateDateValue" />
+                            <Label text="" />
+                            <RadioButton id="rInl3" editable="{oGlobalModel>/editable}" class="sapUiSmallMarginEnd" text="Arguments of PO called" select="fnChnageRevInt" selected="{=${InquiryData>/ArgmntCasePoCalled} === 'X' ? true : false}" groupName="foc" />
+                            <DatePicker id="dpADt4" maxDate="{oGlobalModel>/maxDateMonthYr}" displayFormat="dd/MM/yyyy" editable="{oGlobalModel>/editable}" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/ArgmntCasePoCalledDate}" change="validateDateValue" />
+                            <Label text="" />
+                            <RadioButton id="rInl3a" editable="{oGlobalModel>/editable}" class="sapUiSmallMarginEnd" text="Arguments of CSE/CSOE called" select="fnChnageRevInt" selected="{=${InquiryData>/ArgmntOfCSECSOE} === 'X' ? true : false}" groupName="foc" />
+                            <DatePicker id="dpADt4a" maxDate="{oGlobalModel>/maxDateMonthYr}" displayFormat="dd/MM/yyyy" editable="{oGlobalModel>/editable}" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/ArgmntOfCSECSOEDate}" change="validateDateValue" />
+                            <Label text="" />
+
+                            <RadioButton id="rInl4" editable="{oGlobalModel>/editable}" class="sapUiSmallMarginEnd" text="IA Findings received" select="fnChnageRevInt" selected="{=${/IaFindingsRcvd} === 'X' ? true : false}" groupName="foc" />
+                            <DatePicker id="dpADt5" maxDate="{oGlobalModel>/maxDateMonthYr}" displayFormat="dd/MM/yyyy" editable="{oGlobalModel>/editable}" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/IaFindingsRcvdDate}" change="validateDateValue" />
+
+                            <Label text="Say on IA Findings/ DA deferment called from CSOE / CSE" required="true" />
+                            <DatePicker id="dpIA" maxDate="{oGlobalModel>/maxDateMonthYr}" displayFormat="dd/MM/yyyy" change="validateDateValue" editable="{oGlobalModel>/editable}" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/SayIaFndgsDafndgsDate}" />
+
+                            <Label text="Say on IA Findings/ DA received from CSOE / CSE" required="true" />
+                            <RadioButton id="rYes" editable="{oGlobalModel>/editable}" text="Yes" select="fnChnageRd" selected="{=${InquiryData>/SayIaFndgsDafndgs} === '1' ? true : false}" groupName="foc" />
+                            <RadioButton id="rNo" editable="{oGlobalModel>/editable}" text="No" select="fnChnageRd" selected="{=${InquiryData>/SayIaFndgsDafndgs} === '2' ? true : false}" groupName="foc" />
+
+                            <Label id="ldcsoe" text="Date of receipt on IA findings/DA deferment from CSOE/CSE" />
+                            <DatePicker id="dpr" maxDate="{oGlobalModel>/maxDateMonthYr}" displayFormat="dd/MM/yyyy" change="validateDateValue" editable="{oGlobalModel>/editable}" valueFormat="dd/MM/yyyy" dateValue="{InquiryData>/DateOfRcptIafndgsDafndgs}" />
+                            <Label />
+                            <UploadCollection
+                                maximumFilenameLength="55"
+                                maximumFileSize="10"
+                                multiple="false"
+                                sameFilenameAllowed="false"
+                                instantUpload="false"
+                                fileType="pdf,jpg,docx"
+                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                change="onChange"
+                                fileDeleted="onFileDeleted"
+                                filenameLengthExceed="onFilenameLengthExceed"
+                                fileSizeExceed="onFileSizeExceed"
+                                typeMissmatch="onTypeMissmatch"
+                                uploadComplete="onUploadComplete"
+                                beforeUploadStarts="onBeforeUploadStarts"
+                                uploadEnabled="true"
+                                items="{AttachModel4>/}"
+                                uploadButtonInvisible="{oGlobalModel>/uploadButtonInvisible}"
+                            >
+                                <items>
+                                    <UploadCollectionItem fileName="{AttachModel4>FileName}" url="{AttachModel4>Uri}" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" press="onAttachItemOpen4" deletePress="onFileDeleted" />
+                                </items>
+                            </UploadCollection>
+                        </f:content>
+                    </f:SimpleForm>
+                </VBox>
+
+                <footer>
+                    <Bar design="Auto">
+                        <contentLeft>
+                            <Label id="lReqId" text="{}" />
+                            <Button id="idPrevious" text="First Stage" type="Emphasized" press="onPressPrevious" visible="true" class="left"/>
+                        </contentLeft>
+
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="btnSave" type="Emphasized" text="Save" press="onSave" class="sapUiSizeCompact" visible="true"/>
+                            <Button id="btnuprn" type="Emphasized" text="Inquiry Stage Completed" press="onSubmit" enabled="true" visible="true"/>
+                            <Button id="btNext" type="Emphasized" text="Second Stage" press="onPressNext" enabled="true"/>
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

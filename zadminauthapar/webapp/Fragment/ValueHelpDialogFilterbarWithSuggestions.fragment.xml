@@ -1,0 +1,61 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">	
+<Dialog id="idValueHelpDialog" contentWidth="30rem" title="Employee PF No">
+
+<SearchField id="idSrchPf" class="sapUiResponsiveMargin" width="20rem"  search="onSearch"></SearchField>
+<HBox >
+	<CheckBox id="idBranchchk" select="fnSelectCheckBox" text="Branch Specific"  class="sapUiTinyMargin sapUiResponsiveMargin" visible="false"/>
+	<CheckBox id="idZonechk" select="fnSelectCheckBoxzone" text="Zone Specific"  class="sapUiTinyMargin sapUiResponsiveMargin" visible="false"/>     
+</HBox>
+
+	<Table 
+		id="idtable" 
+		noDataText="No Data" 
+		growing="true" 
+		growingThreshold="20" 
+		growingScrollToLoad="true" 
+		items="{AuthorityListMDL>/}" 
+		busy="{ViewModel>/BusyAuthorityList}" 
+		busyIndicatorDelay="{ViewModel>/BusyDelayAuthorityList}" 
+		enableBusyIndicator="{ViewModel>/BusyAuthorityList}">
+		<columns>
+			<Column width="5rem">
+				<header>
+					<Text text="PF No."/>
+				</header>
+			</Column>
+			<Column width="6rem">
+				<header>
+					<Text text="Name"/>
+				</header>
+			</Column>
+            <Column width="6rem" visible="false">
+				<header>
+					<Text text="Branch"/>
+				</header>
+			</Column>
+            <Column width="5rem" visible="false">
+				<header>
+					<Text text="Zone"/>
+				</header>
+			</Column>
+            <Column width="5rem" visible="false">
+				<header>
+					<Text text="Cadre"/>
+				</header>
+			</Column>
+		</columns>
+		<ColumnListItem press="onPressPernr" type="Active"> 
+		<cells>
+				<Text text="{AuthorityListMDL>Key}"/>
+				<Text text="{AuthorityListMDL>Value}"/>
+                <Text text="{AuthorityListMDL>}"/>
+                <Text text="{AuthorityListMDL>}"/>
+                <Text text="{AuthorityListMDL>}"/>
+			</cells>
+		</ColumnListItem>
+	</Table>
+	<endButton>
+		<Button text="Close" type="Emphasized" press="onDialogClose"/>
+	</endButton>
+    </Dialog>
+</core:FragmentDefinition>

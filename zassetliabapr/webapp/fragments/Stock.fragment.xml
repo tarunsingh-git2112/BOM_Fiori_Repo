@@ -1,0 +1,110 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:ui="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+   <Panel>
+      <ScrollContainer vertical="true">
+      <Table id="idTable" inset="true" items="{MainAppModel>/Shares/results}" mode="None" selectionChange="onTableRowSelect">
+               <headerToolbar>
+                  <OverflowToolbar>
+                     <content>
+                        <Title text="Shares Details" level="H2" />
+                     </content>
+                     <ToolbarSpacer />
+                     
+                     <Button id="idExportBtn" text="Export to Excel" enabled="true" icon="sap-icon://Export" press="onPressExport" type="Accept"/>
+
+                     <!-- <Button id="idModifyBtn" text="Modify" enabled="false" press="handleModifySharesItem" icon="sap-icon://edit" type="Accept" />
+                     <Button id="idDeleteItem" text="Delete" press="onDeleteItem" enabled="false" visible="true" icon="sap-icon://delete" type="Reject" />
+               <Button id="idExport" text="Export to Excel" press="onpressExport" enabled="true" visible="true" icon="sap-icon://Export" type="Accept" /> -->
+                  </OverflowToolbar>
+               </headerToolbar>
+               <columns>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Type of Share" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Opening Balance" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Type of securities" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Other securities" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Purchase Date" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Shares/Units" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Description" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Company Name" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Held in Name of" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Purchase Value" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Total Purchase Value" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Source of Funds" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Others Source" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Is Co. App related" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Dealing with Co." />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Profit/Loss" />
+                  </Column>
+                  <Column demandPopin="true" width="8em">
+                     <Text text="Closing position" />
+                  </Column>
+               </columns>
+               <items>
+                  <ColumnListItem type="Inactive">
+                     <cells>
+                        <Input editable="false" value="{MainAppModel>ShareType}" />
+                        <Input value="{MainAppModel>OpeningBalanceFy}" editable="false" />
+                        <Input editable="false" value="{MainAppModel>SecurityType}" />
+                        <Input editable="false" value="{MainAppModel>OtherSecurity}" />
+                        <Input editable="false" value="{path: 'MainAppModel>PurchaseDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" />
+                        <Input editable="false" value="{MainAppModel>NoOfShares}" />
+                        <Input editable="false" value="{MainAppModel>ShareDescrip}" />
+                        <Input editable="false" value="{MainAppModel>CompanyName}" />
+                        <Input editable="false" value="{MainAppModel>SelfFamMember}" />
+                        <Input editable="false" value="{MainAppModel>EachShareValue}" />
+                        <Input editable="false" value="{MainAppModel>TotShareValue}" />
+                        <Input editable="false" value="{MainAppModel>FundsSource}" />
+                        <Input editable="false" value="{MainAppModel>OtherSource}" />
+                        <Input editable="false" value="{MainAppModel>CorelatedApplicant}" />
+                        <Input editable="false" value="{MainAppModel>AppPresentFuture}" />
+                        <Input editable="false" value="{MainAppModel>SaleProfitLoss}" />
+                        <Input editable="false" value="{MainAppModel>ClosingPosShare}" />
+                     </cells>
+                  </ColumnListItem>
+               </items>
+            </Table>
+      </ScrollContainer>
+    </Panel>
+
+
+</core:FragmentDefinition>

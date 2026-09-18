@@ -1,0 +1,18 @@
+<mvc:View controllerName="zmdmcell.controller.Master"
+    xmlns="sap.m"
+	xmlns:semantic="sap.m.semantic"
+	xmlns:mvc="sap.ui.core.mvc">
+	
+	<semantic:MasterPage id="page" title="DM Cell" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+		<semantic:content>
+			<Button  visible="{oGlobalModel>/visible}" id="idCIF" width="100%" press="onPressCIF" text="{i18n>CIF}"></Button>
+			<Button  visible="{oGlobalModel>/visible}" id="idRCIF" width="100%" press="onPressRCIF" text="{i18n>RCIF}"></Button>
+			<Button  visible="{oGlobalModel>/visible}" id="idEIF" width="100%" press="onPressEIF" text="{i18n>EIF}"></Button>
+			<Button  visible="{oGlobalModel>/visible}" id="idFSA" width="100%" press="onPressFSA" text="{i18n>FSA}"></Button>
+			<Button  visible="{oGlobalModel>/visible}" id="idINQ" width="100%" press="onPressINQ" text="{i18n>INQ}"></Button>
+			<Button  visible="{oGlobalModel>/visible}" id="idSSA" width="100%" press="onPressSSA" text="{i18n>SSA}"></Button>
+			<Button  visible="{oGlobalModel>/visible}" id="idASF" width="100%" press="onPressASF" text="{i18n>ASF}"></Button>
+			<Button  visible="{oGlobalModel>/visible}" id="idRSF" width="100%" press="onPressRSF" text="{i18n>RSF}"></Button>
+		</semantic:content>
+	</semantic:MasterPage>
+</mvc:View>

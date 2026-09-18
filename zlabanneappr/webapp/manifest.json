@@ -1,0 +1,198 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zlabanneappr",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "d371621b-f870-42fc-82ba-eba2264e05a2"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZLG_LABOUR_LAW_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zlabanneappr.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "oGlobalModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": false,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zlabanneappr.view",
+        "async": true,
+        "viewPath": "zlabanneappr.view"
+      },
+      "routes": [
+        {
+          "name": "Main",
+          "pattern": "",
+          "target": [
+            "Main"
+          ]
+        },
+        {
+          "name": "Annexure12",
+          "pattern": "Annexure12/:RefNum:/:ZoneCode:/:AnnextureCode:",
+          "target": [
+            "Annexure12"
+          ]
+        },
+        {
+          "name": "Annexure19",
+          "pattern": "Annexure19/:RefNum:/:ZoneCode:/:AnnextureCode:",
+          "target": [
+            "Annexure19"
+          ]
+        },
+        {
+          "name": "Annexure22",
+          "pattern": "Annexure22/:RefNum:/:ZoneCode:/:AnnextureCode:",
+          "target": [
+            "Annexure22"
+          ]
+        },
+        {
+          "name": "Annexure25",
+          "pattern": "Annexure25/:RefNum:/:ZoneCode:/:AnnextureCode:",
+          "target": [
+            "Annexure25"
+          ]
+        },
+        {
+          "name": "Annexure26",
+          "pattern": "Annexure26/:RefNum:/:ZoneCode:/:AnnextureCode:",
+          "target": [
+            "Annexure26"
+          ]
+        }
+      ],
+      "targets": {
+        "Main": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Main",
+          "viewName": "Main"
+        },
+        "Annexure12": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Annexure12",
+          "viewName": "Annexure12"
+        },
+        "Annexure19": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Annexure19",
+          "viewName": "Annexure19"
+        },
+        "Annexure22": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Annexure22",
+          "viewName": "Annexure22"
+        },
+        "Annexure25": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Annexure25",
+          "viewName": "Annexure25"
+        },
+        "Annexure26": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Annexure26",
+          "viewName": "Annexure26"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zlabanneappr.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

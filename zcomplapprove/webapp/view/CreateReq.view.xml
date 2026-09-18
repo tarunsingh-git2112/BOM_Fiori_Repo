@@ -1,0 +1,245 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns="sap.m" controllerName="zcomplapprove.controller.CreateReq" displayBlock="true">
+    <Page id="page" title="Complaint Approval" showNavButton="true" navButtonPress="onBackPress">
+        <content>
+            <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3" emptySpanS="3" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                <f:content>
+                    <Label text="Complaint Number" />
+                    <Input editable="false" placeholder="ignore if not exists.." id="ComplaintNo" value="{oMainModel>/Cmpno}" change="fnSetValueState" />
+                    <Label required="true" text="Mode of Filing" />
+                    <Select editable="false" id="idSelMode" forceSelection="false" selectedKey="{oMainModel>/Zmode}" change="onSelectMode">
+                        <!-- <core:Item key="" text="" /> -->
+                        <core:Item key="1" text="Online" />
+                        <core:Item key="2" text="Offline" />
+                    </Select>
+                    <Label required="true" text="Registration number" />
+                    <Input editable="false" id="idRegNum" visible="false" value="{oMainModel>/Regno}" change="fnSetValueState" />
+                    
+                    <Label text="PF No"/>
+                    <Input editable="false" id="idPFNo" value="{oMainModel>/ApplPernr}"/>
+
+
+                    <Label required="true" text="Name of the Applicant" />
+                    <Input editable="false" id="idName" value="{oMainModel>/ApplName}" change="fnSetValueState" />
+
+                    <Label required="true" text="Date of Application" />
+                    <DatePicker editable="false" id="idAppDate" change="onEnterDateofApplication" minDate="{oGlobalModel>/minDateMonthYr}" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oMainModel>/DateAppl}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+
+                    <Label required="true" text="Date of receipt by bank" />
+                    <DatePicker editable="false" id="idReceivedDate" change="validateDateValue" minDate="{oGlobalModel>/minDateMonthYr}" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oMainModel>/RecptBnkdate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+
+                    <Label text="Last Date for Disposal of Complaint" />
+                    <!-- <Input id="idDisposalDate" editable="false" value="{oMainModel>/DispDate}" /> -->
+
+                    <DatePicker id="idDisposalDate" editable="false" change="validateDateValue" dateValue="{oMainModel>/DispDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                    <!-- <DatePicker id="idDisposalDate" editable="false" dateValue="{oMainModel>/DispDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" /> -->
+                    <Label required="true" text="Date of receipt by HO HRM Legal" />
+                    <DatePicker editable="false" id="idHOReceiptDate" change="validateDateValue" minDate="{oGlobalModel>/minDateMonthYr}" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oMainModel>/HrmLgldate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                    <!-- <Label required="true" text="HRM  Section" /> -->
+                    <!-- <MultiComboBox id="idHRM" items="{oMainModel>/SectionSet/results}" selectedItems="" value="" change="onSelectHRM">
+                        <core:Item text="{oMainModel>Hrmsectx}" key="{oMainModel>Hrmsec}" />
+                    </MultiComboBox> -->
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        <Panel id="idHRMSec" visible="true">
+            <Toolbar ariaLabelledBy="Title2">
+                <Title text="Desk Owner Section" />
+                <ToolbarSpacer />
+                <!-- <Button id="idaddrow" text="Add Row" press="fnAddRow" /> -->
+            </Toolbar>
+
+            <Table id="idSectionTable" inset="true" items="{oMainModel>/HRMSectSet/results}" visible="true">
+                <columns>
+                    <Column demandPopin="true" width="10rem">
+                        <Text text="HRM Section" />
+                    </Column>
+                    <Column demandPopin="true" width="15rem">
+                        <Text text="PF Id" />
+                    </Column>
+                    <Column demandPopin="true" width="10rem">
+                        <Text text="Name" />
+                    </Column>
+                    <Column width="21rem" demandPopin="true">
+                        <Text text="Request Status" />
+                    </Column>
+
+                    <Column width="25rem" demandPopin="true">
+                        <Text text="Comments" />
+                    </Column>
+                    <Column demandPopin="true" width="15rem" />
+
+                    <!-- <Column width="10rem" demandPopin="true" />
+                    <Column width="10rem" demandPopin="true" />
+                    <Column demandPopin="true" />
+                    <Column demandPopin="true" />
+                    <Column demandPopin="true" /> -->
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <!-- <Input editable="false" id="iCol1" value="{oMainModel>HrmSect}" /> -->
+                            <Select id="iCol1" editable="false" items="{path: 'dropdownModel>/results',templateShareable:false}" forceSelection="false" selectedKey="{oMainModel>HrmSect}" change="fnSetValueState">
+                                <items>
+                                    <core:Item text="{dropdownModel>HRMDeptdesc}" key="{dropdownModel>HRMDeptvalue}" />
+                                </items>
+                            </Select>
+                            <Input editable="false" id="iCol2" value="{oMainModel>DeskPernr}" />
+                            <Input editable="false" id="iCol5" value="{oMainModel>DeskPernrName}" />
+                            <Input id="iCol10" editable="false" value="{oMainModel>SectStatusText}" />
+                            <TextArea editable="false" id="iCol3" width="60%" value="{oMainModel>Comments}" />
+                            <Button id="bCol4" icon="sap-icon://comment" text="Comment History" press="onShowDetials" />
+                            <!-- <Select id="iCol1" items="{path: 'dropdownModel>/results',templateShareable:false}" forceSelection="false" selectedKey="{oMainModel>HrmSect}" change="fnSetValueState">
+                                <items>
+                                    <core:Item text="{dropdownModel>HRMDeptdesc}" key="{dropdownModel>HRMDeptvalue}" />
+                                </items>
+                            </Select>
+                            <Input id="iCol2" change="fnSetValueState" showValueHelp="true" value="{oMainModel>DeskPernr}" valueHelpRequest="onPernrValueHelp" />
+                            <TextArea id="iCol3" width="102%" change="fnSetValueState" value="{oMainModel>Comments}" enabled="true" />
+                            <Button id="bCol4" icon="sap-icon://comment" text="Comment History" press="onShowDetials" />
+                            <Button id="iCol5" icon="sap-icon://attachment" text="Attachments" press="onPressAttachments" />
+                            <Button id="bCol8" type="Reject" icon="sap-icon://delete" press="fnDelRow" />
+                            <Button id="bCol6" visible="false" type="Accept" text="Approve" press="onAcceptRow" />
+                            <Button id="bCol7" visible="false" text="Reject" type="Reject" press="onRejectRow" /> -->
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </Panel>
+
+        <Panel id="idAGMSec" visible="true">
+            <Toolbar ariaLabelledBy="Title2">
+                <Title text="AGM/DGM Approval Section" />
+                <ToolbarSpacer />
+                <!-- <Button id="idaddrow" text="Add Row" press="fnAddRow" /> -->
+            </Toolbar>
+            <f:SimpleForm layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3" emptySpanS="3" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                <f:content>
+                    <Label text="Request Status" />
+                    <!-- <Input id="col2" value="{path: 'oMainModel>StatusCode', formatter: '.f.formAppType'}" editable="false" width="auto" /> -->
+                    <Input id="col2" value="{oMainModel>/StatusText}" editable="false" width="auto" />
+                    <Label text="Comments" />
+                    <TextArea id="col5" width="100%" change="fnSetValueState" value="{oMainModel>/Comments}" enabled="true" />
+                    <Label />
+                    <Button id="col3" text="Comment History" icon="sap-icon://comment" press="onShowDetialsAGM" />
+                    <Button id="col4" text="Attachments" icon="sap-icon://attachment" press="onPressAttachments" />
+                </f:content>
+            </f:SimpleForm>
+
+            <!-- <HBox>
+                <Text id="col1" text="Request Status: " class="sapUiMargiTinynEnd sapUiLargeMarginBegin sapUiLargeMarginTop" />
+                <Input id="col2" editable="false" width="auto" class="sapUiTinyMarginBegin sapUiLargeMarginEnd sapUiLargeMarginTopBottom" />
+                <Button id="col3" class="sapUiLargeMargin" text="Comment History" icon="sap-icon://comment" press="onShowDetialsAGM" />
+                <Button id="col4" class="sapUiLargeMargin" text="Attachments" icon="sap-icon://attachment" press="onPressAttachments" />
+            </HBox> -->
+        </Panel>
+
+        <!-- <Panel id="idAttachments" visible="false">
+            <UploadCollection
+                id="idUpload"
+                visible="true"
+                maximumFilenameLength="55"
+                maximumFileSize="10"
+                multiple="false"
+                sameFilenameAllowed="false"
+                instantUpload="false"
+                fileType="pdf,jpg"
+                noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                change="onChange"
+                uploadComplete="onUploadComplete"
+                beforeUploadStarts="onBeforeUploadStarts"
+                items="{oMainModel>/AttachmentSet/results}"
+                uploadUrl="{}"
+                uploadEnabled="true"
+            >
+                <items>
+                    <UploadCollectionItem documentId="" press="onAttachItemOpen" fileName="{oMainModel>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="true" selected="false" />
+                </items>
+            </UploadCollection>
+        </Panel> -->
+
+        <Panel id="idAttPanel" visible="true">
+            <Toolbar ariaLabelledBy="Title2">
+                <Title text="Attached Documents" />
+                <ToolbarSpacer />
+                <!-- <Button id="idaddrow" text="Add Row" press="fnAddRow" /> -->
+            </Toolbar>
+            <Table id="idAttTable" inset="true" items="{AttachModel>/}" visible="true">
+                <columns>
+                    <!-- <Column demandPopin="true" width="5rem">
+                        <Text text="Sequence No." />
+                    </Column> -->
+
+                    <Column demandPopin="true" width="20rem">
+                        <Text text="Attachment Section" />
+                    </Column>
+                    <Column demandPopin="true" width="20rem">
+                        <Text text="Attached File" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <!-- <Text id="idSeqNo" text="{AttachModel>SeqNo}" /> -->
+                            <Text id="Atttype" text="" />
+                            <Link id="AttLink" text="{AttachModel>FileName}" press="AttLinkPress" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </Panel>
+        <footer>
+            <Bar design="Auto">
+                <contentLeft>
+                    <Label id="lReqId" text="{}" />
+                </contentLeft>
+                <contentMiddle />
+                <contentRight>
+                    <!-- <Button id="btnCancel" type="Emphasized" text="Cancel" press="onCancel" enabled="true" class="sapUiSizeCompact" /> -->
+                    <Button id="btnSave" type="Emphasized" text="Approve" press="onApproveComplaint" enabled="{= ${oMainModel>/StatusCode} === '02' || ${oMainModel>/StatusCode} === '08' || ${oMainModel>/StatusCode} === '06'}" class="sapUiSizeCompact" />
+                    <Button id="btnSubmit" type="Emphasized" text="Reject" press="onApproveComplaint" enabled="{= ${oMainModel>/StatusCode} === '02' || ${oMainModel>/StatusCode} === '08' || ${oMainModel>/StatusCode} === '06'}" class="sapUiSizeCompact" />
+                </contentRight>
+            </Bar>
+        </footer>
+         <Dialog id="dAtt" title="Upload/Download Attachment">
+            <content>
+                <f:Form id="oFrmVersion">
+                    <f:layout>
+                        <f:ResponsiveGridLayout columnsL="2" columnsM="2" />
+                    </f:layout>
+                    <f:FormContainer>
+                        <f:FormElement>
+                            <Text id="attText1" text="Files allowed:Jpg,Pdf,doc,docs" wrapping="true" />
+                        </f:FormElement>
+                        <f:FormElement>
+                            <Text id="attText2" text="Files name should not be more than 50 char." />
+                        </f:FormElement>
+                        <f:FormElement />
+                        <f:FormElement>
+                            <UploadCollection
+                                id="idUploadCollection"
+                                items="{ApproverAttachModel>/}"
+                                uploadUrl=""
+                                change="fChangeUpload"
+                                uploadComplete="fCompUpload"
+                                fileDeleted="aDele"
+                                typeMissmatch="fTypMissmatch"
+                                maximumFileSize="100"
+                                multiple="false"
+                                showSeparators="All"
+                                mode="SingleSelectMaster"
+                                fileType="[Jpg,Pdf,doc,docs]"
+                            >
+                                <items>
+                                    <UploadCollectionItem documentId="" press="onAttachItemOpen" fileName="{ApproverAttachModel>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                </items>
+                            </UploadCollection>
+                        </f:FormElement>
+                        <f:FormElement>
+                            <Button text="Close" press="onCloseAttach" />
+                        </f:FormElement>
+                    </f:FormContainer>
+                </f:Form>
+            </content>
+        </Dialog>
+    </Page>
+</mvc:View>

@@ -1,0 +1,21 @@
+   <mvc:View
+	controllerName="zpromoadmin.controller.Master"
+	xmlns="sap.m"
+	xmlns:semantic="sap.m.semantic"
+	xmlns:mvc="sap.ui.core.mvc"
+   >
+
+    <semantic:MasterPage id="page" title="Welcome to BOM promotion desk" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+		<semantic:content>
+            <Button visible="{oGlobalModel>/visible}"  type="{MasterLocalMDL>/salaryAdvBtnType}" width="100%" press="_onexeLunchPress" text="{i18n>create_promotion}"></Button>
+            <Button visible="{oGlobalModel>/visible}"  type="{MasterLocalMDL>/payrollCycleBtnType}" width="100%" press="_onpayrollCyclePress" text="{i18n>upload_data}"></Button>
+            <Button visible="{oGlobalModel>/visible}"  type="{MasterLocalMDL>/offPayrollBtnType}" width="100%" press="_onoffPayrollPress" text="{i18n>card_interview}"></Button>
+            <Button visible="{oGlobalModel>/visible}"  type="{MasterLocalMDL>/ExeLunchBtnType}" width="100%" press="_onsalaryAdvPress" text="{i18n>panel}"></Button>
+            <Button visible="{oGlobalModel>/visible}"  type="{MasterLocalMDL>/midAcadBtnType}" width="100%" press="_onmidAcadPress" text="{i18n>upload_final}"></Button>
+            <Button visible="{oGlobalModel>/visible}"  type="{MasterLocalMDL>/probationBtnType}" width="100%" press="_onHandleProbation" text="{i18n>probation}"></Button>
+            <Button visible="{oGlobalModel>/visible}"  type="{MasterLocalMDL>/InconvAllowBtnType}" width="100%" press="_onHandleGrievance" text="{i18n>handle_grievance}"></Button>
+            <Button visible="{oGlobalModel>/visible}"  type="{MasterLocalMDL>/salaryAdvBtnType2}" width="100%" press="_onHandleApplication" text="{i18n>app_window}"></Button>
+            <Button visible="{oGlobalModel>/visible}"  type="{MasterLocalMDL>/admitcard}" width="100%" press="_onAdmitCard" text="{i18n>admitcard}"></Button>
+</semantic:content>
+	</semantic:MasterPage>
+</mvc:View>

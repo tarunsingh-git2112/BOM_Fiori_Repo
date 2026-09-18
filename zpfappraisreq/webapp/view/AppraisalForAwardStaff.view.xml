@@ -1,0 +1,693 @@
+<mvc:View
+    controllerName="zpfappraisreq.controller.AppraisalForAwardStaff"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:commons="sap.suite.ui.commons"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="Page" title="Appraisal for Award Staff" showHeader="true" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding" busy="{ViewModel>/busyPage}" busyIndicatorDelay="{ViewModel>/delayPage}">
+                <headerContent>
+                    <Button id="idDownload" text="Download/Preview" type='Transparent' class="sapUiSizeCompact" press="onPressdownload" />                   
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <uxap:ObjectPageLayout id="idObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="true" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <Text id="idAppYear" text="Appraisal Year" wrapping="true"/>
+                                <Button id="idButt" text="{AppraisalYearMDL>/AppYear}" press="handleSelectDialogPress" type="Transparent" />
+                                <Button id="idSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                                <Button id="idSelfUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {HeaderMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {HeaderMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre: " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus12" text="Branch: " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox id="FlexBox22" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus2" text="Basic Salary: " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus22" text="Position: " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox> -->
+                        <!-- <commons:ProcessFlow>
+                                <commons:lanes>
+                                    <commons:ProcessFlowLaneHeader iconSrc="sap-icon://payment-approval" text="Apply" press="" state="{[Negative]}" position="0"/>
+                                    <commons:ProcessFlowLaneHeader state="{[Positive]}" iconSrc="sap-icon://customer" text="Review" press="" position="1" />
+                                    <commons:ProcessFlowLaneHeader state="{[Neutral]}" iconSrc="sap-icon://inventory" text="Sent" press="" position="2" />
+                                    <commons:ProcessFlowLaneHeader iconSrc="sap-icon://payment-approval" text="Apply" press="" state="{[Negative]}" position="3" />
+                                    <commons:ProcessFlowLaneHeader state="{[Positive]}" iconSrc="sap-icon://customer" text="Review" press="" position="4" />
+                                    <commons:ProcessFlowLaneHeader state="{[Neutral]}" iconSrc="sap-icon://inventory" text="Sent" press="" position="5" />
+                                </commons:lanes>
+                            </commons:ProcessFlow> -->
+                        <!-- <commons:MicroProcessFlow>
+                            <commons:content>
+                                <commons:MicroProcessFlowItem state="None" icon="sap-icon://account" />
+                                <commons:MicroProcessFlowItem state="None" icon="sap-icon://activity-items" />
+                                <commons:MicroProcessFlowItem state="None" icon="sap-icon://account" />
+                                <commons:MicroProcessFlowItem state="None" icon="sap-icon://account" />
+                                <commons:MicroProcessFlowItem state="None" icon="sap-icon://cancel" />
+                            </commons:content>
+                        </commons:MicroProcessFlow> -->
+
+                        <!-- <commons:MicroProcessFlow>
+                            <commons:content>
+                                <commons:MicroProcessFlowItem state="Error" press="itemPress">
+                                    <commons:customData>
+                                        <core:CustomData key="title" value="Error" />
+                                        <core:CustomData key="icon" value="sap-icon://warning" />
+                                    </commons:customData>
+                                </commons:MicroProcessFlowItem>
+                                <commons:MicroProcessFlowItem state="Success" press="itemPress">
+                                    <commons:customData>
+                                        <core:CustomData key="title" value="Success" />
+                                        <core:CustomData key="icon" value="sap-icon://accept" />
+                                    </commons:customData>
+                                </commons:MicroProcessFlowItem>
+                                <commons:MicroProcessFlowItem state="Warning" press="itemPress">
+                                    <commons:customData>
+                                        <core:CustomData key="title" value="Warning" />
+                                        <core:CustomData key="icon" value="sap-icon://warning" />
+                                    </commons:customData>
+                                </commons:MicroProcessFlowItem>
+                                <commons:MicroProcessFlowItem state="Information" press="itemPress">
+                                    <commons:customData>
+                                        <core:CustomData key="title" value="Waiting" />
+                                        <core:CustomData key="icon" value="sap-icon://accept" />
+                                    </commons:customData>
+                                </commons:MicroProcessFlowItem>
+                                <commons:MicroProcessFlowItem state="Approved" press="itemPress">
+                                    <commons:customData>
+                                        <core:CustomData key="title" value="Approved" />
+                                        <core:CustomData key="icon" value="sap-icon://accept" />
+                                    </commons:customData>
+                                </commons:MicroProcessFlowItem>
+                            </commons:content>
+                        </commons:MicroProcessFlow> -->
+                    </uxap:headerContent>
+
+                     <uxap:headerContent>
+                        <FlexBox justifyContent="SpaceBetween">
+                            <Text id="idAppYearMob" text="Appraisal Year" wrapping="true" visible="false"/>
+                            <Button id="idButMob" text="{AppraisalYearMDL>/AppYear}" press="handleSelectDialogPress" type="Transparent" visible="false"/>
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="myInformation" title="My Information" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="OjectPageSubSection1" title="My Information" titleUppercase="false" >
+                                    <VBox>
+                                        <Panel>
+                                            <f:SimpleForm
+                                                id="idPersonalInformation"
+                                                title="Personal Information"
+                                                layout="ColumnLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="3"
+                                                labelSpanM="3"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="true"
+                                                emptySpanXL="0"
+                                                emptySpanL="4"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="true"
+                                                editable="false"
+                                                busy="{ViewModel>/BusyPersonalInfo}"
+                                                busyIndicatorDelay="{ViewModel>/BusyDelayPersonalInfo}"
+                                            >
+                                                <f:content>
+                                                    <Label text="Employee Name" />
+                                                    <Input value="{PersonalInfoMDL>/Name}" editable="false" />
+                                                    <Label text="Zone" />
+                                                    <Input value="{PersonalInfoMDL>/ZoneText} ({PersonalInfoMDL>/ZoneCode})" editable="false" />
+                                                    <Label text="Date of Birth" />
+                                                    <Input value="{path: 'PersonalInfoMDL>/BirthDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" editable="false" />
+                                                    <Label text="Caste" />
+                                                    <Input value="{PersonalInfoMDL>/CasteText} ({PersonalInfoMDL>/CasteCode})" editable="false" />
+                                                    <Label text="Ex-Serviceman" />
+                                                    <Input value="{PersonalInfoMDL>/ExServiceman}" editable="false" />
+                                                    <Label text="Present Designation" />
+                                                    <Input value="{PersonalInfoMDL>/CadreDesignation}" editable="false" />
+                                                    <!-- <Label text="Educational Qualification" />
+                                                    <Input value="" editable="false" />Scale (Since)
+                                                    <Label text="JAIIB Completed" />
+                                                    <Input value="" editable="false" /> -->
+                                                    <!-- <Label text="Working under Reporting Official Since" />
+                                                    <Input value="{PersonalInfoMDL>/}" editable="false" /> -->
+                                                    <Label text="Joined bank as" />
+                                                    <Input value="{PersonalInfoMDL>/JoinedCadreDesignation} ({PersonalInfoMDL>/JoinedCadreCode})" editable="false" />
+                                                    <!-- <Label text="Disciplinary Action taken" />
+                                                    <Input value="" editable="false" /> -->
+                                                    <Label text="Branch" />
+                                                    <Input value="{PersonalInfoMDL>/BranchText} ({PersonalInfoMDL>/Branch})" editable="false" />
+                                                    <Label text="Department" />
+                                                    <Input value="{PersonalInfoMDL>/SubareaText} ({PersonalInfoMDL>/SubareaCode})" editable="false" />
+                                                    <Label text="Age (as on 31/03/2022)" />
+                                                    <Input value="{PersonalInfoMDL>/AgeYears} Years and {PersonalInfoMDL>/AgeMonths} Months" editable="false" />
+                                                    <Label text="Official Email ID" />
+                                                    <Input value="{PersonalInfoMDL>/EmailOffcial}" editable="false" />
+                                                    <Label text="Physically Handicaped" />
+                                                    <Input value="{PersonalInfoMDL>/PhysicalHandicap}" editable="false" />
+                                                    <Label text="Scale (Since)" />
+                                                    <Input value="{PersonalInfoMDL>/CadreAbbreviation} ({path: 'PersonalInfoMDL>/DesignationSince', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}})" editable="false" />
+                                                    <!-- <Label text="Since" />
+                                                    <Input value="" editable="false" /> -->
+                                                    <!-- <Label text="Professional Qualification" />
+                                                    <Input value="" editable="false" />
+                                                    <Label text="CAIIB Completed" />
+                                                    <Input value="" editable="false" /> -->
+                                                    <!-- <Label text="Since" />
+                                                    <Input value="" editable="false" /> -->
+                                                    <Label text="Current Role (Since)" />
+                                                    <Input value="{PersonalInfoMDL>/CurrentAssignmentText} ({path: 'PersonalInfoMDL>/CurrentAssignmentDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}})" editable="false" />
+                                                    <Label text="Joined bank on" />
+                                                    <Input value="{path: 'PersonalInfoMDL>/JoinedDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" editable="false" />
+                                                    <!-- <Label text="Since" />
+                                                    <Input value="" editable="false" /> -->
+                                                    <!-- <Label text="Details of Disciplinary Action" />
+                                                    <Input value="" editable="false" /> -->
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </Panel>
+
+                                        <Panel>
+                                            <t:Table
+                                                id="idQualification"
+                                                rows="{QualificationMDL>/}"
+                                                class="sapUiSizeCompact"
+                                                enableSelectAll="false"
+                                                selectionMode="None"
+                                                visibleRowCount="5"
+                                                visibleRowCountMode="Interactive"
+                                                busy="{ViewModel>/BusyQualification}"
+                                                busyIndicatorDelay="{ViewModel>/BusyDelayQualification}"
+                                                enableBusyIndicator="{ViewModel>/BusyQualification}"
+                                                editable="false"
+                                            >
+                                                <t:extension>
+                                                    <Title text="Qualification Details" />
+                                                    <OverflowToolbar />
+                                                </t:extension>
+                                                <t:columns>
+                                                    <t:Column width="5rem" autoResizable="true" visible="false">
+                                                        <Label text="Sl.No" />
+                                                        <t:template>
+                                                            <Text text="" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Completion Year" />
+                                                        <t:template>
+                                                            <Text text="{path: 'QualificationMDL>Endda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true">
+                                                        <Label text="Course Name" />
+                                                        <t:template>
+                                                            <Text text="{QualificationMDL>CourseText} ({QualificationMDL>CourseCode})" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="20rem" autoResizable="true">
+                                                        <Label text="Specialisation Details" />
+                                                        <t:template>
+                                                            <Text text="{QualificationMDL>Specialisation}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Institute" />
+                                                        <t:template>
+                                                            <Text text="{QualificationMDL>Institute}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                            </t:Table>
+                                        </Panel>
+
+                                        <Panel>
+                                            <t:Table 
+                                                id="idPromotion" 
+                                                rows="{PromotionMDL>/}" 
+                                                class="sapUiSizeCompact" 
+                                                enableSelectAll="false" 
+                                                selectionMode="None"
+                                                visibleRowCount="5"
+                                                visibleRowCountMode="Interactive"
+                                                busy="{ViewModel>/BusyPromotion}" 
+                                                busyIndicatorDelay="{ViewModel>/BusyDelayPromotion}"
+                                                enableBusyIndicator="{ViewModel>/BusyPromotion}"
+                                                editable="false"
+                                            >
+                                                <t:extension>
+                                                    <Title text="Promotion Details" />
+                                                    <OverflowToolbar />
+                                                </t:extension>
+                                                <t:columns>
+                                                    <t:Column width="5rem" autoResizable="true" visible="false">
+                                                        <Label text="Sl.No" />
+                                                        <t:template>
+                                                            <Text text="" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <!-- <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="From Cadre" />
+                                                        <t:template>
+                                                            <Text text="" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column> -->
+                                                    <t:Column width="20rem" autoResizable="true">
+                                                        <Label text="Cadre" />
+                                                        <t:template>
+                                                            <Text text="{PromotionMDL>CadreText} ({PromotionMDL>CadreCode})" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="20rem" autoResizable="true">
+                                                        <Label text="Effective Date" />
+                                                        <t:template>
+                                                            <Text text="{path: 'PromotionMDL>EffectiveDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                            </t:Table>
+                                        </Panel>
+
+                                        <Panel>
+                                            <t:Table
+                                                id="idTransfer"
+                                                rows="{TransferMDL>/}"
+                                                class="sapUiSizeCompact" 
+                                                enableSelectAll="false" 
+                                                selectionMode="None"
+                                                visibleRowCount="5"
+                                                visibleRowCountMode="Interactive"
+                                                busy="{ViewModel>/BusyTransfer}"
+                                                busyIndicatorDelay="{ViewModel>/BusyDelayTransfer}"
+                                                enableBusyIndicator="{ViewModel>/BusyTransfer}"
+                                                editable="false"
+                                            >
+                                                <t:extension>
+                                                    <Title text="Transfer Details" />
+                                                    <OverflowToolbar />
+                                                </t:extension>
+                                                <t:columns>
+                                                    <t:Column width="5rem" autoResizable="true" visible="false">
+                                                        <Label text="Sl.No" />
+                                                        <t:template>
+                                                            <Text text="{TransferMDL>Srno}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="20rem" autoResizable="true">
+                                                        <Label text="Position" />
+                                                        <t:template>
+                                                            <Text text="{TransferMDL>PositionText} ({TransferMDL>PositionCode})" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Scale" />
+                                                        <t:template>
+                                                            <Text text="{TransferMDL>CadreText} ({TransferMDL>CadreCode})" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true">
+                                                        <Label text="Branch" />
+                                                        <t:template>
+                                                            <Text text="{TransferMDL>BranchText} ({TransferMDL>BranchCode})" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <!-- <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="From Date" />
+                                                        <t:template>
+                                                            <Text text="{path: 'TransferMDL>Frmdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column> -->
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Effective Date" />
+                                                        <t:template>
+                                                            <Text text="{path: 'TransferMDL>TransferDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                            </t:Table>
+                                        </Panel>
+
+                                        <Panel>
+                                            <t:Table 
+                                                id="idTraining" 
+                                                rows="{TrainingDetailsMDL>/}" 
+                                                class="sapUiSizeCompact" 
+                                                enableSelectAll="false" 
+                                                selectionMode="None"
+                                                visibleRowCount="5"
+                                                visibleRowCountMode="Interactive"
+                                                busy="{ViewModel>/BusyTraining}" 
+                                                busyIndicatorDelay="{ViewModel>/BusyDelayTraining}"
+                                                enableBusyIndicator="{ViewModel>/BusyTraining}"
+                                                editable="false"
+                                            >
+                                                <t:extension>
+                                                    <Title text="Training Details" />
+                                                    <OverflowToolbar />
+                                                </t:extension>
+                                                <t:columns>
+                                                    <t:Column width="5rem" autoResizable="true" visible="false">
+                                                        <Label text="Sl.No" />
+                                                        <t:template>
+                                                            <Text text="{TrainingDetailsMDL>Srno}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Course Name" />
+                                                        <t:template>
+                                                            <Text text="{TrainingDetailsMDL>CourseName}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Subject" />
+                                                        <t:template>
+                                                            <Text text="{TrainingDetailsMDL>Subject}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Institute" />
+                                                        <t:template>
+                                                            <Text text="{TrainingDetailsMDL>Institute}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Month" />
+                                                        <t:template>
+                                                            <Text text="{TrainingDetailsMDL>TMonth}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Year" />
+                                                        <t:template>
+                                                            <Text text="{TrainingDetailsMDL>TYear}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                            </t:Table>
+                                        </Panel>
+
+                                        <Panel>
+                                            <t:Table
+                                                id="idTrainingNeed"
+                                                rows="{TrainingNeedMDL>/}"
+                                                class="sapUiSizeCompact" 
+                                                enableSelectAll="false" 
+                                                selectionMode="None"
+                                                visibleRowCount="2"
+                                                visibleRowCountMode="Interactive"
+                                                busy="{ViewModel>/BusyTrainingNeed}"
+                                                busyIndicatorDelay="{ViewModel>/BusyDelayTrainingNeed}"
+                                                enableBusyIndicator="{ViewModel>/BusyTrainingNeed}"
+                                                editable="false"
+                                            >
+                                                <t:extension>
+                                                    <Title text="Training Need" />
+                                                    <Text text="Training need details will be displayed after Self Appraisal form is filled!"/>
+                                                    <OverflowToolbar />
+                                                </t:extension>
+                                                <t:columns>
+                                                    <t:Column width="5rem" autoResizable="true" visible="false">
+                                                        <Label text="Sl.No" />
+                                                        <t:template>
+                                                            <Text text="{TrainingNeedMDL>Srno}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="100%" autoResizable="true">
+                                                        <Label text="Description" />
+                                                        <t:template>
+                                                            <Text text="{TrainingNeedMDL>Description}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                            </t:Table>
+                                        </Panel>
+
+                                        <Panel>
+                                            <t:Table 
+                                                id="idHealth" 
+                                                rows="{HealthMDL>/}" 
+                                                class="sapUiSizeCompact" 
+                                                enableSelectAll="false" 
+                                                selectionMode="None"
+                                                visibleRowCount="5"
+                                                visibleRowCountMode="Interactive" 
+                                                busy="{ViewModel>/BusyHealth}" 
+                                                busyIndicatorDelay="{ViewModel>/BusyDelayHealth}"
+                                                enableBusyIndicator="{ViewModel>/BusyHealth}"
+                                                editable="false"
+                                            >
+                                                <t:extension>
+                                                    <Title text="Health Details" />
+                                                    <OverflowToolbar />
+                                                </t:extension>
+                                                <t:columns>
+                                                    <t:Column width="5rem" autoResizable="true" visible="false">
+                                                        <Label text="Sl.No" />
+                                                        <t:template>
+                                                            <Text text="{HealthMDL>Srno}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="30rem" autoResizable="true">
+                                                        <Label text="Decription" />
+                                                        <t:template>
+                                                            <Text text="{HealthMDL>SubtypeText} - {HealthMDL>ResultText}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                     <t:Column width="15rem" autoResizable="true">
+                                                        <Label text="Examination Date" />
+                                                        <t:template>
+                                                            <Text text="{path: 'HealthMDL>ExaminationDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                            </t:Table>
+                                        </Panel>
+
+                                        <Panel>
+                                            <t:Table 
+                                                id="idLeave" 
+                                                rows="{LeaveMDL>/}" 
+                                                class="sapUiSizeCompact" 
+                                                enableSelectAll="false" 
+                                                selectionMode="None"
+                                                visibleRowCount="5"
+                                                visibleRowCountMode="Interactive"
+                                                busy="{ViewModel>/BusyLeave}" 
+                                                busyIndicatorDelay="{ViewModel>/BusyDelayLeave}"
+                                                enableBusyIndicator="{ViewModel>/BusyLeave}"
+                                                editable="false"
+                                            >
+                                                <t:extension>
+                                                    <Title text="Leave Details"/>
+                                                    <OverflowToolbar />
+                                                </t:extension>
+                                                <t:columns>
+                                                    <t:Column width="20rem" autoResizable="true">
+                                                        <Label text="Leave Type" />
+                                                        <t:template>
+                                                            <Text text="{LeaveMDL>AbsenceQuotaTypeText}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Available Leaves" />
+                                                        <t:template>
+                                                            <Text text="{LeaveMDL>AvailableQuota}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <!-- <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Special SL" />
+                                                        <t:template>
+                                                            <Text text="{LeaveMDL>/Splsl}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column> -->
+                                                </t:columns>
+                                            </t:Table>
+                                        </Panel>
+
+                                        <Panel>
+                                            <t:Table
+                                                id="idDisciplinary"
+                                                rows="{DisciplinaryMDL>/}"
+                                                class="sapUiSizeCompact"
+                                                enableSelectAll="false" 
+                                                selectionMode="None"
+                                                visibleRowCount="5"
+                                                visibleRowCountMode="Interactive"
+                                                busy="{ViewModel>/BusyDisciplinary}"
+                                                busyIndicatorDelay="{ViewModel>/BusyDelayDisciplinary}"
+                                                enableBusyIndicator="{ViewModel>/BusyDisciplinary}"
+                                                editable="false"
+                                            >
+                                                <t:extension>
+                                                    <Title text="Disciplinary Action" />
+                                                    <OverflowToolbar />
+                                                </t:extension>
+                                                <t:columns>
+                                                    <t:Column width="5rem" autoResizable="true" visible="false">
+                                                        <Label text="Sl.No" />
+                                                        <t:template>
+                                                            <Text text="{DisciplinaryMDL>}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="CVO Perception" />
+                                                        <t:template>
+                                                            <Text text="{DisciplinaryMDL>CVOPerception}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Chargesheet / Memorandum Date" />
+                                                        <t:template>
+                                                            <Text text="{path: 'DisciplinaryMDL>MemorandumDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true">
+                                                        <Label text="Case Status" />
+                                                        <t:template>
+                                                            <Text text="{DisciplinaryMDL>CaseStatus}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Final Order Date" />
+                                                        <t:template>
+                                                            <Text text="{path: 'DisciplinaryMDL>FinalOrderDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                            </t:Table>
+                                        </Panel>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="appraisalDetails" title="Appraisal Details" titleUppercase="false" >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="idappraisalDetails" title="Appraisal Details" titleUppercase="false" >
+                                    <VBox>
+                                        <Panel >
+                                            <f:SimpleForm
+                                                id="idAuthorityDetails"
+                                                title="Authority Details"
+                                                layout="ColumnLayout"
+                                                labelSpanXL="12"
+                                                labelSpanL="12"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="4"
+                                                emptySpanL="4"
+                                                emptySpanM="4"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="true"
+                                                editable="false"
+                                            >
+                                                <f:content>
+                                                    <Label text="Rating Authority PF"/>
+                                                    <Text text=" {AppraisalDetailsMDL>/RatingPernr}"/>
+                                                    <Label text="Rating Authority Name"/>
+                                                    <Text text="{AppraisalDetailsMDL>/RatingName}"/>
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </Panel>
+                                        <Panel>
+                                            <t:Table
+                                                id="idAwardstaffManDim"
+                                                rows="{ASManagerialDimMDL>/}"
+                                                class="sapUiSizeCompact"
+                                                enableSelectAll="false" 
+                                                selectionMode="None"
+                                                visibleRowCount="{ViewModel>/ASManagerialDimLength}"
+                                                visibleRowCountMode="Fixed"
+                                                busy="{ViewModel>/BusyASManagerialDim}"
+                                                busyIndicatorDelay="{ViewModel>/BusyDelayASManagerialDim}"
+                                                enableBusyIndicator="{ViewModel>/BusyASManagerialDim}"
+                                                editable="false"
+                                            >
+                                                <t:columns>
+                                                    <t:Column width="50%" autoResizable="true">
+                                                        <Label text="Area of Assessment" />
+                                                        <t:template>
+                                                            <Text text="{ASManagerialDimMDL>ParameterDescription}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="25%" autoResizable="true">
+                                                        <Label text="Max Marks" />
+                                                        <t:template>
+                                                            <Text text="{ASManagerialDimMDL>MaxMarks}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="25%" autoResizable="true" visible="false">
+                                                        <Label text="Marks Alloted" />
+                                                        <t:template>
+                                                            <Text text="{ASManagerialDimMDL>MarksAlloted}" wrapping="false" visible="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                            </t:Table>
+                                        </Panel>
+
+                                        <f:SimpleForm>
+                                            <Label text="Achieved Marks out of 100"/>
+                                            <Input value="{AppraisalDetailsMDL>/AchievedMarks}" editable="false" width="50%"/>
+                                            <Label text="Final Marks out of 100" visible="{= ${AppraisalDetailsMDL>/Reqst} === '11' ? true : false }"/>
+                                            <Input value="{AppraisalDetailsMDL>/AdminMarks}" editable="false" width="50%" visible="{= ${AppraisalDetailsMDL>/Reqst} === '11' ? true : false }"/>
+                                        </f:SimpleForm>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentRight>
+                            <Button id="idBtnRepresentation" type="Emphasized" text="Representation" press="onPressRepresentation" class="sapUiSizeCompact" visible="{ViewModel>/RepresentationBtn}"></Button>
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

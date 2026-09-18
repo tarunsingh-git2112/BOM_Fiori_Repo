@@ -1,0 +1,17 @@
+<mvc:View controllerName="ztramreq.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:semantic="sap.m.semantic">
+    
+    <semantic:MasterPage id="page" title="Travel Management " class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding" >
+        <semantic:content>
+            <Button id="idrequest" type="{MainLocalMDL>/Request}" width="100%" press="onPressRequest" text="Travel Request"></Button>
+            <Button id="idadvance" type="{MainLocalMDL>/Advance}" width="100%" press="onPressAdvance" text="Travel Advance"></Button>
+            <Button id="idclaim" type="{MainLocalMDL>/Claim}" width="100%" press="onPressClaim" text="Travel Claim"></Button>
+            <Button id="idlfcltc" type="{MainLocalMDL>/LfcLtc}" width="100%" press="onPressLfcLtc" text="LFC/LTC Request/Advance"></Button>
+            <Button id="idlfcltcClaim" type="{MainLocalMDL>/LfcLtcClaim}" width="100%" press="onPressLfcLtcClaim" text="LFC/LTC Claim"></Button>
+            <Button id="idlfcltcEncash" type="{MainLocalMDL>/LfcLtcEncash}" width="100%" press="onPressLfcLtcEncash" text="LFC/LTC Encashment"></Button>
+        </semantic:content>
+    </semantic:MasterPage>
+    
+</mvc:View>

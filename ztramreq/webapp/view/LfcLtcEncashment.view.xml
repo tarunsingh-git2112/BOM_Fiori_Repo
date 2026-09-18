@@ -1,0 +1,168 @@
+<mvc:View
+    controllerName="ztramreq.controller.LfcLtcEncashment"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="App">
+        <pages>
+            <Page id="Page" title="LFC/LTC Encashment" showHeader="true" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" visible="false" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <!-- <FlexBox id="FlexBoxSwitchUser"> -->
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {LFCEncashHeaderMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {LFCEncashHeaderMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {LFCEncashHeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {LFCEncashHeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Branch: {LFCEncashHeaderMDL>/BranchText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus2" text="Cadre: {LFCEncashHeaderMDL>/CadreText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus3" text="Designation: {LFCEncashHeaderMDL>/Designation}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        
+                        <FlexBox justifyContent="Start">
+                            <ObjectStatus id="ObjectStatus4" text="Department: {LFCEncashHeaderMDL>/DepartmentText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" title="LFC Encashment Overview" showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="LFC Encashment Overview" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <!-- <VBox> -->
+                                            <!-- <Panel>
+                                                <Bar>
+                                                    <contentRight>
+                                                        <Button id="idBtnCreate" text="Create LFC Encashment Request" icon="sap-icon://write-new" press="onPressEncashCreate" visible="{oGlobalModel>/BtnEncashCreateVisible}" type="Emphasized" class="sapUiSizeCompact" />
+                                                        <Button id="idBtnView" text="View Details" icon="sap-icon://detail-view" press="onLFCEncashViewDetails" visible="{oGlobalModel>/BtnViewDetailsVisible}" type="Ghost" class="sapUiContentPadding" />
+                                                        <Button id="idBtnCancel" text="Cancel" icon="sap-icon://cancel" press="onCancelLFCEncashRequest" visible="{oGlobalModel>/BtnCancelVisible}" type="Reject" class="sapUiContentPadding" />
+                                                    </contentRight>
+                                                </Bar> -->
+                                                <ScrollContainer id="idsc" vertical="false" horizontal="true" focusable="true" width="100%">
+                                                    <Table id="idEncashmentOverviewTable" inset="false" growing="true" growingThreshold="10" items="{LFCEncashOverviewMDL>/}" mode="SingleSelectLeft" selectionChange="onSelectReq" class="sapUiSizeCompact">
+                                                        <headerToolbar>
+                                                            <OverflowToolbar>
+                                                                <content>
+                                                                    <Title text="LFC Encashment Overview" level="H2" />
+                                                                    <ToolbarSpacer />
+                                                                    <Button id="idBtnCreate" text="Create LFC Encashment Request" icon="sap-icon://write-new" press="onPressEncashCreate" visible="{oGlobalModel>/BtnEncashCreateVisible}" type="Emphasized" class="sapUiSizeCompact" />
+                                                                    <Button id="idBtnView" text="View Details" icon="sap-icon://detail-view" press="onLFCEncashViewDetails" visible="{oGlobalModel>/BtnViewDetailsVisible}" type="Ghost" class="sapUiContentPadding" />
+                                                                    <Button id="idBtnCancel" text="Cancel" icon="sap-icon://cancel" press="onCancelLFCEncashRequest" visible="{oGlobalModel>/BtnCancelVisible}" type="Reject" class="sapUiContentPadding" />
+                                                                    <!-- <Button id="idBtnCreate" type="Emphasized" text="Create LFC Encashment Request" press="onPressCreate" class="sapUiSizeCompact" /> -->
+                                                                    <!-- <Button id="idBtnView" enabled="{oModel>/mode/reqselected}" text="View-Details" icon="sap-icon://general-leave-request" press="onViewDetails" visible="true" type="Ghost" class="sapUiContentPadding" /> -->
+                                                                    <!-- <Button text="Cancel" enabled="{oModel>/mode/cancel}" icon="sap-icon://cancel" press="onCancelRequest" visible="true" type="Reject" class="sapUiContentPadding" /> -->
+                                                                </content>
+                                                            </OverflowToolbar>
+                                                        </headerToolbar>
+                                                        <columns>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="12rem">
+                                                                <Text text="Request ID" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Request Raise Date" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="App Type" wrapping="true" />
+                                                            </Column>
+                                                            <!-- <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Request Type" wrapping="true" />
+                                                            </Column> -->
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Status" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Recommending Authority PF No" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Recommending Authority Name" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Scrutiny Officer PF No" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Scrutiny Officer Name" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Sanctioning Authority PF No" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Sanctioning Authority Name" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Comments" wrapping="true" />
+                                                            </Column>
+                                                        </columns>
+
+                                                        <items>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Text text="{LFCEncashOverviewMDL>Reqid}" wrapping="true" width="12rem"/>
+                                                                    <Text text="{path: 'LFCEncashOverviewMDL>RequestDt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{LFCEncashOverviewMDL>AppType}" wrapping="true" width="8rem"/>
+                                                                    <!-- <Text text="{LFCEncashOverviewMDL>RequType}" wrapping="true" /> -->
+                                                                    <Text text="{LFCEncashOverviewMDL>Status}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{LFCEncashOverviewMDL>Approver1}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{LFCEncashOverviewMDL>Approver1Name}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{LFCEncashOverviewMDL>Approver2}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{LFCEncashOverviewMDL>Approver2Name}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{LFCEncashOverviewMDL>Approver3}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{LFCEncashOverviewMDL>Approver3Name}" wrapping="true" width="8rem"/>
+                                                                    <Text text="{LFCEncashOverviewMDL>Comments}" wrapping="true" width="8rem"/>
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                        </items>
+                                                    </Table>
+                                                </ScrollContainer>
+                                            <!-- </Panel> -->
+                                        <!-- </VBox> -->
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

@@ -1,0 +1,202 @@
+<mvc:View controllerName="zencashdonation.controller.Donation"
+  xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:uxap="sap.uxap"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:semantic="sap.f.semantic">
+  <!-- <Shell id="shell"> -->
+  <App id="app">
+    <pages>
+      <Page id="page" title="PL/One day salary donation" class="sapUiSizeCozy">
+        <headerContent>
+          <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+        </headerContent>
+        <uxap:ObjectPageLayout useIconTabBar="true" id="ObjectPageLayout" navigate="onChangeSection" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+          <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+              <uxap:actions>
+                <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+              </uxap:actions>
+              <uxap:expandedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <Title text="Name: {oDonationMDL>/Name}" wrapping="true"/>
+                </FlexBox>
+              </uxap:expandedHeading>
+              <uxap:snappedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                    <Title text="Name: {oDonationMDL>/Name}" class="color" wrapping="true"/>
+                  </FlexBox>
+                </FlexBox>
+              </uxap:snappedHeading>
+              <uxap:expandedContent>
+                <Title text="PF NUMBER: {oDonationMDL>/Pernr}" wrapping="true"/>
+              </uxap:expandedContent>
+              <uxap:snappedContent>
+                <Title text="PF NUMBER: {oDonationMDL>/Pernr}" wrapping="true"/>
+              </uxap:snappedContent>
+              <uxap:actions>
+              </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+          </uxap:headerTitle>
+          <uxap:headerContent>
+            <HBox justifyContent="SpaceBetween">
+              <FlexBox justifyContent="SpaceBetween">
+                <VBox >
+                  <HBox >
+                    <Text text="Designation: {oDonationMDL>/Zcadre}" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Branch: {oDonationMDL>/Zbranch}" />
+                  </HBox>
+                </VBox>
+              </FlexBox>
+              <FlexBox justifyContent="End" alignItems="End">
+                <VBox >
+
+                  <HBox >
+                    <Text text="Zone: {oDonationMDL>/Zzone}" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Account No: {oDonationMDL>/Accountno}" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Account Type: {oDonationMDL>/Accounttype}" />
+                  </HBox>
+                </VBox>
+              </FlexBox>
+            </HBox>
+          </uxap:headerContent>
+          <uxap:sections>
+            <uxap:ObjectPageSection showTitle="true" title="Create Request">
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection id="idSub1">
+                  <f:SimpleForm editable="true" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" adjustLabelSpan="true" singleContainerFullSize="true" class="sapUiSizeCompact">
+                    <f:content>
+                      <Label text="Donation Type" required="true"></Label>
+                      <Select id="idDonationTypeSelect" width="50%" autoAdjustWidth="false" change="onChangeDonationType" selectedKey="{oDonationMDL>/DonationType}">
+                        <core:Item key="" text="" />
+                        <core:Item key="PL" text="PL Donation" />
+                        <core:Item key="ODS" text="One day salary donation" />
+                      </Select>
+
+                      <Label required="true" text="Start/End Date"/>
+                      <!-- <DateRangeSelection id="idDateRange" change="onChangeDate" required="true" dateValue="{path: 'oDonationMDL>/StartDate',formatOptions: {UTC: true}}" secondDateValue="{path: 'oDonationMDL>/EndDate',formatOptions: {UTC: true}}" width="50%"/> -->
+                      <FlexBox id="idDesktop" visible="true">
+                        <DatePicker id="idDateFrom" class="sapUiTinyMarginEnd" change="onChangeDate" required="true" width="10rem" value="{path: 'oDonationMDL>/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"></DatePicker>
+                        <Text />
+                        <DatePicker id="idDateTo" change="onChangeDate" required="true" width="10rem" value="{path: 'oDonationMDL>/EndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"></DatePicker>
+                      </FlexBox>
+
+                       <Label />
+                      <VBox id="idPhone" visible="false">
+                        <DatePicker id="idDateFrom1" class="sapUiTinyMarginEnd" change="onChangeDate1" required="true" width="10rem" value="{path: 'oDonationMDL>/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"></DatePicker>
+                        <Text/>
+                        <DatePicker id="idDateTo1" change="onChangeDate1" required="true" width="10rem" value="{path: 'oDonationMDL>/EndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"></DatePicker>
+                      </VBox>
+
+                      <Label text="Number of PL" id="idPL" visible="false" required="true"/>
+                      <Input value="{oDonationMDL>/NoOfDays}" editable="false" type="Number" id="idPLNo" width="6rem" visible="false" required="true"/>
+                      <Label text="Amount" id="idAmt"/>
+                      <Input value="{oDonationMDL>/DonAmt}" editable="false" id="idAmount" width="6rem" visible="false"/>
+                      <Label text="Reason" required="true"/>
+                      <!-- <TextArea id="idReason" width="50%" value="{oDonationMDL>/Reason}"></TextArea> -->
+                      <Select id="idReason" width="50%" forceSelection="false" items="{path: 'oInItSetModel>/ReasonList', length:10000}" showSecondaryValues="true" 
+                          selectedKey="{oDonationMDL>/Reason}" change="onActionReason">
+                          <items>
+                              <core:ListItem key="{oInItSetModel>PlReason}" text="{oInItSetModel>PlReason}"/>
+                          </items>
+                      </Select>
+                      <Label/>
+                      <RadioButtonGroup id="rbg2" columns="1" selectedIndex="2" class="sapUiMediumMarginBottom" visible="false">
+                        <RadioButton id="RB2-1" text="Yes, I agree to donate my one day salary" />
+                        <RadioButton id="RB2-2" text="I disagree to donate my one day salary" />
+                      </RadioButtonGroup>
+                    </f:content>
+                  </f:SimpleForm>
+                </uxap:ObjectPageSubSection>
+                <uxap:ObjectPageSubSection id="idSub2">
+                  <UploadCollection id="UploadCollection" maximumFilenameLength="55" maximumFileSize="10" multiple="false" sameFilenameAllowed="true" instantUpload="false" fileType="pdf,jpg,docx" noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload" change="onChange" fileDeleted="onFileDeleted" filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch" uploadComplete="onUploadComplete" beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="true" items="{FestAdvModel>/AttachmentSet}">
+                    <items>
+                      <UploadCollectionItem documentId="" fileName="" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" press="onAttachmentPress"/>
+                    </items>
+                  </UploadCollection>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+            <uxap:ObjectPageSection titleUppercase="false" title="Request History">
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection >
+                  <uxap:blocks>
+                    <VBox >
+                      <Panel>
+                        <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{oHistoryModel>/}">
+                          <columns>
+                            <Column minScreenWidth="Phone" demandPopin="true" width="16rem">
+                              <Text text="Request ID" />
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                              <Text text="PF No" wrapping="true" />
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                              <Text text="Donation Type" wrapping="true" />
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                              <Text text="Start Date" wrapping="true" />
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                              <Text text="End Date" wrapping="true"/>
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                              <Text text="Remarks" wrapping="true" />
+                            </Column>
+                          </columns>
+                          <items>
+                            <ColumnListItem>
+                              <cells>
+                                <Text text="{oHistoryModel>RequestId}" wrapping="true"></Text>
+                                <Text text="{oHistoryModel>Pernr}" wrapping="true"></Text>
+                                <Text text="{oHistoryModel>DonationType}" wrapping="true"></Text>
+                                <Text text="{ path: 'oHistoryModel>StartDate', formatter: 'zencashdonation.model.formatter.dateFormat'}" wrapping="true"/>
+                                <Text text="{ path: 'oHistoryModel>EndDate', formatter: 'zencashdonation.model.formatter.dateFormat'}" wrapping="true"/>
+                                <Text text="{oHistoryModel>Reason}" wrapping="true"></Text>
+                              </cells>
+                            </ColumnListItem>
+                          </items>
+                        </Table>
+                      </Panel>
+                    </VBox>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+          </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <!-- <footer>
+          <Bar design="Auto">
+            <contentRight>
+              <Button id="idSubmit" text="{i18n>Submit}" type="Emphasized" press="onPressSubmit" />
+              <Button id="idCancel" text="{i18n>Cancel}" type="Emphasized" press="onPressCancel" />
+            </contentRight>
+          </Bar>
+        </footer> -->
+        
+        <footer>
+            <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                <content>
+                    <ToolbarSpacer />
+                    <Button visible="{oGlobalModel>/Submit}" id="idSubmit" text="{i18n>Submit}" type="Emphasized" press="onPressSubmit" />
+                    <Button visible="{oGlobalModel>/Submit}" id="idCancel" text="{i18n>Cancel}" type="Emphasized" press="onPressCancel" />
+                </content>
+            </OverflowToolbar>
+        </footer>
+      </Page>
+    </pages>
+  </App>
+  <!-- </Shell> -->
+</mvc:View>

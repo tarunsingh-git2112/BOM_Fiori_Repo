@@ -1,0 +1,158 @@
+<mvc:View controllerName="zpayrolapproval.controller.PFLoanAppr"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"  xmlns:f="sap.ui.layout.form"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:semantic="sap.f.semantic">   
+ <App id="app">
+ 
+    <pages>
+     <Page id="page" title="PF Loan Application">
+        <uxap:ObjectPageLayout useIconTabBar="true" id="ObjectPageLayout" navigate="onChangeSection" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+          <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+              <uxap:expandedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <Title text="Name: {oLoanMDL>/Name}"/>
+                </FlexBox>
+              </uxap:expandedHeading>
+              <uxap:snappedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                    <Title text="Name: {oLoanMDL>/Name}" class="color"/>
+                  </FlexBox>
+                </FlexBox>
+              </uxap:snappedHeading>
+              <uxap:expandedContent>
+                <Title text="PF NUMBER: {oLoanMDL>/Pernr}" wrapping="true"/>
+              </uxap:expandedContent>
+              <uxap:snappedContent>
+                <Title text="PF NUMBER: {oLoanMDL>/Pernr}" wrapping="true"/>
+              </uxap:snappedContent>
+              <uxap:actions>
+              </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+          </uxap:headerTitle>
+          <uxap:headerContent>
+            <HBox justifyContent="SpaceBetween">
+              <FlexBox justifyContent="SpaceBetween">
+                <VBox >
+                  <HBox >
+                    <Text text="Designation: {oLoanMDL>/CadreDesignation}" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Branch: {oLoanMDL>/BranchText}" />
+                  </HBox>
+                   <HBox >
+                    <Text text="Mobile No: {oLoanMDL>/MobileNumber}" />
+                  </HBox>
+                </VBox>
+              </FlexBox>
+              <FlexBox justifyContent="End" alignItems="End">
+                <VBox >
+                  <HBox >
+                    <Text text="Zone: {oLoanMDL>/ZoneText}" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Account No: {oLoanMDL>/AccountNo}" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Account Type: {oLoanMDL>/AccountType}" />
+                  </HBox>
+                  <HBox >
+                    <!-- <Text text="Date of Joining: {path: 'oLoanMDL>Doj', formatter: 'zpfloan.model.formatter.dateFormat'}" /> -->
+                  </HBox>               
+                </VBox>
+              </FlexBox>
+            </HBox>
+          </uxap:headerContent>
+          <uxap:sections>
+            <uxap:ObjectPageSection showTitle="false">
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection id="idSub1">
+                <VBox>
+                  <f:SimpleForm width="70%" editable="true" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" adjustLabelSpan="true" singleContainerFullSize="true" class="sapUiSizeCompact">
+                    <f:content>
+                    <!-- <HBox> -->
+
+                    <Label text="Application Month" />
+                    <DatePicker  id="idAppDate" displayFormat="MM/yyyy" editable="false" dateValue="{oLoanMDL>/ApplicationDate}" />
+                    <Label text="Reason for Loan"></Label>
+                    <Input value="{oLoanMDL>/PfLoanReason}" editable="false"/>
+                    <Label text="Years of Service" />
+                    <Input editable="false" value="{oLoanMDL>/ServiceYears}"  />
+                    <Label text="Date of Superannuation" />
+                    <DatePicker dateValue="{oLoanMDL>/SuperannuationDate}" displayFormat="dd/MM/yyyy" editable="false" />
+                    <Label text="Total Deduction other than savings"/>
+                    <Input editable="false" value="{oLoanMDL>/TotalDeduction}"/>
+                    <Label text="PF Loan Eligibility Amount"/>
+                    <Input value="{oLoanMDL>/EligibilityAmount}" editable="false"/>
+                    <Label text="PF Loan Amount"/>
+                    <Input id="idAmount" value="{oLoanMDL>/Amount}" editable="false" change="onChangeAmount"/>
+                    <Label text="PF Loan Repayment Months" />
+                    <Input value="{oLoanMDL>/RepaymentMonths}" editable="false" />
+                    <Label text="Monthly Prinicipal Repayment amount" />
+                    <Input value="{oLoanMDL>/MonthlyRepayAmount}" editable="false"/>
+                    <Label text="Equated monthly interest instalment" />
+                    <Input value="{oLoanMDL>/InterestAmount}" editable="false"/>
+                    <Label text="% of Deduction" />
+                    <Input value="{oLoanMDL>/DeductionPercentage}" editable="false"/>
+                       <Label text="Gross Amount for Month" />
+                    <Input value="{oLoanMDL>/GrossAmtformonth}" editable="false" />
+                       <Label text="Notional Interest on ECC"/>
+                    <Input id="idInterest" value="{oLoanMDL>/NotionalInterestonECC}" editable="false" maxLength="10"/>
+                       <Label text="Current Interest Rate" />
+                    <Input value="{oLoanMDL>/RateOfInterest}" editable="false" />
+                     <Label text="Repayment Start date" visible="{oGlobalModel>/visible}"/>
+                    <DatePicker dateValue="{oLoanMDL>/RepaymentStartDate}" displayFormat="dd/MM/yyyy" editable="false"/>
+                    <Label text="Repayment end date" visible="{oGlobalModel>/visible}"/>
+                    <DatePicker dateValue="{oLoanMDL>/RepaymentDate}" displayFormat="dd/MM/yyyy" editable="false"/>
+                    <Label text="Projected Interest Payable Start date"  visible="{oGlobalModel>/visible}"/>
+                    <DatePicker dateValue="{oLoanMDL>/InterestBegda}" displayFormat="dd/MM/yyyy" editable="false" />
+                    <Label text="Projected Interest Payable end date" visible="{oGlobalModel>/visible}"/>
+                    <DatePicker dateValue="{oLoanMDL>/InterestEndda}" displayFormat="dd/MM/yyyy" editable="false"/>
+                     <Label text="Approved Amount"/>
+                    <Input id="idApproveAmount" value="{oLoanMDL>/ApprovedAmount}" editable="true" change="onChangeAmount"/>
+                    <Label text="Comments" />
+                    <TextArea id="idComments" value="{oLoanMDL>/ApproverComments}"/>
+                    </f:content>
+                  </f:SimpleForm>
+                  </VBox>
+                </uxap:ObjectPageSubSection>
+                <uxap:ObjectPageSubSection id="idSub2">
+                    <Table id="idAttachTable" inset="true"  items="{AttachmentModel>/}">
+                    <columns>
+                    <Column demandPopin="true">
+                    <Text text = "{i18n>FileName}" ></Text>
+                    </Column>
+                    </columns>
+                    <items>
+                    <ColumnListItem type="Inactive" >
+                    <cells>
+                    <Link text="{AttachmentModel>FileName}" press="handleLinkPress"></Link>
+                    </cells>
+                    </ColumnListItem>
+                    </items>
+                    </Table>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+          </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <footer>
+           <Bar design="Auto">
+            <contentRight>
+              <!-- <Button id="idForCM" text="Forward to CM" type="Emphasized" press="onPressForCM"/>
+              <Button id="idForAGM" text="Forward to AGM" type="Emphasized" press="onPressForAGM"/> -->
+               <Button id="idPreview" text="Preview" type="Emphasized" press="onPressPreview"/>
+               <Button id="idSave" text="Save" type="Emphasized" press="onPressSave"/>
+              <Button id="idApprove" text="{i18n>Approve}" type="Emphasized" press="onPressApprove"/>
+              <Button id="idReject" text="{i18n>Reject}" type="Emphasized" press="onPressReject"/>
+            </contentRight>
+          </Bar>
+        </footer>
+    </Page>
+    </pages>
+  </App>
+</mvc:View>

@@ -1,0 +1,102 @@
+<mvc:View controllerName="zlabanneappr.controller.Annexure26"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" title="Annexure26" showHeader="true">
+                <content>
+                    <VBox>
+                        <Text textAlign="Center" width="100%" text="BANK OF MAHARASHTRA" class="sapUiTinyMarginBegin" />
+                    </VBox>
+                    <Text textAlign="Center" text="ZoneText" id="idZone" width="100%" class=" sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+                </content>
+
+                <VBox>
+                    <Text
+                        textAlign="Center"
+                        width="100%"
+                        text="(Proforma for reporting of cases of employees / unions pending before Asst. Labour Commissioner / Regional Labour Commissioner / Central Govt. Industrial Tribunal / Labour Courts / Civil Courts/ High Courts / Supreme Court of India etc.) as on "
+                        class="sapUiTinyMarginBegin sapUiTinyMarginBottom"
+                    />
+                    <DatePicker
+                        id="idDate1"
+                        value="{path: 'Annexure26>/CompliDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                        width="8rem"
+                        editable="false"
+                        class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiNoMarginEnd"
+                    />
+                </VBox>
+                <Table id="idTable" inset="false" items="{TableModel>/}" growing="true" visible="true" mode="SingleSelectLeft">
+                    
+                    <columns>
+                        <Column demandPopin="true" width="2em">
+                            <Text text="SrNo." />
+                        </Column>
+                        <Column minScreenWidth="Tablet" demandPopin="true" width="6em">
+                            <Text text="Date of Writ petition / reference / complaint / strike notice" />
+                        </Column>
+                        <Column demandPopin="true" minScreenWidth="Small" width="6em">
+                            <Text text="Name of the petitioner / disputing employee / union" />
+                        </Column>
+                        <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                            <Text text="Case No. / Reference No. / Writ Petition No. etc" />
+                        </Column>
+                        <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                            <Text text="Name of the Authority before whom the case is pending, viz. ALC / RLC / CGIT / Labour Court /Civil Court / High Court / Supreme Court" />
+                        </Column>
+                        <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                            <Text text="Description of the demand / issue in dispute" />
+                        </Column>
+                        <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                            <Text text="Name of the Bank's official who attends the case / advocate" />
+                        </Column>
+                        <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                            <Text text="Present status of the petition / case" />
+                        </Column>
+                        <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                            <Text text="When case is likely to the concluded" />
+                        </Column>
+                        <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                            <Text text="Remarks / Recommendations of the Regional Head for early disposal of the case" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Input value="{TableModel>SrNo}" editable="false" change="onBillChange" />
+                                <DatePicker id="idWriteDate" editable="false" visible="true" width="80%" value="{path:'TableModel>WritDate', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy" />
+                                <Input value="{TableModel>PetitionerName}" editable="false" change="onBillChange" />
+                                <Input value="{TableModel>CaseNum}" editable="false" change="onBillChange" />
+                                <Input value="{TableModel>AuthorityName}" editable="false" change="onBillChange" />
+                                <Input value="{TableModel>DemandDescription}" editable="false" change="onBillChange" />
+                                <Input value="{TableModel>Advocate}" editable="false" change="onBillChange" />
+                                <Input value="{TableModel>PetitionStatus}" editable="false" change="onBillChange" />
+                                <DatePicker  id="idConDate"  editable="false" visible="true" width="50%" value="{path:'TableModel>CaseConclusionDate', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy"/>
+                                <Input value="{TableModel>Remarks}" editable="false"  />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="{oGlobalModel>/PreviewStatus}" id="idPreview"  type="Ghost" text="Preview" press="onPressPreview" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/ApproverStatus}" id="idBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/rejectedStatus}" id="idBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

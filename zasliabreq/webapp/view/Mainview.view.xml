@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:tnt="sap.tnt"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+    xmlns:layout="sap.ui.layout"
+    xmlns:t="sap.ui.table"
+    xmlns:u="sap.ui.unified"
+    xmlns:uxap="sap.uxap"
+    controllerName="zasliabreq.controller.Mainview"
+    displayBlock="true"
+>
+    <Shell id="shell">
+        <App id="app">
+            <pages>
+                <Page id="page" showHeader="true" title="Asset Liability Request Details" class="sapUiSizeCompact  sapUiNoContentPadding">
+                    <!-- <HBox> -->
+
+                    <headerContent>
+                        <Toolbar>
+                            <!-- Added button to download form on 21.06.2023-->
+                            <Button id="iddownload" type="Emphasized" text="Download Form" press="onPressDownload" icon="sap-icon://download" class="sapUiSizeCompact"></Button> 
+                            <!-- End of Change -->
+                            <ToolbarSpacer/>
+                            <MenuButton id="idNavi" text="Navigation" visible="{oGlobalModel>/Unfreeze}">
+                                <menu>
+                                    <Menu>
+                                        <MenuItem text="Land and Building" press="onPressLand" />
+                                        <MenuItem text="Vehicle" press="onPressVeh" />
+                                        <MenuItem text="Insurance" press="onPressIns" />
+                                        <MenuItem text="Jewellery" press="onPressJew" />
+                                        <MenuItem text="Shares" press="onPressShares" />
+                                        <MenuItem text="Deposits" press="onPressDep" />
+                                        <MenuItem text="Articles" press="onPressArt" />
+                                        <MenuItem text="Credit Card" press="onPressCredit" />
+                                        <MenuItem text="Loans" press="onPressLoans" />
+                                        <MenuItem text="Family" press="onPressFamily" />
+                                        <MenuItem text="Spouse Earning" press="onPressEar" />
+                                        <MenuItem text="Sources" press="onPressSources" />
+                                        <MenuItem text="Summary" press="onPressSumm" />
+                                    </Menu>
+                                </menu>
+                            </MenuButton>
+                            <Button visible="true" type="Emphasized" press="onInstructionPopup" icon="sap-icon://message-information" class="sapUiSizeCompact" />
+                            <!-- <Button visible="true" type="Emphasized" text="Same as Last year" press="onSameLastYearPressed" class="sapUiSizeCompact" /> -->
+                        </Toolbar>
+                    </headerContent>
+
+                    <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                        <uxap:headerTitle>
+                            <uxap:ObjectPageDynamicHeaderTitle>
+                                <uxap:expandedHeading>
+                                    <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                        <Title text="Name: {mainHeaderDataModel>/Ename}" />
+                                    </FlexBox>
+                                </uxap:expandedHeading>
+                                <uxap:snappedHeading>
+                                    <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                        <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                            <Title text="Name: {mainHeaderDataModel>/Ename}" />
+                                        </FlexBox>
+                                    </FlexBox>
+                                </uxap:snappedHeading>
+                                <uxap:expandedContent>
+                                    <Title text="PF Number: {mainHeaderDataModel>/Pernr}" wrapping="true" />
+                                </uxap:expandedContent>
+                                <uxap:snappedContent>
+                                    <Title text="PF Number: {mainHeaderDataModel>/Pernr}" wrapping="true" />
+                                </uxap:snappedContent>
+                            </uxap:ObjectPageDynamicHeaderTitle>
+                        </uxap:headerTitle>
+                        <uxap:headerContent>
+                            <FlexBox justifyContent="SpaceBetween">
+                                <ObjectStatus text="Designation: {mainHeaderDataModel>/CadreDesignation} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                                <ObjectStatus text="Zone: {mainHeaderDataModel>/ZzoneText} ({mainHeaderDataModel>/Zbzone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            </FlexBox>
+                            <FlexBox justifyContent="SpaceBetween">
+                                <ObjectStatus text="Account No: {mainHeaderDataModel>/AccountNumber}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                                <ObjectStatus text="Branch: {mainHeaderDataModel>/ZbranchText} ({mainHeaderDataModel>/Zbbranch})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            </FlexBox>
+                        </uxap:headerContent>
+
+                        <uxap:sections>
+                            <uxap:ObjectPageSection titleUppercase="false" title="">
+                                <uxap:subSections>
+                                    <uxap:ObjectPageSubSection title="Create Request" titleUppercase="false">
+                                        <uxap:blocks>
+                                            <VBox>
+                                                <FlexBox id="idtotflexbox" alignItems="Center" justifyContent="Center">
+                                                    <Label text="Financial Year: " required="true" class="sapUiTinyMarginEnd"/>
+                                                    <!-- <DatePicker id="idAppMonth" valueFormat="dd.MM.yyyy" value="" displayFormat="dd.MM.yyyy" change="_onMonthYearSelect" valueState="{InconvAllowCreateLocalMDL&gt;/MonthYearVs}" /> -->
+                                                    <Select id="idFYSelect" items="{dropdownModelSource>/}" change="onSelectFY">
+                                                        <core:Item key="{dropdownModelSource>Value}" text="{dropdownModelSource>Value}" />
+                                                    </Select>
+                                                </FlexBox>
+                                                <f:SimpleForm
+                                                    editable="true"
+                                                    id="SalAdvForm"
+                                                    layout="ColumnLayout"
+                                                    labelSpanXL="5"
+                                                    labelSpanL="5"
+                                                    labelSpanM="5"
+                                                    labelSpanS="10"
+                                                    adjustLabelSpan="true"
+                                                    emptySpanXL="0"
+                                                    emptySpanL="2"
+                                                    emptySpanM="0"
+                                                    emptySpanS="0"
+                                                    columnsXL="2"
+                                                    columnsL="1"
+                                                    columnsM="1"
+                                                    singleContainerFullSize="true"
+                                                    class="sapUiSizeCompact"
+                                                >
+                                                    <f:content>
+                                                        <core:Title text="Employee Main Information" />
+                                                        <Label text="Name Of Officer" required="true" />
+                                                        <Input id="idOffName" value=" {mainHeaderDataModel>/Ename}" liveChange="onShiftChange" editable="false" />
+                                                        <Label text="Designation" required="true" />
+                                                        <Input id="idOffDesignation" value="{mainHeaderDataModel>/Designation}" liveChange="onShiftChange" editable="false" />
+                                                        <Label text="Scale" required="true" />
+                                                        <Input id="idNightShift" value="{mainHeaderDataModel>/Scale}" liveChange="onShiftChange" editable="false" />
+                                                        <Label text="Place of Present Posting" />
+                                                        <Input editable="false" id="idplaceofprepost" value="{mainHeaderDataModel>/PresentPosting}" />
+
+                                                        <Label text="Since" required="true" />
+                                                        <DatePicker editable="false" id="idSince" value="{path :'mainHeaderDataModel>/PresentPostingSince', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" />
+                                                        <Label text="Place of Previous Posting" required="true" />
+                                                        <Input editable="false" id="idplaceofprvpost" value="{mainHeaderDataModel>/PreviousPosting}" />
+                                                        <Label text="Joined as Cadre" required="true" />
+                                                        <Input editable="false" id="idcadre" value="{mainHeaderDataModel>/JoinedCadre}" />
+                                                        <Label text="Joining/Promotion Date" required="true" />
+                                                        <Input editable="false" id="idpjoiningDate" value="{path: 'mainHeaderDataModel>/JoiningPromotionDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" />
+                                                        <Label text="For the Year Ending" required="true" />
+                                                        <Input editable="false" id="idDatefor" value="{path: 'mainHeaderDataModel>/year', type: 'sap.ui.model.type.Date', formatOptions: {pattern: '', strictParsing: true , UTC: true}}" />
+                                                        <Label text="" />
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                            </VBox>
+                                        </uxap:blocks>
+                                    </uxap:ObjectPageSubSection>
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+                        </uxap:sections>
+                    </uxap:ObjectPageLayout>
+
+                    <footer>
+                        <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                            <content>
+                                <ToolbarSpacer />
+                                <Button visible="{oGlobalModel>/Unfreeze}" id="idBtnNext" type="Emphasized" text="Next" press="onpressNext" class="sapUiSizeCompact" />
+                            </content>
+                        </OverflowToolbar>
+                    </footer>
+                    <!-- </HBox> -->
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

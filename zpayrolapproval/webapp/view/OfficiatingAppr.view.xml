@@ -1,0 +1,198 @@
+<mvc:View
+    controllerName="zpayrolapproval.controller.OfficiatingAppr"
+    xmlns:mvc="sap.ui.core.mvc" xmlns:uxap="sap.uxap"
+    displayBlock="true" xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+>
+ <Shell id="shell">
+ 
+        <App id="app">
+            <pages>
+                <Page id="page" title="{i18n>OFFICIATINGALLOWANCEAPPR}">
+                   <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" navigate="onNavigate" preserveHeaderStateOnScroll="false"
+                          alwaysShowContentHeader="false" useIconTabBar="true" headerContentPinnable="true" isChildPage="true">
+     <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}"  />
+             
+            </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text id="idempAppId"   />	
+            </HBox>
+            
+            
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped"  class="sapMTextBold" />		
+            </uxap:snappedContent>
+           <!-- <uxap:actions>
+                    <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser"></Button>
+                    <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser"></Button>
+                </uxap:actions> -->
+
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation"   />
+                </HBox>
+        <HBox >
+          <Text text="{i18n>Accountno}" />
+				<Text id="idAccount"   />
+                </HBox>
+              </VBox>
+        </FlexBox>
+        <FlexBox justifyContent="End" alignItems="End">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Zone}" />
+				<Text id="idZone"   />
+                </HBox>
+        
+                <HBox >
+				<Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"   />
+                </HBox>
+                </VBox>
+        </FlexBox>
+        </HBox>
+           </uxap:headerContent>
+             <uxap:sections>
+  
+
+     <uxap:ObjectPageSection title = "{i18n>OFFICIATINGALLOWANCE}" titleUppercase="false" >
+    <uxap:subSections>
+    <uxap:ObjectPageSubSection title = "{i18n>OFFICIATINGALLOWANCE}" >
+    <uxap:blocks>
+    <VBox >
+      <f:SimpleForm id="idClaimform" editable="true" layout="ResponsiveGridLayout" labelSpanXL="2" labelSpanL="6" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false" class="formHiddenTitle">
+                      <f:content>
+      <!-- <core:Title text="" level="H4"></core:Title> -->
+                        <Label text="{i18n>AccountType}"/>
+                        <Input id="idaccounttype" value="{odataModel>/AccountType}" editable="false"/>
+                        <Label text="Officiated as cadre"/>
+                        <Input id="idofficader" editable="false" value="{odataModel>/OfficiatedAs}"/> 
+                        <Label text="{i18n>Startdate}" required="true"/>
+                        <DatePicker id="idapplicationmonth"  class="sapUiSmallMarginBottom" valueFormat="dd.MM.yyyy" value="{path:'odataModel>/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}" editable="false" />
+                        <Label text="{i18n>Enddate}" required="true"/>
+                        <DatePicker id="idenddate"  class="sapUiSmallMarginBottom" valueFormat="dd.MM.yyyy" value="{path:'odataModel>/EndDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}"  editable="false"/>
+                        <Label text="{i18n>RequestForDays}" required="true"/>
+                        <Input id="idreqdays" value="{odataModel>/RequestDays}"  editable="false"/>
+                        <Label text="{i18n>Reason}"/>
+                        <TextArea id="idreason" editable="false" value="{odataModel>/Reason}"/>
+
+    </f:content>
+    </f:SimpleForm>
+            <Table id="idAttachTable" inset="true"  items="{AttachModel>/}">
+	<headerToolbar>
+			<OverflowToolbar>
+				<content>
+					<!-- <Title text="{i18n>Attachments}" level="H2"/> -->
+                    	</content>
+			</OverflowToolbar>
+		</headerToolbar>
+      <columns>
+      <Column demandPopin="true">
+      <Text text = "{i18n>FileName}" ></Text>
+      </Column>
+      
+      </columns>
+      <items>
+      <ColumnListItem type="Inactive" >
+      <cells>
+      <Link text="{AttachModel>FileName}" press="handleLinkPress"></Link>
+      
+      </cells>
+      </ColumnListItem>
+      </items>
+      </Table>
+      </VBox>
+     </uxap:blocks>
+    
+    </uxap:ObjectPageSubSection>
+    
+    </uxap:subSections>
+    
+    </uxap:ObjectPageSection>
+       <uxap:ObjectPageSection titleUppercase="false" title="CLAIM HISTORY">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="CLAIM HISTORY" titleUppercase="false">
+                                    <uxap:blocks>
+                                     <Panel id="idclimeHispanel">
+                                        <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{oHistoryModel>/}">
+                               <columns>
+      <Column demandPopin="true" width="10em">
+      <Text text = "{i18n>ReqID}"></Text>
+      </Column>
+      <Column minScreenWidth="Tablet" demandPopin="true" width="8em">
+      <Text text = "Start Date"></Text>
+      </Column>
+      <Column minScreenWidth="Tablet" demandPopin="true" width="8em">
+      <Text text = "End Date"></Text>
+      </Column>
+      <Column minScreenWidth="Tablet" demandPopin="true" width="8em">
+      <Text text = "{i18n>RequestonDate}"></Text>
+      </Column>
+     
+      <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+      <Text text = "{i18n>ApprovalDate}"></Text>
+      </Column>
+      <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+      <Text text = "{i18n>Status1}"></Text>
+      </Column>
+      <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+      <Text text = "{i18n>RequestDays}"></Text>
+      </Column>
+      <!-- <Column demandPopin="true" minScreenWidth="Tablet" width="8em">
+      <Text text = "Rejection Reason"></Text>
+                                     </Column> -->
+        <Column demandPopin="true" minScreenWidth="Tablet" width="8em">
+      <Text text = "{i18n>Remarks}"></Text>
+                                     </Column>                              
+                                       </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                             <Text text="{oHistoryModel>RequestId}"></Text>
+                                             <Text text="{path:'oHistoryModel>StartDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}"></Text>
+                                             <Text text="{path:'oHistoryModel>EndDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}"></Text>
+                                             <Text text="{path:'oHistoryModel>RequestedOnDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}"></Text>
+                                            <Text text="{path:'oHistoryModel>ApprovalDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}"></Text>
+                                           <Text text="{path:'oHistoryModel>ClaimStatus',formatter: '.onStatuschange'}" ></Text>
+                                           <Text text="{path:'oHistoryModel>RequestDays'}"></Text>
+                                           <!-- <Text text="{oHistoryModel>RejectionComments}"></Text> -->
+                                            <Text text="{oHistoryModel>ApproverComments}"></Text>
+                                                        </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                       </Panel> 
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+     </uxap:sections>
+           </uxap:ObjectPageLayout>
+                <footer>
+                   <OverflowToolbar>
+				<ToolbarSpacer/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/> 
+                       	</OverflowToolbar>
+                </footer>
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

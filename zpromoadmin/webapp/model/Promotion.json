@@ -1,0 +1,24 @@
+{
+    "TileData": [
+        {
+            "header": "Application Window Process",
+            "icon": "sap-icon://lead",
+            "Semantic": "ApplicationWindow",
+            "Action": "manager",
+            "group": "promotion"
+        },
+        {
+            "header": "Promotion Admin App",
+            "icon": "sap-icon://insurance-house",
+            "Semantic": "PromotionAdmin",
+            "Action":"manager"
+        },
+        {
+            "header": "Promotion Report",
+            "icon": "sap-icon://business-by-design",
+            "Semantic": "PromotionReport",
+            "Action": "display"
+        
+        }
+    ]
+}

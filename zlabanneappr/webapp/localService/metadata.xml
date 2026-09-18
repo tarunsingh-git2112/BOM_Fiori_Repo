@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZLG_LABOUR_LAW_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="LabourLawHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RefNum"/>
+                </Key>
+                <Property Name="RefNum" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Reference Number" sap:updatable="false"/>
+                <Property Name="LatestVersion" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Latest Version" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LetterDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Letter Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularNum1" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Circular Number" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularDate1" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Circular Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularNum2" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Circular Number" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularDate2" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Circular Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CompliDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Compliance Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CompliLatestByDt" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Compliance Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SenderName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Char" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SenderDesignation" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SenderDept" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Status" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverId" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Approver ID" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverName" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Approver Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Approver Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverComments" Type="Edm.String" MaxLength="400" sap:unicode="false" sap:label="Approver Comments" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedBy" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="User Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedOn" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedAt" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Time" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="LabourLawHeaderToAnnexture" Relationship="ZLG_LABOUR_LAW_SRV.LabourLawHeaderToAnnexAssoc" FromRole="FromRole_LabourLawHeaderToAnnexAssoc" ToRole="ToRole_LabourLawHeaderToAnnexAssoc"/>
+                <NavigationProperty Name="LabourLawHeaderToLetter" Relationship="ZLG_LABOUR_LAW_SRV.LabourLawHeaderToLetterAssoc" FromRole="FromRole_LabourLawHeaderToLetterAssoc" ToRole="ToRole_LabourLawHeaderToLetterAssoc"/>
+            </EntityType>
+            <EntityType Name="LabourLawLetter" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RefNum"/>
+                </Key>
+                <Property Name="RefNum" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Reference Number" sap:updatable="false"/>
+                <Property Name="LetterContent" Type="Edm.Binary" sap:unicode="false" sap:label="Letter Content" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MimeType" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Mime Type" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Created on" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Time" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedBy" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Created by" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="LabourLawAnnexture" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RefNum"/>
+                    <PropertyRef Name="AnnextureCode"/>
+                </Key>
+                <Property Name="RefNum" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Reference Number" sap:updatable="false"/>
+                <Property Name="AnnextureCode" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Annexture Code" sap:updatable="false"/>
+                <Property Name="AnnextureText" Type="Edm.String" MaxLength="600" sap:unicode="false" sap:label="Annexture Text" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Attachment" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RefNum"/>
+                </Key>
+                <Property Name="RefNum" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:updatable="false"/>
+                <Property Name="FileName" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="File Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MimeType" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Mime Type" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Field of type TIMS" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value" Type="Edm.Binary" sap:unicode="false" sap:label="Binary String" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="LabourLawApprHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RefNum"/>
+                </Key>
+                <Property Name="RefNum" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Reference Number" sap:updatable="false" sap:filterable="false"/>
+                <Property Name="LatestVersion" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Latest Version" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LetterDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Letter Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularNum1" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Circular Number" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularDate1" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Circular Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularNum2" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Circular Number" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularDate2" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Circular Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CompliDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Compliance Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CompliLatestByDt" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Compliance Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SenderName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Char" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SenderDesignation" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SenderDept" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Status" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverId" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Approver ID" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverName" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Approver Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Approver Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverComments" Type="Edm.String" MaxLength="400" sap:unicode="false" sap:label="Approver Comments" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedBy" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="User Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedOn" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedAt" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Time" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="LabourLawHeaderToAnnexture" Relationship="ZLG_LABOUR_LAW_SRV.LabourLawApprHeaderToAnnexAssoc" FromRole="FromRole_LabourLawApprHeaderToAnnexAssoc" ToRole="ToRole_LabourLawApprHeaderToAnnexAssoc"/>
+                <NavigationProperty Name="LabourLawHeaderToLetter" Relationship="ZLG_LABOUR_LAW_SRV.LabourLawApprHeaderToLetterAssoc" FromRole="FromRole_LabourLawApprHeaderToLetterAssoc" ToRole="ToRole_LabourLawApprHeaderToLetterAssoc"/>
+            </EntityType>
+            <EntityType Name="AnnextureHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RefNum"/>
+                    <PropertyRef Name="ZoneCode"/>
+                    <PropertyRef Name="AnnextureCode"/>
+                </Key>
+                <Property Name="RefNum" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Reference Number" sap:updatable="false"/>
+                <Property Name="ZoneCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zonal Branch" sap:updatable="false"/>
+                <Property Name="AnnextureCode" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Annexture Code" sap:updatable="false"/>
+                <Property Name="LatestVersion" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Latest Version" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AnnextureText" Type="Edm.String" MaxLength="600" sap:unicode="false" sap:label="Annexture Text" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Zonal Branch" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LetterDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Letter Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularNum1" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Circular Number" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularDate1" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Circular Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularNum2" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Circular Number" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularDate2" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Circular Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CompliDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Compliance Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CompliLatestByDt" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Compliance Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Status" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverId" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Approver ID" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverName" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Approver Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Approver Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverComments" Type="Edm.String" MaxLength="400" sap:unicode="false" sap:label="Approver Comments" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedBy" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="User Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedOn" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedAt" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Time" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="AnnextureHeaderToCase" Relationship="ZLG_LABOUR_LAW_SRV.AnnextureHeaderToCaseAssoc" FromRole="FromRole_AnnextureHeaderToCaseAssoc" ToRole="ToRole_AnnextureHeaderToCaseAssoc"/>
+                <NavigationProperty Name="AnnextureHeaderToLetter" Relationship="ZLG_LABOUR_LAW_SRV.AnnextureHeaderToLetterAssoc" FromRole="FromRole_AnnextureHeaderToLetterAssoc" ToRole="ToRole_AnnextureHeaderToLetterAssoc"/>
+            </EntityType>
+            <EntityType Name="AnnextureLetter" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RefNum"/>
+                    <PropertyRef Name="ZoneCode"/>
+                    <PropertyRef Name="AnnextureCode"/>
+                </Key>
+                <Property Name="RefNum" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Reference Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AnnextureCode" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Annexture Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LetterContent" Type="Edm.Binary" Nullable="false" sap:unicode="false" sap:label="Letter Content" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MimeType" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Mime Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Erdat" Type="Edm.DateTime" Nullable="false" Precision="7" sap:unicode="false" sap:label="Created on" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Erzet" Type="Edm.Time" Nullable="false" Precision="0" sap:unicode="false" sap:label="Time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ernam" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Created by" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="AnnexAttachment" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RefNum"/>
+                    <PropertyRef Name="ZoneCode"/>
+                    <PropertyRef Name="AnnextureCode"/>
+                </Key>
+                <Property Name="RefNum" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:updatable="false"/>
+                <Property Name="ZoneCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zonal Branch" sap:updatable="false"/>
+                <Property Name="AnnextureCode" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Annexture Code" sap:updatable="false"/>
+                <Property Name="FileName" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="File Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MimeType" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Mime Type" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Field of type TIMS" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value" Type="Edm.Binary" sap:unicode="false" sap:label="Binary String" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="AnnextureCases" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RefNum"/>
+                    <PropertyRef Name="ZoneCode"/>
+                    <PropertyRef Name="AnnextureCode"/>
+                    <PropertyRef Name="SrNo"/>
+                </Key>
+                <Property Name="RefNum" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Reference Number" sap:updatable="false"/>
+                <Property Name="ZoneCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zonal Branch" sap:updatable="false"/>
+                <Property Name="AnnextureCode" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Annexture Code" sap:updatable="false"/>
+                <Property Name="SrNo" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Serial Number for An" sap:updatable="false"/>
+                <Property Name="WritDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Writ Pretition Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PetitionerName" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Petitioner Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CaseNum" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Case Number/Ref Num/" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AuthorityName" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Authority Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DemandDescription" Type="Edm.String" MaxLength="400" sap:unicode="false" sap:label="Demand Description" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Advocate" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Advocate" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PetitionStatus" Type="Edm.String" MaxLength="25" sap:unicode="false" sap:label="Petition Status" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CaseConclusionDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Case/Petition Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Remarks" Type="Edm.String" MaxLength="400" sap:unicode="false" sap:label="Remarks" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="AnnextureApprHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RefNum"/>
+                    <PropertyRef Name="ZoneCode"/>
+                    <PropertyRef Name="AnnextureCode"/>
+                </Key>
+                <Property Name="RefNum" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Reference Number" sap:updatable="false"/>
+                <Property Name="ZoneCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zonal Branch" sap:updatable="false"/>
+                <Property Name="AnnextureCode" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Annexture Code" sap:updatable="false"/>
+                <Property Name="LatestVersion" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Latest Version" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AnnextureText" Type="Edm.String" MaxLength="600" sap:unicode="false" sap:label="Annexture Text" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Zonal Branch" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LetterDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Letter Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularNum1" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Circular Number" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularDate1" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Circular Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularNum2" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Circular Number" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CircularDate2" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Circular Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CompliDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Compliance Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CompliLatestByDt" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Compliance Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Status" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverId" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Approver ID" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverName" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Approver Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Approver Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApproverComments" Type="Edm.String" MaxLength="400" sap:unicode="false" sap:label="Approver Comments" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedBy" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="User Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedOn" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedAt" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Time" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="AnnextureHeaderToCase" Relationship="ZLG_LABOUR_LAW_SRV.AnnextureApprHeaderToCaseAssoc" FromRole="FromRole_AnnextureApprHeaderToCaseAssoc" ToRole="ToRole_AnnextureApprHeaderToCaseAssoc"/>
+                <NavigationProperty Name="AnnextureHeaderToLetter" Relationship="ZLG_LABOUR_LAW_SRV.AnnextureApprHeaderToLetterAssoc" FromRole="FromRole_AnnextureApprHeaderToLetterAssoc" ToRole="ToRole_AnnextureApprHeaderToLetterAssoc"/>
+            </EntityType>
+            <EntityType Name="Header" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:updatable="false"/>
+                <Property Name="Name" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cadre" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="LabourLawHeaderToLetterAssoc" sap:content-version="1">
+                <End Type="ZLG_LABOUR_LAW_SRV.LabourLawHeader" Multiplicity="0..1" Role="FromRole_LabourLawHeaderToLetterAssoc"/>
+                <End Type="ZLG_LABOUR_LAW_SRV.LabourLawLetter" Multiplicity="0..1" Role="ToRole_LabourLawHeaderToLetterAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_LabourLawHeaderToLetterAssoc">
+                        <PropertyRef Name="RefNum"/>
+                    </Principal>
+                    <Dependent Role="ToRole_LabourLawHeaderToLetterAssoc">
+                        <PropertyRef Name="RefNum"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="LabourLawHeaderToAnnexAssoc" sap:content-version="1">
+                <End Type="ZLG_LABOUR_LAW_SRV.LabourLawHeader" Multiplicity="0..1" Role="FromRole_LabourLawHeaderToAnnexAssoc"/>
+                <End Type="ZLG_LABOUR_LAW_SRV.LabourLawAnnexture" Multiplicity="*" Role="ToRole_LabourLawHeaderToAnnexAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_LabourLawHeaderToAnnexAssoc">
+                        <PropertyRef Name="RefNum"/>
+                    </Principal>
+                    <Dependent Role="ToRole_LabourLawHeaderToAnnexAssoc">
+                        <PropertyRef Name="RefNum"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="LabourLawApprHeaderToAnnexAssoc" sap:content-version="1">
+                <End Type="ZLG_LABOUR_LAW_SRV.LabourLawApprHeader" Multiplicity="0..1" Role="FromRole_LabourLawApprHeaderToAnnexAssoc"/>
+                <End Type="ZLG_LABOUR_LAW_SRV.LabourLawAnnexture" Multiplicity="*" Role="ToRole_LabourLawApprHeaderToAnnexAssoc"/>
+            </Association>
+            <Association Name="LabourLawApprHeaderToLetterAssoc" sap:content-version="1">
+                <End Type="ZLG_LABOUR_LAW_SRV.LabourLawApprHeader" Multiplicity="0..1" Role="FromRole_LabourLawApprHeaderToLetterAssoc"/>
+                <End Type="ZLG_LABOUR_LAW_SRV.LabourLawLetter" Multiplicity="0..1" Role="ToRole_LabourLawApprHeaderToLetterAssoc"/>
+            </Association>
+            <Association Name="AnnextureApprHeaderToCaseAssoc" sap:content-version="1">
+                <End Type="ZLG_LABOUR_LAW_SRV.AnnextureApprHeader" Multiplicity="0..1" Role="FromRole_AnnextureApprHeaderToCaseAssoc"/>
+                <End Type="ZLG_LABOUR_LAW_SRV.AnnextureCases" Multiplicity="*" Role="ToRole_AnnextureApprHeaderToCaseAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_AnnextureApprHeaderToCaseAssoc">
+                        <PropertyRef Name="AnnextureCode"/>
+                        <PropertyRef Name="ZoneCode"/>
+                        <PropertyRef Name="RefNum"/>
+                    </Principal>
+                    <Dependent Role="ToRole_AnnextureApprHeaderToCaseAssoc">
+                        <PropertyRef Name="AnnextureCode"/>
+                        <PropertyRef Name="ZoneCode"/>
+                        <PropertyRef Name="RefNum"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="AnnextureApprHeaderToLetterAssoc" sap:content-version="1">
+                <End Type="ZLG_LABOUR_LAW_SRV.AnnextureApprHeader" Multiplicity="0..1" Role="FromRole_AnnextureApprHeaderToLetterAssoc"/>
+                <End Type="ZLG_LABOUR_LAW_SRV.AnnextureLetter" Multiplicity="0..1" Role="ToRole_AnnextureApprHeaderToLetterAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_AnnextureApprHeaderToLetterAssoc">
+                        <PropertyRef Name="AnnextureCode"/>
+                        <PropertyRef Name="ZoneCode"/>
+                        <PropertyRef Name="RefNum"/>
+                    </Principal>
+                    <Dependent Role="ToRole_AnnextureApprHeaderToLetterAssoc">
+                        <PropertyRef Name="AnnextureCode"/>
+                        <PropertyRef Name="ZoneCode"/>
+                        <PropertyRef Name="RefNum"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="AnnextureHeaderToLetterAssoc" sap:content-version="1">
+                <End Type="ZLG_LABOUR_LAW_SRV.AnnextureHeader" Multiplicity="0..1" Role="FromRole_AnnextureHeaderToLetterAssoc"/>
+                <End Type="ZLG_LABOUR_LAW_SRV.AnnextureLetter" Multiplicity="0..1" Role="ToRole_AnnextureHeaderToLetterAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_AnnextureHeaderToLetterAssoc">
+                        <PropertyRef Name="AnnextureCode"/>
+                        <PropertyRef Name="ZoneCode"/>
+                        <PropertyRef Name="RefNum"/>
+                    </Principal>
+                    <Dependent Role="ToRole_AnnextureHeaderToLetterAssoc">
+                        <PropertyRef Name="AnnextureCode"/>
+                        <PropertyRef Name="ZoneCode"/>
+                        <PropertyRef Name="RefNum"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="AnnextureHeaderToCaseAssoc" sap:content-version="1">
+                <End Type="ZLG_LABOUR_LAW_SRV.AnnextureHeader" Multiplicity="0..1" Role="FromRole_AnnextureHeaderToCaseAssoc"/>
+                <End Type="ZLG_LABOUR_LAW_SRV.AnnextureCases" Multiplicity="*" Role="ToRole_AnnextureHeaderToCaseAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_AnnextureHeaderToCaseAssoc">
+                        <PropertyRef Name="RefNum"/>
+                        <PropertyRef Name="ZoneCode"/>
+                        <PropertyRef Name="AnnextureCode"/>
+                    </Principal>
+                    <Dependent Role="ToRole_AnnextureHeaderToCaseAssoc">
+                        <PropertyRef Name="RefNum"/>
+                        <PropertyRef Name="ZoneCode"/>
+                        <PropertyRef Name="AnnextureCode"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZLG_LABOUR_LAW_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="LabourLawHeaderSet" EntityType="ZLG_LABOUR_LAW_SRV.LabourLawHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="LabourLawLetterSet" EntityType="ZLG_LABOUR_LAW_SRV.LabourLawLetter" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="LabourLawAnnextureSet" EntityType="ZLG_LABOUR_LAW_SRV.LabourLawAnnexture" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="AttachmentSet" EntityType="ZLG_LABOUR_LAW_SRV.Attachment" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="LabourLawApprHeaderSet" EntityType="ZLG_LABOUR_LAW_SRV.LabourLawApprHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="AnnextureHeaderSet" EntityType="ZLG_LABOUR_LAW_SRV.AnnextureHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="AnnextureLetterSet" EntityType="ZLG_LABOUR_LAW_SRV.AnnextureLetter" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="AnnexAttachmentSet" EntityType="ZLG_LABOUR_LAW_SRV.AnnexAttachment" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="AnnextureCasesSet" EntityType="ZLG_LABOUR_LAW_SRV.AnnextureCases" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="AnnextureApprHeaderSet" EntityType="ZLG_LABOUR_LAW_SRV.AnnextureApprHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="HeaderSet" EntityType="ZLG_LABOUR_LAW_SRV.Header" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <AssociationSet Name="AnnextureApprHeaderToLetterAssocSet" Association="ZLG_LABOUR_LAW_SRV.AnnextureApprHeaderToLetterAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AnnextureApprHeaderSet" Role="FromRole_AnnextureApprHeaderToLetterAssoc"/>
+                    <End EntitySet="AnnextureLetterSet" Role="ToRole_AnnextureApprHeaderToLetterAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="AnnextureHeaderToLetterAssocSet" Association="ZLG_LABOUR_LAW_SRV.AnnextureHeaderToLetterAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AnnextureHeaderSet" Role="FromRole_AnnextureHeaderToLetterAssoc"/>
+                    <End EntitySet="AnnextureLetterSet" Role="ToRole_AnnextureHeaderToLetterAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="LabourLawApprHeaderToAnnexAssocSet" Association="ZLG_LABOUR_LAW_SRV.LabourLawApprHeaderToAnnexAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="LabourLawApprHeaderSet" Role="FromRole_LabourLawApprHeaderToAnnexAssoc"/>
+                    <End EntitySet="LabourLawAnnextureSet" Role="ToRole_LabourLawApprHeaderToAnnexAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="AnnextureHeaderToCaseAssocSet" Association="ZLG_LABOUR_LAW_SRV.AnnextureHeaderToCaseAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AnnextureHeaderSet" Role="FromRole_AnnextureHeaderToCaseAssoc"/>
+                    <End EntitySet="AnnextureCasesSet" Role="ToRole_AnnextureHeaderToCaseAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="LabourLawHeaderToLetterAssocSet" Association="ZLG_LABOUR_LAW_SRV.LabourLawHeaderToLetterAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="LabourLawHeaderSet" Role="FromRole_LabourLawHeaderToLetterAssoc"/>
+                    <End EntitySet="LabourLawLetterSet" Role="ToRole_LabourLawHeaderToLetterAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="AnnextureApprHeaderToCaseAssocSet" Association="ZLG_LABOUR_LAW_SRV.AnnextureApprHeaderToCaseAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AnnextureApprHeaderSet" Role="FromRole_AnnextureApprHeaderToCaseAssoc"/>
+                    <End EntitySet="AnnextureCasesSet" Role="ToRole_AnnextureApprHeaderToCaseAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="LabourLawApprHeaderToLetterAssocSet" Association="ZLG_LABOUR_LAW_SRV.LabourLawApprHeaderToLetterAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="LabourLawApprHeaderSet" Role="FromRole_LabourLawApprHeaderToLetterAssoc"/>
+                    <End EntitySet="LabourLawLetterSet" Role="ToRole_LabourLawApprHeaderToLetterAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="LabourLawHeaderToAnnexAssocSet" Association="ZLG_LABOUR_LAW_SRV.LabourLawHeaderToAnnexAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="LabourLawHeaderSet" Role="FromRole_LabourLawHeaderToAnnexAssoc"/>
+                    <End EntitySet="LabourLawAnnextureSet" Role="ToRole_LabourLawHeaderToAnnexAssoc"/>
+                </AssociationSet>
+            </EntityContainer>
+            <atom:link rel="self" href="http://sapbomdev:8000/sap/opu/odata/sap/ZLG_LABOUR_LAW_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://sapbomdev:8000/sap/opu/odata/sap/ZLG_LABOUR_LAW_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

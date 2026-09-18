@@ -1,0 +1,56 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:u="sap.ui.unified" xmlns:uploader="sap.ui.unified.FileUploader" xmlns:f="sap.ui.layout.form" xmlns:t="sap.ui.table" xmlns:core="sap.ui.core">
+    <Dialog id="idOpenDialogExtProperty" title="Extension of Request Property" contentWidth="70%">
+        <content>
+            <VBox>
+                <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="4" adjustLabelSpan="false" emptySpanXL="2" emptySpanL="2" emptySpanM="2" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                    <f:content>
+                        <Label text="Request Number" />
+                        <Input editable="false" value="{ExtQtrDetails>/Reqid}" width="60%" />
+                        <Label text="Given Possession Date" />
+                        <DatePicker editable="false" width="60%" dateValue="{ExtQtrDetails>/PossessionDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+
+                        <Label text="Reason for Extension" />
+                        <TextArea value="{ExtQtrDetails>/Comments}" editable="false" />
+                        <Label text="Next Possession Date" />
+                        <DatePicker editable="false" width="60%" dateValue="{ExtQtrDetails>/ExtensionDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                        <Label text="Download Attachment" design="Standard" visible="true" />
+                        <Button id="targettitle1" type="Emphasized" icon="sap-icon://download" width="50%" press="handledownloadTemplate">
+                            <layoutData>
+                                <l:GridData span="XL5 L5 M5 S5" />
+                            </layoutData>
+                        </Button>
+                        <!-- <Label text="Supporting Document" id="idLblFileAttachExt" design="Standard" />
+                        <u:FileUploader
+                            id="fileUploader"
+                            name="myFileUpload"
+                            uploadUrl="upload/"
+                            tooltip="Upload your file to the local server"
+                            iconOnly="true"
+                            icon="sap-icon://attachment"
+                            change="handleValueChangeExt"
+                            typeMissmatch="handleTypeMissmatchExt"
+                            style="Emphasized"
+                            fileType="jpeg,pdf,jpg"
+                            placeholder="Choose a file for Upload"
+                        /> -->
+                        <Label text="Comments" required="true" />
+                        <TextArea value="{ExtQtrDetails>/Approver1Comment}" />
+                        <!-- <Button text="GO" width="20%" press="onGo" type="Emphasized" /> -->
+                    </f:content>
+                </f:SimpleForm>
+            </VBox>
+        </content>
+        <buttons>
+            <Button text="Approve" type="Accept" press="onPressExtSubmit" />
+            <Button text="Reject" type="Reject" press="onPressExtSubmit" />
+            <Button text="Cancel" press="onPressExtCancel" />
+        </buttons>
+        <!-- <beginButton>
+            <Button text="Approve" press="onPressExtSubmit" />
+        </beginButton>
+        <endButton>
+            <Button text="Reject" press="onPressExtSubmit" />
+        </endButton>
+        <Button text="Cancel" press="onPressExtCancel" /> -->
+    </Dialog>
+</core:FragmentDefinition>

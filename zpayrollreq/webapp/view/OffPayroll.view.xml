@@ -1,0 +1,266 @@
+<mvc:View
+    controllerName="zpayrollreq.controller.OffPayroll"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+        
+            <Page id="page" showHeader="true" title="{i18n>title}" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{OffPayrollLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{OffPayrollLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" navigate="onNavigate" preserveHeaderStateOnScroll="false" alwaysShowContentHeader="false" useIconTabBar="true" headerContentPinnable="true" isChildPage="true">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:expandedHeading>
+                                <Title id="idEmpApptext" text="{i18n>EmployeeNameDetails}" wrapping="true"/>
+                            </uxap:expandedHeading>
+                            <uxap:expandedContent>
+                                <!-- <HBox> -->
+                                    <Text text="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+                                    <Text id="idempAppId" />
+                                <!-- </HBox> -->
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Text text="{i18n>EmployeeNameDetails}" />
+                                <Text id="idEmpApptextsnapped" class="sapMTextBold" wrapping="true"/>
+                            </uxap:snappedContent>
+
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <HBox id="idDesk" justifyContent="SpaceBetween">
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox>
+                                    <HBox>
+                                        <Title text="{i18n>Designation}" wrapping="true"/>
+                                        <Text id="idDesignation" />
+                                    </HBox>
+                                    <HBox>
+                                        <Title text="{i18n>Accountno}" wrapping="true"/>
+                                        <Text id="idAccount" />
+                                    </HBox>
+                                    
+                                </VBox>
+                            </FlexBox>
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox>
+                                    <HBox>
+                                        <Title text="{i18n>Zone}" wrapping="true"/>
+                                        <Text id="idZone" />
+                                    </HBox>
+                                    <HBox>
+                                        <Title text="{i18n>BankBranchCode}" wrapping="true"/>
+                                        <Text id="idBankBranchCode" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </HBox>
+                        <VBox id="idMob">
+                            <FlexBox justifyContent="SpaceBetween">
+                                    <VBox>
+                                        <HBox>
+                                            <Title text="{i18n>Designation}" wrapping="true"/>
+                                            <Text id="idDesignationMob" />
+                                        </HBox>
+                                        <HBox>
+                                            <Title text="{i18n>Accountno}" wrapping="true"/>
+                                            <Text id="idAccountMob" />
+                                        </HBox>
+                                        
+                                    </VBox>
+                                </FlexBox>
+                                <FlexBox justifyContent="SpaceBetween">
+                                    <VBox>
+                                        <HBox>
+                                            <Title text="{i18n>Zone}" wrapping="true"/>
+                                            <Text id="idZoneMob" />
+                                        </HBox>
+                                        <HBox>
+                                            <Title text="{i18n>BankBranchCode}" wrapping="true"/>
+                                            <Text id="idBankBranchCodeMob" />
+                                        </HBox>
+                                    </VBox>
+                                </FlexBox>
+                            </VBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection title="{i18n>OFFICIATINGALLOWANCE}" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="{i18n>OFFICIATINGALLOWANCE}">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm
+                                                id="idClaimform"
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="4"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="0"
+                                                emptySpanL="3"
+                                                emptySpanM="3"
+                                                emptySpanS="3"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                                class="formHiddenTitle"
+                                            >
+                                                <f:content>
+                                                    <!-- <core:Title text="" level="H4"></core:Title> -->
+                                                    <Label text="{i18n>AccountType}" />
+                                                    <Input id="idaccounttype" value="" editable="false" />
+                                                    <Label text="Officiated as cadre" required="true" />
+                                                    <ComboBox id="idofficader" items="{/OfficiatingCadresSet}">
+                                                        <core:Item key="{CadreCode}" text="{CadreDiscription}" />
+                                                    </ComboBox>
+                                                    <Label text="{i18n>Startdate}" required="true" />
+                                                    <DatePicker id="idapplicationmonth" class="sapUiSmallMarginBottom" valueFormat="dd.MM.yyyy" minDate="{SalAdvCreateLocalMDL>/minDateMonthYr}" maxDate="{SalAdvCreateLocalMDL>/maxDateMonthYr}" change="handleStartChange" />
+                                                    <Label text="{i18n>Enddate}" required="true" />
+                                                    <DatePicker id="idenddate" class="sapUiSmallMarginBottom" valueFormat="dd.MM.yyyy" minDate="{SalAdvCreateLocalMDL>/minDateMonthYr}" maxDate="{SalAdvCreateLocalMDL>/maxDateMonthYr}" change="handleEndChange" />
+
+                                                    <Label text="{i18n>RequestForDays}" required="true" />
+                                                    <Input id="idreqdays" value="" liveChange="ondayschange" editable="false" />
+                                                    <!-- <Label text="{i18n>Amount}"/>
+                                                    <Input id="idamount" editable="false"/>  -->
+                                                    <Label text="{i18n>Reason}" />
+                                                    <TextArea id="idreason" value="" />
+                                                </f:content>
+                                            </f:SimpleForm>
+                                            <Panel id="idAttachpanel">
+                                                <!-- <ScrollContainer height='20em' vertical='true' horizontal="false"> -->
+                                                <UploadCollection
+                                                    id="UploadCollection"
+                                                    maximumFilenameLength="55"
+                                                    maximumFileSize="10"
+                                                    multiple="true"
+                                                    sameFilenameAllowed="true"
+                                                    instantUpload="false"
+                                                    fileType="pdf,jpg"
+                                                    noDataDescription="Drop files or use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                    change="onChange"
+                                                    fileDeleted="onFileDeleted"
+                                                    filenameLengthExceed="onFilenameLengthExceed"
+                                                    fileSizeExceed="onFileSizeExceed"
+                                                    typeMissmatch="onTypeMissmatch"
+                                                    uploadComplete="onUploadComplete"
+                                                    beforeUploadStarts="onBeforeUploadStarts"
+                                                    items="{CurtainModel>/AttachmentSet}"
+                                                    uploadUrl="/sap/opu/odata/sap/ZHR_REIM_CURTAIN_SRV/AttachmentSet"
+                                                    uploadEnabled="true"
+                                                >
+                                                    <items>
+                                                        <UploadCollectionItem documentId="" fileName="" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                    </items>
+                                                </UploadCollection>
+                                                <!-- </ScrollContainer> -->
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection titleUppercase="false" title="CLAIM HISTORY">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="CLAIM HISTORY" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <Panel id="idclimeHispanel">
+                                            <ScrollContainer vertical="true">
+                                                <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{oHistoryModel>/}">
+                                                    <columns>
+                                                        <Column demandPopin="true" width="10em" minScreenWidth="Phone">
+                                                            <Text text="{i18n>ReqID}" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                                                            <Text text="Start Date" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                                                            <Text text="End Date" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                                                            <Text text="{i18n>RequestonDate}" />
+                                                        </Column>
+                                                        <!-- <Column demandPopin="true" minScreenWidth="Tablet" width="8em">
+                                                        <Text text = "{i18n>ClainfortheMonthYear}"></Text>
+                                                        </Column> -->
+                                                        <!-- <Column minScreenWidth="Tablet" demandPopin="true" width="6em">
+                                                        <Text text = "{i18n>AmountClaimed}"></Text>
+                                                        </Column> -->
+                                                        <!-- <Column demandPopin="true" minScreenWidth="Small" width="6em">
+                                                        <Text text = "{i18n>SanctionedAmount}"></Text>
+                                                        </Column> -->
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="6em">
+                                                            <Text text="{i18n>ApprovalDate}" />
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="6em">
+                                                            <Text text="{i18n>Status1}" />
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="6em">
+                                                            <Text text="{i18n>RequestDays}" />
+                                                        </Column>
+                                                        <!-- <Column demandPopin="true" minScreenWidth="Tablet" width="8em">
+                                                            <Text text = "Rejection Reason"></Text>
+                                                        </Column> -->
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8em">
+                                                            <Text text="{i18n>Remarks}" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <Text text="{oHistoryModel>RequestId}" wrapping="true"/>
+                                                                <Text text="{path:'oHistoryModel>StartDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}" wrapping="true"/>
+                                                                <Text text="{path:'oHistoryModel>EndDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}" wrapping="true"/>
+                                                                <Text text="{path:'oHistoryModel>RequestedOnDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}" wrapping="true"/>
+                                                                <!-- <Text text="{oHistoryModel>ClaimMonth}"></Text> -->
+                                                                <!-- <Text text="{oHistoryModel>Amount}"></Text> -->
+                                                                <!-- <Text text="{path:'oHistoryModel>CalculatedAmt'}"></Text> -->
+                                                                <Text text="{path:'oHistoryModel>ApprovalDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}" wrapping="true"/>
+                                                                <Text text="{path:'oHistoryModel>ClaimStatus',formatter: '.onStatuschange'}" wrapping="true"/>
+                                                                <Text text="{path:'oHistoryModel>RequestDays'}" wrapping="true"/>
+                                                                <!-- <Text text="{oHistoryModel>RejectionComments}"></Text> -->
+                                                                <Text text="{oHistoryModel>ApproverComments}" wrapping="true"/>
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </ScrollContainer>    
+                                        </Panel>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+               <footer>
+  <Bar id="bar" design="Auto">
+    <contentMiddle />
+    <contentRight>
+      <Button visible="true" id="idBtnSubmit" type="Emphasized" text="{i18n>Submit}" press="onPressSubmit" class="sapUiSizeCompact" />
+      <Button visible="true" id="idBtnCancel" type="Reject" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact" />
+    </contentRight>
+  </Bar>
+</footer>
+
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

@@ -1,0 +1,166 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zpyhrap",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+   "title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"resources": "resources.json",
+		"dataSources": {
+			"mainService": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_HRA_OWN_HOUSE_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+      "HRAownOData": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_HRA_OWN_HOUSE_SRV/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"HraOData": {
+				"uri": "/sap/opu/odata/sap/ZPY_GW_HRA_RENT_REQUESTOR_SRV/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			}
+		}
+	},
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zpyhrap.i18n.i18n"
+        }
+      },
+      "": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {}
+			},
+			"oGlobalModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"preload": false
+			},
+			"HRAownOData": {
+				"dataSource": "HRAownOData",
+				"preload": true
+			},
+			"HraOData": {
+				"dataSource": "HraOData",
+				"preload": true
+			}
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "controlAggregation": "beginColumnPages",
+        "controlId": "layout",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "zpyhrap.view",
+        "clearControlAggregation": false,
+				"bypassed": {
+					"target": "master"
+				}
+      },
+      "routes": [
+        {
+					"name": "master",
+					"pattern": "",
+					"target": "master"
+				},
+				{
+					"pattern": "ownHouse",
+					"name": "ownHouse",
+					"target": [
+						"master",
+						"ownHouse"
+					]
+				},
+				{
+					"pattern": "rentReceipt",
+					"name": "rentReceipt",
+					"target": [
+						"master",
+						"rentReceipt"
+					]
+				}
+      ],
+      "targets": {
+       "master": {
+					"viewLevel": 0,
+					"viewId": "master",
+					"viewName": "Master"
+				},
+				"ownHouse": {
+					"viewName": "OwnHouseHRA",
+					"viewId": "ownHouse",
+					"controlAggregation": "midColumnPages"
+				},
+				"rentReceipt": {
+					"viewName": "RentReceiptHRA",
+					"viewId": "rentReceipt",
+					"controlAggregation": "midColumnPages"
+				}
+			}
+    },
+   "rootView": {
+  "viewName": "zpyhrap.view.View1",
+  "type": "XML",
+  "id": "View1",
+  "async": true
+
+    }
+  }
+}

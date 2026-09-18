@@ -1,0 +1,164 @@
+<mvc:View 
+controllerName="zsuballowdet.controller.Detailview"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+  
+         <Page id="page" showHeader="true" title="{i18n>subAllowanceDetails}" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+               
+                <uxap:ObjectPageLayout id="SubAllowanceLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <!-- <uxap:actions>
+                                <FlexBox>
+                                    <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchU}" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                                     <Button id="idMaSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+
+                                </FlexBox>
+                            </uxap:actions> -->
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {SubAllowanceReqModel>/Name}"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {SubAllowanceReqModel>/Name}"/>
+                                </FlexBox>
+                                
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                     <Title text="PF Number: {SubAllowanceReqModel>/OtherPernr}" wrapping="true"/>
+
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                    <Title text="PF Number: {SubAllowanceReqModel>/OtherPernr}" wrapping="true"/>
+
+                                <!-- <Title text="PF Number:{detaills>/pfNumber} " wrapping="true"/> -->
+                            </uxap:snappedContent>
+                            <!-- <uxap:expandedContent>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                      <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                      <HBox >
+                                    <Title text="{i18n>Designation}"/>
+                                    <Title text="{SubAllowanceReqModel>/CadreDesignation}"/>
+                                    </HBox>
+                                     </FlexBox>
+                                </FlexBox>
+				           </uxap:expandedContent> -->
+
+				
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+                           <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Cadre: {SubAllowanceReqModel>/Cadre} ({SubAllowanceReqModel>/CadreCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            <ObjectStatus text="Zone: {SubAllowanceReqModel>/ZoneText} ({midAcadCreateLocalMDL>/ZoneCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+
+                        </FlexBox>
+
+                           <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Account No: {SubAllowanceReqModel>/AccountNo} ({SubAllowanceReqModel>/AccountType})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            <ObjectStatus text="Branch: {SubAllowanceReqModel>/BranchText} ({SubAllowanceReqModel>/BranchCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                        </FlexBox>
+                        <!-- </layout:VerticalLayout> -->
+                    </uxap:headerContent>
+                    <uxap:sections>
+
+                    <uxap:ObjectPageSection titleUppercase="false" title="{i18n>Requestfm}">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="{i18n>Requestfm}" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <!-- <f:SimpleForm editable="true" id="SubForm" layout="ColumnLayout" 
+                                            labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="10" adjustLabelSpan="true" 
+                                            emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" 
+                                            columnsM="2" singleContainerFullSize="false" > -->
+                                                  <f:SimpleForm id="idClaimform" editable="true" layout="ResponsiveGridLayout" labelSpanXL="2" labelSpanL="6" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false" class="formHiddenTitle">
+                                                <f:content>
+                                                	<!-- <core:Title text=""/> -->
+                                                    <Label text="{i18n>Dateperiod}" required="true"/>
+                                                    <DatePicker   id="startDateID" valueFormat="MM-yyyy" displayFormat="MM-yyyy" change="onDateChange($event,'S')"/> 
+                                                    <Label text="{i18n>Amount}" />
+                                                    <Input id="amountID" editable="false" value="{SubAllowanceReqModel>/Amount}"/>
+                                                    <Label text="{i18n>MAmount}" />
+                                                    <Input id="idSAmount" editable="false" value="{SubAllowanceReqModel>/SubAmt}"/>
+                                                    <!-- <core:Title text="" /> -->
+                                                     <!-- <Label text="End Date" required="true"/>
+                                                    <DatePicker id="endDateID" value="{path:'SubAllowanceReqModel>/EndDate',type:'sap.ui.model.odata.type.Date', formatOptions: {pattern: 'MM/dd/yyyy', UTC:true}, constraints:{displayFormat: 'MM/dd/yyyy'}}"  minDate="{SubAllowanceReqModel>/StartDate}" change="onDateChange($event,'E')" valueFormat="MM/dd/YYYY" displayFormat="MM/dd/YYYY" /> -->
+                                                   <Label text="{i18n>Reason}" required="true" />
+                                                    <TextArea placeholder="Enter Text"  value="{SubAllowanceReqModel>/Reason}" maxLength="20" showExceededText="true" liveChange="onTextAreaChange" id="reasonId" />
+                                                </f:content>
+                                            </f:SimpleForm>
+                                                 <CheckBox id="checkId" text="The information provided above is true" select="onSelect" class="sapUiLargeMarginBegin"></CheckBox>
+                                       <!-- <HBox class="sapUiTinyMarginBegin">
+                                       </HBox> -->
+                                            <!-- Attachment -->
+                                            <UploadCollection id="UploadCollection"
+                                    maximumFilenameLength="50"
+                                        maximumFileSize="10"
+                                        multiple="true"
+                                        sameFilenameAllowed="true"
+                                        instantUpload="false"
+                                        fileType="pdf,jpg"
+                                        noDataDescription="Drop files or use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                        change="onChange"
+                                        fileDeleted="onFileDeleted"
+                                        filenameLengthExceed="onFilenameLengthExceed"
+                                        fileSizeExceed="onFileSizeExceed"
+                                        typeMissmatch="onTypeMissmatch"
+                                        uploadComplete="onUploadComplete"
+                                        beforeUploadStarts="onBeforeUploadStarts"
+                                        items=""
+                                        uploadUrl="/sap/opu/odata/sap/ZPY_GW_SUBSISTENCE_ALLOWANCE_SRV/AttachmentSet"
+                                        uploadEnabled="true">
+                                        <items>
+											<UploadCollectionItem documentId="" fileName="" enableEdit="false"
+												enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false"/>
+										</items>
+									</UploadCollection>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection titleUppercase="false" title="">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="{i18n>History}" titleUppercase="false" >
+                                    <uxap:blocks>
+                                    <!-- <Table/> -->
+                                       
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                    <Bar design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="true" id="idBtnSubmit" type="Accept" text="{i18n>Submit}" press="onPressSubmit" class="sapUiSizeCompact"/>
+                            <Button visible="true" id="idBtnCancel" type="Reject" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact"/>
+                            </contentRight>
+                    </Bar>
+                </footer> 
+
+ 
+                </Page>
+
+</mvc:View>

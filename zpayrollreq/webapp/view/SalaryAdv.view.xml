@@ -1,0 +1,251 @@
+<mvc:View
+    controllerName="zpayrollreq.controller.SalaryAdv"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+        
+            <Page id="page" showHeader="true" title="Salary Advance Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{SalaryAdvLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{SalaryAdvLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:actions>
+                                <!-- <FlexBox> -->
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCozy" press="onPressSwitchUser" />
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSisapUiSizeCozyzeCompact" press="onPressSelfUser" />
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {SalAdvCreateLocalMDL>/Name}" wrapping="true"/>
+                                    <!--<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+                                    <!--</FlexBox>-->
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {SalAdvCreateLocalMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title text="PF Number: {SalAdvCreateLocalMDL>/PfNo}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF Number: {SalAdvCreateLocalMDL>/PfNo}" wrapping="true" />
+                            </uxap:snappedContent>
+                            <uxap:actions>
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnEditVisible}" id="idBtnEdit" type="Emphasized" text="Edit"
+                                    icon="sap-icon://edit" press="onPressEdit"/> -->
+
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnAddVisible}" id="idBtnAdd" type="Emphasized" text="Add"
+                                    icon="sap-icon://add" press="onPressAdd"/> -->
+                            </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Branch: {SalAdvCreateLocalMDL>/BranchText} ({SalAdvCreateLocalMDL>/Branch})" />
+                            <ObjectStatus text="Zone: {SalAdvCreateLocalMDL>/ZoneText} ({SalAdvCreateLocalMDL>/Zzone})"  />
+                        </FlexBox>
+
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Cadre: {SalAdvCreateLocalMDL>/Designation} ({SalAdvCreateLocalMDL>/Cadre})" />
+                            <ObjectStatus text="Account No: {SalAdvCreateLocalMDL>/AccountNo} ({SalAdvCreateLocalMDL>/AccountType})" />
+                        </FlexBox>
+
+                        <!-- </layout:VerticalLayout> -->
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection titleUppercase="false" title="Create Request">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Create Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm
+                                                editable="true"
+                                                id="SalAdvForm"
+                                                layout="ColumnLayout"
+                                                labelSpanXL="5"
+                                                labelSpanL="5"
+                                                labelSpanM="5"
+                                                labelSpanS="10"
+                                                adjustLabelSpan="true"
+                                                emptySpanXL="0"
+                                                emptySpanL="0"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="3"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="false"
+                                                class="sapUiSizeCompact"
+                                            >
+                                                <f:content>
+                                                    <!-- <Label text="Requesting For"/>
+                                                    <ComboBox id="idtypofreq" selectedKey="{SalAdvCreateLocalMDL>/ReqType}" class="disabledInput"
+                                                        valueState="{SalAdvCreateLocalMDL>/ReqTypeVs}">
+                                                        <core:Item key="SELF" text="SELF"/>
+                                                        <core:Item key="OTHERS" text="OTHERS"/>
+                                                    </ComboBox>
+                                                    <Label text="PF No" required="true"/>
+                                                    <Input id="idPFNo" placeholder="Others Emp - PF Number" value="{SalAdvCreateLocalMDL>/PfNo}" 
+                                                        change="onActionPFNo" visible="{SalAdvCreateLocalMDL>/OthersVisible}" maxLength="5"/>
+                                                    <Label text="Name"/>
+                                                    <Input id="idOthName" value="{SalAdvCreateLocalMDL>/Name}" editable="false" visible="{SalAdvCreateLocalMDL>/OthersVisible}"/>
+                                                    <Label text="Branch"/>
+                                                    <Input id="idOthBranch" value="{SalAdvCreateLocalMDL>/Branch}" editable="false" visible="{SalAdvCreateLocalMDL>/OthersVisible}"/>
+                                                    <Label text="Cadre"/>
+                                                    <Input id="idOthCadre" value="{SalAdvCreateLocalMDL>/Cadre}" editable="false" visible="{SalAdvCreateLocalMDL>/OthersVisible}"/>
+                                                    <Label text="Designation"/>
+                                                    <Input id="idOthDesg" value="{SalAdvCreateLocalMDL>/Designation}" editable="false" visible="{SalAdvCreateLocalMDL>/OthersVisible}"/>
+                                                    <Label text="Account No"/>
+                                                    <Input id="idAccountNo" value="{SalAdvCreateLocalMDL>/AccountNo}" editable="false"/>
+                                                    <Label text="Account Type"/>
+                                                    <Input id="idAccountType" value="{SalAdvCreateLocalMDL>/AccountType}" editable="false"/> -->
+                                                    <Label text="Applying for Month" required="true" />
+                                                    <DatePicker
+                                                        id="idAppMonth"
+                                                        minDate="{SalAdvCreateLocalMDL>/minDateMonthYr}"
+                                                        maxDate="{SalAdvCreateLocalMDL>/maxDateMonthYr}"
+                                                        class="disabledInput"
+                                                        editable="{SalAdvCreateLocalMDL>/EnableForm}"
+                                                        valueFormat="MM-yyyy"
+                                                        value="{SalAdvCreateLocalMDL>/MonthYear}"
+                                                        displayFormat="MM-y"
+                                                        change="_onMonthYearSelect"
+                                                        valueState="{SalAdvCreateLocalMDL>/MonthYearVs}"
+                                                    />
+                                                    <!-- <Label text="Last Month Net Salary ({SalAdvCreateLocalMDL>/LastSalaryMonth})"/> -->
+                                                    <Label text="Last Month Net Salary" />
+                                                    <Input id="idLastMonthSal" value="{SalAdvCreateLocalMDL>/LastSalary}" editable="false" />
+                                                    <Label text="Existing Deduction" />
+                                                    <Input id="idExistingDeduction" value="{SalAdvCreateLocalMDL>/ExistDeduction}" editable="false" />
+                                                    <Label text="Existing Gross" />
+                                                    <Input id="idExistingGross" value="{SalAdvCreateLocalMDL>/ExistGross}" editable="false" />
+                                                    <Label text="Maximum Advance Allowed" />
+                                                    <Input id="idMaxAdvSalaryAllow" value="{SalAdvCreateLocalMDL>/MaxAdvAllwd}" editable="false" />
+                                                    <Label text="Salary Advance Requested" required="true" />
+                                                    <Input id="idSalAdv" value="{SalAdvCreateLocalMDL>/ReqstAdvSalary}" valueState="{SalAdvCreateLocalMDL>/SalAdvVs}" change="onActionSalAdv" editable="{SalAdvCreateLocalMDL>/EnableForm}" />
+                                                    <Label text="Reason" required="true" />
+                                                    <TextArea
+                                                        id="idReason"
+                                                        placeholder="Enter Text"
+                                                        growing="true"
+                                                        growingMaxLines="7"
+                                                        valueState="{SalAdvCreateLocalMDL>/ReasonVs}"
+                                                        value="{SalAdvCreateLocalMDL>/Reason}"
+                                                        width="100%"
+                                                        rows="4"
+                                                        maxLength="250"
+                                                        change="onActionSalReason"
+                                                        editable="{SalAdvCreateLocalMDL>/EnableForm}"
+                                                    />
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <!-- <Text text = ""/> -->
+
+                                            <CheckBox text="{i18n>DeclareText_SalAdv}" id="idCheckBoxDeclar" valueState="Information" selected="{SalAdvCreateLocalMDL>/CheckBoxDeclar}" wrapping="true"/>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Claim History" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <ScrollContainer vertical="true">
+                                            <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{SalAdvClaimHistoryModel>/}">
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" width="10rem">
+                                                        <Text text="{i18n>ReqID}" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="{i18n>PFNo}" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="{i18n>ClaimRaisedDate}" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="{i18n>ClaimedMonth}" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="{i18n>AmountClaimed}" />
+                                                    </Column>
+                                                    <!-- <Column >
+                                                        <Text text="{i18n>SanctionedAmount}" />
+                                                    </Column> -->
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="{i18n>AprovalDate}" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="{i18n>Status}" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Remarks" />
+                                                    </Column>
+                                                    <!-- <Column minScreenWidth="Tablet" demandPopin="true">
+                                                        <Text text="{i18n>CBSStatus}" />
+                                                    </Column> -->
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <Text text="{path: 'SalAdvClaimHistoryModel>ReqId', formatter: 'zpayrollreq.model.formatter.typeFontChange'}" wrapping="true"/>
+                                                            <!-- <Text text="{path: 'SalAdvClaimHistoryModel>RequestDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}"></Text> -->
+                                                            <Text text="{path: 'SalAdvClaimHistoryModel>PfNo', formatter: 'zpayrollreq.model.formatter.trimPernr'}" wrapping="true"/>
+                                                            <Text text="{path: 'SalAdvClaimHistoryModel>ReqPunchDate', formatter: 'zpayrollreq.model.formatter.formatDate'}" wrapping="true"/>
+                                                            <Text text="{SalAdvClaimHistoryModel>MonthYear}" wrapping="true"/>
+                                                            <Text text="{SalAdvClaimHistoryModel>ReqstAdvSalary}" wrapping="true"/>
+                                                            <!-- <Text text="{path: 'SalAdvClaimHistoryModel>SanctionAmt', formatter: 'zpayrollreq.model.formatter.formatSanctionAmt'}"></Text> -->
+                                                            <Text text="{path: 'SalAdvClaimHistoryModel>ProcessDate', formatter: 'zpayrollreq.model.formatter.formatDate'}" wrapping="true"/>
+                                                            <Text text="{path: 'SalAdvClaimHistoryModel>ReqForStatus', formatter: 'zpayrollreq.model.formatter.formatStatus'}" wrapping="true"/>
+                                                            <Text text="{SalAdvClaimHistoryModel>RejectReason}" wrapping="true"/>
+                                                            <!-- <Text text="{path: 'SalAdvClaimHistoryModel>CbsStatus', formatter: 'zpayrollreq.model.formatter.formatCBSStatus'}"></Text> -->
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </ScrollContainer>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <footer>
+  <Bar id="bar" design="Auto">
+    <contentMiddle />
+    <contentRight>
+      <Button visible="{SalAdvCreateLocalMDL>/SubmitVisible}" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" />
+      <Button visible="{SalAdvCreateLocalMDL>/SubmitVisible}" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" />
+    </contentRight>
+  </Bar>
+</footer>
+
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

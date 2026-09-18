@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">	
+<Dialog contentWidth="30rem" title="Zone Search">
+<Label text ="Zone" class="sapUiSmallMarginBegin"/>
+<Input id="idSrchPf" class="sapUiTinyMargin" width="20rem"  change="onSearchZone"></Input>
+<Label/>
+<Label text ="Zone Description" class="sapUiSmallMarginBegin"/>
+<Input id="idSPf" class="sapUiTinyMargin " width="20rem"  change="onSearchZone"></Input>
+
+
+	<Table noDataText="{i18n>No Data}" growing="true" growingThreshold="20" class="sapUiMediumMarginTop" growingScrollToLoad="true" 
+	 id="idtable"
+		items="{oZoneModel>/}" >
+        	
+		<ColumnListItem id="template" press="onConfirmZone" type="Active"> 
+		<cells>
+                <Text text="{oZoneModel>Zzone}"/>
+                <Text text="{oZoneModel>ZzoneText}"/>    
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column width="5rem">
+				<header>
+					<Text text="Zone"/>
+				</header>
+			</Column>
+			<Column width="6rem">
+				<header>
+					<Text text="Zone Description"/>
+				</header>
+			</Column>
+		</columns>
+	</Table>
+	<endButton ><Button text="Cancel" type="Emphasized" press="fnCancelZone"></Button></endButton>
+    </Dialog>
+
+</core:FragmentDefinition>

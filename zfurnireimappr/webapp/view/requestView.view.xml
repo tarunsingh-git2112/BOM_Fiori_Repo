@@ -1,0 +1,458 @@
+<mvc:View controllerName="zfurnireimappr.controller.requestView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m" displayBlock="true"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+
+    <!-- View-scoped CSS to allow multi-line wrapping inside sap.ui.table cells -->
+    <html:style>
+        .sapUiTableCell .sapMText,
+        .sapUiTableCell .sapMTextMaxLine {
+            white-space: normal;   /* allow wrap (table defaults to nowrap) */
+            overflow: visible;     /* avoid clipping */
+        }
+        /* Optional: make read-only Inputs (if any left) truly full-width */
+        .sapUiTableCell .sapMInputBaseReadonly,
+        .sapUiTableCell .sapMInputBaseDisabled {
+            width: 100%;
+        }
+    </html:style>
+
+    <App id="app">
+        <pages>
+            <Page id="page" title="Request Form" showNavButton="false" navButtonPress="onPressNavBack" enableScrolling="true">
+
+                <f:SimpleForm>
+                    <Title text="Submit Details" level="H1" textAlign="Center" class="bold h3"/>
+                </f:SimpleForm>
+
+                <FlexBox direction="Column" class="sapUiLargeMarginBegin sapUiSmallMarginTop sapUiLargeMarginEnd" visible="{oGlobalModel>/NotHD}">
+                    <html:label>
+                        <html:p>
+                            I request you to provide me the following furniture items as per the Tax Invoice enclosed in the name of Bank of Maharashtra
+                            <Text text="{oLocalMDL>/Name}" width="auto" class="uline bold"/>
+                            (name of the staff) with Bank's GST details and reimburse me the amount to my A/C No.
+                            <Text text="{oLocalMDL>/AccountNo}" width="auto" class="uline bold"/>.
+                        </html:p>
+                    </html:label>
+                </FlexBox>
+
+                <!-- Data Table -->
+                <t:Table id="idReqTable" visible="true" rows="{oTabModel>/}" alternateRowColors="true" selectionMode="None" enableBusyIndicator="true" ariaLabelledBy="title">
+
+                    <t:columns>
+
+                        <t:Column autoResizable="true" width="5rem">
+                            <Label text="S.No" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>Rowno}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" width="12rem">
+                            <Label text="Category Name" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>CategoryName}" tooltip="{oTabModel>CategoryName}" wrapping="true" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" width="14rem">
+                            <Label text="Item Name" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>ItemName}" tooltip="{oTabModel>ItemName}" wrapping="true" maxLines="2"/>
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Items}" width="18rem">
+                            <Label text="Items Description" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>ItemDesc}" tooltip="{oTabModel>ItemDesc}" wrapping="true" maxLines="3"/>
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column sortProperty="ItemIssueBranch" filterProperty="ItemIssueBranch" autoResizable="true" visible="{oGlobalModel>/PrevVRS}" width="14rem">
+                            <Label text="Name of the Branch (where you availed facility)" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>ItemIssueBranch}" tooltip="{oTabModel>ItemIssueBranch}" wrapping="true" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column sortProperty="DtAvailFacility" filterProperty="DtAvailFacility" autoResizable="true" visible="{oGlobalModel>/PrevVRS}" width="10rem">
+                            <Label text="Date of Availing Facility" wrapping="true"/>
+                            <t:template>
+                                <DatePicker value="{path:'oTabModel>DtAvailFacility', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" editable="false"/>
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/PrevVRS}" width="12rem">
+                            <Label text="Scale (At the time of availing facility)" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>ScaleAvailFacility}" tooltip="{oTabModel>ScaleAvailFacility}" wrapping="true" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" width="10rem">
+                            <Label text="Basic Cost (INR)" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>BasicCost}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/PrevFur1}" width="10rem">
+                            <Label text="Eligible for Restoration" wrapping="true"/>
+                            <t:template>
+                                <CheckBox id="idcheck" selected="{oTabModel>EligForRestoration}" select="onchangeEligforRest" enabled="{oTabModel>RestorationFlag}"/>
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column sortProperty="DateOfRestoration" filterProperty="DateOfRestoration" autoResizable="true" visible="{oGlobalModel>/PrevFur1}" width="10rem">
+                            <Label text="Date of Restoration (If restored)" wrapping="true"/>
+                            <t:template>
+                                <DatePicker dateValue="{oTabModel>DateOfRestoration}" editable="false"/>
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Common}" width="10rem">
+                            <Label text="SGST (INR)" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>Sgst}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Common}" width="10rem">
+                            <Label text="CGST (INR)" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>Cgst}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Common}" width="10rem">
+                            <Label text="IGST (INR)" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>Igst}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Common}" width="11rem">
+                            <Label text="Total GST (INR)" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>TotalItemGst}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Common}" width="11rem">
+                            <Label text="Total Cost (INR)" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>TotalItemCost}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Common}" width="16rem">
+                            <Label text="Vendor's Name" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>VendorsName}" tooltip="{oTabModel>VendorsName}" wrapping="true" maxLines="2"/>
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Common}" width="14rem">
+                            <Label text="Vendor's GST Number" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>VendorsGstin}" tooltip="{oTabModel>VendorsGstin}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Common}" width="10rem">
+                            <Label text="HSN Code" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>VendorsHsn}" tooltip="{oTabModel>VendorsHsn}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Quotation}" width="12rem">
+                            <Label text="Vendor City" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>VendorsCity}" tooltip="{oTabModel>VendorsCity}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Quotation}" width="14rem">
+                            <Label text="Vendor's Bank Name" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>VendorsBankName}" tooltip="{oTabModel>VendorsBankName}" wrapping="true"/>
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Quotation}" width="16rem">
+                            <Label text="Vendor's Bank Branch Name" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>VendorsBankBrName}" tooltip="{oTabModel>VendorsBankBrName}" wrapping="true"/>
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Quotation}" width="12rem">
+                            <Label text="Vendor's Bank A/C No." wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>VendorsBankAccNo}" tooltip="{oTabModel>VendorsBankAccNo}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column sortProperty="IfscCode" filterProperty="IfscCode" autoResizable="true" visible="{oGlobalModel>/Quotation}" width="12rem">
+                            <Label text="IFSC Code" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>IfscCode}" tooltip="{oTabModel>IfscCode}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column sortProperty="AmtToBeRecovered" filterProperty="AmtToBeRecovered" visible="{oGlobalModel>/PrevFur1}" autoResizable="true" width="12rem">
+                            <Label text="Amount to be Recovered" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>AmtToBeRecovered}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column sortProperty="VrsAmtRec" filterProperty="VrsAmtRec" visible="{oGlobalModel>/PrevVRS1}" autoResizable="true" width="12rem">
+                            <Label text="Amount to be Recovered" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>VrsAmtRec}" />
+                            </t:template>
+                        </t:Column>
+
+                        <!-- ROSW Amount: stays Input because it can be editable based on ClaimStatus -->
+                        <t:Column sortProperty="RoseAmount" filterProperty="RoseAmount" visible="{oGlobalModel>/DRVRS}" autoResizable="true" width="14rem">
+                            <Label text="ROSW Amount to be Restored" wrapping="true"/>
+                            <t:template>
+                                <Input value="{oTabModel>RoseAmount}" editable="{= ${oPayloadMDL>/ClaimStatus} !== 'APPROVED'}" change="onChangeRoseAmt" width="100%"/>
+                            </t:template>
+                        </t:Column>
+
+                        <!-- HD Screen Fields -->
+                        <t:Column sortProperty="ItemIssueZone" filterProperty="ItemIssueZone" autoResizable="true" visible="{oGlobalModel>/HData}" width="12rem">
+                            <Label text="Item Issue Zone" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>ItemIssueZone}" tooltip="{oTabModel>ItemIssueZone}" wrapping="true"/>
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column sortProperty="ItemIssueBranch" filterProperty="ItemIssueBranch" autoResizable="true" visible="{oGlobalModel>/HData}" width="14rem">
+                            <Label text="Item Issue Branch" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>ItemIssueBranch}" tooltip="{oTabModel>ItemIssueBranch}" wrapping="true"/>
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column sortProperty="DtAvailFacility" filterProperty="DtAvailFacility" visible="{oGlobalModel>/HData}" autoResizable="true" width="10rem">
+                            <Label text="Date of Availing Furniture" wrapping="true"/>
+                            <t:template>
+                                <DatePicker value="{path:'oTabModel>DtAvailFacility', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" editable="false"/>
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column sortProperty="ScaleAvailFacility" filterProperty="ScaleAvailFacility" visible="{oGlobalModel>/HData}" autoResizable="true" width="14rem">
+                            <Label text="Scale (at the time of Availing Furniture)" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oTabModel>ScaleAvailFacility}" tooltip="{oTabModel>ScaleAvailFacility}" wrapping="true"/>
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/Quotation}" width="12rem">
+                            <Label text="Quotation Attached" wrapping="true"/>
+                            <t:template>
+                                <Link text="{oTabModel>Attach/FileName}" press="handleLinkDependentPress"/>
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" visible="{oGlobalModel>/BAttach}" width="12rem">
+                            <Label text="Bill Attached" wrapping="true"/>
+                            <t:template>
+                                <Link text="{oTabModel>BRAttach/FileName}" press="handleLinkBRPress"/>
+                            </t:template>
+                        </t:Column>
+
+                    </t:columns>
+                </t:Table>
+
+                <!-- Summary / Totals Form -->
+                <f:SimpleForm id="SimpleForm" editable="true" layout="ResponsiveGridLayout"
+                    labelSpanXL="2" labelSpanL="3" labelSpanM="4" labelSpanS="12"
+                    adjustLabelSpan="false" emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0"
+                    columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                    <f:content>
+                        <Label text="Completed Attempts" />
+                        <Text text="{oLocalMDL>/CurrentAttempts}" visible="{oGlobalModel>/HData}" />
+
+                        <Label text="Restoration Attempts" />
+                        <Text text="{oLocalMDL>/RestorationAttempst}" visible="{oGlobalModel>/HData}" />
+
+                        <Label text="Total Basic Cost (INR)" />
+                        <Text text="{oLocalMDL>/TotalBasicCost}" />
+
+                        <Label text="GST(INR)" />
+                        <Text text="{oLocalMDL>/TotalGst}" visible="{oGlobalModel>/Common}" />
+
+                        <Label text="Total Cost (INR)" />
+                        <Text text="{oLocalMDL>/TotalCost}" visible="{oGlobalModel>/Common}" />
+
+                        <Label text="Total Restored Cost (INR)" />
+                        <Text text="{oLocalMDL>/TotalAmtToBeRestored}" visible="{oGlobalModel>/PrevFur1}" />
+
+                        <Label text="Total Recovered Cost (INR)" />
+                        <Text text="{oLocalMDL>/TotalAmtToBeRecovered}" visible="{oGlobalModel>/PrevVRS1}" />
+
+                        <Label text="Current Year Depreciation (INR)" />
+                        <Text text="{oLocalMDL>/CurrYearDepreciation}" visible="{oGlobalModel>/PrevFur1}" />
+
+                        <Label text="Payment Date" />
+                        <DatePicker
+                            value="{path:'oLocalMDL>/PaymentDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                            visible="{= ${oGlobalModel>/Tab} === 'UPDATE PAYMENT LIST'}"
+                            editable="{= ${oPayloadMDL>/ClaimStatus} === 'APPROVED'}" />
+
+                        <Label text="Payment Received" />
+                        <ComboBox selectedKey="{oLocalMDL>/PaymentReceived}"
+                                  visible="{= ${oGlobalModel>/Tab} === 'UPDATE PAYMENT LIST'}"
+                                  editable="{= ${oPayloadMDL>/ClaimStatus} === 'APPROVED'}">
+                            <core:Item text="Yes" key="Yes"/>
+                            <core:Item text="No" key="No"/>
+                        </ComboBox>
+
+                        <Label text="Bill Received" />
+                        <ComboBox selectedKey="{oLocalMDL>/BiilsReceived}"
+                                  visible="{oGlobalModel>/QuotUp}"
+                                  editable="{= ${oPayloadMDL>/ClaimStatus} === 'APPROVED'}">
+                            <core:Item text="Yes" key="Yes"/>
+                            <core:Item text="No" key="No"/>
+                        </ComboBox>
+
+                        <Label text="Recommending Authority" />
+                        <Text text="{oLocalMDL>/Approver1}" visible="{oGlobalModel>/a1Recom}" />
+
+                        <Label text="Recommending Authority" />
+                        <Text text="{oLocalMDL>/QuotationApprover1}" visible="{oGlobalModel>/q1Recom}" />
+
+                        <Label text="Recommending Authority Remarks" />
+                        <TextArea value="{oLocalMDL>/Approver1Comments}" editable="false" visible="{oGlobalModel>/c1Recom}" width="50%"/>
+
+                        <Label text="Sanction Authority" />
+                        <Text text="{oLocalMDL>/Approver2}" visible="{oGlobalModel>/a2Recom}" />
+
+                        <Label text="Sanction Authority" />
+                        <Text text="{oLocalMDL>/QuotationApprover2}" visible="{oGlobalModel>/q2Recom}" />
+
+                        <Label text="Sanction Authority Remarks" />
+                        <TextArea value="{oLocalMDL>/Approver2Comments}" editable="false" visible="{oGlobalModel>/c2Recom}" width="50%"/>
+                    </f:content>
+                </f:SimpleForm>
+
+                <Panel visible="{oGlobalModel>/HisBRQ}">
+                    <f:SimpleForm class="sapUiSmallMarginTop">
+                        <Title text="History" level="H3" textAlign="Center" class="bold h3"/>
+                    </f:SimpleForm>
+
+                    <Table id="idTable1" fixedLayout="false" alternateRowColors="true" class="sapUiSmallMarginBottom" mode="None" items="{oHListModel>/}" sticky="ColumnHeaders">
+                        <columns>
+                            <Column minScreenWidth="Phone" demandPopin="true">
+                                <Text text="SNo" wrapping="true" />
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true">
+                                <Text text="Category Name" wrapping="true" />
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true">
+                                <Text text="Item Name" wrapping="true" />
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true">
+                                <Text text="Item Issue Branch" wrapping="true" />
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true">
+                                <Text text="Basic Cost (INR)" wrapping="true" />
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true">
+                                <Text text="Date of Availing Furniture" wrapping="true" />
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true">
+                                <Text text="Scale (at the time of Availing Furniture)" wrapping="true" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem type="Inactive" press="onDisplayCase">
+                                <cells>
+                                    <Text text="{oHListModel>Rowno}"/>
+                                    <Text text="{oHListModel>CategoryName}"/>
+                                    <Text text="{oHListModel>ItemName}"/>
+                                    <Text text="{oHListModel>ItemIssueBranch}"/>
+                                    <Text text="{oHListModel>BasicCost}"/>
+                                    <Text text="{path:'oHListModel>DtAvailFacility', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                                    <Text text="{oHListModel>ScaleAvailFacility}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+                <f:SimpleForm visible="{oGlobalModel>/NotHD}">
+                    <Title text="Summary" level="H3" textAlign="Center" class="bold h3"/>
+                </f:SimpleForm>
+
+                <content>
+                    <FlexBox direction="Column" class="sapUiLargeMarginBegin sapUiSmallMarginTop sapUiLargeMarginEnd" visible="{oGlobalModel>/NotHD}">
+                        <Text text="{i18n>Consider}" class="sapUiTinyMarginBottom"/>
+                        <Text text="{i18n>Recover}" class="sapUiLargeMarginBegin sapUiSmallMarginBottom"/>
+                        <Text text="{i18n>Undertake}" class="sapUiTinyMarginBottom"/>
+                        <Text text="{i18n>Request}" class="sapUiTinyMarginBottom"/>
+                    </FlexBox>
+                </content>
+
+                <Label text="{i18n>Spouse}" class="sapUiLargeMarginBegin sapUiLargeMarginTop bold" visible="{oGlobalModel>/NotHD}"/>
+                <ComboBox change="handleSelectionChange" selectedKey="{oLocalMDL>/SpouseInBom}" width="8%" class="sapUiTinyMarginBegin sapUiLargeMarginTop" editable="false" visible="{oGlobalModel>/NotHD}">
+                    <core:Item text="Yes" key="Y"/>
+                    <core:Item text="No" key="N"/>
+                </ComboBox>
+
+                <f:SimpleForm id="SimpleForm3" editable="true" layout="ResponsiveGridLayout" labelSpanXL="2" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="1" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false" visible="{oGlobalModel>/NotHD}">
+                    <f:content>
+                        <Label text="PF Number" visible="{oGlobalModel>/SpouseY}"/>
+                        <Text text="{oLocalMDL>/SpousePernr}" visible="{oGlobalModel>/SpouseY}"/>
+
+                        <Label text="Name" visible="{oGlobalModel>/SpouseY}"/>
+                        <Text text="{oLocalMDL>/SpouseName}" visible="{oGlobalModel>/SpouseY}"/>
+
+                        <Label text="Place of Posting" visible="{oGlobalModel>/SpouseY}"/>
+                        <Text text="{oLocalMDL>/SpousePlacePosting}" visible="{oGlobalModel>/SpouseY}"/>
+                        <Label/>
+                    </f:content>
+                </f:SimpleForm>
+
+                <VBox>
+                    <Label required="true" text="Declaration:" />
+                    <CheckBox text="{i18n>Declare}" class="bold sapUiSmallMarginBegin" editable="false" selected="{oLocalMDL>/Declaration}" visible="{oGlobalModel>/NotHD}"/>
+                    <CheckBox text="{i18n>DecHD1}" class="bold sapUiSmallMarginBegin" selected="{oLocalMDL>/HistDeclaration1}" editable="false" visible="{oGlobalModel>/HData}"/>
+                    <CheckBox text="{i18n>DecHD2}" class="bold sapUiSmallMarginBegin" selected="{oLocalMDL>/HistDeclaration2}" editable="false" visible="{= ${oLocalMDL>/HistDeclaration2} === true}"/>
+                    <CheckBox text="{i18n>DecDRVRS}" class="bold sapUiSmallMarginBegin" selected="{oLocalMDL>/DeclarationDrVrs}" editable="false" visible="{oGlobalModel>/DRVRSDec}"/>
+                    <CheckBox text="{i18n>DecQuo}" class="bold sapUiSmallMarginBegin" selected="{oLocalMDL>/DeclarationQuot}" editable="false" visible="{oGlobalModel>/QuoDec}"/>
+                </VBox>
+
+                <footer>
+                    <Bar design="Auto">
+                        <contentMiddle />
+                        <contentLeft>
+                            <Button id="idBack" type="Emphasized" text="Back" press="onPressNavBack" class="sapUiSizeCompact" visible="{oGlobalModel>/Back}"/>
+                        </contentLeft>
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idPreview" type="Emphasized" text="Preview Sanction Letter" press="onPressPreview" visible="{oGlobalModel>/SLetter}" class="sapUiSizeCompact"/>
+                            <Button id="idBtnApprove" type="Accept" visible="{= ${oPayloadMDL>/ClaimStatus} === 'PENDING' }" text="Approve" press="onPressApprove" class="sapUiSizeCompact"/>
+                            <Button id="idBtnReject" type="Reject" visible="{= ${oPayloadMDL>/ClaimStatus} === 'PENDING' }" text="Reject" press="onPressReject" class="sapUiSizeCompact"/>
+                            <Button id="idBtnSubmit" type="Accept" visible="{= ${oGlobalModel>/Tab} === 'UPDATE PAYMENT LIST'}" enabled="{= ${oPayloadMDL>/ClaimStatus} === 'APPROVED'}" text="Submit" press="onPressSubmit" class="sapUiSizeCompact"/>
+                            <Button id="idBtnCancel" type="Reject" visible="{= ${oGlobalModel>/Tab} === 'UPDATE PAYMENT LIST'}" enabled="{= ${oPayloadMDL>/ClaimStatus} === 'APPROVED'}" text="Cancel" press="onPressCancel" class="sapUiSizeCompact"/>
+                        </contentRight>
+                    </Bar>
+                </footer>
+
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

@@ -1,0 +1,182 @@
+<mvc:View
+    controllerName="zpayrolapproval.controller.LoanDedAppr"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>          
+<App>
+            <Page id="page" showHeader="true" title="Loan Deduction Request Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <Toolbar class="sapUiTinyMarginTop">
+                <core:HTML id="idScrollText" class="sapUITinyMarginEnd"></core:HTML>
+                </Toolbar>
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">                 
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center" >               
+                                    <HBox >
+                                    <Title text="{i18n>EMPName}"/>
+                                    <Title text="{LoanCreateLocalMDL>/Name}"/>
+                                    </HBox>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                       <HBox >    
+                                      <Title text="{i18n>EMPName}"/>
+                                    <Title text="{LoanCreateLocalMDL>/Name}"/>
+                                    </HBox>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                      <HBox >
+                                    <Title text="{i18n>PFNUMBER}"/>
+                                    <Title text="{LoanCreateLocalMDL>/Pernr}"/>
+                                    </HBox>
+
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                     <HBox >
+                                    <Title text="{i18n>PFNUMBER}"/>
+                                    <Title text="{LoanCreateLocalMDL>/Pernr}"/>
+                                    </HBox>
+
+                            </uxap:snappedContent>
+                           
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                            <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="{i18n>Designation}{LoanCreateLocalMDL>/CadreText}({LoanCreateLocalMDL>/CadreCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus2" text="{i18n>Zone}{LoanCreateLocalMDL>/ZoneText}({LoanCreateLocalMDL>/ZoneCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus3" text="{i18n>Accountno}{LoanCreateLocalMDL>/AccountNo}({LoanCreateLocalMDL>/AccountType})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus4" text="{i18n>Branch}{LoanCreateLocalMDL>/BranchName}({LoanCreateLocalMDL>/BranchCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" title=" Requester Information" showTitle="true">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Requester Information" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox id="VBox">
+                                         <Table id="idSubscriptionTable" inset="false"  mode="None" class="sapUiSizeCompact">
+                                                <headerToolbar>
+                                                    <OverflowToolbar id="OverflowToolbar">
+                                                        <content>
+                                                            <Title id="Title" text="Declared Loan" level="H4"/>
+                                                            <ToolbarSpacer id="ToolbarSpacer"/> 
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                <Column  >
+                                                      <header>
+                                                           <Label  design="Bold" text="Loan Type" width="20rem" />
+                                                      </header>
+                                                </Column>
+                                                    <Column  >
+                                                        <Text id="Text_StartDate" text="Start Date" />
+                                                    </Column>
+                                                    <Column  >
+                                                        <Text id="Text_EndDate" text="End Date" />
+                                                    </Column>
+                                                    <Column  >
+                                                        <Text id="Text_Bal" text="Account  Number" />
+                                                    </Column>
+                                                    <Column  >
+                                                        <Text id="Text_EMI" text="EMI" />
+                                                    </Column> 
+
+                                                   <Column >
+                                                    <Text id="Text_Reason" text="Reason" />
+                                                   </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem id="ColumnListItem">
+                                                        <cells>
+                                                        
+                                                            <Text  text="{LoanCreateLocalMDL>/Lgtxt}" ></Text>
+                                                            <Text   text="{path:'LoanCreateLocalMDL>/Begda',  type: 'sap.ui.model.type.DateTime', formatOptions: {UTC:true,pattern: 'dd MMMM yyyy '} }" ></Text>
+                                                           <Text   text="{path:'LoanCreateLocalMDL>/Endda',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true,pattern: 'dd MMMM yyyy '} }" ></Text>
+                                                            <Text  text="{LoanCreateLocalMDL>/Zuord}"  ></Text>
+                                                            <Text  text="{LoanCreateLocalMDL>/Betrg}"  ></Text>
+                                                             <Text  text="{LoanCreateLocalMDL>/ReqReason}"  ></Text>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+
+
+                                                   <!-- <f:SimpleForm editable="true" id="New_LoanDeductionForm" layout="ColumnLayout" 
+                                                emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" 
+                                                columnsM="2" singleContainerFullSize="false" class="sapUiSizeCompact" >
+                                                <f:content>
+                                                <Label id="id_Reasonabel" text="Reason" required="true"/>
+                                                   <TextArea placeholder="Enter Text"  value=""  showExceededText="true"  id="reasonId" editable="false" />
+                                               </f:content>
+                                               </f:SimpleForm> -->
+                                                
+                                                   <!-- <MessageStrip id="idMessageupload" text="Kindly do not upload files other than .PDF and .JPG" type="Warning"
+										        showIcon="true" showCloseButton="false" class="sapUiTinyMarginTop"/> -->
+             <UploadCollection items="{AttachModel>/}">
+				<toolbar>
+					<OverflowToolbar id="myId">
+						<Title id="attachmentTitle"  level="H2" text="Attchaments"/>
+						<ToolbarSpacer />	
+					</OverflowToolbar>
+				</toolbar>
+				<items>
+					<UploadCollectionItem
+						fileName="{AttachModel>FileName}"
+						mimeType="{AttachModel>/MimeType}"
+						url="{AttachModel>/Url}"
+						enableEdit="false"
+						enableDelete="false"
+						visibleDelete="false"
+						visibleEdit="false"
+                        press="handleLinkPress">
+                    	<statuses>
+                                <ObjectStatus title="{i18n>UploadedOn}"
+								text="{path:'AttachModel>CreateDate',type:'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd MMMM yyyy '} }"/>
+						</statuses>
+
+					</UploadCollectionItem>
+				</items>
+			</UploadCollection>
+
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>            
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+
+
+                 <footer>
+                   <OverflowToolbar>
+				<ToolbarSpacer/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/> 
+                       	</OverflowToolbar>
+                </footer>
+
+            </Page>
+</App>
+
+</mvc:View>

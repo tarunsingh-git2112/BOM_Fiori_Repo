@@ -1,0 +1,11 @@
+<mvc:View controllerName="zencashdonation.controller.Main"
+  xmlns="sap.m"
+  xmlns:semantic="sap.m.semantic"
+  xmlns:mvc="sap.ui.core.mvc">
+  <semantic:MasterPage id="page" title="PL Encashment/Donation" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+    <semantic:content>
+      <Button id="idDonation" type="{MainLocalMDL>/DonateBtnType}" width="100%" press="onPressDonate" text="{i18n>Donation}"></Button>
+      <Button id="idEncashment" type="{MainLocalMDL>/EncashBtnType}" width="100%" press="onPressEncash" text="{i18n>Encashment}"></Button>
+    </semantic:content>
+  </semantic:MasterPage>
+</mvc:View>

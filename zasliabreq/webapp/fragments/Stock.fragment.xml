@@ -1,0 +1,95 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:footerbar="sap.ushell.ui.footerbar" xmlns:layout="sap.ui.layout" xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" xmlns:ui="sap.ui.table" xmlns:uxap="sap.uxap" displayBlock="true">
+   <Panel>
+      <ScrollContainer vertical="true">
+         <Table id="idTable" inset="true" items="{oViewModel>/Shares/results}" growing="true" growingThreshold="50" mode="SingleSelectLeft" selectionChange="onTableRowSelect">
+            <headerToolbar>
+               <OverflowToolbar>
+                  <content>
+                     <Title text="Shares Details" level="H2" />
+                  </content>
+                  <ToolbarSpacer />
+                  <Button id="idModifyBtn" visible="{oModle>/setVisible}" text="Modify" enabled="false" press="handleModifySharesItem" icon="sap-icon://edit" type="Accept" />
+                  <Button id="idDeleteItem" visible="{oModle>/setVisible}" text="Delete" press="onDeleteItem" enabled="false"  icon="sap-icon://delete" type="Reject" />
+            <Button visible="true" id="idExport" text="Export to Excel" press="onpressExport" enabled="true"  type="Accept" />
+               </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+            <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Share Type" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Opening Balance" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Type of securities" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="other securities" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Purchase/Sale Date" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Shares/Units" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Description" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Company Name" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Held in Name of" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Purchase/Sale Value" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Total Purchase/Sale Value" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Source of Funds" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="others Source" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Is Co. App related" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Dealing with Co." wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Profit/Loss" wrapping="true"/>
+               </Column>
+               <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                  <Text text="Closing position" wrapping="true"/>
+               </Column>
+            </columns>
+            <items>
+               <ColumnListItem type="Inactive">
+                  <cells>
+                  <Input value="{oViewModel>ShareType}" editable="false" width="8rem"/>
+                     <Input value="{oViewModel>OpeningBalanceFy}" editable="false" width="8rem"/>
+                     <Input editable="false" value="{oViewModel>SecurityType}" width="8rem"/>
+                     <Input editable="false" value="{oViewModel>OtherSecurity}" width="8rem"/>
+                     <DatePicker value="{path: 'oViewModel>PurchaseDate'}" editable="false" width="8rem"/> 
+                     <Input editable="false" value="{oViewModel>NoOfShares}" width="8rem"/>
+                     <Input editable="false" value="{oViewModel>ShareDescrip}" width="8rem"/>
+                     <Input editable="false" value="{oViewModel>CompanyName}" width="8rem"/>
+                     <Input editable="false" value="{oViewModel>SelfFamMember}" width="8rem"/>
+                     <Input editable="false" value="{oViewModel>EachShareValue}" width="8rem"/>
+                     <Input editable="false" value="{oViewModel>TotShareValue}" width="8rem"/>
+                     <Input editable="false" value="{oViewModel>FundsSource}" width="8rem"/>
+                     <Input editable="false" value="{oViewModel>OtherSource}" width="8rem"/>
+                     <Input editable="false" value="{oViewModel>CorelatedApplicant}" width="8rem"/>
+                     <Input editable="false" value="{oViewModel>AppPresentFuture}" width="8rem"/>
+                     <Input editable="false" value="{oViewModel>SaleProfitLoss}" width="8rem"/>
+                     <Input editable="false" value="{oViewModel>ClosingPosShare}" width="8rem"/>
+                  </cells>
+               </ColumnListItem>
+            </items>
+         </Table>
+      </ScrollContainer>
+   </Panel>
+</core:FragmentDefinition>

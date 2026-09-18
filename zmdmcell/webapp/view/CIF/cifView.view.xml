@@ -1,0 +1,275 @@
+<mvc:View controllerName="zmdmcell.controller.CIF.cifView"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:h="sap.ui.commons">
+    <App id="app">
+        <pages>
+            <Page id="page" title="{oGlobalModel>/title}" showNavButton="true" navButtonPress="onPressBack">
+                <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" visible="false" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <VBox class="sapUiSmallMargin">
+                    <f:SimpleForm id="idCIF" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3" emptySpanS="3" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                        <f:content>
+                            <Label text="Case ID" />
+                            <Input enabled="false" value="{oCaseModel>/CaseId}" />
+                            <Label text="Case Forwading Authority" required="true" />
+                            <Select id="idCaseFWA" forceSelection="true" selectedKey="{oCaseModel>/CaseFwdAuth}" change="onChangeCaseFWA" editable="{oGlobalModel>/editable}">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="VIG Dept" key="VIG Dept" />
+                                    <core:Item text="Zonal Office" key="Zonal Office" />
+                                    <core:Item text="Head Office" key="Head Office" />
+                                    <core:Item text="Other Source" key="Other Source" />
+                                </items>
+                            </Select>
+                            <Label id="idOtherFWA" text="Other Source(if any)" visible="false" required="true"/>
+                            <Input id="idInputOtherFWA" value="{oCaseModel>/OthSource}" visible="false" editable="{oGlobalModel>/editable}" />
+
+
+                            <Label text="Case Type" required="true" />
+                            <Select id="selCtype" forceSelection="true" selectedKey="{oCaseModel>/CaseType}" change="onChangeSelctype" editable="{oGlobalModel>/editable}">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Borrowal" key="Borrowal" />
+                                    <core:Item text="Non-Borrowal" key="Non-Borrowal" />
+                                    <core:Item text="Administrative" key="Administrative" />
+                                    <core:Item text="Others" key="Others" />
+                                </items>
+                            </Select>
+
+                            <Label id="idremarks1" text="Administrative Type"/>
+                            <HBox id="idatype" visible="false">
+                                <CheckBox id="idua" width="9rem" selected="{oCaseModel>/CTypAdmUnauth}" text="Unauthorized Absence" />
+                                <CheckBox id="idnp" width="7rem" selected="{oCaseModel>/CTypAdmNonperf}" text="Non performance"/>
+                                <CheckBox id="idib" width="10rem" selected="{oCaseModel>/CTypAdmIndisc}" text="Indisciplined Behavior" />
+                            </HBox>
+                            <Label id="idremarks" text="Remarks" required="true"/>
+                            <TextArea id="idremarkstext" value="{oCaseModel>/CaseTypeOthers}" growing="true"/>
+
+                            <Label text="Account Name/Details" required="true" />
+                            <TextArea id="idAccount" value="{oCaseModel>/AccountName}" growing="true" editable="{oGlobalModel>/editable}" change="onChangeInput" />
+                            <!-- <Label text="Type of Action" required="true" />
+                            <Select forceSelection="true" id="idActionType" change="onChangeAction" selectedKey="{oCaseModel>/HosacMosacOt}" editable="{oGlobalModel>/editable}">
+                                <items>
+                                <core:Item text="" key="" />
+                                    <core:Item text="Admin Action" key="Admin Action" />
+                                    <core:Item text="Disciplinary Action" key="Disciplinary Action" />
+                                </items>
+                            </Select> -->
+                            <Label text="HOSAC /ZOSAC/Others" required="false"/>
+                            <Select forceSelection="true" id="selHosac" selectedKey="{oCaseModel>/HosacMosacOt}" editable="{oGlobalModel>/editable}" change="onChangeSAC">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="HOSAC" key="HOSAC" />
+                                    <core:Item text="ZOSAC" key="ZOSAC" />
+                                    <core:Item text="Others" key="Others" />
+                                </items>
+                            </Select>
+                            <Label id="idSACdate" text="HOSAC/ZOSAC Date" visible="false" required="false" />
+                            <DatePicker id="idInputSACDate" displayFormat="dd/MM/yyyy" change="onChangeDate" editable="{oGlobalModel>/editable}" dateValue="{oCaseModel>/HosacMosacOtDt}" visible="false" />
+                            <Label id="idComments" text="Comments(If others)" visible="false" required="true" />
+                            <TextArea id="idInputComments" growing="true" value="{oCaseModel>/HosacOthers}" visible="false" editable="{oGlobalModel>/editable}" />
+                            <Label text="IAC Meeting Date"/>
+                            <DatePicker id="idMeetDate" displayFormat="dd/MM/yyyy" change="onChangeDate" dateValue="{oCaseModel>/IacMeetingDate}" editable="{oGlobalModel>/editable}" />
+                            <!-- <Label text="IAC Perception" visible="{oGlobalModel>/DisciplineVisible}"/>
+                            <Select id="selIAC" forceSelection="true" visible="{oGlobalModel>/DisciplineVisible}" selectedKey="{oCaseModel>/IacPerception}" editable="{oGlobalModel>/editable}">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Vigilance" key="Vigilance" />
+                                    <core:Item text="Non-Vigilance" key="Non-Vigilance" />
+                                </items>
+                            </Select> -->
+                            <Label text="CVC Reference" />
+                            <Select id="selCVC" forceSelection="true" editable="{oGlobalModel>/editable}" selectedKey="{oCaseModel>/CvcReference}">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Yes" key="Yes" />
+                                    <core:Item text="No" key="No" />
+                                </items>
+                            </Select>
+                            <Label text="Vigilance Reference No"/>
+                            <TextArea id="idVigilanceRefNo" value="{oCaseModel>/VigilanceRefNo}" change="onChangeInput" maxLength="100" editable="{oGlobalModel>/editable}" />
+                            <!-- <Label text="Vigilance Perception" required="true" />
+                            <Select id="SelVigi" forceSelection="true" selectedKey="{oCaseModel>/VigilancePerception}" change="onChangeSelct" editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/Vigilence}">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Vigilance" key="Vigilance" />
+                                    <core:Item text="Non-Vigilance" key="Non-Vigilance" />
+                                    <core:Item text="Administrative" key="Administrative" />
+                                </items>
+                            </Select> -->
+                            <Label text="Fraud Case" required="true" />
+                            <Select id="selFcase" forceSelection="true" selectedKey="{oCaseModel>/FraudCase}" editable="{oGlobalModel>/editable}" change="onChangeFraud">
+                                <items>
+                                    <core:Item text="" key="" />
+                                    <core:Item text="Yes" key="Yes" />
+                                    <core:Item text="No" key="No" />
+                                </items>
+                            </Select>
+                            <Label text="Fraud Number" visible="{oGlobalModel>/Fraud}" required="true" />
+                            <Input id="idFraudNo" value="{oCaseModel>/FraudNo}" maxLength="50" change="onChangeInput" editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/Fraud}" />
+                            <!-- <core:Title text="" /> -->
+
+                            <Label text="Amount Involved" required="true" />
+                            <Input id="idAmount" value="{path:'oCaseModel>/Zamount', type: 'sap.ui.model.type.Number',
+                             formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2,
+                                minIntegerDigits: 1 }}" editable="{oGlobalModel>/editable}" change="onChangeAmount" />
+                            <Label text="Fraud Detection Date" visible="{oGlobalModel>/Fraud}" required="true" />
+                            <DatePicker id="dpFdDt1" editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/Fraud}" change="onChangeDate" value="{path:'oCaseModel>/FraudDetection', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                            <Label text="Fraud Declaration Date" visible="{oCaseModel>/Fraud}"/>
+                            <DatePicker id="dpFdDt" change="onChangeDate" editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/Fraud}" value="{path:'oCaseModel>/FraudDeclaration', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                            <Label text="Fraud Reported Date to RBI" visible="{oCaseModel>/Fraud}"/>
+                            <DatePicker id="dpApRBI" change="onChangeDate" editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/Fraud}" value="{path:'oCaseModel>/FraudReported', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                            <Label text="Fraud Commited By" visible="{oGlobalModel>/Fraud}" required="true" />
+                            <HBox>
+                                <CheckBox id="chk1_7005" width="5rem" selected="{oCaseModel>/FraudCommittedBnkstf}" select="onPressValTPFormD" text="Bank Staff " visible="{oGlobalModel>/Fraud}" editable="{oGlobalModel>/editable}" />
+                                <CheckBox id="chk2_7001" width="5rem" selected="{oCaseModel>/FraudCommittedCust}" visible="{oGlobalModel>/Fraud}" text="Customer" editable="{oGlobalModel>/editable}" />
+                                <CheckBox id="chk2_7003" visible="{oGlobalModel>/Fraud}" selected="{oCaseModel>/FraudCommittedOutsiders}" editable="{oGlobalModel>/editable}" text="Outsiders" />
+                            </HBox>
+                        </f:content>
+                    </f:SimpleForm>
+
+                    <f:SimpleForm title="Employee Information form for Disciplinary Action" id="idEIF" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3" emptySpanS="3" columnsXL="1" columnsL="1" columnsM="1">
+                        <Label text="Case Category" required="true" />
+                        <Select id="selcasecat" forceSelection="true" selectedKey="{oCaseModel>/CaseCat}" change="onChangeSelct" editable="{oGlobalModel>/editable}">
+                            <items>
+                                <core:Item text="" key="" />
+                                <core:Item text="Individual" key="Individual" />
+                                <core:Item text="Composite" key="Composite" />
+                            </items>
+                        </Select>
+                    </f:SimpleForm>
+                    <ScrollContainer width="100%" horizontal="true" vertical="true" focusable="true">
+                        <Table width="100rem" id="idPernrTable" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="SingleSelectLeft" items="{oPernrModel>/}">
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <content>
+                                        <Button id="idAddPernr" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddPernr" />
+                                        <Button id="idDeletePernr" text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeletePernr" />
+                                    </content>
+                                </OverflowToolbar>
+                            </headerToolbar>
+                            <columns>
+                                <Column demandPopin="true">
+                                    <Text text="PFID" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Name" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Cadre" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Post" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Present posting branch/Office" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Present posting branch Description" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Present posting zone/Office" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Present posting zone Description" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Case Status" />
+                                </Column>
+                                <!-- <Column demandPopin="true">
+                                    <Text text="Staff Status" />
+                                </Column>  -->
+                                <Column demandPopin="true">
+                                    <Text text="Exited Zone" wrapping="true" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Exited Zone Description" wrapping="true" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Exited Branch" wrapping="true" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Exited Branch Description" wrapping="true" />
+                                </Column>
+                                <Column demandPopin="true">
+                                    <Text text="Link case related Admin Action" />
+                                </Column>
+                                <!-- <Column demandPopin="true">
+                                    <Text text="Misconduct Details" />
+                                </Column> -->
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Input id="idpernr" width="7rem" showValueHelp="true" value="{oPernrModel>Pernr}" valueHelpRequest="onValueHelpPernr" change="Validatestate" editable="{oGlobalModel>/editable}"/>
+                                        <Input id="idColn2" width="8rem" value="{oPernrModel>Ename}" editable="false" />
+                                        <Input id="idColn3" width="7rem" value="{oPernrModel>Cadre}" editable="false" />
+                                        <Input id="idColn4" width="7rem" value="{oPernrModel>Persk}" editable="false" />
+                                        <Input id="idColn5" width="7rem" value="{oPernrModel>PresentBranch}" editable="false" />
+                                        <Input id="idColn6" width="7rem" value="{oPernrModel>PresentBranchText}" editable="false" />
+                                        <Input value="{oPernrModel>PresentZone}" width="7rem" editable="false" />
+                                        <Input value="{oPernrModel>PresentZoneText}" width="7rem" editable="false" />
+                                        <Input id="idCol0" value="{oPernrModel>CaseStatus}" width="7rem" editable="false" />
+                                        <!-- <Select id="idcasestatus" forceSelection="false" width="7rem" selectedKey="{oPernrModel>StaffStatus}" change="Validatestate">
+                                            <items>                                                
+                                                <core:Item text="In Service" key="In Service" />
+                                                <core:Item text="Retired" key="Retired" />
+                                                <core:Item text="Deceased" key="Deceased" />
+                                                <core:Item text="Exited from bank" key="Exited from bank" />
+                                            </items>
+                                        </Select> -->
+                                        <Input id="idzone" change="Validatestate" showValueHelp="true" width="7rem" value="{oPernrModel>LastZone}" valueHelpRequest="onValueHelpZone" editable="false"/>
+                                        <Input id="idCol4" width="7rem" value="{oPernrModel>LastZoneText}" editable="false" />
+                                        <Input id="idbranch" change="Validatestate" width="7rem" showValueHelp="true" value="{oPernrModel>LastBranch}" valueHelpRequest="onValueHelpBranch" editable="false"/>
+                                        <Input id="idCol2" width="7rem" value="{oPernrModel>LastBranchText}" editable="false" />
+                                        <Input id="idadminaction" width="7rem" showValueHelp="true" value="{oPernrModel>AdminRefNo}" valueHelpRequest="onAdminActionHelp" editable="true" />
+                                        <!-- <TextArea id="iddetails" width="7rem" change="Validatestate" value="{oPernrModel>MiscndctDetails}" />  -->
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </ScrollContainer>
+
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3" emptySpanS="3" columnsXL="1" columnsL="1" columnsM="1">
+                        <Label text="Forward To" required="true" />
+                        <Select id="selFto" forceSelection="true" selectedKey="{oCaseModel>/ForwardTo}" change="onChangeFwdTo" editable="{oGlobalModel>/editable}">
+                            <items>
+                                <core:Item text="" key="" />
+                                <core:Item text="Zonal Office" key="Zonal Office" />
+                                <core:Item text="Head Office" key="Head Office" />
+                            </items>
+                        </Select>
+                        <Label id="idZone" text="Zone" visible="false" required="true" />
+                        <Input id="idInputZone" value="{oCaseModel>/ZoneCase}" editable="{oGlobalModel>/editable}" change="onChangeInput" showValueHelp="true" visible="false" valueHelpRequest="onValueHelpZone" />
+                        <Text id="idZoneText" text="{oCaseModel>/ZoneText}" />
+                    </f:SimpleForm>
+                </VBox>
+                <UploadCollection id="UploadCollection" maximumFilenameLength="55" maximumFileSize="10" multiple="false" sameFilenameAllowed="false" instantUpload="false" fileType="pdf,jpg,docx" noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload" change="onChange" fileDeleted="onFileDeleted" filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch" uploadComplete="onUploadComplete" beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="true" items="{AttachmentModel>/}">
+                    <items>
+                        <UploadCollectionItem fileName="{AttachmentModel>FileName}" url="{AttachmentModel>Uri}" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" press="onAttachmentPress" deletePress="onFileDeleted" />
+                    </items>
+                </UploadCollection>
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idSave" type="Emphasized" text="Save" press="onPressSave" class="sapUiSizeCompact" />
+                            <Button id="idForward" type="Emphasized" text="Forward" press="onPressForward" class="sapUiSizeCompact" />
+                            <Button id="idSubmit" visible="false" type="Emphasized" text="Submit" press="onPressForward" class="sapUiSizeCompact" />
+                            <Button id="idNext" type="Emphasized" text="Review of Common Information Form" press="onPressNext" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

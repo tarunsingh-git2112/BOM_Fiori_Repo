@@ -1,0 +1,1095 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZAP_GW_APPRAISAL_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="AppraisalDetails" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Request ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FisicalYear" Type="Edm.String" sap:unicode="false" sap:label="Fisical Year" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ScreenType" Type="Edm.String" MaxLength="30" sap:unicode="false" sap:label="Screen Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" sap:unicode="false" sap:label="Employee Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Reqst" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:label="Request Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Reqtx" Type="Edm.String" MaxLength="80" sap:unicode="false" sap:label="Request Status Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubGroup" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:label="Employee SubGroup" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubGroupText" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Name of Employee Subgroup" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AchievedMarks" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Achieved Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CurrentApprovalPernr" Type="Edm.Int32" sap:unicode="false" sap:label="Current/Pending Approver Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CurrentApprovalLevel" Type="Edm.SByte" sap:unicode="false" sap:label="Current Approval Level" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TotalApprovalLevel" Type="Edm.SByte" sap:unicode="false" sap:label="Total Approval Level" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingPernr" Type="Edm.Int32" sap:unicode="false" sap:label="Reporting Authority Pernr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingName" Type="Edm.String" sap:unicode="false" sap:label="Reporting Authority Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Reporting Authority Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Reporting Authority Time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingMarks" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Reporting Authority Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingStatus" Type="Edm.String" sap:unicode="false" sap:label="Reporting Authority Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingComment" Type="Edm.String" sap:unicode="false" sap:label="Reporting Authority Comments" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReviewingPernr" Type="Edm.Int32" sap:unicode="false" sap:label="Reviewing Authority Pernr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReviewingName" Type="Edm.String" sap:unicode="false" sap:label="Reviewing Authority Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReviewingDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Reviewing Authority Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReviewingTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Reviewing Authority Time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReviewingMarks" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Reviewing Auth Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReviewingStatus" Type="Edm.String" sap:unicode="false" sap:label="Reviewing Authority Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReviewingComment" Type="Edm.String" sap:unicode="false" sap:label="Reviewing Authority Comments" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AcceptingPernr" Type="Edm.Int32" sap:unicode="false" sap:label="Accepting Authority Pernr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AcceptingName" Type="Edm.String" sap:unicode="false" sap:label="Accepting Authority Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AcceptingDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Accepting Authority Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AcceptingTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Accepting Authority Time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AcceptingMarks" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Accepting Auth Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AcceptingStatus" Type="Edm.String" sap:unicode="false" sap:label="Accepting Authority Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AcceptingComment" Type="Edm.String" sap:unicode="false" sap:label="Accepting Authority Comments" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AdminPernr" Type="Edm.Int32" sap:unicode="false" sap:label="Admin Pernr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AdminName" Type="Edm.String" sap:unicode="false" sap:label="Admin Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AdminDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Admin Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AdminTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Admin Time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AdminStatus" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Admin Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AdminMarks" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Admin Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AdminComment" Type="Edm.String" sap:unicode="false" sap:label="Admin Comments" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RatingPernr" Type="Edm.Int32" sap:unicode="false" sap:label="Rating Authority Pernr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RatingName" Type="Edm.String" sap:unicode="false" sap:label="RatingAuthority Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RatingDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Rating Authority Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RatingTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Rating Authority Time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RatingMarks" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Rating Authority Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RatingComment" Type="Edm.String" sap:unicode="false" sap:label="Rating Authority Comments" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RepresentationComment" Type="Edm.String" sap:unicode="false" sap:label="Representation Comments" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RepresentationEditFlag" Type="Edm.Boolean" sap:unicode="false" sap:label="Representation Request Edit Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Erdat" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date on which the record was created" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Erzet" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Entry time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ernam" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Name of Person who Created the Object" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="NonBudgetaryKRAs" Relationship="ZAP_GW_APPRAISAL_SRV.RequestToNonBudgetaryKRAAssoc" FromRole="FromRole_RequestToNonBudgetaryKRAAssoc" ToRole="ToRole_RequestToNonBudgetaryKRAAssoc"/>
+                <NavigationProperty Name="ManagerialDimensions" Relationship="ZAP_GW_APPRAISAL_SRV.RequestToManagerialAssoc" FromRole="FromRole_RequestToManagerialAssoc" ToRole="ToRole_RequestToManagerialAssoc"/>
+                <NavigationProperty Name="Comments" Relationship="ZAP_GW_APPRAISAL_SRV.RequestToCommentAssoc" FromRole="FromRole_RequestToCommentAssoc" ToRole="ToRole_RequestToCommentAssoc"/>
+                <NavigationProperty Name="SelfAppraisalComments" Relationship="ZAP_GW_APPRAISAL_SRV.RequestToSelfAppraisalComAssoc" FromRole="FromRole_RequestToSelfAppraisalComAssoc" ToRole="ToRole_RequestToSelfAppraisalComAssoc"/>
+                <NavigationProperty Name="Summary" Relationship="ZAP_GW_APPRAISAL_SRV.RequestToOverallSummary" FromRole="FromRole_RequestToOverallSummary" ToRole="ToRole_RequestToOverallSummary"/>
+                <NavigationProperty Name="AwardStaffDimensions" Relationship="ZAP_GW_APPRAISAL_SRV.RequestToAwardStaffDimension" FromRole="FromRole_RequestToAwardStaffDimension" ToRole="ToRole_RequestToAwardStaffDimension"/>
+                <NavigationProperty Name="BusinessDimensions" Relationship="ZAP_GW_APPRAISAL_SRV.RequestToBusinessAssoc" FromRole="FromRole_RequestToBusinessAssoc" ToRole="ToRole_RequestToBusinessAssoc"/>
+                <NavigationProperty Name="BudgetaryKRAs" Relationship="ZAP_GW_APPRAISAL_SRV.RequestToBudgetaryKRAAssoc" FromRole="FromRole_RequestToBudgetaryKRAAssoc" ToRole="ToRole_RequestToBudgetaryKRAAssoc"/>
+                <NavigationProperty Name="TrainingNeed" Relationship="ZAP_GW_APPRAISAL_SRV.RequestToSelfAppraisalTrainNeedAssoc" FromRole="FromRole_RequestToSelfAppraisalTrainNeedAssoc" ToRole="ToRole_RequestToSelfAppraisalTrainNeedAssoc"/>
+                <NavigationProperty Name="TrainingNeedApr" Relationship="ZAP_GW_APPRAISAL_SRV.RequestToSelfAppraisalTrainNeedAprAssoc" FromRole="FromRole_RequestToSelfAppraisalTrainNeedAprAssoc" ToRole="ToRole_RequestToSelfAppraisalTrainNeedAprAssoc"/>
+            </EntityType>
+            <EntityType Name="EmployeeInfo" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" sap:unicode="false" sap:label="Employee Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Cadre Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreText" Type="Edm.String" MaxLength="25" sap:unicode="false" sap:label="Cadre Abbreviation" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Branch Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PositionCode" Type="Edm.Int32" sap:unicode="false" sap:label="Position Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PositionText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Position Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="AppraiseeAuthorityAssignment" Relationship="ZAP_GW_APPRAISAL_SRV.AuthorityAssignAdminToAppraiseeAuthority" FromRole="FromRole_AuthorityAssignAdminToAppraiseeAuthority" ToRole="ToRole_AuthorityAssignAdminToAppraiseeAuthority"/>
+            </EntityType>
+            <EntityType Name="SelfAppraisalSum" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Request ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PerformanceHighlights" Type="Edm.String" MaxLength="500" sap:unicode="false" sap:label="Highlights of Performance" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestStatus" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:label="Request Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Editable" Type="Edm.Boolean" sap:unicode="false" sap:label="Editable Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ErrorMessage" Type="Edm.String" sap:unicode="false" sap:label="Error Message" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="Comments" Relationship="ZAP_GW_APPRAISAL_SRV.SelfAppraisalToSelfAppraisalParamsAssoc" FromRole="FromRole_SelfAppraisalToSelfAppraisalParamsAssoc" ToRole="ToRole_SelfAppraisalToSelfAppraisalParamsAssoc"/>
+                <NavigationProperty Name="Attachments" Relationship="ZAP_GW_APPRAISAL_SRV.SelfAppraisalToAttachmentsAssoc" FromRole="FromRole_SelfAppraisalToAttachmentsAssoc" ToRole="ToRole_SelfAppraisalToAttachmentsAssoc"/>
+                <NavigationProperty Name="TrainingNeed" Relationship="ZAP_GW_APPRAISAL_SRV.SelfAppraisalToSelfApprTrainingNeedAssoc" FromRole="FromRole_SelfAppraisalToSelfApprTrainingNeedAssoc" ToRole="ToRole_SelfAppraisalToSelfApprTrainingNeedAssoc"/>
+                <NavigationProperty Name="TrainingNeedApr" Relationship="ZAP_GW_APPRAISAL_SRV.SelfAppraisalToSelfTrainingNeedAprAssoc" FromRole="FromRole_SelfAppraisalToSelfTrainingNeedAprAssoc" ToRole="ToRole_SelfAppraisalToSelfTrainingNeedAprAssoc"/>
+            </EntityType>
+            <EntityType Name="SelfAppraisalCom" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                    <PropertyRef Name="ParameterCode"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Request ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterCode" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Parameter Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterDescription" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Parameter Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EmployeeComment" Type="Edm.String" MaxLength="500" sap:unicode="false" sap:label="Employee Comments" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingComment" Type="Edm.String" MaxLength="500" sap:unicode="false" sap:label="Reporting Authority Comments" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="BusinessDimension" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                    <PropertyRef Name="ParameterCode"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterCode" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Parameter Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Bank Branch Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchBegda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchEndda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterDescription" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Parameter Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MaxMarks" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Parameter Max Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MarksAlloted" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Marks Alloted" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FormatType" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Format Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cadre" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Cadre Manger / Officer" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Office" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Office - Branch / Zone / Head Office" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="OverallSummary" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Request ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Bank Branch Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchBegda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchEndda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterCode" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Parameter Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterDescription" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Parameter Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MaxMarks" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Parameter Max Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FormatType" Type="Edm.String" sap:unicode="false" sap:label="Format Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Office" Type="Edm.String" sap:unicode="false" sap:label="Office - Branch / Zone / Head Office" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingMarks" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Reporting Authority Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReviewingMarks" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Reviewing Auth Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AcceptingMarks" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Accepting Auth Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AdminMarks" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Admin Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReviewingEdit" Type="Edm.Boolean" sap:unicode="false" sap:label="Reviewing Edit Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Promotion" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Employee Cadre Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreText" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Employee Cadre Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EffectiveDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Effective Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="TrainingDetails" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CourseName" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Course name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Subject" Type="Edm.String" MaxLength="60" sap:unicode="false" sap:label="Subject" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Institute" Type="Edm.String" MaxLength="60" sap:unicode="false" sap:label="Institute Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TMonth" Type="Edm.Int16" sap:unicode="false" sap:label="Training Month" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TYear" Type="Edm.Int16" sap:unicode="false" sap:label="Salary stages" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="TrainingNeed" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="RequestId" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Description" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Category" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Category" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubCategory" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Sub Category" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Suggestion" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Suggestion" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="APPROVER_ADDED" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="APPROVER_FLAG" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="HealthDetails" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Subtype" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Subtype Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubtypeText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Subtype Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ExaminationDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Examination date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LastExaminationDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date of last examination" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Result" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:label="Result" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ResultText" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Result Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DiagnosisNo" Type="Edm.String" MaxLength="25" sap:unicode="false" sap:label="Diagnosis No" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="LeaveDetails" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                    <PropertyRef Name="AbsenceQuotaType"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AbsenceQuotaType" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Absence Quota Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AbsenceQuotaTypeText" Type="Edm.String" MaxLength="25" sap:unicode="false" sap:label="Absence Quota Type Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AvailableQuota" Type="Edm.Decimal" Precision="31" Scale="0" sap:unicode="false" sap:label="Available Quota" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ValueHelp" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Identifier"/>
+                    <PropertyRef Name="Key"/>
+                </Key>
+                <Property Name="Identifier" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Identifier" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Key" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Key" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Value1" Type="Edm.String" sap:unicode="false" sap:label="Value1" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Value2" Type="Edm.String" sap:unicode="false" sap:label="Value2" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Date1" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date1" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Date2" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date2" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Flag1" Type="Edm.Boolean" sap:unicode="false" sap:label="Flag1" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Filter1" Type="Edm.String" sap:unicode="false" sap:label="Filter 1" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Filter2" Type="Edm.String" sap:unicode="false" sap:label="Filter 2" sap:creatable="false" sap:updatable="false"/>
+            </EntityType>
+            <EntityType Name="PersonalInfo" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" sap:unicode="false" sap:label="Employee Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Branch" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Branch Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubareaCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Personnel SubArea Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubareaText" Type="Edm.String" MaxLength="45" sap:unicode="false" sap:label="Personnel SubArea Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BirthDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date of Birth" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AgeYears" Type="Edm.Int16" sap:unicode="false" sap:label="Age - Years" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AgeMonths" Type="Edm.Int16" sap:unicode="false" sap:label="Age - Months" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CasteCode" Type="Edm.String" MaxLength="7" sap:unicode="false" sap:label="Caste Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CasteText" Type="Edm.String" MaxLength="45" sap:unicode="false" sap:label="Caste Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EmailOffcial" Type="Edm.String" MaxLength="241" sap:unicode="false" sap:label="Email ID Offcial" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ExServiceman" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="Ex-Serviceman - Yes/No" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PhysicalHandicap" Type="Edm.String" sap:unicode="false" sap:label="Physical Handicap" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Cadre Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreDesignation" Type="Edm.String" MaxLength="225" sap:unicode="false" sap:label="Present Designation" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreAbbreviation" Type="Edm.String" MaxLength="25" sap:unicode="false" sap:label="Scale" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DesignationSince" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Designation Since" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CurrentAssignmentCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Current Assignment Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CurrentAssignmentText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Current Assignment Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CurrentAssignmentDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Current Assignment Since" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JoinedCadreCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Joined Bank as Cadre Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JoinedCadreDesignation" Type="Edm.String" MaxLength="225" sap:unicode="false" sap:label="Joined Bank as Cadre Designation" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JoinedDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Joined Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Transfer" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Cadre Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreText" Type="Edm.String" MaxLength="25" sap:unicode="false" sap:label="Cadre Abbreviation" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Branch Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PositionCode" Type="Edm.Int32" sap:unicode="false" sap:label="Position Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PositionText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Position Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TransferDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Transfer Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TransferEndDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Transfer End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Qualification" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                    <PropertyRef Name="CourseCode"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CourseCode" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Educational establishment" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CourseText" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Education establishment text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Endda" Type="Edm.DateTime" Nullable="false" Precision="7" sap:unicode="false" sap:label="End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Begda" Type="Edm.DateTime" Nullable="false" Precision="7" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Institute" Type="Edm.String" Nullable="false" MaxLength="80" sap:unicode="false" sap:label="Institute/loc." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sltp1" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Br.of study 1" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sltp1Text" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Br.of study 1 Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sltp2" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Br.of study 2" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sltp2Text" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Br.of study 2 text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="AuthorityAssignment" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="RequestId"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Appraisal Request Id" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ScreenType" Type="Edm.String" sap:unicode="false" sap:label="Screen Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestStatus" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:label="Request Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" sap:unicode="false" sap:label="Employee Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Branch" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Branch Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreCode" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Cadre Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreDesignation" Type="Edm.String" MaxLength="225" sap:unicode="false" sap:label="Present Designation" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreAbbreviation" Type="Edm.String" MaxLength="25" sap:unicode="false" sap:label="Scale" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PositionCode" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Position Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PositionText" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Position Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubGroup" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:label="Employee SubGroup" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubGroupText" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Name of Employee Subgroup" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingPernr" Type="Edm.Int32" sap:unicode="false" sap:label="Reporting Authority Pernr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Reporting Authority Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReviewingPernr" Type="Edm.Int32" sap:unicode="false" sap:label="Reviewing Authority Pernr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReviewingName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Reviewing Authority Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AcceptingPernr" Type="Edm.Int32" sap:unicode="false" sap:label="Accepting Authority Pernr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AcceptingName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Accepting Authority Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RatingPernr" Type="Edm.Int32" sap:unicode="false" sap:label="Rating Authority Pernr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RatingName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Rating Authority Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Editable" Type="Edm.Boolean" sap:unicode="false" sap:label="Editable Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="AuthorityAssignmentAdmin" Relationship="ZAP_GW_APPRAISAL_SRV.AuthorityAssignAdminToAppraiseeAuthority" FromRole="ToRole_AuthorityAssignAdminToAppraiseeAuthority" ToRole="FromRole_AuthorityAssignAdminToAppraiseeAuthority"/>
+            </EntityType>
+            <EntityType Name="BudgetaryKRA" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Id" Type="Edm.String" Nullable="false" MaxLength="30" sap:hierarchy-node-for="Id" sap:unicode="false" sap:label="Node ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Bank Branch Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchBegda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchEndda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Job Role Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Job Role Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleBegda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Job Role End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleEndda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Job Role Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterCode" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Parameter Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterDescription" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Parameter Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MaxMarks" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Parameter Max Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActualPreviousYear" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:label="ActualPrevious Year" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Target" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:label="Target" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Actual" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:label="Actual" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Achievement" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:label="Achievement in Percentage(%)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MarksAlloted" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Marks Alloted" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParentId" Type="Edm.String" MaxLength="30" sap:hierarchy-parent-node-for="Id" sap:unicode="false" sap:label="Parent Node ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Level" Type="Edm.Int32" Nullable="false" sap:hierarchy-level-for="Id" sap:unicode="false" sap:label="Hierarchy Level" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DrilldownState" Type="Edm.String" Nullable="false" MaxLength="30" sap:hierarchy-drill-state-for="Id" sap:unicode="false" sap:label="Drill State" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FormatType" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Format Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cadre" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Cadre Manger / Officer" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Office" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Office - Branch / Zone / Head Office" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="NonBudgetaryKRA" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Request ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Bank Branch Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchBegda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchEndda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Job Role Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Job Role Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleBegda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Job Role End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleEndda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Job Role Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterCode" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Parameter Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterDescription" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Parameter Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Applicable" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Parameter Applicable Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MaxMarks" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Parameter Max Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MarksAlloted" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Marks Alloted" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TargetAlloted" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Target Alloted" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TargetDescriptionAlloted" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Target Criteria Description Allotted" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FormatType" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Format Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cadre" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Cadre Manger / Officer" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Office" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Office - Branch / Zone / Head Office" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Attachment" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="AttachmentId"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Request ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AttachmentId" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Attachment ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AttachSection" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Attachment Section - Grouping" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AttachSectionText" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Attachment Section Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileName" Type="Edm.String" Nullable="false" MaxLength="75" sap:unicode="false" sap:label="File Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MimeType" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Mime Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ManagerialDimension" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                    <PropertyRef Name="ParameterCode"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Request ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterCode" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Parameter Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterDescription" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Parameter Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Bank Branch Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchBegda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchEndda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MaxMarks" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Parameter Max Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Applicable" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Parameter Applicable" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MarksAlloted" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Marks Alloted" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TargetAlloted" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Target Criteria Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TargetDescriptionAlloted" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Target Criteria Description Allotted" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FormatType" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Format Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cadre" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Cadre Manger / Officer" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Office" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Office - Branch / Zone / Head Office" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="F4Values" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Key"/>
+                </Key>
+                <Property Name="Key" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Key" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value1" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Value1" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value2" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Value2" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value3" Type="Edm.String" Nullable="false" MaxLength="300" sap:unicode="false" sap:label="Value3" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="DisciplinaryDetails" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CVOPerception" Type="Edm.String" sap:unicode="false" sap:label="CVO Perception" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MemorandumDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Chargesheet / Memorandum Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CaseStatus" Type="Edm.String" sap:unicode="false" sap:label="Case Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FinalOrderDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Final Order Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Format" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FormatType" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Format Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cadre" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Cadre Manger / Officer" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Office" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Office - Branch / Zone / Head Office" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="KRAMarks" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="KRA Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BusinessMarks" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Business Dimension Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ManagerialMarks" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Managerial Dimension Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Comment" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                    <PropertyRef Name="ParameterCode"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Request ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterCode" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Parameter Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterDescription" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Parameter Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingComment" Type="Edm.String" sap:unicode="false" sap:label="Reporting Authority Comments" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReviewingComment" Type="Edm.String" sap:unicode="false" sap:label="Reviewing Authority Comments" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AcceptingComment" Type="Edm.String" sap:unicode="false" sap:label="Accepting Authority Comments" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RatingComment" Type="Edm.String" sap:unicode="false" sap:label="Rating Authority Comment" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="AwardStaffDimension" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                    <PropertyRef Name="ParameterCode"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Request ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterCode" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Parameter Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterDescription" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Parameter Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MaxMarks" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Parameter Max Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Applicable" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Parameter Applicable" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MarksAlloted" Type="Edm.Decimal" Nullable="false" Precision="31" Scale="0" sap:unicode="false" sap:label="Marks Alloted" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Authorization" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="IsAuthorized"/>
+                </Key>
+                <Property Name="IsAuthorized" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Authorized Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Message" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Message" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ReportingAuthority" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Request ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingPernr" Type="Edm.Int32" sap:unicode="false" sap:label="Reporting Authority Pernr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingName" Type="Edm.String" sap:unicode="false" sap:label="Reporting Authority Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingFrom" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Reporting Authority From Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReportingTo" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Reporting Authoirty To Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="QuarterlyAppraisal" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="Quarter"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Quarter" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Quarterly" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Begda" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Endda" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="QuarterBegda" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Quarter Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="QuarterEndda" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Quarter End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Financial Year Begda" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Financial Year Endda" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MaxMarks" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Max Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AchievedMarks" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Marks Allotted" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ManagerBudgetaryKRA" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Id" Type="Edm.String" Nullable="false" MaxLength="30" sap:hierarchy-node-for="Id" sap:unicode="false" sap:label="Node ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Bank Branch Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchBegda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchEndda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Job Role Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Job Role Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleBegda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Job Role End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleEndda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Job Role Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterCode" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Parameter Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterDescription" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Parameter Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MaxMarks" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Parameter Max Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActualPreviousYear" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:label="ActualPrevious Year" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Target" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:label="Target" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Actual" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:label="Actual" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Achievement" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:label="Achievement in Percentage(%)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MarksAlloted" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Marks Alloted" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParentId" Type="Edm.String" MaxLength="30" sap:hierarchy-parent-node-for="Id" sap:unicode="false" sap:label="Parent Node ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Level" Type="Edm.Int32" Nullable="false" sap:hierarchy-level-for="Id" sap:unicode="false" sap:label="Hierarchy Level" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DrilldownState" Type="Edm.String" Nullable="false" MaxLength="30" sap:hierarchy-drill-state-for="Id" sap:unicode="false" sap:label="Drill State" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FormatType" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Format Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cadre" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Cadre Manger / Officer" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Office" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Office - Branch / Zone / Head Office" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="OfficerBudgetaryKRA" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Id" Type="Edm.String" Nullable="false" MaxLength="30" sap:hierarchy-node-for="Id" sap:unicode="false" sap:label="Node ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Bank Branch Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchBegda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchEndda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Bank Branch End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Job Role Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Job Role Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleBegda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Job Role End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobRoleEndda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Job Role Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterCode" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Parameter Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParameterDescription" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Parameter Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MaxMarks" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Parameter Max Marks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActualPreviousYear" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:label="ActualPrevious Year" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Target" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:label="Target" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Actual" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:label="Actual" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Achievement" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:label="Achievement in Percentage(%)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MarksAlloted" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Marks Alloted" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParentId" Type="Edm.String" MaxLength="30" sap:hierarchy-parent-node-for="Id" sap:unicode="false" sap:label="Parent Node ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Level" Type="Edm.Int32" Nullable="false" sap:hierarchy-level-for="Id" sap:unicode="false" sap:label="Hierarchy Level" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DrilldownState" Type="Edm.String" Nullable="false" MaxLength="30" sap:hierarchy-drill-state-for="Id" sap:unicode="false" sap:label="Drill State" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FormatType" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Format Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cadre" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Cadre Manger / Officer" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Office" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Office - Branch / Zone / Head Office" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="TrainingParameter" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="KeyField"/>
+                </Key>
+                <Property Name="KeyField" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Key" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ValueField" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="TrainingNeedApr" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="FiscalYearBegda"/>
+                    <PropertyRef Name="FiscalYearEndda"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Personal Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="RequestId" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearBegda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FiscalYearEndda" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Fiscal Year End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Description" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Category" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Category" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubCategory" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Sub Category" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Suggestion" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Suggestion" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="OTP" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="OTP_val"/>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="OTP_val" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="OTP value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel no." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="AuthorityAssignAdminToAppraiseeAuthority" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.EmployeeInfo" Multiplicity="1" Role="FromRole_AuthorityAssignAdminToAppraiseeAuthority"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.AuthorityAssignment" Multiplicity="*" Role="ToRole_AuthorityAssignAdminToAppraiseeAuthority"/>
+            </Association>
+            <Association Name="SelfAppraisalToAttachmentsAssoc" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.SelfAppraisalSum" Multiplicity="1" Role="FromRole_SelfAppraisalToAttachmentsAssoc"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.Attachment" Multiplicity="*" Role="ToRole_SelfAppraisalToAttachmentsAssoc"/>
+            </Association>
+            <Association Name="SelfAppraisalToSelfApprTrainingNeedAssoc" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.SelfAppraisalSum" Multiplicity="1" Role="FromRole_SelfAppraisalToSelfApprTrainingNeedAssoc"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.TrainingNeed" Multiplicity="*" Role="ToRole_SelfAppraisalToSelfApprTrainingNeedAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_SelfAppraisalToSelfApprTrainingNeedAssoc">
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_SelfAppraisalToSelfApprTrainingNeedAssoc">
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="SelfAppraisalToSelfTrainingNeedAprAssoc" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.SelfAppraisalSum" Multiplicity="1" Role="FromRole_SelfAppraisalToSelfTrainingNeedAprAssoc"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.TrainingNeedApr" Multiplicity="*" Role="ToRole_SelfAppraisalToSelfTrainingNeedAprAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_SelfAppraisalToSelfTrainingNeedAprAssoc">
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_SelfAppraisalToSelfTrainingNeedAprAssoc">
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="SelfAppraisalToSelfAppraisalParamsAssoc" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.SelfAppraisalSum" Multiplicity="1" Role="FromRole_SelfAppraisalToSelfAppraisalParamsAssoc"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.SelfAppraisalCom" Multiplicity="*" Role="ToRole_SelfAppraisalToSelfAppraisalParamsAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_SelfAppraisalToSelfAppraisalParamsAssoc">
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_SelfAppraisalToSelfAppraisalParamsAssoc">
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="RequestToNonBudgetaryKRAAssoc" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.AppraisalDetails" Multiplicity="1" Role="FromRole_RequestToNonBudgetaryKRAAssoc"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.NonBudgetaryKRA" Multiplicity="*" Role="ToRole_RequestToNonBudgetaryKRAAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_RequestToNonBudgetaryKRAAssoc">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                    </Principal>
+                    <Dependent Role="ToRole_RequestToNonBudgetaryKRAAssoc">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="RequestToManagerialAssoc" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.AppraisalDetails" Multiplicity="1" Role="FromRole_RequestToManagerialAssoc"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.ManagerialDimension" Multiplicity="*" Role="ToRole_RequestToManagerialAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_RequestToManagerialAssoc">
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_RequestToManagerialAssoc">
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="RequestToCommentAssoc" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.AppraisalDetails" Multiplicity="1" Role="FromRole_RequestToCommentAssoc"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.Comment" Multiplicity="*" Role="ToRole_RequestToCommentAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_RequestToCommentAssoc">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                    </Principal>
+                    <Dependent Role="ToRole_RequestToCommentAssoc">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="RequestToSelfAppraisalComAssoc" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.AppraisalDetails" Multiplicity="1" Role="FromRole_RequestToSelfAppraisalComAssoc"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.SelfAppraisalCom" Multiplicity="*" Role="ToRole_RequestToSelfAppraisalComAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_RequestToSelfAppraisalComAssoc">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                    </Principal>
+                    <Dependent Role="ToRole_RequestToSelfAppraisalComAssoc">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="RequestToOverallSummary" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.AppraisalDetails" Multiplicity="1" Role="FromRole_RequestToOverallSummary"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.OverallSummary" Multiplicity="*" Role="ToRole_RequestToOverallSummary"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_RequestToOverallSummary">
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_RequestToOverallSummary">
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="RequestToAwardStaffDimension" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.AppraisalDetails" Multiplicity="1" Role="FromRole_RequestToAwardStaffDimension"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.AwardStaffDimension" Multiplicity="*" Role="ToRole_RequestToAwardStaffDimension"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_RequestToAwardStaffDimension">
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_RequestToAwardStaffDimension">
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="RequestToBusinessAssoc" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.AppraisalDetails" Multiplicity="1" Role="FromRole_RequestToBusinessAssoc"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.BusinessDimension" Multiplicity="*" Role="ToRole_RequestToBusinessAssoc"/>
+            </Association>
+            <Association Name="RequestToBudgetaryKRAAssoc" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.AppraisalDetails" Multiplicity="1" Role="FromRole_RequestToBudgetaryKRAAssoc"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.BudgetaryKRA" Multiplicity="*" Role="ToRole_RequestToBudgetaryKRAAssoc"/>
+            </Association>
+            <Association Name="RequestToSelfAppraisalTrainNeedAssoc" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.AppraisalDetails" Multiplicity="1" Role="FromRole_RequestToSelfAppraisalTrainNeedAssoc"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.TrainingNeed" Multiplicity="*" Role="ToRole_RequestToSelfAppraisalTrainNeedAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_RequestToSelfAppraisalTrainNeedAssoc">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                    </Principal>
+                    <Dependent Role="ToRole_RequestToSelfAppraisalTrainNeedAssoc">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="RequestId"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="RequestToSelfAppraisalTrainNeedAprAssoc" sap:content-version="1">
+                <End Type="ZAP_GW_APPRAISAL_SRV.AppraisalDetails" Multiplicity="1" Role="FromRole_RequestToSelfAppraisalTrainNeedAprAssoc"/>
+                <End Type="ZAP_GW_APPRAISAL_SRV.TrainingNeedApr" Multiplicity="*" Role="ToRole_RequestToSelfAppraisalTrainNeedAprAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_RequestToSelfAppraisalTrainNeedAprAssoc">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                    </Principal>
+                    <Dependent Role="ToRole_RequestToSelfAppraisalTrainNeedAprAssoc">
+                        <PropertyRef Name="Pernr"/>
+                        <PropertyRef Name="RequestId"/>
+                        <PropertyRef Name="FiscalYearBegda"/>
+                        <PropertyRef Name="FiscalYearEndda"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZAP_GW_APPRAISAL_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="AppraisalDetailsSet" EntityType="ZAP_GW_APPRAISAL_SRV.AppraisalDetails" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="EmployeeInfoSet" EntityType="ZAP_GW_APPRAISAL_SRV.EmployeeInfo" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SelfAppraisalSumSet" EntityType="ZAP_GW_APPRAISAL_SRV.SelfAppraisalSum" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SelfAppraisalComSet" EntityType="ZAP_GW_APPRAISAL_SRV.SelfAppraisalCom" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="BusinessDimensionSet" EntityType="ZAP_GW_APPRAISAL_SRV.BusinessDimension" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="OverallSummarySet" EntityType="ZAP_GW_APPRAISAL_SRV.OverallSummary" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="PromotionSet" EntityType="ZAP_GW_APPRAISAL_SRV.Promotion" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="TrainingDetailsSet" EntityType="ZAP_GW_APPRAISAL_SRV.TrainingDetails" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="TrainingNeedSet" EntityType="ZAP_GW_APPRAISAL_SRV.TrainingNeed" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="HealthDetailsSet" EntityType="ZAP_GW_APPRAISAL_SRV.HealthDetails" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="LeaveDetailsSet" EntityType="ZAP_GW_APPRAISAL_SRV.LeaveDetails" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ValueHelpSet" EntityType="ZAP_GW_APPRAISAL_SRV.ValueHelp" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="PersonalInfoSet" EntityType="ZAP_GW_APPRAISAL_SRV.PersonalInfo" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="TransferSet" EntityType="ZAP_GW_APPRAISAL_SRV.Transfer" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="QualificationSet" EntityType="ZAP_GW_APPRAISAL_SRV.Qualification" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="AuthorityAssignmentSet" EntityType="ZAP_GW_APPRAISAL_SRV.AuthorityAssignment" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="BudgetaryKRASet" EntityType="ZAP_GW_APPRAISAL_SRV.BudgetaryKRA" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="NonBudgetaryKRASet" EntityType="ZAP_GW_APPRAISAL_SRV.NonBudgetaryKRA" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="AttachmentSet" EntityType="ZAP_GW_APPRAISAL_SRV.Attachment" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ManagerialDimensionSet" EntityType="ZAP_GW_APPRAISAL_SRV.ManagerialDimension" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="F4ValuesSet" EntityType="ZAP_GW_APPRAISAL_SRV.F4Values" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="DisciplinaryDetailsSet" EntityType="ZAP_GW_APPRAISAL_SRV.DisciplinaryDetails" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="FormatSet" EntityType="ZAP_GW_APPRAISAL_SRV.Format" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="CommentSet" EntityType="ZAP_GW_APPRAISAL_SRV.Comment" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="AwardStaffDimensionSet" EntityType="ZAP_GW_APPRAISAL_SRV.AwardStaffDimension" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="AuthorizationSet" EntityType="ZAP_GW_APPRAISAL_SRV.Authorization" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ReportingAuthoritySet" EntityType="ZAP_GW_APPRAISAL_SRV.ReportingAuthority" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="QuarterlyAppraisalSet" EntityType="ZAP_GW_APPRAISAL_SRV.QuarterlyAppraisal" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ManagerBudgetaryKRASet" EntityType="ZAP_GW_APPRAISAL_SRV.ManagerBudgetaryKRA" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="OfficerBudgetaryKRASet" EntityType="ZAP_GW_APPRAISAL_SRV.OfficerBudgetaryKRA" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="TrainingParameterSet" EntityType="ZAP_GW_APPRAISAL_SRV.TrainingParameter" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="TrainingNeedAprSet" EntityType="ZAP_GW_APPRAISAL_SRV.TrainingNeedApr" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="OTPSet" EntityType="ZAP_GW_APPRAISAL_SRV.OTP" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <AssociationSet Name="RequestToSelfAppraisalTrainNeedAprAssoc_" Association="ZAP_GW_APPRAISAL_SRV.RequestToSelfAppraisalTrainNeedAprAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AppraisalDetailsSet" Role="FromRole_RequestToSelfAppraisalTrainNeedAprAssoc"/>
+                    <End EntitySet="TrainingNeedAprSet" Role="ToRole_RequestToSelfAppraisalTrainNeedAprAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="RequestToOverallSummarySet" Association="ZAP_GW_APPRAISAL_SRV.RequestToOverallSummary" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AppraisalDetailsSet" Role="FromRole_RequestToOverallSummary"/>
+                    <End EntitySet="OverallSummarySet" Role="ToRole_RequestToOverallSummary"/>
+                </AssociationSet>
+                <AssociationSet Name="SelfAppraisalToSelfTrainingNeedAprAsSet" Association="ZAP_GW_APPRAISAL_SRV.SelfAppraisalToSelfTrainingNeedAprAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SelfAppraisalSumSet" Role="FromRole_SelfAppraisalToSelfTrainingNeedAprAssoc"/>
+                    <End EntitySet="TrainingNeedAprSet" Role="ToRole_SelfAppraisalToSelfTrainingNeedAprAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="RequestToCommentAssocSet" Association="ZAP_GW_APPRAISAL_SRV.RequestToCommentAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AppraisalDetailsSet" Role="FromRole_RequestToCommentAssoc"/>
+                    <End EntitySet="CommentSet" Role="ToRole_RequestToCommentAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="RequestToBudgetaryKRAAssocSet" Association="ZAP_GW_APPRAISAL_SRV.RequestToBudgetaryKRAAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AppraisalDetailsSet" Role="FromRole_RequestToBudgetaryKRAAssoc"/>
+                    <End EntitySet="BudgetaryKRASet" Role="ToRole_RequestToBudgetaryKRAAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="RequestToAwardStaffDimensionSet" Association="ZAP_GW_APPRAISAL_SRV.RequestToAwardStaffDimension" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AppraisalDetailsSet" Role="FromRole_RequestToAwardStaffDimension"/>
+                    <End EntitySet="AwardStaffDimensionSet" Role="ToRole_RequestToAwardStaffDimension"/>
+                </AssociationSet>
+                <AssociationSet Name="SelfAppraisalToSelfApprTrainingNeedAsSet" Association="ZAP_GW_APPRAISAL_SRV.SelfAppraisalToSelfApprTrainingNeedAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SelfAppraisalSumSet" Role="FromRole_SelfAppraisalToSelfApprTrainingNeedAssoc"/>
+                    <End EntitySet="TrainingNeedSet" Role="ToRole_SelfAppraisalToSelfApprTrainingNeedAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="SelfAppraisalToAttachmentsAssocSet" Association="ZAP_GW_APPRAISAL_SRV.SelfAppraisalToAttachmentsAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SelfAppraisalSumSet" Role="FromRole_SelfAppraisalToAttachmentsAssoc"/>
+                    <End EntitySet="AttachmentSet" Role="ToRole_SelfAppraisalToAttachmentsAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="RequestToSelfAppraisalTrainNeedAssocSet" Association="ZAP_GW_APPRAISAL_SRV.RequestToSelfAppraisalTrainNeedAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AppraisalDetailsSet" Role="FromRole_RequestToSelfAppraisalTrainNeedAssoc"/>
+                    <End EntitySet="TrainingNeedSet" Role="ToRole_RequestToSelfAppraisalTrainNeedAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="SelfAppraisalToSelfAppraisalParamsAssSet" Association="ZAP_GW_APPRAISAL_SRV.SelfAppraisalToSelfAppraisalParamsAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SelfAppraisalSumSet" Role="FromRole_SelfAppraisalToSelfAppraisalParamsAssoc"/>
+                    <End EntitySet="SelfAppraisalComSet" Role="ToRole_SelfAppraisalToSelfAppraisalParamsAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="RequestToBusinessAssocSet" Association="ZAP_GW_APPRAISAL_SRV.RequestToBusinessAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AppraisalDetailsSet" Role="FromRole_RequestToBusinessAssoc"/>
+                    <End EntitySet="BusinessDimensionSet" Role="ToRole_RequestToBusinessAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="RequestToSelfAppraisalComAssocSet" Association="ZAP_GW_APPRAISAL_SRV.RequestToSelfAppraisalComAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AppraisalDetailsSet" Role="FromRole_RequestToSelfAppraisalComAssoc"/>
+                    <End EntitySet="SelfAppraisalComSet" Role="ToRole_RequestToSelfAppraisalComAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="AuthorityAssignAdminToAppraiseeAuthorSet" Association="ZAP_GW_APPRAISAL_SRV.AuthorityAssignAdminToAppraiseeAuthority" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="EmployeeInfoSet" Role="FromRole_AuthorityAssignAdminToAppraiseeAuthority"/>
+                    <End EntitySet="AuthorityAssignmentSet" Role="ToRole_AuthorityAssignAdminToAppraiseeAuthority"/>
+                </AssociationSet>
+                <AssociationSet Name="RequestToManagerialAssocSet" Association="ZAP_GW_APPRAISAL_SRV.RequestToManagerialAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AppraisalDetailsSet" Role="FromRole_RequestToManagerialAssoc"/>
+                    <End EntitySet="ManagerialDimensionSet" Role="ToRole_RequestToManagerialAssoc"/>
+                </AssociationSet>
+                <AssociationSet Name="RequestToNonBudgetaryKRAAssocSet" Association="ZAP_GW_APPRAISAL_SRV.RequestToNonBudgetaryKRAAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AppraisalDetailsSet" Role="FromRole_RequestToNonBudgetaryKRAAssoc"/>
+                    <End EntitySet="NonBudgetaryKRASet" Role="ToRole_RequestToNonBudgetaryKRAAssoc"/>
+                </AssociationSet>
+                <FunctionImport Name="PersonnelNumber" ReturnType="Collection(ZAP_GW_APPRAISAL_SRV.F4Values)" EntitySet="F4ValuesSet" m:HttpMethod="GET" sap:action-for="ZAP_GW_APPRAISAL_SRV.F4Values">
+                    <Parameter Name="Pernr" Type="Edm.Int32" Mode="In"/>
+                    <Parameter Name="FisicalYearBegda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="FisicalYearEndda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="Search" Type="Edm.String" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="TargetCriteria" ReturnType="Collection(ZAP_GW_APPRAISAL_SRV.F4Values)" EntitySet="F4ValuesSet" m:HttpMethod="GET" sap:action-for="ZAP_GW_APPRAISAL_SRV.F4Values">
+                    <Parameter Name="Pernr" Type="Edm.Int32" Mode="In"/>
+                    <Parameter Name="FisicalYearBegda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="FisicalYearEndda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="ParameterCode" Type="Edm.String" Mode="In"/>
+                    <Parameter Name="DimensionType" Type="Edm.String" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="IsSwitchUserAuthorized" ReturnType="ZAP_GW_APPRAISAL_SRV.Authorization" EntitySet="AuthorizationSet" m:HttpMethod="GET" sap:action-for="ZAP_GW_APPRAISAL_SRV.Authorization">
+                    <Parameter Name="Pernr" Type="Edm.Int32" Mode="In"/>
+                    <Parameter Name="FisicalYearBegda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="FisicalYearEndda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                </FunctionImport>
+                <FunctionImport Name="SwitchUserPernrF4" ReturnType="Collection(ZAP_GW_APPRAISAL_SRV.F4Values)" EntitySet="F4ValuesSet" m:HttpMethod="GET" sap:action-for="ZAP_GW_APPRAISAL_SRV.F4Values">
+                    <Parameter Name="FisicalYearBegda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="FisicalYearEndda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="Search" Type="Edm.String" Mode="In"/>
+                    <Parameter Name="Filter" Type="Edm.String" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="IsRepresentationAllowed" ReturnType="ZAP_GW_APPRAISAL_SRV.Authorization" EntitySet="AuthorizationSet" m:HttpMethod="GET" sap:action-for="ZAP_GW_APPRAISAL_SRV.Authorization">
+                    <Parameter Name="Pernr" Type="Edm.Int32" Mode="In"/>
+                    <Parameter Name="FisicalYearBegda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="FisicalYearEndda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="RequestId" Type="Edm.String" Mode="In" MaxLength="18"/>
+                </FunctionImport>
+                <FunctionImport Name="GetPast3YearsMarks" ReturnType="Collection(ZAP_GW_APPRAISAL_SRV.F4Values)" EntitySet="F4ValuesSet" m:HttpMethod="GET" sap:action-for="ZAP_GW_APPRAISAL_SRV.F4Values">
+                    <Parameter Name="Pernr" Type="Edm.Int32" Mode="In"/>
+                    <Parameter Name="FisicalYearBegda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="FisicalYearEndda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="RequestId" Type="Edm.String" Mode="In" MaxLength="18"/>
+                </FunctionImport>
+                <FunctionImport Name="GetSections" ReturnType="Collection(ZAP_GW_APPRAISAL_SRV.F4Values)" EntitySet="F4ValuesSet" m:HttpMethod="GET" sap:action-for="ZAP_GW_APPRAISAL_SRV.F4Values">
+                    <Parameter Name="Pernr" Type="Edm.Int32" Mode="In"/>
+                    <Parameter Name="FisicalYearBegda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="FisicalYearEndda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                </FunctionImport>
+                <FunctionImport Name="FetchBusinessDimensions" ReturnType="Collection(ZAP_GW_APPRAISAL_SRV.BusinessDimension)" EntitySet="BusinessDimensionSet" m:HttpMethod="GET" sap:action-for="ZAP_GW_APPRAISAL_SRV.BusinessDimension">
+                    <Parameter Name="Pernr" Type="Edm.Int32" Mode="In"/>
+                    <Parameter Name="FisicalYearBegda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="FisicalYearEndda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="RequestId" Type="Edm.String" Mode="In" MaxLength="18"/>
+                    <Parameter Name="FormatType" Type="Edm.String" Mode="In" MaxLength="4"/>
+                </FunctionImport>
+                <FunctionImport Name="FetchManagerialDimensions" ReturnType="Collection(ZAP_GW_APPRAISAL_SRV.ManagerialDimension)" EntitySet="ManagerialDimensionSet" m:HttpMethod="GET" sap:action-for="ZAP_GW_APPRAISAL_SRV.ManagerialDimension">
+                    <Parameter Name="Pernr" Type="Edm.Int32" Mode="In"/>
+                    <Parameter Name="FisicalYearBegda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="FisicalYearEndda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="RequestId" Type="Edm.String" Mode="In" MaxLength="18"/>
+                    <Parameter Name="FormatType" Type="Edm.String" Mode="In" MaxLength="4"/>
+                </FunctionImport>
+                <FunctionImport Name="FetchBudgetaryKRAs" ReturnType="Collection(ZAP_GW_APPRAISAL_SRV.BudgetaryKRA)" EntitySet="BudgetaryKRASet" m:HttpMethod="GET" sap:action-for="ZAP_GW_APPRAISAL_SRV.BudgetaryKRA">
+                    <Parameter Name="Pernr" Type="Edm.Int32" Mode="In"/>
+                    <Parameter Name="FisicalYearBegda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="FisicalYearEndda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="RequestId" Type="Edm.String" Mode="In" MaxLength="18"/>
+                    <Parameter Name="FormatType" Type="Edm.String" Mode="In" MaxLength="4"/>
+                </FunctionImport>
+                <FunctionImport Name="FetchNonBudgetaryKRAs" ReturnType="Collection(ZAP_GW_APPRAISAL_SRV.NonBudgetaryKRA)" EntitySet="NonBudgetaryKRASet" m:HttpMethod="GET" sap:action-for="ZAP_GW_APPRAISAL_SRV.NonBudgetaryKRA">
+                    <Parameter Name="Pernr" Type="Edm.Int32" Mode="In"/>
+                    <Parameter Name="FisicalYearBegda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="FisicalYearEndda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="RequestId" Type="Edm.String" Mode="In" MaxLength="18"/>
+                    <Parameter Name="FormatType" Type="Edm.String" Mode="In" MaxLength="4"/>
+                </FunctionImport>
+                <FunctionImport Name="FetchTrainingParameters" ReturnType="Collection(ZAP_GW_APPRAISAL_SRV.TrainingParameter)" EntitySet="TrainingParameterSet" m:HttpMethod="GET" sap:action-for="ZAP_GW_APPRAISAL_SRV.TrainingParameter">
+                    <Parameter Name="Category" Type="Edm.String" Mode="In" MaxLength="100"/>
+                </FunctionImport>
+                <FunctionImport Name="FetchSelfApprTraining" ReturnType="Collection(ZAP_GW_APPRAISAL_SRV.TrainingNeed)" EntitySet="TrainingNeedSet" m:HttpMethod="GET" sap:action-for="ZAP_GW_APPRAISAL_SRV.TrainingNeed">
+                    <Parameter Name="Pernr" Type="Edm.Int32" Mode="In"/>
+                    <Parameter Name="FisicalYearBegda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                    <Parameter Name="FisicalYearEndda" Type="Edm.DateTime" Mode="In" Precision="0"/>
+                </FunctionImport>
+            </EntityContainer>
+            <atom:link rel="self" href="http://sapbomdev:8000/sap/opu/odata/sap/ZAP_GW_APPRAISAL_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://sapbomdev:8000/sap/opu/odata/sap/ZAP_GW_APPRAISAL_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

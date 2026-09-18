@@ -1,0 +1,181 @@
+<mvc:View
+    controllerName="zpayrolapproval.controller.SocisubAppr"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+    
+        <pages>
+            <Page id="page" showHeader="true" title="Society Subscription Request Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <!-- <uxap:actions>
+                                <FlexBox id="FlexBoxSwitchUser">
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+                                </FlexBox>
+                            </uxap:actions> -->
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {SocietyCreateLocalMDL>/Name}"/>
+                                    <!--<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+                                    <!--</FlexBox>-->
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {SocietyCreateLocalMDL>/Name}"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {SocietyCreateLocalMDL>/PfNo}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {SocietyCreateLocalMDL>/PfNo}" wrapping="true"/>
+                            </uxap:snappedContent>
+                            <uxap:actions>
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnEditVisible}" id="idBtnEdit" type="Emphasized" text="Edit"
+                                    icon="sap-icon://edit" press="onPressEdit"/> -->
+
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnAddVisible}" id="idBtnAdd" type="Emphasized" text="Add"
+                                    icon="sap-icon://add" press="onPressAdd"/> -->
+                            </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+                            <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="Cadre: {SocietyCreateLocalMDL>/CadreTxt} ({SocietyCreateLocalMDL>/Cadre})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus2" text="Zone: {SocietyCreateLocalMDL>/ZoneTxt} ({SocietyCreateLocalMDL>/Zzone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus3" text="Account No: {SocietyCreateLocalMDL>/AccountNo} ({SocietyCreateLocalMDL>/AccountType})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus4" text="Branch: {SocietyCreateLocalMDL>/BranchTxt} ({SocietyCreateLocalMDL>/Branch})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+                        <!-- </layout:VerticalLayout> -->
+                    </uxap:headerContent>
+                    <uxap:sections>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" title="Create Request">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Create Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox id="VBox">
+                                            
+                                            <FlexBox id="FlexBox3" justifyContent="Center" height="30px" alignItems="Start">
+                                                <Label id="Label_MonthYear" required="true" text="Request Date" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiSmallMarginBegin"></Label>
+                                                <DatePicker id="idReqDate" placeholder="Request Date" value="{path: 'SocietyCreateLocalMDL>/RequestDt', type: 'sap.ui.model.type.Date'}" class="disabledInput" editable="false"/>
+                                            </FlexBox>
+
+                                            <Table id="idSubscriptionTable" inset="false" class="sapUiSizeCompact" mode="MultiSelect" items="{SubscriptionTabModel>/}">
+                                                <!-- <headerToolbar>
+                                                    <OverflowToolbar id="OverflowToolbar">
+                                                        <content>
+                                                            <Title id="Title" text="" level="H4"/>
+                                                            <ToolbarSpacer id="ToolbarSpacer"/>
+                                                            <Button id="add" text="Add" icon="sap-icon://add" press="_onAddSubscriptionTabRow" type="Ghost" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                                <layoutData>
+                                                                    <FlexItemData id="FlexItemData" growFactor="1" />
+                                                                </layoutData>
+                                                            </Button>
+                                                            <Button id="delete" text="Delete" icon="sap-icon://delete" press="_onDeleteSubscriptionTabrow" type="Reject" class="sapUiContentPadding"></Button>
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar> -->
+                                                <columns>
+                                                    <Column id="Column1" >
+                                                        <Text id="Text_SocietySubscription" text="Society Subscription" />
+                                                    </Column>
+                                                    <Column id="Column2" >
+                                                        <Text id="Text_Membership" text="Membership" />
+                                                    </Column>
+                                                    <Column id="Column3">
+                                                        <Text id="Text_SubscriptionAmount" text="Current Subscription Amount" />
+                                                    </Column>
+                                                    <Column id="Column4" >
+                                                        <Text id="Text_AddSubscriptionAmount" text="New Subscription Amount" />
+                                                    </Column>
+                                                     <!-- <Column >
+                                                        <Text  text="Total" />
+                                                    </Column> -->
+                                                    
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem id="ColumnListItem">
+                                                        <cells>
+                                                            <!-- <Input id="Subscription" value="{SubscriptionTabModel>Subscription}"></Input> -->
+                                                            <!-- <DatePicker id="BillDate" displayFormat="dd-MM-yyyy" valueFormat="dd.MM.yyyy" change="_onFuelDateValidate" value="{SubscriptionTabModel>BillDate}"></DatePicker> -->
+                                                            <MultiInput id="idSubscription" showValueHelp="true" valueHelpOnly="true" valueHelpRequest="handleSubscriptionSet" editable="false"
+                                                                value="{SubscriptionTabModel>Subtytxt57}" showSuggestion="true">
+                                                            </MultiInput>
+                                                            <Input id="Membership" value="{SubscriptionTabModel>Member}" editable="false"></Input>
+                                                            <Input id="SubscriptionAmount" change="_onChangeSubscriptionAmount" value="{SubscriptionTabModel>Minamount}" editable="false"></Input>
+                                                            <Input id="AddSubscriptionAmount" change="_onChangeAddSubscriptionAmount" value="{SubscriptionTabModel>Addamount}" editable="false"></Input>
+                                                            <!-- <Input id="LoanAmount" change="_onChangeLoanAmount" value="{SubscriptionTabModel>Loanamount}"></Input> -->
+                                                            <!-- <Input  value="{SubscriptionTabModel>Sumamount}" editable="false"></Input> -->
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+
+                       <Table id="idAttachTable" inset="true"  items="{AttachModel>/}">
+                    <headerToolbar>
+                            <OverflowToolbar>
+                                <content>
+                                    <!-- <Title text="{i18n>Attachments}" level="H2"/> -->
+                                        </content>
+                            </OverflowToolbar>
+                        </headerToolbar>
+                    <columns>
+                    <Column demandPopin="true">
+                    <Text text = "{i18n>FileName}" ></Text>
+                    </Column>
+                    
+                    </columns>
+                    <items>
+                    <ColumnListItem type="Inactive" >
+                    <cells>
+                    <Link text="{AttachModel>FileName}" press="handleLinkPress"></Link>
+                    
+                    </cells>
+                    </ColumnListItem>
+                    </items>
+                    </Table>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <footer>
+                   <OverflowToolbar>
+				<ToolbarSpacer/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/> 
+                       	</OverflowToolbar>
+                </footer>
+
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>

@@ -1,0 +1,183 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zleasedappr",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "ee48e5c9-c124-4548-80f1-3f6aab8df1af"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZLQ_LEASE_QUARTERS_APPROVE_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zleasedappr.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "oGlobalModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": false,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zleasedappr.view",
+        "async": true,
+        "viewPath": "zleasedappr.view"
+      },
+      "routes": [
+        {
+          "name": "Main",
+          "pattern": "",
+          "target": [
+            "Main"
+          ]
+        },
+        {
+          "name": "ApproverLeasedQuarter",
+          "pattern": "ApproverLeasedQuarter/{ReqId}/{reqLevel}/{sPernr}",
+          "target": [
+            "Main",
+            "ApproverLeasedQuarter"
+          ]
+        },
+        {
+          "name": "VacateLeasedQuarter",
+          "pattern": "VacateLeasedQuarter/{ReqId}/{reqLevel}/{sPernr}",
+          "target": [
+            "Main",
+            "VacateLeasedQuarter"
+          ]
+        },
+        {
+          "name": "UpdateLandlord",
+          "pattern": "UpdateLandlord/{ReqId}/{reqLevel}/{sPernr}",
+          "target": [
+            "Main",
+            "UpdateLandlord"
+          ]
+        },
+        {
+          "name": "UpdateRent",
+          "pattern": "UpdateRent/{ReqId}/{reqLevel}/{sPernr}",
+          "target": [
+            "Main",
+            "UpdateRent"
+          ]
+        }
+      ],
+      "targets": {
+        "Main": {
+          "viewType": "XML",
+          "transition": "slide",
+          "viewId": "Main",
+          "viewName": "Main"
+        },
+        "ApproverLeasedQuarter": {
+          "viewType": "XML",
+          "transition": "slide",
+          "viewId": "ApproverLeasedQuarter",
+          "viewName": "ApproverLeasedQuarter"
+        },
+        "VacateLeasedQuarter": {
+          "viewType": "XML",
+          "transition": "slide",
+          "viewId": "VacateLeasedQuarter",
+          "viewName": "VacateLeasedQuarter"
+        },
+        "UpdateLandlord": {
+          "viewType": "XML",
+          "transition": "slide",
+          "viewId": "UpdateLandlord",
+          "viewName": "UpdateLandlord"
+        },
+        "UpdateRent": {
+          "viewType": "XML",
+          "transition": "slide",
+          "viewId": "UpdateRent",
+          "viewName": "UpdateRent"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zleasedappr.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

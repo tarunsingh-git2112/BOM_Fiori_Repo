@@ -1,0 +1,517 @@
+<mvc:View
+    controllerName="ztramreq.controller.RequestClaim"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="App">
+        <pages>
+            <Page title="Tour Claim Details" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name:  {AdvanceHeaderMDL>/Ename}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name:  {AdvanceHeaderMDL>/Ename}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {AdvanceHeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {AdvanceHeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre:{AdvanceHeaderMDL>/Zcadre} {AdvanceHeaderMDL>/CadreAbbreviation} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus12" text="Branch:{AdvanceHeaderMDL>/Zbranch} {AdvanceHeaderMDL>/ZbranchText} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox id="FlexBox22" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus2" text="Basic Salary:{AdvanceHeaderMDL>/BasicPay}"/>
+                            <ObjectStatus id="ObjectStatus22" text="Position:{AdvanceHeaderMDL>/Plans} {AdvanceHeaderMDL>/Stext}"/>
+                        </FlexBox> -->
+
+                        <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus22" text="Position:{AdvanceHeaderMDL>/Plans} {AdvanceHeaderMDL>/Stext}"/>
+                            <ObjectStatus id="ObjectStatus1" text="Cadre: {AdvanceHeaderMDL>/Zcadre} {AdvanceHeaderMDL>/CadreAbbreviation} " />
+                        </FlexBox>
+                        <FlexBox id="FlexBox22" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus12" text="Branch: {AdvanceHeaderMDL>/Zbranch} {AdvanceHeaderMDL>/ZbranchText} " />
+                            <ObjectStatus id="ObjectStatus2" text="Basic Salary:{AdvanceHeaderMDL>/BasicPay}"/>
+                        </FlexBox>
+                        
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" title="Create Request" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="OjectPageSubSection" title="{oGlobalModel>/Title}" titleUppercase="false">
+                                    <uxap:actions>
+                                        <Button visible="{oGlobalModel>/EditVisible}" id="idBtnEdit" type="Default" text="Edit" press="onPressEdit" class="sapUiSizeCompact" enabled="{AdvanceHeaderMDL>/EditEnable}" />
+                                    </uxap:actions>
+                                    <VBox>
+                                        <f:SimpleForm
+                                            id="CreateRequestForm"
+                                            editable="false"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="4"
+                                            labelSpanL="4"
+                                            labelSpanM="12"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="4"
+                                            emptySpanL="4"
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                        >
+                                            <f:content>
+                                                <Label id="idLblTourTyp" text="Tour Type" required="true" />
+                                                <ComboBox id="idCombTourTyp" required="true" items="{TourTypeMDL>/}" selectedKey="{AdvanceDetailsMDL>/Kzrea}" value="{AdvanceDetailsMDL>/Retxt}" editable="{oGlobalModel>/Editable}" change="onChnageTourType">
+                                                    <core:Item key="{TourTypeMDL>Key}" text="{TourTypeMDL>Value}" />
+                                                </ComboBox>
+
+                                                <Label id="idSubTourTypeText" text="Sub Tour Type" required="true" visible="false" />
+                                                <ComboBox id="idSubTourType" items="{SubTourTypeMDL>/}" selectedKey="{AdvanceDetailsMDL>/Subty}" value="{AdvanceDetailsMDL>/Stext}" editable="{oGlobalModel>/Editable}" visible="false">
+                                                    <core:Item key="{SubTourTypeMDL>Key}" text="{SubTourTypeMDL>Value}" />
+                                                </ComboBox>
+
+                                                <Label text="Reference Request ID" />
+                                                <ComboBox id="idRefreqid" items="{RequestIDMDL>/}" selectedKey="{AdvanceDetailsMDL>/TourReqReqid}" value="{AdvanceDetailsMDL>/TourReqReqid}" editable="{oGlobalModel>/Editable}" change="onChangeReqID">
+                                                    <core:Item key="{RequestIDMDL>Notification}" text="{RequestIDMDL>Value}" />
+                                                </ComboBox>
+
+                                                <Label id="idLblReqDtTmFrom" text="Travel Date and Time From" class="sapUiTinyMarginEnd" required="true" />
+                                                <DatePicker
+                                                    id="idDPReqDtTmFrom"
+                                                    required="true"
+                                                    value="{path: 'AdvanceDetailsMDL>/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"
+                                                    change="onChangeStartDate"
+                                                    minDate="{oGlobalModel>/minStartDate}"
+                                                    class="sapUiTinyMarginEnd"
+                                                    placeholder="Start Date"
+                                                    editable="{oGlobalModel>/Editable}"
+                                                />
+                                                <TimePicker id="idTime" value="{AdvanceDetailsMDL>/StartTime}" valueFormat="HHmmss" displayFormat="HH:mm:ss" class="sapUiTinyMarginEnd" placeholder="Start Time" editable="{oGlobalModel>/Editable}" />
+
+                                                <Label id="idLblReqDtTmTo" text="Travel Date and Time To" class="sapUiTinyMarginEnd" required="true" />
+                                                <DatePicker
+                                                    id="idDPReqDtTmTo"
+                                                    required="true"
+                                                    value="{path: 'AdvanceDetailsMDL>/EndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                    change="onChangeEndDate"
+                                                    minDate="{oGlobalModel>/minEndDate}"
+                                                    class="sapUiTinyMarginEnd"
+                                                    placeholder="End Date"
+                                                    editable="{oGlobalModel>/Editable}"
+                                                />
+                                                <TimePicker id="idTimeEnd" value="{AdvanceDetailsMDL>/EndTime}" valueFormat="HHmmss" displayFormat="HH:mm:ss" class="sapUiTinyMarginEnd" placeholder="End Time" editable="{oGlobalModel>/Editable}" />
+
+                                                <Label id="idDep" text="Deputation ID" visible="false" />
+                                                <Input id="idDepID" value="{DeputationDetailsMDL>/DepReqid}" editable="false" visible="false" />
+
+                                                <Label id="idDepStDt" text="Deputation Start Date" class="sapUiTinyMarginEnd" visible="false" />
+                                                <DatePicker id="idDepDateFrom" value="{path: 'DeputationDetailsMDL>/DepStartDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" editable="false" visible="false" />
+                                                <!-- <TimePicker id="idDepTimeFrom" value="{RequestDetailsMDL>/StartTime}" valueFormat="HHmmss" displayFormat="HH:mm:ss" class="sapUiTinyMarginEnd" editable="false" visible="false" /> -->
+
+                                                <Label id="idDepEndDt" text="Deputation End Date" class="sapUiTinyMarginEnd" visible="false" />
+                                                <DatePicker id="idDepDateTo" value="{path: 'DeputationDetailsMDL>/DepEndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" editable="false" visible="false" />
+                                                <!-- <TimePicker id="idDepTimeTo" value="{RequestDetailsMDL>/EndTime}" valueFormat="HHmmss" displayFormat="HH:mm:ss" class="sapUiTinyMarginEnd" editable="false" visible="false" /> -->
+
+                                                <Label id="idLblLocationFrom" text="Travel Location From" required="true" />
+                                                <ComboBox id="idCombLoctaionFrom" required="true" items="{LocationMDL>/}" selectedItem="{AdvanceDetailsMDL>/FromLocation}" value="{AdvanceDetailsMDL>/FromLocation}" change="onChangeLocationFrom" editable="{oGlobalModel>/Editable}">
+                                                    <core:Item key="{LocationMDL>Key}" text="{LocationMDL>Value}" />
+                                                </ComboBox>
+                                                <!-- <Input id="idFromOtherLocation" value="{AdvanceDetailsMDL>/OthersFromLoc}" placeholder="Enter From Location" visible="false" editable="{oGlobalModel>/Editable}" valueState="{AdvanceDetailsMDL>/OthersFromLocVs}"/> -->
+
+                                                <Label id="idLblLocationTo" text="Travel Location To" required="true" />
+                                                <ComboBox id="idCombLoctaionTo" required="true" items="{LocationMDL>/}" selectedItem="{AdvanceDetailsMDL>/ToLocation}" value="{AdvanceDetailsMDL>/ToLocation}" change="onChangeLocationTo" editable="{oGlobalModel>/Editable}">
+                                                    <core:Item key="{LocationMDL>Key}" text="{LocationMDL>Value}" />
+                                                </ComboBox>
+                                                <!-- <Input id="idToOtherLocation" value="{AdvanceDetailsMDL>/OthersToLoc}" placeholder="Enter From Location" visible="false" editable="{oGlobalModel>/Editable}" valueState="{AdvanceDetailsMDL>/OthersToLocVs}"/> -->
+
+                                                <Label id="idLblAppDis" text="Approximate Distance" required="true" />
+                                                <Input id="idInpAppDis" required="true" value="{AdvanceDetailsMDL>/ApproxDistance}" placeholder="In KMS" change="onChangeDist" editable="{oGlobalModel>/Editable}" />
+
+                                                <Label id="idLblOfficeRD" text="Office Resume Date" required="true" />
+                                                <DatePicker
+                                                    id="idDPOfficeRD"
+                                                    required="true"
+                                                    value="{path: 'AdvanceDetailsMDL>/OfficeResumeDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                    minDate="{oGlobalModel>/minOffResumeDate}"
+                                                    editable="{oGlobalModel>/Editable}"
+                                                />
+
+                                                <Label text="Purpose of Journey" />
+                                                <TextArea id="idPurofJo" value="{AdvanceDetailsMDL>/ReqComments}" maxLength="250" showExceededText="false" editable="{oGlobalModel>/Editable}" growing="true"/>
+
+                                                <Label id="idLblSanAdAmt" text="Sanctioned Advance Amount" />
+                                                <Input id="idInpSanAdAmt" required="true" value="{AdvanceDetailsMDL>/SanctionedAdvncAmt}" editable="false" />
+
+                                                <Label id="idLblRecAmt" text="Payable/Recoverable Amount" />
+                                                <Input id="idInpRecAmt" required="true" value="{AdvanceDetailsMDL>/PayRecoverAmt}" editable="false" />
+
+                                                <!-- <Label id="idLblOthersLF" text="Others Location From" required="true" />
+                                                <ComboBox id="idCombOthersLF" required="true" items="{LocationMDL>/}" selectedItem="{AdvanceDetailsMDL>/OthersFromLoc}" value="{AdvanceDetailsMDL>/OthersFromLoc}" change="onChangeLocationFromOther" editable="{oGlobalModel>/Editable}">
+                                                    <core:Item key="{LocationMDL>Key}" text="{LocationMDL>Value}" />
+                                                </ComboBox>
+                                                <Input id="idFromOtherLocation" value="{AdvanceDetailsMDL>/OthersFromLoc}" placeholder="Enter From Location" visible="false" editable="{oGlobalModel>/Editable}" valueState="{AdvanceDetailsMDL>/OthersFromLocVs}"/>
+
+                                                <Label id="idLblOthersLT" text="Others Location To" required="true" />
+                                                <ComboBox id="idCombOthersLT" required="true" items="{LocationMDL>/}" selectedItem="{AdvanceDetailsMDL>/OthersToLoc}" value="{AdvanceDetailsMDL>/OthersToLoc}" change="onChangeLocationToOther" editable="{oGlobalModel>/Editable}">
+                                                    <core:Item key="{LocationMDL>Key}" text="{LocationMDL>Value}" />
+                                                </ComboBox> -->
+
+                                                <Label id="idLblTransJD" text="Joining Date at new location" class="sapUiTinyMarginEnd" required="true" visible="false" />
+                                                <DatePicker
+                                                    id="idDPTransJD"
+                                                    required="true"
+                                                    value="{path: 'AdvanceDetailsMDL>/TransJoinDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                    class="sapUiTinyMarginEnd"
+                                                    editable="{oGlobalModel>/Editable}"
+                                                    visible="false"
+                                                />
+
+                                                <Label id="idLblTransJL" text="Joining Location" required="true" visible="false" />
+                                                <ComboBox id="idCombTransJL" required="true" items="{LocationMDL>/}" selectedItem="{AdvanceDetailsMDL>/TransJoinLoc}" value="{AdvanceDetailsMDL>/TransJoinLoc}" change="onChangeJoiningLoc" editable="{oGlobalModel>/Editable}" visible="false">
+                                                    <core:Item key="{LocationMDL>Key}" text="{LocationMDL>Value}" />
+                                                </ComboBox>
+
+                                                <Label id="idLblTransQ" text="Lease/Quarter Date at Joining Location" visible="false" />
+                                                <DatePicker
+                                                    id="idDPTransQ"
+                                                    value="{path: 'AdvanceDetailsMDL>/TransQuarter', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                    class="sapUiTinyMarginEnd"
+                                                    editable="{oGlobalModel>/Editable}"
+                                                    visible="false"
+                                                />
+
+                                                <Label id="idLblTransQL" text="Lease/Quarter Joining Location" visible="false" />
+                                                <ComboBox id="idCombTransQL" items="{LocationMDL>/}" selectedItem="{AdvanceDetailsMDL>/TransQuarterLoc}" value="{AdvanceDetailsMDL>/TransQuarterLoc}" change="onChangeLeaseJoiningLoc" editable="{oGlobalModel>/Editable}" visible="false">
+                                                    <core:Item key="{LocationMDL>Key}" text="{LocationMDL>Value}" />
+                                                </ComboBox>
+
+                                                <Label id="idLblTransOH" text="Own House at Joining Location" />
+                                                <!-- <Input id="idInpTransOH" required="true" liveChange="validateTransQuartr" value="{AdvanceDetailsMDL>/TransOwnHouse}" editable="{oGlobalModel>/Editable}" placeholder="Place" /> -->
+                                                <ComboBox id="idInpTransOH" selectedKey="{AdvanceDetailsMDL>/TransOwnHouse}" value="{AdvanceDetailsMDL>/TransOwnHouse}" change="onChangeOwnHouseLoc" editable="{oGlobalModel>/Editable}" visible="false">
+                                                    <core:Item key="Yes" text="Yes" />
+                                                    <core:Item key="No" text="No" />
+                                                </ComboBox>
+
+                                                <Label id="idLblRelLeave" text="Leave/Tour taken during Relocation Process" visible="false" />
+                                                <Input id="idInpRelLeave" value="{AdvanceDetailsMDL>/TransLeave}" change="onChangeRelLeave" editable="{oGlobalModel>/Editable}" visible="false" />
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <UploadCollection
+                                            id="UploadCollection2"
+                                            busyIndicatorDelay="0"
+                                            fileType="pdf,jpeg,jpg,png"
+                                            instantUpload="false"
+                                            maximumFileSize="10"
+                                            maximumFilenameLength="50"
+                                            multiple="false"
+                                            noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                            numberOfAttachmentsText="Travel Approval Letter"
+                                            sameFilenameAllowed="false"
+                                            uploadButtonInvisible="{oGlobalModel>/InVisible}"
+                                            uploadEnabled="true"
+                                            items="{AdvanceDetailsMDL>/Attachments/results}"
+                                            beforeUploadStarts="onBeforeUploadStartsAdvance"
+                                            change="onAddAttachmentAdvance"
+                                            fileDeleted="onFileDeletedAdvance"
+                                            filenameLengthExceed="onFilenameLengthExceedAdvance"
+                                            fileSizeExceed="onFileSizeExceedAdvance"
+                                            typeMissmatch="onTypeMissmatchAdvance"
+                                            uploadComplete="onUploadCompleteAdvance"
+                                        >
+                                            <items>
+                                                <UploadCollectionItem
+                                                    documentId="UploadCollection2" 
+                                                    press="onAttachmentItemOpenAdvance" 
+                                                    fileName="{AdvanceDetailsMDL>FileName}" 
+                                                    enableEdit="{oGlobalModel>/Editable}" 
+                                                    enableDelete="true" 
+                                                    visibleDelete="{oGlobalModel>/Editable}" 
+                                                    deletePress="onDeleteFileItemAdvance" 
+                                                    visibleEdit="{oGlobalModel>/Editable}"
+                                                    selected="false"
+
+                                                />
+                                            </items>
+                                        </UploadCollection>
+
+                                        <Label />
+
+                                        <!-- <Button id="idUploadAttachment1" type="Default" text="Attachment" press="onPressUpload" class="sapUiSizeCompact"></Button> -->
+                                        <Bar>
+                                            <contentRight>
+                                                <Button id="idBtnAdd" type="Accept" text="Add" icon="sap-icon://add" press="onPressAdd" class="sapUiSizeCompact" visible="{oGlobalModel>/Editable}" />
+                                                <Button id="idBtnDelete" type="Reject" text="Delete" icon="sap-icon://delete" press="onPressDelete" class="sapUiContentPadding" visible="{oGlobalModel>/Editable}" />
+                                            </contentRight>
+                                        </Bar>
+
+                                        <ScrollContainer id="idsc" vertical="false" horizontal="true" focusable="true" width="100%">
+                                            <Table id="idAdvanceExpenseTable" inset="false" growing="true" growingThreshold="10" items="{ExpenseMDL>/}" mode="SingleSelectLeft" selectionChange="onAdvanceExpenseChange" class="sapUiSizeCompact" sticky="ColumnHeaders">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <Title text="Expenses" level="H2" />
+                                                            <ToolbarSpacer />
+                                                            <!-- <Button id="idBtnAdd" type="Accept" text="Add" icon="sap-icon://add" press="onPressAdd" class="sapUiSizeCompact" visible="{oGlobalModel>/Editable}" />
+                                                            <Button id="idBtnDelete" type="Reject" text="Delete" icon="sap-icon://delete" press="onPressDelete" class="sapUiContentPadding" visible="{oGlobalModel>/Editable}" /> -->
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Expense Type" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="Start Date" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="Start Time" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="End Date" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="End Time" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="Travel Location From" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="Travel Location To" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="Approximate Distance" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="City Area" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="Eligible Amount" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="Tour Claim Amount" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="Sanctioned Amount" wrapping="true" />
+                                                    </Column>
+                                                    <Column id="idBooking" minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="Booking: Bank/Self" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="Comments" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="Expense Status" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                        <Text text="Upload Attachment" wrapping="true" />
+                                                    </Column>
+                                                    <!-- <Column minScreenWidth="Phone" demandPopin="true" width="8rem" visible="true">
+                                                        <Text text="Attachment" wrapping="true" />
+                                                    </Column> -->
+                                                </columns>
+
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <ComboBox
+                                                                id="idExpensetype"
+                                                                items="{path: 'ExpenseTypeMDL>/',templateShareable: false}"
+                                                                selectedKey="{ExpenseMDL>Spkzl}"
+                                                                value="{ExpenseMDL>Sptxt}"
+                                                                valueState="{ExpenseMDL>/SptxtVs}"
+                                                                editable="{oGlobalModel>/Editable}"
+                                                                change="onChangeExpenseType"
+                                                            >
+                                                                <core:Item key="{ExpenseTypeMDL>Key}" text="{ExpenseTypeMDL>Value}" />
+                                                            </ComboBox>
+
+                                                            <DatePicker
+                                                                value="{path: 'ExpenseMDL>StartDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"
+                                                                change="onChangeExpenseStartDate"
+                                                                minDate="{oGlobalModel>/minExpStartDate}"
+                                                                maxDate="{oGlobalModel>/maxExpStartDate}"
+                                                                valueState="{ExpenseMDL>StartDateVs}"
+                                                                class="sapUiTinyMarginEnd"
+                                                                placeholder="Start Date"
+                                                                editable="{oGlobalModel>/Editable}"
+                                                            />
+
+                                                            <TimePicker value="{ExpenseMDL>StartTime}" valueFormat="HHmmss" displayFormat="HH:mm:ss" class="sapUiTinyMarginEnd" placeholder="Start Time" editable="{oGlobalModel>/Editable}" />
+
+                                                            <DatePicker
+                                                                value="{path: 'ExpenseMDL>EndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                change="onChangeExpenseEndDate"
+                                                                minDate="{oGlobalModel>/minExpEndDate}"
+                                                                maxDate="{oGlobalModel>/maxExpEndDate}"
+                                                                valueState="{ExpenseMDL>EndDateVs}"
+                                                                class="sapUiTinyMarginEnd"
+                                                                placeholder="End Date"
+                                                                editable="{oGlobalModel>/Editable}"
+                                                            />
+
+                                                            <TimePicker value="{ExpenseMDL>EndTime}" valueFormat="HHmmss" displayFormat="HH:mm:ss" class="sapUiTinyMarginEnd" placeholder="End Time" editable="{oGlobalModel>/Editable}" />
+
+                                                            <ComboBox
+                                                                id="idExpLocFrom"
+                                                                items="{path: 'LocationMDL>/', templateShareable: false}"
+                                                                selectedItem="{ExpenseMDL>FromLocation}"
+                                                                value="{ExpenseMDL>FromLocation}"
+                                                                valueState="{ExpenseMDL>FromLocationVs}"
+                                                                change="onChangeExpenseLocationFrom"
+                                                                editable="{oGlobalModel>/Editable}"
+                                                            >
+                                                                <core:Item key="{LocationMDL>Key}" text="{LocationMDL>Value}" />
+                                                            </ComboBox>
+
+                                                            <ComboBox
+                                                                id="idExpLocTo"
+                                                                items="{path: 'LocationMDL>/', templateShareable: false}"
+                                                                selectedItem="{ExpenseMDL>ToLocation}"
+                                                                value="{ExpenseMDL>ToLocation}"
+                                                                valueState="{ExpenseMDL>ToLocationVs}"
+                                                                change="onChangeExpenseLocationTo"
+                                                                editable="{oGlobalModel>/Editable}"
+                                                            >
+                                                                <core:Item key="{LocationMDL>Key}" text="{LocationMDL>Value}" />
+                                                            </ComboBox>
+
+                                                            <Input value="{ExpenseMDL>ApproxDistance}" placeholder="In KMS" change="onChangeExpenseDist" valueState="{ExpenseMDL>ApproxDistanceVs}" editable="{oGlobalModel>/Editable}" />
+
+                                                            <ComboBox id="idExpArea" items="{path: 'AreaMDL>/', templateShareable: false}" selectedItem="{ExpenseMDL>Zarea}" value="{ExpenseMDL>Zarea}" valueState="{ExpenseMDL>ZareaVs}" change="onChangeCityAreaTo" editable="{oGlobalModel>/Editable}">
+                                                                <core:Item key="{AreaMDL>Key}" text="{AreaMDL>Value}" />
+                                                            </ComboBox>
+
+                                                            <Input value="{ExpenseMDL>EligibilityAmt}" enabled="false" />
+
+                                                            <Input value="{ExpenseMDL>EstAdvanceAmt}" change="onChangeEstAdvAmt"  editable="{oGlobalModel>/Editable}" />
+
+                                                            <Input value="{ExpenseMDL>SanctionedAmt}" enabled="false" />
+                                                            <!-- <ComboBox id="idbank" items="{BankMDL>/}" selectedKey="{BankMDL>/SelfBankBooking}"> -->
+                                                            <!-- <core:Item key="{BankMDL>Key}" text="{BankMDL>Value}" /> -->
+                                                            <!-- </ComboBox> -->
+                                                            <ComboBox id="idbank" selectedKey="{ExpenseMDL>SelfBankBooking}" value="{ExpenseMDL>SelfBankBooking}" valueState="{ExpenseMDL>/SelfBankBookingVs}" editable="{oGlobalModel>/Editable}" enabled="true" change="onChangeBankType">
+                                                                <core:Item key="BankWithGST" text="Bank With GST" />
+                                                                <core:Item key="BankWithoutGST" text="Bank Without GST"/>
+                                                                <core:Item key="Self" text="Self" />
+                                                            </ComboBox>
+
+                                                            <Input value="{ExpenseMDL>ReqComments}" editable="{oGlobalModel>/Editable}" />
+
+                                                            <Input value="{ExpenseMDL>Status}" enabled="false" />
+
+                                                            <Button type="Default" text="Attachment" press="onPressUpload" class="sapUiSizeCompact" icon="sap-icon://attachment" />
+                                                            <!-- <Text text="" /> -->
+                                                            <!-- <core:Icon src="sap-icon://attachment"></core:Icon> -->
+                                                            <!-- <u:FileUploader id="fileUploader" width="100%" fileType="pdf,jpg" multiple="false" sameFilenameAllowed="false" uploadOnChange="false" uploadComplete="handleUploadComplete" change="handleValueChange" typeMissmatch="handleTypeMissmatch" style="Emphasized" useMultipart="false" /> -->
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </ScrollContainer>
+
+                                        <f:SimpleForm editable="true" adjustLabelSpan="true" layout="ResponsiveGridLayout" labelSpanL="2" labelSpanM="4" emptySpanL="0" emptySpanM="0">
+                                            <f:content>
+                                                <Label text="Total Claim Amount" />
+                                                <Input value="{AdvanceDetailsMDL>/TourClaimAmt}" editable="false" />
+                                                <Button id="idBtnNotification" width="30%" type="Default" text="Info" press="onPressInfo" />
+                                                <Label text="Total Sanctioned Amount" />
+                                                <Input width="49%" value="{AdvanceDetailsMDL>/SanctionedTotalAmt}" editable="false" />
+                                            </f:content>
+                                        </f:SimpleForm>
+                                        
+                                    <Table id="idSummaryTable" inset="false" growing="true" growingThreshold="10" items="{CBSSummaryMDL>/}" class="sapUiSizeCompact" sticky="ColumnHeaders">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <Title text="Summary" level="H2" />
+                                                            <ToolbarSpacer />
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Request Id" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="GL Account Name" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Sanctioned Amount " wrapping="true" />
+                                                    </Column>
+                                                </columns>
+
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <Input value="{CBSSummaryMDL>Reqid}" editable="false"/>
+                                                            <Input value="{CBSSummaryMDL>GLAccountName}" editable="false"/>
+                                                            <Input value="{CBSSummaryMDL>ReqAmount}"  editable="false"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                        </Table>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <footer>
+                    <!-- <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="{oGlobalModel>/SubmitVisible}" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" enabled="{oGlobalModel>/SubmitEnable}" />
+                            <Button visible="{oGlobalModel>/UpdateVisible}" id="idBtnUpdate" type="Default" text="Update" press="onPressUpdate" class="sapUiSizeCompact" enabled="{oGlobalModel>/UpdateEnable}" />
+                            <Button visible="{oGlobalModel>/CancelVisible}" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar> -->
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button visible="{oGlobalModel>/SubmitVisible}" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="iosButtonSpacing" enabled="{oGlobalModel>/SubmitEnable}" />
+                            <Button visible="{oGlobalModel>/UpdateVisible}" id="idBtnUpdate" type="Default" text="Update" press="onPressUpdate" class="iosButtonSpacing" enabled="{oGlobalModel>/UpdateEnable}" />
+                            <Button visible="{oGlobalModel>/CancelVisible}" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="iosButtonSpacing" />
+                        </content>
+                    </OverflowToolbar>
+
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

@@ -1,0 +1,160 @@
+<mvc:View
+    controllerName="zasliabreq.controller.Deposit"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <Shell id="shell">
+        <App>
+            <pages>
+                <Page showHeader="true" title="Deposit Information" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                    <headerContent>
+                        <Toolbar>
+                            <!-- <ToolbarSpacer/> -->
+                            <MenuButton text="Navigation">
+                                <menu>
+                                    <Menu>
+                                        <MenuItem text="Main View" press="onPressMain" />
+                                        <MenuItem text="Land" press="onPressLand" />
+                                        <MenuItem text="Vehicle" press="onPressVeh" />
+                                        <MenuItem text="Insurance" press="onPressIns" />
+                                        <MenuItem text="Jewellery" press="onPressJew" />
+                                        <MenuItem text="Shares" press="onPressShares" />
+                                        <MenuItem text="Articles" press="onPressArt" />
+                                        <MenuItem text="Credit Card" press="onPressCredit" />
+                                        <MenuItem text="Loans" press="onPressLoans" />
+                                        <MenuItem text="Family" press="onPressFamily" />
+                                        <MenuItem text="Spouse Earning" press="onPressEar" />
+                                        <MenuItem text="Sources" press="onPressSources" />
+                                        <MenuItem text="Summary" press="onPressSumm" />
+                                    </Menu>
+                                </menu>
+                            </MenuButton>
+                            <Button visible="true" type="Emphasized" press="onInstructionPopup" icon="sap-icon://message-information" class="sapUiSizeCompact" />
+                            <Button visible="{oModle>/setVisible}" type="Emphasized" text="Same as Last year" press="onSameLastYearPressed" class="sapUiSizeCompact" />
+                        </Toolbar>
+                    </headerContent>
+                    <VBox>
+                        <f:SimpleForm
+                            editable="true"
+                            visible="{oModle>/setVisible}"
+                            layout="ColumnLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="12"
+                            labelSpanS="12"
+                            emptySpanXL="0"
+                            emptySpanL="0"
+                            emptySpanM="0"
+                            emptySpanS="0"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            adjustLabelSpan="true"
+                            singleContainerFullSize="true"
+                            class="sapUiSizeCompact"
+                        >
+                            <f:content>
+                                <core:Title text="Deposit Information" />
+                                <Label required="true" text="Account Number" />
+                                <Input id="idAccNo" maxLength="30" />
+                                <Label required="true" text="Type of Deposit" />
+                                <Select id="idDepType" forceSelection="false" items="{dropdownModelType>/}" change="onOthersSelect">
+                                    <core:Item key="{dropdownModelType>Value}" text="{dropdownModelType>Value}" />
+                                </Select>
+                                <Label required="true" visible="false" />
+                                <Input visible="false" placeholder="Please enter other sources here.." id="idothers" value="" />
+                                <Label required="true" text="Date of Openings" />
+                                <DatePicker id="idDate" value="" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                <Label required="true" text="Balance Outstanding" />
+                                <Input id="idBalance" type="Number" maxLength="12" />
+                                <Label required="true" text="With Whom Deposited" />
+                                <Input id="idWhoDeposited" />
+                                <Label required="true" text="Rate of Interest(%)" />
+                                <Input id="idROI" type="Number" maxLength="5" />
+
+                                <core:Title />
+                                <Label required="true" text="Whether deposit stand in name self or Jointly" />
+                                <Select id="idselfjoint" forceSelection="false">
+                                    <core:Item key="Self" text="Self" />
+                                    <core:Item key="Jointly" text="Jointly" />
+                                </Select>
+                                <Label required="true" text="Sources of Fund " />
+                                <Select forceSelection="false" id="idSource" items="{dropdownModelSource>/}" change="onSourceFundSelect">
+                                    <core:Item key="{dropdownModelSource>Value}" text="{dropdownModelSource>Value}" />
+                                </Select>
+                                <Label required="true" visible="false" />
+                                <Input visible="false" placeholder="Please enter other sources here.." id="idotherFundsources" value="" />
+
+                                <Label required="true" text="Any Deposit Matured" />
+                                <Select id="idMatDeposit" forceSelection="false" change="onChangeDepMatured">
+                                    <core:Item key="Yes" text="Yes" />
+                                    <core:Item key="No" text="No" />
+                                </Select>
+                                <Label visible="false" id="idLblAmtDepo" required="true" text="Amount of Deposit matured during the year" />
+                                <Input visible="false" id="idAmtDeposit" value="" type="Number" maxLength="10" />
+                                <Label visible="false" id="idLblIncome" required="true" text="Income from the matured deposit" />
+                                <Input visible="false" id="idIncome" value="" type="Number" maxLength="10" />
+
+                                <Label />
+                                <Text />
+                                <Label />
+                                <Text />
+
+                                <Button text="Add" id="idAddBtn" visible="true" type="Default" press="onPressAdd" />
+                                <Button text="Update" id="idUpdateBtn" visible="false" type="Default" press="onPressUpdate" />
+                                <Button text="Cancel" id="idCancelBtn" visible="false" type="Default" press="OnPressCancel" />
+                            </f:content>
+                        </f:SimpleForm>
+                        <Panel id="idAttachpanel" visible="true" expandable="true" expanded="false" headerText="Attachments">
+                            <UploadCollection
+                                id="UploadCollection"
+                                maximumFilenameLength="55"
+                                maximumFileSize="10"
+                                multiple="false"
+                                sameFilenameAllowed="false"
+                                instantUpload="false"
+                                fileType="pdf,jpg"
+                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                change="onAttachmentPress"
+                                fileDeleted="onFileDeleted"
+                                filenameLengthExceed="onFilenameLengthExceed"
+                                fileSizeExceed="onFileSizeExceed"
+                                typeMissmatch="onTypeMissmatch"
+                                uploadComplete="onUploadComplete"
+                                beforeUploadStarts="onBeforeUploadStarts"
+                                items="{oViewModel>/Attachment/results}"
+                                uploadUrl="{}"
+                                uploadButtonInvisible="{oModle>/setUnvisible}"
+                                uploadEnabled="true"
+                            >
+                                <items>
+                                    <UploadCollectionItem documentId="" press="onAttachItemOpen" fileName="{oViewModel>FileName}" enableEdit="{oModle>/setVisible}" enableDelete="true" visibleDelete="{oModle>/setVisible}" deletePress="onDeleteFileItem" visibleEdit="false" selected="false" />
+                                </items>
+                            </UploadCollection>
+                        </Panel>
+                        <core:Fragment fragmentName="zasliabreq.fragments.Deposit" type="XML" />
+                    </VBox>
+                    <footer>
+                        <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                            <Button id="idBack" visible="true" type="Accept" text="Back" press="onPressBack" icon="sap-icon://close-command-field" class="sapUiSizeCompact" />
+                            <content>
+                                <ToolbarSpacer />
+                                <Button visible="{oModle>/rejected}" type="Reject" text="Reject Reason" press="onPressRejectReason" class="sapUiSizeCompact" />
+                                <Button id="idNext" visible="true" type="Accept" text="{= ${oModle>/sEvent} === false ? 'Next' : 'Save and Next'}" press="onPressNext" icon="sap-icon://open-command-field" class="sapUiSizeCompact" />
+                            </content>
+                        </OverflowToolbar>
+                    </footer>
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

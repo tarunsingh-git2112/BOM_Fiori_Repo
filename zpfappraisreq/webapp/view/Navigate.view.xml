@@ -1,0 +1,13 @@
+<mvc:View controllerName="zpfappraisreq.controller.Navigate" 
+    xmlns:mvc="sap.ui.core.mvc" 
+    displayBlock="true" 
+    xmlns="sap.m" 
+    xmlns:semantic="sap.m.semantic"
+>
+    <semantic:MasterPage id="page" title="Performance Appraisal" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <semantic:content>
+            <Button visible="{oGlobalModel>/visible}"  id="idAppraisal" type="{MainLocalMDL>/Appraisal}" width="100%" press="onPressAppraisal" text="Appraisal For Officers" />
+            <Button visible="{oGlobalModel>/visible}"  id="idAppraisalForAwardstaff" type="{MainLocalMDL>/AppraisalForAwardStaff}" width="100%" press="onPressAppraisalForAwardStaff" text="Appraisal For AwardStaff" />
+        </semantic:content>
+    </semantic:MasterPage>
+</mvc:View>

@@ -1,0 +1,74 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+      <ScrollContainer vertical="true">
+       <Table id="idVehicalTable" inset="true" selectionChange="onTableRowSelect" items="{MainAppModel>/Vehicle/results}" mode="None">
+        <headerToolbar>
+            <OverflowToolbar>
+              <content>
+                <Title text="Vehicle   Details" level="H2"/>
+              </content>
+              <ToolbarSpacer />
+              <!-- <Button id="idModifyBtn" text="Modify" enabled="false"  press="handleModifyVehicalItem" icon="sap-icon://edit" type="Accept"/>
+              <Button id="idDeleteItem" text="Delete" press="onDeleteItem" enabled="false" visible="true" icon="sap-icon://delete" type="Reject"/>  -->
+            </OverflowToolbar>
+          </headerToolbar>
+          <columns>
+            <Column demandPopin="true" width="8em">
+              <Text text = "Type of Vehicle" ></Text>
+            </Column>
+            <Column demandPopin="true" width="8em">
+              <Text text = "Other Vehicle" ></Text>
+            </Column>
+            <Column demandPopin="true" width="8em">
+              <Text text = "Purchase Value" ></Text>
+            </Column>
+            <Column demandPopin="true" width="8em">
+              <Text text = "Source of Funds" ></Text>
+            </Column>
+            <Column demandPopin="true" width="8em">
+              <Text text = "Other Source of Funds" ></Text>
+            </Column>
+            <Column demandPopin="true" width="8em">
+              <Text text = "Manufacturing year" ></Text>
+            </Column>
+            <Column demandPopin="true" width="8em">
+              <Text text = "Vehicle Status" ></Text>
+            </Column>
+            <Column demandPopin="true" width="8em">
+              <Text text = "Selling Price" ></Text>
+            </Column>
+            <Column demandPopin="true" width="8em">
+              <Text text = "Profit/Loss" ></Text>
+            </Column>
+          </columns>
+          <items>
+            <ColumnListItem type="Inactive" >
+              <cells>
+                <Input editable="false" value="{MainAppModel>VehicleType}"></Input>
+                <Input editable="false" value="{MainAppModel>OtherVehicle}"></Input>
+                <Input editable="false" value="{MainAppModel>PurchaseValue}"></Input>
+                <Input editable="false" value="{MainAppModel>FundsSource}"></Input>
+                <Input editable="false" value="{MainAppModel>OtherSource}"></Input>
+                <Input value="{path: 'MainAppModel>MfgYear'}" editable="false"/> 
+                <!-- <DatePicker dateValue="{path: 'MainAppModel>MfgYear', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}"
+                displayFormat="dd/MM/yyyy" editable="false"  />  -->
+                <Input editable="false" value="{MainAppModel>VehicleStatus}"></Input>
+                <Input editable="false" value="{MainAppModel>SellingPrice}"></Input>
+                <Input editable="false" value="{MainAppModel>SaleProfitLoss}"></Input>
+              </cells>
+            </ColumnListItem>
+          </items>
+      </Table>
+    </ScrollContainer>
+			
+
+</core:FragmentDefinition>

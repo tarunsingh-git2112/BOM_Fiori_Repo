@@ -1,0 +1,179 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zgipapprmar",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "767c0ea7-abbc-485e-bcaf-6862fcf524c5"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZSW_GW_GRP_INSU_POLICY_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ValueHelpData": {
+        "uri": "/sap/opu/odata/sap/ZCDS_C_HR_PERNR_F4_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "2.0"
+        }
+      },
+      "ZCDS_C_HR_PERNR_F4_CDS_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZCDS_C_HR_PERNR_F4_CDS_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/ValueHelpData/ZCDS_C_HR_PERNR_F4_CDS_VAN.xml"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zgipapprmar.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "groupId": "$direct"
+        }
+      },
+      "ValueHelpData": {
+        "dataSource": "ValueHelpData",
+        "preload": true,
+        "settings": {}
+      },
+      "oGlobalModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {},
+        "preload": false
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "controlAggregation": "beginColumnPages",
+        "controlId": "layout",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "zgipapprmar.view",
+        "bypassed": {
+          "target": "View1"
+        }
+      },
+      "routes": [
+        {
+          "name": "View1",
+          "pattern": "",
+          "target": [
+            "View1"
+          ]
+        },
+        {
+          "pattern": "OptGIP",
+          "name": "OptGIP",
+          "target": [
+            "View1",
+            "OptGIP"
+          ]
+        },
+        {
+          "pattern": "Claim",
+          "name": "Claim",
+          "target": [
+            "View1",
+            "Claim"
+          ]
+        }
+      ],
+      "targets": {
+        "View1": {
+          "viewLevel": 0,
+          "viewId": "View1",
+          "viewName": "View1"
+        },
+        "OptGIP": {
+          "viewName": "OptGIP",
+          "viewId": "OptGIP",
+          "controlAggregation": "midColumnPages"
+        },
+        "Claim": {
+          "viewName": "Claim",
+          "viewId": "Claim",
+          "controlAggregation": "midColumnPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zgipapprmar.view.Main",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    },
+    "flexBundle": false
+  }
+}

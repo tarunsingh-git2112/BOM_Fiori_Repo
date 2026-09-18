@@ -1,0 +1,48 @@
+<mvc:View controllerName="zpromoadmin.controller.AdmitCard"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+
+
+    <App id="app">
+        <pages>
+            <Page id="page" showNavButton="true" navButtonPress="onNavBack" showHeader="true" title="Download Admit Card for employee Id" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                 <headerContent>
+                </headerContent>
+                <Button type="Accept" icon="sap-icon://nav-back" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{PromotionReqMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                <Button type="Accept" icon="sap-icon://nav-back" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{PromotionReqMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+               <VBox class="sapUiSmallMargin">
+                    <f:SimpleForm id="SimpleFormChange354" editable="true" layout="ResponsiveGridLayout" title="Download Admit card" labelSpanXL="6" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                        <f:content>
+                           <Label text="Employee number" />
+                            <Input id="idEmpId" editable="true" value="">
+                                <layoutData>
+                                    <l:GridData span="XL3 L2 M2 S4" />
+                                </layoutData>
+                            </Input>
+                            <Button visible="true" id="idDnldAdmitCrd"  icon="sap-icon://BusinessSuiteInAppSymbols/icon-target" type="Accept" text="Download" press="onDownload" class="sapUiSizeCompact"/>
+                        </f:content>
+                    </f:SimpleForm>                 
+                </VBox>
+                <footer>
+                    <Bar design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <!-- <Button visible="true" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact"/> -->
+                            <!-- <Button visible="true" id="idBtnDownload" type="Default" text="Download" press="onPressDownload" class="sapUiSizeCompact"/> -->
+                            <!-- <Button visible="true" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact"/>  -->
+                        </contentRight>
+                    </Bar>
+                </footer>
+
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>

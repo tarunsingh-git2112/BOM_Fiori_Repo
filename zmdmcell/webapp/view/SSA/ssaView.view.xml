@@ -1,0 +1,449 @@
+<mvc:View controllerName="zmdmcell.controller.SSA.ssaView"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:uxap="sap.uxap"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:h="sap.ui.commons"
+    >
+    <App id="app">
+            <pages>
+                <Page id="page" title="Second Stage Form" showNavButton="true" navButtonPress="onPressBack">
+                <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" visible="false" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                    <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="false" navigate="onNavigate" preserveHeaderStateOnScroll="false" alwaysShowContentHeader="false" useIconTabBar="true" headerContentPinnable="true" isChildPage="true">
+                        <uxap:headerTitle>
+                            <uxap:ObjectPageDynamicHeaderTitle>
+                                <uxap:expandedHeading>
+                                    <Title id="idUPRNtext" text="{oGlobalModel>/Uprn}" />
+                                </uxap:expandedHeading>
+
+                                <uxap:snappedContent>
+                                    <Text text="{oGlobalModel>/Uprn}" />
+                                    <Text id="idEmpApptextsnapped" class="sapMTextBold" />
+                                </uxap:snappedContent>
+                            </uxap:ObjectPageDynamicHeaderTitle>
+                        </uxap:headerTitle>
+                        <uxap:headerContent>
+                            <HBox justifyContent="SpaceBetween">
+                                <FlexBox justifyContent="SpaceBetween">
+                                    <VBox>
+                                        <HBox>
+                                            <Text text="Name" />
+                                            <Text text=": {oGlobalModel>/Name}" />
+                                        </HBox>
+                                        <HBox>
+                                            <Text text="PF Id" />
+                                            <Text text=": {oGlobalModel>/Pfid}" />
+                                        </HBox>
+                                        <HBox>
+                                            <Text text="Case Id" />
+                                            <Text text=": {oGlobalModel>/CaseId}" />
+                                        </HBox>
+                                    </VBox>
+                                </FlexBox>
+                                <FlexBox justifyContent="End" alignItems="End">
+                                    <VBox>
+                                        <HBox>
+                                            <Text text="Current Grade" />
+                                            <Text id="idGrade" text=": {oGlobalModel>/CurrentGrade}" />
+                                        </HBox>
+                                        <HBox>
+                                            <Text text="Position" />
+                                            <Text text=": {oGlobalModel>/Position}" />
+                                        </HBox>
+                                        <HBox>
+                                            <Text text="Case Status" />
+                                            <Text text=": {oGlobalModel>/CaseStatus}" />
+                                        </HBox>
+                                    </VBox>
+                                </FlexBox>
+                            </HBox>
+                        </uxap:headerContent>
+                        <uxap:sections>
+                            <uxap:ObjectPageSection showTitle="false" title="" titleUppercase="false">
+                                <uxap:subSections>
+                                    <uxap:ObjectPageSubSection title="">
+                                        <uxap:blocks>
+                                            <f:SimpleForm
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="3"
+                                                emptySpanL="3"
+                                                emptySpanM="3"
+                                                emptySpanS="3"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label />
+                                                    <!-- Second stage advise -->
+                                                    <Title textAlign="Center" class="sapUiMediumMarginTop" text="Second Stage Advice (SSA) Decision" />
+
+                                                    <Label required="true" text="SSA Placed Date" />
+                                                    <DatePicker id="idSSADate" editable="{oGlobalModel>/EditClosed}" change="validateDateValue" minDate="{oGlobalModel>/minDateMonthYr}" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/SecStageAdviceDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label required="true" text="DA Decision Received Date" />
+                                                    <DatePicker id="idDADate" editable="{oGlobalModel>/EditClosed}" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/DaDecisionDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label required="true" text="DA Decision" />
+                                                    <ComboBox id="idDADecision" editable="{oGlobalModel>/EditClosed}" selectedItem="{oDataModel>/DaDecision}" value="{oDataModel>/DaDecision}" change="onSelectDecision">
+                                                        <!-- <core:Item key="" text="" /> -->
+                                                        <core:Item key="Exonerated" text="Exonerated" />
+                                                        <core:Item key="Punishment to be imposed" text="Punishment to be imposed" />
+                                                    </ComboBox>
+                                                    <Label visible="true" required="true" text="Upload DA Decision" />
+                                                    <UploadCollection
+                                                        id="UDADecision"
+                                                        visible="true"
+                                                        maximumFilenameLength="55"
+                                                        maximumFileSize="10"
+                                                        multiple="false"
+                                                        sameFilenameAllowed="false"
+                                                        instantUpload="false"
+                                                        fileType="pdf,jpg"
+                                                        noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                        change="onAttachmentPress"
+                                                        uploadComplete="onUploadComplete"
+                                                        beforeUploadStarts="onBeforeUploadStarts"
+                                                        items="{AttachModel4>/}"
+                                                        uploadUrl="{}"
+                                                        uploadEnabled="true"
+                                                        uploadButtonInvisible="{= ${oGlobalModel>/EditClosed} === true ? false : true}"
+                                                    >
+                                                        <items>
+                                                            <UploadCollectionItem documentId="" press="onAttachItemOpen5" fileName="{AttachModel4>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="{oGlobalModel>/EditClosed}" visibleEdit="false" selected="false" />
+                                                        </items>
+                                                    </UploadCollection>
+                                                    <Label />
+
+                                                    <Label required="true" class="sapUiMediumMarginTop" text="SSA Sent to Vigilance Department for Approval" />
+                                                    <ComboBox id="idSSAApr" editable="{oGlobalModel>/EditClosed}" class="sapUiMediumMarginTop" selectedItem="{oDataModel>/SentVigi2stgApprvl}" value="{oDataModel>/SentVigi2stgApprvl}" change="onSSAApprovalSelect">
+                                                        <!-- <core:Item key="" text="" /> -->
+                                                        <core:Item key="Yes" text="Yes" />
+                                                        <core:Item key="No" text="No" />
+                                                    </ComboBox>
+
+                                                    <Label visible="{oGlobalModel>/ssaApproval}" required="true" text="Sent Date" />
+                                                    <DatePicker visible="{oGlobalModel>/ssaApproval}" id="idSentVDDate" editable="{oGlobalModel>/EditClosed}" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/DateVigiSent}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+
+                                                    <Label visible="{oGlobalModel>/ssaApproval}" text="SSA Received for Reconsideration" />
+                                                    <DatePicker visible="{oGlobalModel>/ssaApproval}" id="idReceivedDate" editable="{oGlobalModel>/EditClosed}" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/RcvdConsid}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label visible="{oGlobalModel>/ssaApproval}" text="SSA Resent after Reconsideration" />
+                                                    <DatePicker visible="{oGlobalModel>/ssaApproval}" id="idResentDate" editable="{oGlobalModel>/EditClosed}" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/ResentConsid}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label visible="{oGlobalModel>/ssaApproval}" required="true" text="Approval Received from VIG Dept" />
+                                                    <ComboBox id="idAppRVIG" selectedItem="{oDataModel>/AppRevVigi}" value="{oDataModel>/AppRevVigi}" editable="{oGlobalModel>/EditClosed}" visible="{oGlobalModel>/ssaApproval}" change="onSelectAppVIG">
+                                                        <!-- <core:Item key="" text="" /> -->
+                                                        <core:Item key="Yes" text="Yes" />
+                                                        <core:Item key="No" text="No" />
+                                                    </ComboBox>
+                                                    <Label visible="{oGlobalModel>/ssaApprovalRcvd}" required="true" text="Approval Received Date" />
+                                                    <DatePicker visible="{oGlobalModel>/ssaApprovalRcvd}" id="idFARDate" editable="{oGlobalModel>/EditClosed}" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/FinalApprvl}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label visible="{oGlobalModel>/ssaApproval}" required="true" text="Remarks" />
+                                                    <TextArea value="{oDataModel>/BoardRemarks}" visible="{oGlobalModel>/ssaApproval}" editable="{oGlobalModel>/EditClosed}" id="idRemarks3" growing="true" />
+                                                    <Label visible="{oGlobalModel>/ssaApproval}" required="true" text="Upload Second Stage Advice" />
+                                                    <UploadCollection
+                                                        id="USecondStageAdvise"
+                                                        visible="{oGlobalModel>/ssaApproval}"
+                                                        maximumFilenameLength="55"
+                                                        maximumFileSize="10"
+                                                        multiple="false"
+                                                        sameFilenameAllowed="false"
+                                                        instantUpload="false"
+                                                        fileType="pdf,jpg"
+                                                        noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                        change="onAttachmentPress"
+                                                        uploadComplete="onUploadComplete"
+                                                        beforeUploadStarts="onBeforeUploadStarts"
+                                                        items="{AttachModel1>/}"
+                                                        uploadUrl="{}"
+                                                        uploadEnabled="true"
+                                                        uploadButtonInvisible="{= ${oGlobalModel>/EditClosed} === true ? false : true}"
+                                                    >
+                                                        <items>
+                                                            <UploadCollectionItem documentId="" press="onAttachItemOpen1" fileName="{AttachModel1>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="{oGlobalModel>/EditClosed}" visibleEdit="false" selected="false" />
+                                                        </items>
+                                                    </UploadCollection>
+                                                    <Label />
+
+                                                    <!-- Only for Officer or Retired Officer -->
+                                                    <Title id="idConsultation" class="sapUiMediumMarginTop" textAlign="Center" visible="{oGlobalModel>/RetiredOfficer}" text="Sent to Board for Consultation" />
+                                                    <!-- <ComboBox id="idBoard" selectedItem="{oDataModel>/SentVigi2stgApprvl}" value="{oDataModel>/SentVigi2stgApprvl}" change="onBoardSelect">
+                                                        <core:Item key="Yes" text="Yes" />
+                                                        <core:Item key="No" text="No" />
+                                                    </ComboBox> -->
+                                                    <Label visible="{oGlobalModel>/RetiredOfficer}" required="true" text="Sent to Board for Consulation Date" />
+                                                    <DatePicker visible="{oGlobalModel>/RetiredOfficer}" id="idI" change="validateDateValue" editable="{oGlobalModel>/EditClosed}" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/BoardSentConsult}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label visible="{oGlobalModel>/RetiredOfficer}" text="SSA Received for Reconsideration" />
+                                                    <DatePicker visible="{oGlobalModel>/RetiredOfficer}" id="idIss" change="validateDateValue" editable="{oGlobalModel>/EditClosed}" maxDate="{oGlobalModel>/maxDateMonthYr}" value="{oDataModel>/BoardReconsidRcvd}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label visible="{oGlobalModel>/RetiredOfficer}" text=" SSA Resent after Reconsideration" />
+                                                    <DatePicker visible="{oGlobalModel>/RetiredOfficer}" id="idIssue" change="validateDateValue" editable="{oGlobalModel>/EditClosed}" maxDate="{oGlobalModel>/maxDateMonthYr}" value="{oDataModel>/BoardReconsidResent}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label visible="{oGlobalModel>/RetiredOfficer}" text="Decision Received from Board (Resolution)" />
+                                                    <DatePicker visible="{oGlobalModel>/RetiredOfficer}" id="idIs" change="validateDateValue" editable="{oGlobalModel>/EditClosed}" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/BoardRcvd}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+
+                                                    <Label visible="{oGlobalModel>/RetiredOfficer}" required="true" text="Remarks" />
+                                                    <TextArea visible="{oGlobalModel>/RetiredOfficer}" editable="{oGlobalModel>/EditClosed}" value="{oDataModel>/BoardRemarks}" id="idRemarks" growing="true" />
+                                                    <Label visible="{oGlobalModel>/RetiredOfficer}" required="true" text="Upload Board Note/Resolution" />
+                                                    <UploadCollection
+                                                        id="UBoardNote"
+                                                        visible="{oGlobalModel>/RetiredOfficer}"
+                                                        maximumFilenameLength="55"
+                                                        maximumFileSize="10"
+                                                        multiple="false"
+                                                        sameFilenameAllowed="false"
+                                                        instantUpload="false"
+                                                        fileType="pdf,jpg"
+                                                        noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                        change="onAttachmentPress"
+                                                        uploadComplete="onUploadComplete"
+                                                        beforeUploadStarts="onBeforeUploadStarts"
+                                                        items="{AttachModel2>/}"
+                                                        uploadUrl="{}"
+                                                        uploadEnabled="true"
+                                                        uploadButtonInvisible="{= ${oGlobalModel>/EditClosed} === true ? false : true}"
+                                                    >
+                                                        <items>
+                                                            <UploadCollectionItem documentId="" press="onAttachItemOpen2" fileName="{AttachModel2>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="{oGlobalModel>/EditClosed}" visibleEdit="false" selected="false" />
+                                                        </items>
+                                                    </UploadCollection>
+
+                                                    <Label />
+
+                                                    <!-- Only for Award staff -->
+
+                                                    <Title id="idCauseNotice" class="sapUiMediumMarginTop" textAlign="Center" visible="{oGlobalModel>/Award}" text="Show Cause Notice Informing Proposed Punishment" />
+
+                                                    <Label visible="{oGlobalModel>/Award}" required="true" text="Show Cause Notice Issue Date" />
+                                                    <DatePicker visible="{oGlobalModel>/Award}" id="idNoticeDate" editable="{oGlobalModel>/EditClosed}" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/ShowCauseDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label visible="{oGlobalModel>/Award}" required="true" text="Personal Hearing Date" />
+                                                    <DatePicker visible="{oGlobalModel>/Award}" id="idNoticeAckDate" editable="{oGlobalModel>/EditClosed}" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/HearDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label visible="{oGlobalModel>/Award}" required="true" text="Remarks" />
+                                                    <TextArea value="{oDataModel>/ProRemarks}" editable="{oGlobalModel>/EditClosed}" visible="{oGlobalModel>/Award}" id="idRemarks1" growing="true"/>
+                                                    <Label visible="{oGlobalModel>/Award}" required="true" text="Upload Show Cause Notice" />
+                                                    <UploadCollection
+                                                        id="UShowCauseNotice"
+                                                        visible="{oGlobalModel>/Award}"
+                                                        maximumFilenameLength="55"
+                                                        maximumFileSize="10"
+                                                        multiple="false"
+                                                        sameFilenameAllowed="false"
+                                                        instantUpload="false"
+                                                        fileType="pdf,jpg"
+                                                        noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                        change="onAttachmentPress"
+                                                        uploadComplete="onUploadComplete"
+                                                        beforeUploadStarts="onBeforeUploadStarts"
+                                                        items="{AttachModel2>/}"
+                                                        uploadUrl="{}"
+                                                        uploadEnabled="true"
+                                                        uploadButtonInvisible="{= ${oGlobalModel>/EditClosed} === true ? false : true}"
+                                                    >
+                                                        <items>
+                                                            <UploadCollectionItem documentId="" press="onAttachItemOpen3" fileName="{AttachModel2>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="{oGlobalModel>/EditClosed}" visibleEdit="false" selected="false" />
+                                                        </items>
+                                                    </UploadCollection>
+
+                                                    <Label />
+
+                                                    <!-- Punishment Award -->
+
+                                                    <Title textAlign="Center" class="sapUiMediumMarginTop" text="Punishment Awarded" />
+
+                                                    <Label visible="true" required="true" text="Final Order/Punishment Issue Date" />
+                                                    <DatePicker visible="true" id="idPIssueDate" change="onSelectFinalDate" editable="{oGlobalModel>/EditClosed}" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/FinalIssueDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy" />
+                                                    <Label visible="{oGlobalModel>/SDecision}" required="true" text="Type of Punishment Imposed" />
+                                                    <ComboBox visible="{oGlobalModel>/SDecision}" id="idTypePunishment" editable="{oGlobalModel>/EditClosed}" items="{dropdownModelDecision>/}" change="onSelectPunishment" value="{oDataModel>/PunishText}" selectedKey="{oDataModel>/PunishType}">
+                                                        <core:Item key="{dropdownModelDecision>DecisionCode}" text="{dropdownModelDecision>Dec_Text}" />
+                                                    </ComboBox>
+
+                                                    <Label/>
+
+                                                    <!-- Block 1 -->
+
+                                                    <Text visible="{oGlobalModel>/StopIncrement}" class="sapUiTinyMarginTop" textAlign="Center" text="Stoppage of Increment/s" />
+
+                                                    <Label required="true" visible="{oGlobalModel>/StopIncrement}" text="Basis" />
+                                                    <ComboBox id="idBasis" visible="{oGlobalModel>/StopIncrement}" editable="{oGlobalModel>/EditClosed}" selectedItem="{oDataModel>/StopBasis}" value="{oDataModel>/StopBasis}" change="onSelectBasis">
+                                                        <!-- <core:Item key="" text="" /> -->
+                                                        <core:Item key="Cumulative" text="Cumulative" />
+                                                        <core:Item key="Non-Cumulative" text="Non-Cumulative" />
+                                                    </ComboBox>
+                                                    <Label required="true" visible="{oGlobalModel>/StopIncrement}" id="idNoy" text="Number of Years" />
+                                                    <Input id="idNoYears" type="Number" maxLength="3" value="{oDataModel>/Syears}" editable="{oGlobalModel>/EditClosed}" visible="{oGlobalModel>/StopIncrement}" change="onSelectFinalDate"/>
+
+                                                    <Label />
+
+                                                    <!-- Block 2 -->
+
+                                                    <Text visible="{oGlobalModel>/ReductionPay}" class="sapUiTinyMarginTop" textAlign="Center" text="Reduction in Time Scale of Pay" />
+
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionPay}" text="Basis" />
+                                                    <ComboBox id="idBasis1" visible="{oGlobalModel>/ReductionPay}" editable="{oGlobalModel>/EditClosed}" selectedItem="{oDataModel>/ScaleBasis}" value="{oDataModel>/ScaleBasis}" change="onSelectBasis1">
+                                                        <!-- <core:Item key="" text="" /> -->
+                                                        <core:Item key="Cumulative" text="Cumulative" />
+                                                        <core:Item key="Non-Cumulative" text="Non-Cumulative" />
+                                                    </ComboBox>
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionPay}" id="idNos" text="Number of Stages" />
+                                                    <Input id="idNoStages" visible="{oGlobalModel>/ReductionPay}" type="Number" maxLength="3" value="{oDataModel>/StageNo}" editable="{oGlobalModel>/EditClosed}" />
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionPay}" id="idNoy1" text="Number of Years" />
+                                                    <Input visible="{oGlobalModel>/ReductionPay}" id="idNoYears1" type="Number" maxLength="2" value="{oDataModel>/Scyears}" editable="{oGlobalModel>/EditClosed}" change="onSelectFinalDate"/>
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionPay}" id="idNom" text="Number of Months" />
+                                                    <Input visible="{oGlobalModel>/ReductionPay}" id="idNoMonths" type="Number" maxLength="3" value="{oDataModel>/Scmonths}" editable="{oGlobalModel>/EditClosed}" change="onSelectFinalDate"/>
+
+                                                    <Label />
+
+                                                    <!-- Block 3 -->
+
+                                                    <Text visible="{oGlobalModel>/ReductionGrade}" class="sapUiTinyMarginTop" textAlign="Center" text="Reduction in Lower Grade or Post" />
+
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionGrade}" text="Grade to be Reduced" />
+                                                    <ComboBox visible="{oGlobalModel>/ReductionGrade}" id="idGradeRed" selectedKey="{oDataModel>/Persk}" value="{oDataModel>/Persk} - {oDataModel>/GradeText}" items="{dropdownModelGrade>/}" change="onSelectGrade" editable="{oGlobalModel>/EditClosed}">
+                                                        <core:Item key="{dropdownModelGrade>GradeValue} - {dropdownModelGrade>GradeText}" text="{dropdownModelGrade>GradeValue} - {dropdownModelGrade>GradeText}" />
+                                                    </ComboBox>
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionGrade}" id="idSalaryS" text="Salary Stages" />
+                                                    <!-- <Input visible="{oGlobalModel>/ReductionGrade}" type="Number" id="idSStages" value="{oDataModel>/SalStages}" editable="true" /> -->
+                                                    <ComboBox visible="{oGlobalModel>/ReductionGrade}" id="idSStages" selectedItem="{oDataModel>/SalStages}" editable="{oGlobalModel>/EditClosed}" value="{oDataModel>/SalStages}" items="{dropdownModelStage>/}" change="onSelectStage">
+                                                        <core:Item key="{dropdownModelStage>StageSeqNo}" text="{dropdownModelStage>StageValue}" />
+                                                    </ComboBox>
+
+                                                    <Label />
+
+                                                    <!-- Block 4 -->
+
+                                                    <Text visible="{oGlobalModel>/HoldPromotion}" class="sapUiTinyMarginTop" textAlign="Center" text="Withholding of Promotion" />
+
+                                                    <Label required="true" visible="{oGlobalModel>/HoldPromotion}" id="idNoYears2" text="Number of Years" />
+                                                    <Input visible="{oGlobalModel>/HoldPromotion}" type="Number" id="idNoY" maxLength="2" value="{oDataModel>/Proyears}" editable="{oGlobalModel>/EditClosed}" change="onSelectFinalDate"/>
+                                                    <Label required="true" visible="{oGlobalModel>/HoldPromotion}" id="idNoMonths2" text="Number of Months" />
+                                                    <Input visible="{oGlobalModel>/HoldPromotion}" type="Number" id="idNoMon" value="{oDataModel>/Promonths}" maxLength="3" editable="{oGlobalModel>/EditClosed}" change="onSelectFinalDate"/>
+
+                                                    <Label />
+
+                                                    <!-- Block 5 -->
+
+                                                    <Text visible="{oGlobalModel>/RecoveryPay}" class="sapUiTinyMarginTop" textAlign="Center" text="Recovery from Pay" />
+
+                                                    <Label required="true" visible="{oGlobalModel>/RecoveryPay}" id="idFixAmt" text="Fixed Amount (Rs.)" />
+                                                    <Input visible="{oGlobalModel>/RecoveryPay}" id="idFAmount" value="{oDataModel>/RecvAmt}" editable="{oGlobalModel>/EditClosed}" />
+
+                                                    <Label />
+
+
+                                                    
+
+                                                    <!-- Block 7 (Retired Staff) -->
+
+                                                    <!-- <Text visible="{oGlobalModel>/RedPensionOneThird}" class="sapUiTinyMarginTop" textAlign="Center" text="Reduction in Basic Pension (1/3rd of Basic Pension for a period)" /> -->
+                        
+                                                    <Label required="true" visible="{oGlobalModel>/RedPensionOneThird}" text="Timeline of Reduction" />
+                                                    <ComboBox visible="{oGlobalModel>/RedPensionOneThird}" id="idTimeline" selectedItem="{oDataModel>/TimelineRed}" value="{oDataModel>/TimelineRed}" change="onSelectYearsorMonths" editable="{oGlobalModel>/EditClosed}">
+                                                        <!-- <core:Item key="" text="" /> -->
+                                                        <core:Item key="Permanently" text="Permanently" />
+                                                        <core:Item key="Years and/or Months" text="Years and/or Months" />
+                                                    </ComboBox>
+                                                    <Label required="true" visible="{oGlobalModel>/RedPensionTimeline}" id="idNoy2" text="Number of Years" />
+                                                    <Input visible="{oGlobalModel>/RedPensionTimeline}" id="idNoYears4" type="Number" value="{oDataModel>/Redyears}" maxLength="2" editable="{oGlobalModel>/EditClosed}" change="onSelectFinalDate"/>
+                                                    <Label required="true" visible="{oGlobalModel>/RedPensionTimeline}" id="idNom1" text="Number of Months" />
+                                                    <Input visible="{oGlobalModel>/RedPensionTimeline}" id="idNoMonths3" type="Number" value="{oDataModel>/Redmonth}" maxLength="3" editable="{oGlobalModel>/EditClosed}" change="onSelectFinalDate"/>
+                                                    
+                                                    <!-- Block 6 (Retired Staff) -->
+
+                                                    <!-- <Text visible="{oGlobalModel>/ReductionPension}" class="sapUiTinyMarginTop" textAlign="Center" text="Reduction in Basic Pension by Rupees" /> -->
+
+                                                    <Label required="true" visible="{oGlobalModel>/ReductionPension}" id="idFixAmt1" text="Fixed Amount (Rs.)" />
+                                                    <Input visible="{oGlobalModel>/ReductionPension}" id="idFAmount1" value="{oDataModel>/FixAmt}" editable="{oGlobalModel>/EditClosed}" />
+                                                    
+                                                    <Label />
+                                                    
+                                                    
+                                                    <!-- End -->
+                                                    
+                                                    
+
+
+                                                    <Label/>
+
+                                                    <Label visible="{oGlobalModel>/SDecision}" required="true" class="sapUiTinyMarginTop" text="Remarks" />
+                                                    <TextArea value="{oDataModel>/PunRemarks}" class="sapUiTinyMarginTop" visible="{oGlobalModel>/SDecision}" editable="{oGlobalModel>/EditClosed}" id="idRemarks0" growing="true"/>
+                                                    <Label text="Upload Final Order" required="true" visible="true" />
+                                                    <UploadCollection
+                                                        id="UFinalOrder"
+                                                        maximumFilenameLength="55"
+                                                        maximumFileSize="10"
+                                                        multiple="false"
+                                                        sameFilenameAllowed="false"
+                                                        instantUpload="false"
+                                                        fileType="pdf,jpg"
+                                                        noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                        change="onAttachmentPress"
+                                                        uploadComplete="onUploadComplete"
+                                                        beforeUploadStarts="onBeforeUploadStarts"
+                                                        items="{AttachModel3>/}"
+                                                        uploadUrl="{}"
+                                                        uploadEnabled="true"
+                                                        class="sapUiSmallMarginBottom"
+                                                        visible="true"
+                                                        uploadButtonInvisible="{= ${oGlobalModel>/EditClosed} === true ? false : true}"
+                                                    >
+                                                        <items>
+                                                            <UploadCollectionItem documentId="" press="onAttachItemOpen4" fileName="{AttachModel3>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="{oGlobalModel>/EditClosed}" visibleEdit="false" selected="false" />
+                                                        </items>
+                                                    </UploadCollection>
+                                                    
+                                                    <Label visible="false" id="idPunDateLbl" text="Punishment End Date" />
+                                                    <Input visible="false" id="idPunDate" value="{path:'oDataModel>/PunishEndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" editable="false"/>
+                                                    
+                                                    <Label visible="{oGlobalModel>/SDecision}" text="Punishment Implementing Cell" />
+                                                    <VBox>
+                                                        <CheckBox id="idCB1" visible="{oGlobalModel>/SDecision}" editable="{oGlobalModel>/EditClosed}" text = "OBD Cell" selected="{=${oDataModel>/PunOBDCell} === true ? true : false}"/>
+                                                        <CheckBox id="idCB2" visible="{oGlobalModel>/SDecision}" editable="{oGlobalModel>/EditClosed}" text = "BPS Cell" selected="{=${oDataModel>/PunBPSCell} === true ? true : false}"/>
+                                                        <CheckBox id="idCB3" visible="{oGlobalModel>/SDecision}" editable="{oGlobalModel>/EditClosed}" text = "Salary Cell" selected="{=${oDataModel>/PunSalaryCell} === true ? true : false}"/>
+                                                        <CheckBox id="idCB4" visible="{oGlobalModel>/SDecision}" editable="{oGlobalModel>/EditClosed}" text = "PPG Cell" selected="{=${oDataModel>/PunPPGCell} === true ? true : false}"/>
+                                                    </VBox>
+                                                    <Label visible="{oGlobalModel>/SDecision}" required="true" text="Acknowledgement Date" class="sapUiSmallMarginTop" />
+                                                    <DatePicker editable="{oGlobalModel>/editable}" visible="{oGlobalModel>/SDecision}"  id="idAckDate" class="sapUiSmallMarginTop" change="validateDateValue" maxDate="{oGlobalModel>/maxDateMonthYr}" dateValue="{oDataModel>/AckdDate}" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy"/>
+
+
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </uxap:blocks>
+                                    </uxap:ObjectPageSubSection>
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+                        </uxap:sections>
+                    </uxap:ObjectPageLayout>
+                    <footer>
+                        <Bar design="Auto">
+                        <contentLeft>
+                            <Label id="lReqId" text="{}" />
+                            <Button id="idPrevious" text="Inquiry Stage" type="Emphasized" press="onPressPrevious" visible="true" class="left"/>
+                        </contentLeft>
+
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="{oGlobalModel>/EditClosed}" type="Default" text="Save" press="onPressSubmit" class="sapUiSizeCompact" />
+                            <Button id="idClose" visible="true" type="Emphasized" text="Close Disciplinary Action" press="onPressSubmit" class="sapUiSizeCompact" />
+                            <!-- <Button visible="true" type="Emphasized" text="Appeal Stage Form" press="onPressSubmit" class="sapUiSizeCompact" /> -->
+                        </contentRight>
+                    </Bar>
+                        <!-- <OverflowToolbar>
+                            <ToolbarSpacer />
+                            <Button visible="{oGlobalModel>/EditClosed}" type="Default" text="Save" press="onPressSubmit" class="sapUiSizeCompact" />
+                            <Button visible="true" type="Emphasized" text="Close Disciplinary Action" press="onPressSubmit" class="sapUiSizeCompact" />
+                            
+                        </OverflowToolbar> -->
+                    </footer>
+                </Page>
+            </pages>
+        </App>
+    </mvc:View>

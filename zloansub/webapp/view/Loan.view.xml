@@ -1,0 +1,221 @@
+<mvc:View
+    controllerName="zloansub.controller.Loan"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Loan Deduction Request Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button id="fullScreen" type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode"
+                        visible="{loanLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                    <Button id="exitfullScreen" type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode"
+                        visible="{loanLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                    <Button id="close" type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column"
+                        visible="{= ${device>/system/phone} ? true : false }"/>
+                </headerContent>
+                
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <!-- <FlexBox id="FlexBoxSwitchUser"> -->
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center" >
+                                    <HBox >
+                                    <Title text="{i18n>Name}"/>
+                                    <Title text="{LoanHeaderModel>/Name}" wrapping="true"/>
+                                    </HBox>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                       <HBox >    
+                                      <Title text="{i18n>Name}" wrapping="true"/>
+                                    <Title text="{LoanHeaderModel>/Name}" wrapping="true"/>
+                                    </HBox>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                      <HBox >
+                                    <Title text="{i18n>PFNumber}"/>
+                                    <Title text="{path:'LoanHeaderModel>/Pernr',formatter:'.formatter.removeLeadingZeros'}"/>
+                                    </HBox>
+
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                     <HBox >
+                                    <Title text="{i18n>PFNumber}"/>
+                                    <Title text="{path:'LoanHeaderModel>/Pernr',formatter:'.formatter.removeLeadingZeros'}"/>
+                                    </HBox>
+
+                            </uxap:snappedContent>
+                           
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                            <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="{i18n>Designation}{LoanHeaderModel>/CadreText}({LoanHeaderModel>/CadreCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus2" text="{i18n>Zone}{LoanHeaderModel>/ZoneText}({LoanHeaderModel>/ZoneCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus4" text="{i18n>Branch}{LoanHeaderModel>/BranchName}({LoanHeaderModel>/BranchCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus3" text="{i18n>AccountNo}{LoanHeaderModel>/AccountNo}({LoanHeaderModel>/AccountType})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" title="Create Request" showTitle="true">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Create Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox id="VBox">
+                                        <!-- selectionChange="onSelectionLoanDeductionTabChange" -->
+                                        <ScrollContainer vertical="true">
+                                            <Table id="idSubscriptionTable" inset="false"  mode="None" class="sapUiSizeCompact"  items="{LoanHeaderModel>/LoanDeductions/results}" >
+                                                <headerToolbar>
+                                                    <OverflowToolbar id="OverflowToolbar">
+                                                        <content>
+                                                            <Title id="Title" text="Create/Declared Loan" level="H4"/>
+                                                           <ToolbarSpacer id="ToolbarSpacer"/>
+                                                           <!-- //new changes for create loan start -->
+                                                            <Button  text="Add" icon="sap-icon://add" press="onTableAddEdit($event,'A')"   type="Ghost" />
+                                                            <!-- changed end -->
+                                                            
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                <Column minScreenWidth="Phone" width="15rem">
+                                                      <header>
+                                                           <Label  design="Bold" text="Loan Type" width="20rem" wrapping="true"/>
+                                                      </header>
+                                                </Column>
+                                                    <Column minScreenWidth="Phone" width="7rem">
+                                                        <Text id="Text_StartDate" text="Start Date" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" width="7rem">
+                                                        <Text id="Text_EndDate" text="End Date" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone"  width="8rem">
+                                                        <Label  text="Account Number" wrapping="true"/>
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" width="6rem">
+                                                        <Text id="Text_EMI" text="EMI" />
+                                                    </Column> 
+                                                      <Column minScreenWidth="Phone" width="5rem">
+                                                        <Text />
+                                                    </Column> 
+                                                   <Column ></Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem id="ColumnListItem">
+                                                        <cells>
+                                                        <Label  text="{LoanHeaderModel>Lgart} - {LoanHeaderModel>Lgtxt}" design="Bold"></Label>
+                                                        <Text text="{path:'LoanHeaderModel>Begda',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd-MM-yyyy'} }"/>
+                                                        <Text text="{path:'LoanHeaderModel>Endda',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd-MM-yyyy'} }"/>
+                                                        <Text text="{LoanHeaderModel>Zuord}"/>
+                                                        <Text text="{LoanHeaderModel>Betrg}"/>
+                                                        <layout:HorizontalLayout>
+                                                        <Button  icon="sap-icon://edit" press="onTableAddEdit($event,'E')" tooltip="Change EMI"/>  
+                                                         <Button  icon="sap-icon://notification" press="onTableAddEdit($event,'D')" tooltip="Loan Closure Update"/>  
+                                                        </layout:HorizontalLayout>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>    
+                                        </ScrollContainer>                                     
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection1" titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection1" title="Claim History" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <ScrollContainer vertical="true">
+                                            <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{LoanHeaderModel>/ClaimHistorynav/results}">
+                                                <columns>
+                                                    <Column width="15rem" minScreenWidth="Phone">
+                                                        <Text id="Text1" text="{i18n>RequestID}"  wrapping="true"/>
+                                                    </Column>
+                                                    <Column  minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text id="Text2" text="{i18n>PFNo}" wrapping="true"/>
+                                                    </Column>
+                                                    <Column  minScreenWidth="Phone" demandPopin="true"  width="8rem">
+                                                        <Text id="Text3" text="{i18n>LAccountNumber}" wrapping="true"/>
+                                                    </Column>
+                                                    <Column  minScreenWidth="Phone" demandPopin="true"  width="8rem">
+                                                        <Text id="Text4" text="{i18n>LoanType}" wrapping="true"/>
+                                                    </Column>
+                                                    <Column  minScreenWidth="Phone" demandPopin="true" width="8rem" >
+                                                        <Text id="Text7" text="{i18n>EMIStartDate}" wrapping="true"/>
+                                                    </Column>
+                                                        <Column  minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text id="Text17" text="{i18n>EMIEndDate}" wrapping="true"/>
+                                                    </Column>
+                                                    
+                                                    <Column  minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text id="Text9" text="{i18n>EMI}" wrapping="true"/>
+                                                    </Column>
+                                                    <Column  minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text  text="{i18n>ReqStatus}" wrapping="true"/>
+                                                    </Column>    
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem" >
+                                                        <Text text="Approver Comments" wrapping="true"/>
+                                                        </Column>                         
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem id="ColumnListItem1">
+                                                        <cells>
+                                                            <Text id="ReqId" text="{LoanHeaderModel>RequestId}" wrapping="true"></Text>
+                                                            <Text id="PfNo" text="{path:'LoanHeaderModel>/Pernr',formatter:'.formatter.removeLeadingZeros'}" wrapping="true"></Text>
+                                                            <Text id="Laccount" text="{LoanHeaderModel>Zuord}" wrapping="true"></Text>
+                                                            <Text id="LType" text="{LoanHeaderModel>Lgtxt}" wrapping="true"></Text>
+                                                            <Text id="SDate" text="{path: 'LoanHeaderModel>Begda',type:'sap.ui.model.type.DateTime',formatOptions: { UTC:true, pattern: 'dd-MM-yyyy'}}" wrapping="true"></Text>
+                                                            <Text id="EDate" text="{path: 'LoanHeaderModel>Endda',type:'sap.ui.model.type.DateTime',formatOptions: { UTC:true, pattern: 'dd-MM-yyyy'}}" wrapping="true"></Text>
+                                                            <!-- <Text id="reason" text="{LoanHeaderModel>ReqReason}"></Text> -->
+                                                            <!-- <Text id="Bal" text="{LoanHeaderModel>OutBalance}"></Text> -->
+                                                            <Text id="EMi" text="{LoanHeaderModel>Betrg}" wrapping="true"></Text>
+                                                            <ObjectStatus text="{path:'LoanHeaderModel>ReqStatus',formatter:'.formatter.Status'}" state="{path:'LoanHeaderModel>ReqStatus',formatter:'.formatter.State'}" wrapping="true"/>
+                                                            <Text  text="{LoanHeaderModel>RejReason}" wrapping="true"></Text>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </ScrollContainer>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>

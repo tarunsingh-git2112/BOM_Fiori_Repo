@@ -1,0 +1,289 @@
+<mvc:View controllerName="znpsregis.controller.Exitemployeeform" xmlns:mvc="sap.ui.core.mvc" xmlns:ui="sap.ui.table" displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:uxap="sap.uxap" xmlns="sap.m" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:semantic="sap.f.semantic">
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Exit Employee Form" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode"
+                        visible="{ExitLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                    <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode"
+                        visible="{ExitLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column"
+                        visible="{= ${device>/system/phone} ? true : false }"/>
+                </headerContent>
+                <uxap:ObjectPageLayout id="IdObjectPageLayout" enableLazyLoading="true" useIconTabBar="true" showTitleInHeaderContent="true" upperCaseAnchorBar="false" navigate="changeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:expandedHeading>
+                                <Title id="idEmpApptext" text="{i18n>EmployeeNameDetails}{NpsExitModel>/StaffName}" />
+                            </uxap:expandedHeading>
+                            <uxap:expandedContent>
+                                <HBox>
+                                    <Text text="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+                                    <Text text="{NpsExitModel>/RequestedByPernr}" />
+                                </HBox>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Text text="{i18n>EmployeeNameDetails}" />
+                                <Text id="idEmpApptextsnapped" text="{NpsExitModel>/StaffName}" class="sapMTextBold" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <HBox justifyContent="SpaceBetween">
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="{i18n>Designation}" />
+                                        <Text id="idDesignation" text="{NpsExitModel>/StaffCadreText}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="{i18n>BankBranchCode}" />
+                                        <Text id="idBankBranchCode" text="{NpsExitModel>/StaffZbranchText}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="{i18n>Zone}" />
+                                        <Text id="idZone" text="{NpsExitModel>/StaffZzoneText}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </HBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="idApplySection" title="Apply" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection>
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <VBox>
+                                                <FlexBox width="40em" alignItems="Center" justifyContent="Center">
+                                                    <Label text="Employee PF No:" wrapping="true" class="sapUiSmallMarginEnd" />
+                                                    <!-- <Input id="idPFNo" type="Text"  width="100%" class="sapUiSmallMarginEnd" /> -->
+                                                    <Input id="idPFNo" type="Text" valueHelpOnly="true" placeholder="Employee PF No ..." showSuggestion="false" valueHelpRequest="onValueHelpPernr"
+						                            showValueHelp="true" value=""  change="onVHCostCtrChange"  width="100%" />
+                                                    <Button id="idApply" text="Apply" press="fnPfChange" type="Emphasized" class="sapUiSmallMarginBegin sapUiSmallMarginEnd" />
+                                                    <Button id="idEdit" text="Edit" press="onPressEdit" type="Emphasized" visible="false" />
+                                                </FlexBox>
+                                            </VBox>
+                                            <VBox id="idApplication" class="sapUiMediumMarginTopBottom">
+                                                <f:SimpleForm
+                                                    id="idPfDetails"
+                                                    title="Create Request"
+                                                    visible="false"
+                                                    editable="true"
+                                                    layout="ColumnLayout"
+                                                    labelSpanXL="5"
+                                                    labelSpanL="5"
+                                                    labelSpanM="4"
+                                                    columnsM="2"
+                                                    columnsL="3"
+                                                    columnsXL="4"
+                                                    labelSpanS="12"
+                                                    adjustLabelSpan="false"
+                                                    emptySpanXL="0"
+                                                    emptySpanL="0"
+                                                    emptySpanM="0"
+                                                    emptySpanS="0"
+                                                    singleContainerFullSize="false"
+                                                >
+                                                    <f:content>
+                                                    <Label text="PAN No."/>
+                                                    <Input id="idPAN" width="70%" editable="false" value="{NpsExitModel>/Panno}"/>
+                                                    <Label text="PRAN No." required="true"/>
+                                                    <!-- <Input id="idPRANNo" width="70%" editable="false" value="{NpsExitModel>/PranN0}"/> -->
+                                                    <Input id="idPRANNo" width="70%" maxLength="12" change="onChangePRANNo" value="{NpsExitModel>/PranN0}" valueState="{NpsExitModel>/PranN0Vs}" />
+                                                    <Label text="Name" />
+                                                        <Input id="idName" width="70%" editable="false" value="{NpsExitModel>/Name}"  />
+                                                        <Label text="Exit Date" />
+                                                        <DatePicker id="idExitDate" width="70%" editable="false" value="{path:'NpsExitModel>/ExitDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                        <Label text="Existing PRAN association  CBO/POP Reg. No." />
+                                                        <Input id="idexistpran" width="70%" editable="false" value="{NpsExitModel>/ExistCboRegNo}"  change="fnExitPran"/>
+                                                        <Label text="Existing PRAN association CBO/POP-SP Name" />
+                                                        <Input id="idexistpranName" width="70%" editable="false" value="{NpsExitModel>/ExistCboName}" />
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                                <f:SimpleForm
+                                                    visible="false"
+                                                    id="idAttachment"
+                                                    editable="true"
+                                                    layout="ResponsiveGridLayout"
+                                                    labelSpanXL="5"
+                                                    labelSpanL="5"
+                                                    labelSpanM="4
+                    "
+                                                    labelSpanS="12"
+                                                    adjustLabelSpan="false"
+                                                    emptySpanXL="0"
+                                                    emptySpanL="0"
+                                                    emptySpanM="0"
+                                                    emptySpanS="0"
+                                                    columnsXL="1"
+                                                    columnsL="1"
+                                                    columnsM="1"
+                                                    singleContainerFullSize="false"
+                                                    class="formHiddenTitle"
+                                                >
+                                                    <f:title>
+                                                        <core:Title text="Attachment" />
+                                                    </f:title>
+                                                    <f:content>
+                                                        <Table id="UploadCollection" mode="SingleSelectLeft" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{AttachModel>/DocumentTypes}">
+                                                             <headerToolbar>
+                                    <OverflowToolbar>
+                                        <content>
+                                            <ToolbarSpacer />
+                                            <Button id="idAddAttach" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddAttach" />
+                                            <Button id="idDeleteAttach" text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteAttach" />
+                                        </content>
+                                    </OverflowToolbar>
+                                </headerToolbar>
+                                                            <columns>
+                                                                <Column demandPopin="true" width="9em">
+                                                                    <Text text="Document Name" />
+                                                                </Column>
+                                                                <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                                                    <Text text="Attachments" />
+                                                                </Column>
+                                                                <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                                                    <Text text="File Name" />
+                                                                </Column>
+                                                                <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                                                    <Text text="" />
+                                                                </Column>
+                                                            </columns>
+                                                            <items>
+                                                                <ColumnListItem>
+                                                                    <cells>
+                                                                        <Text wrapping="true" id="idDocType" text="{AttachModel>DocumentType}" />
+                                                                        <Button icon="sap-icon://attachment" id="idAttach" press="onPressAttach" enabled="{AttachModel>EnableAttach}" />
+                                                                        <Text text="{AttachModel>FileName}" />
+                                                                        <Button id="idDelete" icon="sap-icon://delete" press="onDeleteFile" enabled="{AttachModel>EnableDelete}" />
+                                                                    </cells>
+                                                                </ColumnListItem>
+                                                            </items>
+                                                        </Table>
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                            </VBox>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                        <uxap:ObjectPageSection id="idHistorySection" titleUppercase="false" title="History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="idHistorySection1">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel>
+                                               
+                                                <ui:Table id="idClaimHistoryTable" rows="{PLocalHistoryMDL>/results}" selectionMode="None" visibleRowCountMode="Auto"  rowHeight="50" rowSelectionChange = "" >
+		<ui:extension>
+			<OverflowToolbar>
+				<content>	
+					<ToolbarSpacer />
+					<SearchField width="30%" liveChange="onLiveSearchTable"></SearchField>
+				</content>
+			</OverflowToolbar>
+		</ui:extension>			
+                        	<ui:columns>
+                            <ui:Column  width="10rem" sortProperty="Pernr" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>PF Number", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>RequestId"}'/>
+									</ui:customData>
+									<Text text="{i18n>PF Number}"/>
+									<ui:template>
+										<Text text="{PLocalHistoryMDL>Pernr}"/>
+									</ui:template>
+								</ui:Column>
+
+								<ui:Column width="7rem" sortProperty="Reqid" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>Reqid", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>RequestorPfNo"}'/>
+									</ui:customData>
+									<Text text="{i18n>Request Id}"/>
+									<ui:template>
+										<Text text="{PLocalHistoryMDL>Reqid}"/>
+									</ui:template>
+								</ui:Column>
+
+                                <ui:Column width="10rem" sortProperty="ClaimDate" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "RotationModel>ClaimDate", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>Pernr"}'/>
+									</ui:customData>
+									<Text text="{i18n>Requested Date}"/>
+									<ui:template>
+										<Text text="{PLocalHistoryMDL>ClaimDate}"/>
+									</ui:template>
+								</ui:Column>
+									<ui:Column width="6rem" sortProperty="ExitDate" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>ExitDate", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>AllowType"}'/>
+									</ui:customData>
+									<Text text="{i18n>Exit Date}"/>
+									<ui:template>
+										<Text text="{PLocalHistoryMDL>ExitDate}"/>
+									</ui:template>
+								</ui:Column>
+                                <ui:Column width="6rem" sortProperty="ExistCboRegNo" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>ExistCboRegNo", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>ZzoneText"}'/>
+									</ui:customData>
+									<Text text="{i18n>Exist Cbo Reg No}"/>
+									<ui:template>
+										<Text text="{path:'PLocalHistoryMDL>ExistCboRegNo'}"/>
+									</ui:template>
+								</ui:Column>
+
+                                <ui:Column width="6rem" sortProperty="ExistCboName" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>ExistCboName", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>CadreText"}'/>
+									</ui:customData>
+									<Text text="{i18n>Exist Cbo Name}"/>
+									<ui:template>
+										<Text text="{path:'PLocalHistoryMDL>ExistCboName'}"/>
+									</ui:template>
+								</ui:Column>  
+                               <ui:Column width="6rem" sortProperty="Remarks" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>Remarks", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>BranchTxt"}'/>
+									</ui:customData>
+									<Text text="{i18n>Remarks}"/>
+									<ui:template>
+										<Text text="{path:'PLocalHistoryMDL>Remarks'}"/>
+									</ui:template>
+								</ui:Column>  
+                                 <ui:Column width="6rem" sortProperty="ClaimStatus" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "PLocalHistoryMDL>ClaimStatus", "maxLength": "","columnIndex":"0", "leadingProperty": "PLocalHistoryMDL>AllowType"}'/>
+									</ui:customData>
+									<Text text="{i18n>Request Status}"/>
+									<ui:template>
+										<Text text="{PLocalHistoryMDL>ClaimStatus}"/>
+									</ui:template>
+								</ui:Column>
+								
+                                
+                                
+                                	</ui:columns>
+						</ui:Table>
+              
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                    <OverflowToolbar id="otbFooter">
+                        <ToolbarSpacer />
+
+                        <Button id="idCancel" type="Emphasized" visible="false" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact" />
+                        <Button id="idSubmit" type="Emphasized" visible="false" text="{i18n>Submit}" press="onSubmit" class="sapUiSizeCompact" />
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

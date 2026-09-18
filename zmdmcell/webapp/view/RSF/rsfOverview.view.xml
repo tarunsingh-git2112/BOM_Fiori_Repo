@@ -1,0 +1,111 @@
+<mvc:View controllerName="zmdmcell.controller.RSF.rsfOverview"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:l="sap.ui.layout"  
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m" 
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+	  xmlns:u="sap.ui.unified" 
+    xmlns:t="sap.ui.table" 
+    xmlns:h="sap.ui.commons">
+    <App id="app">
+    <pages> 
+    <Page id="page" title="Review Stage">
+     <headerContent>
+        <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+        <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" visible="false" />
+        <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+      </headerContent>
+			<f:SimpleForm id="SimpleFormChangeColumn_twoGroups234"
+			editable="true"
+			layout="ColumnLayout"	
+			columnsM="2"
+			columnsL="3"
+			columnsXL="4"
+			>
+			<f:content>
+				<Label/>
+                 <SearchField placeholder="Case ID"  id="idSearchCase" search="handleSearch"/>
+                 <Label/>
+                 <SearchField placeholder="Enter Valid UPRN"  id="idSearchUPRN" search="handleSearchUPRN"/> 
+                <Label/>
+                 <SearchField placeholder="Enter Valid PFID"  id="idSearchPfNo" search="handleSearchPfNo"/> 
+             <Label/>
+                <!-- <SearchField  placeholder="Case Status" id="idSearchStatus"  search="handleSearchStatus"/> -->
+			</f:content>
+		</f:SimpleForm>
+		 <!-- <Table id="idCaseList" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="None" items="{oListModel>/}" sticky="ColumnHeaders">
+                        
+                        <columns>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Case ID" wrapping="true" />
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="UPRN" wrapping="true" />
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="PFID" wrapping="true" />
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Name" wrapping="true" />
+                          </Column>
+                          
+                        </columns>
+                        <items>
+                           <ColumnListItem type="Navigation" press="onDisplayCase">
+                            <cells>
+                              <Text text="{oListModel>CaseId}"/>
+                              <Text text="{oListModel>Uprn}"/>
+                              <Text text="{oListModel>Pfid}" />
+                              <Text text="{oListModel>Name}" />
+
+                              
+                            </cells>
+                          </ColumnListItem>
+                        </items>
+                      </Table> -->
+
+                <t:Table id="idCaseList" rows="{oListModel>/}" alternateRowColors="true" selectionMode="None" visibleRowCountMode="Interactive" enableBusyIndicator="true" ariaLabelledBy="title">
+
+                    <t:columns>
+                        <t:Column autoResizable="true" sortProperty="CaseId" filterProperty="CaseId">
+                            <Label text="Case ID" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>CaseId}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column sortProperty="Uprn" filterProperty="Uprn" autoResizable="true" >
+                            <Label text="UPRN" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>Uprn}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column sortProperty="Pfid" filterProperty="Pfid" autoResizable="true" >
+                            <Label text="PF ID" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>Pfid}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" sortProperty="Name" filterProperty="Name">
+                            <Label text="Name" wrapping="true"/>
+                            <t:template>
+                                <Text text="{oListModel>Name}" />
+                            </t:template>
+                        </t:Column>
+
+                        <t:Column autoResizable="true" width="3.2rem">
+                            <t:template>
+                                <Button icon="sap-icon://open-command-field" press="onDisplayCase" tooltip="Case Details"/>
+                            </t:template>
+                        </t:Column>
+
+                    </t:columns>
+                </t:Table>
+          
+     </Page>
+  </pages> 
+  </App>
+</mvc:View>

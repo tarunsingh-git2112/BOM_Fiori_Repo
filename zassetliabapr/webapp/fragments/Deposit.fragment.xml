@@ -1,0 +1,97 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+<Panel>  
+   <ScrollContainer vertical="true">
+       <Table id="idTable" inset="true"  items="{MainAppModel>/Deposit/results}" mode="None" selectionChange="onTableRowSelect">
+	<headerToolbar>
+			<OverflowToolbar>
+				<content>
+					<Title text="Deposit Details" level="H2"/>
+                    	</content>
+                        <ToolbarSpacer />
+                        <!-- <Button id="idModifyBtn" text="Modify" enabled="false"  press="handleModifySelectedItem" icon="sap-icon://edit" type="Accept"/>
+					<Button id="idDeleteItem" text="Delete" press="onDeleteItem" enabled="false" visible="true" icon="sap-icon://delete" type="Reject"/>
+																					 -->
+			</OverflowToolbar>
+		</headerToolbar>
+      <columns>
+       <Column demandPopin="true" width="8em">
+      <Text text = "Account No." ></Text>
+      </Column>
+       <Column demandPopin="true" width="8em">
+      <Text text = "Deposit Type" ></Text>
+      </Column>
+      <Column demandPopin="true" width="8em">
+      <Text text = "Other Deposit" ></Text>
+      </Column>
+       <Column demandPopin="true" width="8em">
+      <Text text = "Date of Openings" ></Text>
+      </Column>
+      <Column demandPopin="true" width="10em">
+      <Text text = "Balance Outstanding" ></Text>
+      </Column>
+
+      <Column demandPopin="true" width="8em">
+      <Text text = "With Whom Deposited" ></Text>
+      </Column>
+
+      <Column demandPopin="true" width="8em">
+      <Text text = "Rate of Interest(%)" ></Text>
+      </Column>
+     <Column demandPopin="true" width="12em">
+      <Text text = "self/Joint" ></Text>
+      </Column>
+
+      <Column demandPopin="true" width="8em">
+      <Text text = "Source of Funds" ></Text>
+      </Column>
+       <Column demandPopin="true" width="8em">
+      <Text text = "Other Sources" ></Text>
+      </Column>
+       <Column demandPopin="true" width="8em">
+      <Text text = "Deposit Matured" ></Text>
+      </Column>
+       <Column demandPopin="true" width="8em">
+      <Text text = "Amt of matured Deposit" ></Text>
+      </Column>
+       <Column demandPopin="true" width="8em">
+      <Text text = "Income from Matured Deposit" ></Text>
+      </Column>
+    
+      </columns>
+      <items>
+      <ColumnListItem type="Inactive" >
+      <cells>
+                
+      <Input editable="false" value="{MainAppModel>AccountNumber}"></Input>
+      <Input editable="false" value="{MainAppModel>DepositType}"></Input>
+        <Input editable="false" value="{MainAppModel>OtherDeposit}"></Input>
+        <Input editable="false" value="{path: 'MainAppModel>OpeningDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"></Input>
+        <Input editable="false" value="{MainAppModel>BalanceDetails}"></Input>
+     <Input editable="false" value="{MainAppModel>DepositerDetails}"></Input>
+    <Input editable="false" value="{MainAppModel>IntrestRate}"></Input>
+     <Input editable="false" value="{MainAppModel>DepositerSelfJointly}"></Input>
+     <Input editable="false" value="{MainAppModel>FundsSource}" ></Input>
+        <Input editable="false" value="{MainAppModel>OtherSource}"></Input>
+        <Input editable="false" value="{MainAppModel>MaturedDeposits}"></Input>
+     <Input editable="false" value="{MainAppModel>MaturedAmount}"></Input>
+    <Input editable="false" value="{MainAppModel>IncomeOnMatured}"></Input>
+       
+      </cells>
+      </ColumnListItem>
+      </items>
+      </Table>
+		</ScrollContainer>
+    </Panel>
+
+
+</core:FragmentDefinition>

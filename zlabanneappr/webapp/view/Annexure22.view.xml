@@ -1,0 +1,59 @@
+<mvc:View controllerName="zlabanneappr.controller.Annexure22"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" title="Annexure22" showHeader="true">
+                <content>
+                    <Title textAlign="Center" width="100%" text="Proforma for sending half yearly compliance report by Regional Office to HRM Deptt., C.O., regarding the Payment of Gratuity Act, 1972." />
+                    <Text text="" width="30%" />
+                    <VBox>
+                        <Text textAlign="Center" width="100%" text="BANK OF MAHARASHTRA" class="sapUiTinyMarginBegin" />
+                    </VBox>
+                    <Text textAlign="Center" text="{Annexure22>/ZoneText}" id="idZone" width="100%" class=" sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+                </content>
+                <FlexBox justifyContent="SpaceBetween">
+                    <Text text="The Dy. General Manager," class="SpaceBetween" />
+                    <ObjectStatus id="idDate" text="Date: {path:'Annexure22>/LetterDate',type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" class="sapUiNoMarginBottom sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+                <VBox>
+                    <Text text="Bank of Maharashtra," />
+                    <Text text="Head Office,'Lokmangal' " />
+                    <Text text="1501, Shivajinagar, Pune 411005." />
+                    <Text text="Sir/Madam," class="sapUiSmallMarginTop sapUiTinyMarginBottom" />
+                </VBox>
+                <HBox>
+                    <Label text="Sub:- 	Compliance of the  provisions of  Equal Remuneration Act, 1976,for the half year ended on" wrapping="true" wrappingType="Hyphenated" class="sapUiTinyMarginTop" />
+                    <DatePicker id="idDate4" editable="false" width="70%" class="sapUiTinyMarginBegin" value="{path: 'Annexure22>/CompliDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                </HBox>
+
+                <Text text="We hereby confirm that all the Branches / Offices under the Zone have maintained and updated the register in �Form D� under the Equal Remuneration Act, 1976, as of date." class="sapUiTinyMarginBegin" />
+                <Text text="The register in �Form D� is regularly updated, signed and maintained by all the Branches / Offices under the control of the Zone, on month to month basis." class="sapUiTinyMarginBegin sapUiTinyMarginBottom" />
+                <VBox>
+                    <Text textAlign="Right" width="100%" text="Yours faithfully," />
+                    <Text textAlign="Right" width="100%" text="Zonal Head" />
+                    <Text textAlign="Right" width="100%" text="{Annexure22>/ZoneText}" />
+                </VBox>
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="{oGlobalModel>/PreviewStatus}" id="idPreview"  type="Ghost" text="Preview" press="onPressPreview" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/ApproverStatus}" id="idBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/rejectedStatus}" id="idBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

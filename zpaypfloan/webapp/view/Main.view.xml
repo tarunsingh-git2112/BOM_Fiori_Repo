@@ -1,0 +1,11 @@
+<mvc:View controllerName="zpaypfloan.controller.Main"
+  xmlns="sap.m"
+  xmlns:semantic="sap.m.semantic"
+  xmlns:mvc="sap.ui.core.mvc">
+  <semantic:MasterPage id="page" title="PF Loan/Preclosure" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+    <semantic:content>
+      <Button id="idPFLoan" type="{MainLocalMDL>/PFLoanBtnType}" width="100%" press="onPressPFLoan" text="{i18n>PFLoan}"></Button>
+      <Button id="idPFpreclosure" type="{MainLocalMDL>/PFPreclosureBtnType}" width="100%" press="onPressPFclosure" text="{i18n>PFclosure}"></Button>
+    </semantic:content>
+  </semantic:MasterPage>
+</mvc:View>

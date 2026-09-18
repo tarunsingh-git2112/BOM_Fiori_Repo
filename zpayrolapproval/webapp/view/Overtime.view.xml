@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns:footerbar="sap.ushell.ui.footerbar" xmlns:layout="sap.ui.layout" xmlns:t="sap.ui.table" xmlns:u="sap.ui.unified" xmlns:uxap="sap.uxap" controllerName="zpayrolapproval.controller.Overtime" displayBlock="true">
+   <App id="app">
+   
+      <pages>
+         <Page id="page" showHeader="true" title="Over Time Allowance Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+            <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" navigate="onNavigate" preserveHeaderStateOnScroll="false" alwaysShowContentHeader="false" useIconTabBar="true" headerContentPinnable="true" isChildPage="true">
+               <uxap:headerTitle>
+                  <uxap:ObjectPageDynamicHeaderTitle>
+                     <uxap:expandedHeading>
+                        <Title id="idEmpApptext" text="{i18n&gt;EmployeeNameDetails}" />
+                     </uxap:expandedHeading>
+                     <uxap:snappedContent>
+                        <Text text="{i18n&gt;EmployeeNameDetails}" />
+                        <Text id="idEmpApptextsnapped" class="sapMTextBold" />
+                     </uxap:snappedContent>
+                  </uxap:ObjectPageDynamicHeaderTitle>
+               </uxap:headerTitle>
+               <uxap:headerContent>
+                  <HBox justifyContent="SpaceBetween">
+                     <FlexBox justifyContent="SpaceBetween">
+                        <VBox>
+                           <HBox>
+                              <Text text="PF No. " />
+                              <Text id="idPFno" />
+                           </HBox>
+                           <HBox>
+                              <Text text="Designation : " />
+                              <Text id="idDesignation" />
+                           </HBox>
+                           <HBox>
+                              <Text text="Account Type : " />
+                              <Text id="idAccountType" />
+                           </HBox>
+                        </VBox>
+                     </FlexBox>
+                     <FlexBox justifyContent="End" alignItems="End">
+                        <VBox>
+                           <HBox>
+                              <Text text="Zone : " />
+                              <Text id="idZone" />
+                           </HBox>
+                           <HBox>
+                              <Text text="Branch : " />
+                              <Text id="idBankBranchCode" />
+                           </HBox>
+                           <HBox>
+                              <Text text="Account No. " />
+                              <Text id="idAccountNo" />
+                           </HBox>
+                        </VBox>
+                     </FlexBox>
+                  </HBox>
+               </uxap:headerContent>
+               <uxap:sections>
+                  <uxap:ObjectPageSection title="Overtime Request" titleUppercase="false">
+                     <uxap:subSections>
+                        <uxap:ObjectPageSubSection title="Overtime Request Details">
+                           <uxap:blocks>
+                              <VBox>
+                                 <f:SimpleForm editable="true" id="SalOvertimeForm" layout="ResponsiveGridLayout" labelSpanXL="1" labelSpanL="3" labelSpanM="6" labelSpanS="10" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="1" emptySpanM="1" emptySpanS="1" columnsXL="1" columnsL="2" columnsM="1" singleContainerFullSize="false" class="sapUiSizeCompact">
+                                    <f:content>
+                                       <core:Title text="" />
+                                       <Label text="Date of Overtime" required="false" />
+                                       <!-- <Input id="idOTDate"  editable="false" /> -->
+                                       <DatePicker id="idOTDate" valueFormat="dd.MM.yyyy" value="{path:'odataModel&gt;/Otdate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}" editable="false" />
+                                       <Label text="Overtime Day" required="false" />
+                                       <Input id="idOTDay" editable="false" value="{odataModel&gt;/Otday}" />
+                                       <Label text="Start Time" required="false" />
+                                       <Input id="idStartTime" editable="false" />
+                                       <Label text="End Time" required="false" />
+                                       <Input id="idEndTime" editable="false" />
+                                       <core:Title text="" />
+                                       <Label text="Total Overtime Hours" required="false" />
+                                       <Input id="idtotalTime" editable="false" value="{odataModel&gt;/Tothrs}" />
+                                       <Label text="Amount" required="false" />
+                                       <Input id="idAmt" editable="false" value="{odataModel&gt;/Otamt}" />
+                                       <!-- <Label text="Quarter" required="false" />
+                                       <Input id="idQuarterInput" editable="false" value="{odataModel&gt;/Quarter}" />
+                                       <Label text="Slab" required="false" />
+                                       <Input id="idSlabInput" editable="false" value="{odataModel&gt;/Slab}" /> -->
+                                       <Label text="Reason" required="false" />
+                                       <TextArea id="idTxtReason" value="{odataModel&gt;/Reason}" editable="false" />
+                                    </f:content>
+                                 </f:SimpleForm>
+                                 <Panel id="idAttachpanel" headerText="Attachments" visible="true">
+                                    <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                                       
+                                       <columns>
+                                          <Column demandPopin="true">
+                                             <Text text="{i18n&gt;FileName}" />
+                                          </Column>
+                                       </columns>
+                                       <items>
+                                          <ColumnListItem type="Inactive">
+                                             <cells>
+                                                <Link text="{AttachModel>FileName}" press="handleLinkPress" />
+                                             </cells>
+                                          </ColumnListItem>
+                                       </items>
+                                    </Table>
+                                 </Panel>
+                              </VBox>
+                           </uxap:blocks>
+                        </uxap:ObjectPageSubSection>
+                     </uxap:subSections>
+                  </uxap:ObjectPageSection>
+               </uxap:sections>
+            </uxap:ObjectPageLayout>
+            <footer>
+               <OverflowToolbar>
+                  <ToolbarSpacer />
+                  <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n&gt;Approve}" press="onPressAppr" class="sapUiSizeCompact" />
+                  <Button visible="true" id="idBtnReject" type="Reject" text="{i18n&gt;Reject}" press="onPressReject" class="sapUiSizeCompact" />
+               </OverflowToolbar>
+            </footer>
+         </Page>
+      </pages>
+   </App>
+</mvc:View>

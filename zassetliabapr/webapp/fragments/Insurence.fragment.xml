@@ -1,0 +1,88 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+<Panel>
+   <ScrollContainer vertical="true">
+     <Table id="idInsurenceTable" inset="true" items="{MainAppModel>/Insurance/results}" mode="None" selectionChange="onTableRowSelect">
+         <headerToolbar>
+            <OverflowToolbar>
+               <content>
+                  <Title text="Insurance / ULIP Details" level="H2" />
+               </content>
+               <ToolbarSpacer />
+               <!-- <Button id="idModifyBtn" text="Modify" enabled="false" press="handleModifyInsurenceItem" icon="sap-icon://edit" type="Accept" />
+               <Button id="idDeleteItem" text="Delete" enabled="false" press="onDeleteItem" visible="true" icon="sap-icon://delete" type="Reject" /> -->
+            </OverflowToolbar>
+         </headerToolbar>
+         <columns>
+            <Column demandPopin="true" width="10em">
+               <Text text="Date Of Insurance" />
+            </Column>
+            <Column demandPopin="true" width="8em">
+               <Text text="Type of Insurance" />
+            </Column>
+            <Column demandPopin="true" width="8em">
+               <Text text="Other Insurance" />
+            </Column>
+            <Column demandPopin="true" width="8em">
+               <Text text="Insurance Company Name" />
+            </Column>
+            <Column demandPopin="true" width="8em">
+               <Text text="Policy Number" />
+            </Column>
+            <Column demandPopin="true" width="8em">
+               <Text text="Sum Assured" />
+            </Column>
+            <!-- <Column demandPopin="true" width="8em">
+               <Text text="Classification" />
+            </Column> -->
+            <Column demandPopin="true" width="8em">
+               <Text text="Annual Premium" />
+            </Column>
+            <Column demandPopin="true" width="8em">
+               <Text text="Source of Funding" />
+            </Column>
+            <Column demandPopin="true" width="8em">
+               <Text text="Other Source of Funds" />
+            </Column>
+            <Column demandPopin="true" width="8em">
+               <Text text="Policy Matured" />
+            </Column>
+            <Column demandPopin="true" width="8em">
+               <Text text="Total Sum" />
+            </Column>
+         </columns>
+         <items>
+            <ColumnListItem type="Inactive">
+               <cells>
+                  <Input 
+                  value="{path: 'MainAppModel>InsurenceDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" 
+                  editable="false" />
+                  <Input editable="false" value="{MainAppModel>InsurenceType}" />
+                  <Input editable="false" value="{MainAppModel>OtherInsurance}" />
+                  <Input editable="false" value="{MainAppModel>NameInsureCompany}" />
+                  <Input editable="false" value="{MainAppModel>PolicyNumber}" />
+                  <Input editable="false" value="{MainAppModel>SumAssured}" />
+                  <!-- <Input editable="false" value="{MainAppModel>Clasification}" /> -->
+                  <Input editable="false" value="{MainAppModel>AnnualPremium}" />
+                  <Input editable="false" value="{MainAppModel>FundingSource}" />
+                  <Input editable="false" value="{MainAppModel>OtherSource}" />
+                  <Input editable="false" value="{MainAppModel>PolicyMatured}" />
+                  <Input editable="false" value="{MainAppModel>TotalSum}" />
+               </cells>
+            </ColumnListItem>
+         </items>
+      </Table>
+	</ScrollContainer>
+    </Panel>
+
+
+</core:FragmentDefinition>

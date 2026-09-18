@@ -1,0 +1,503 @@
+<mvc:View
+    controllerName="ztramreq.controller.LfcLtcEncashmentCreate"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="App">
+        <pages>
+            <Page id="Page" title="LFC/LTC Encashment" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" visible="false" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <!-- <FlexBox id="FlexBoxSwitchUser">
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                                </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {LFCEncashHeaderMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {LFCEncashHeaderMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {LFCEncashHeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {LFCEncashHeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Branch: {LFCEncashHeaderMDL>/BranchText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus2" text="Cadre: {LFCEncashHeaderMDL>/CadreText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus3" text="Designation:  {LFCEncashHeaderMDL>/Designation}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus4" text="Department: {LFCEncashHeaderMDL>/DepartmentText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection titleUppercase="false" title="">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Request Details" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm
+                                                id="idCreateRequestForm"
+                                                editable="false"
+                                                layout="ColumnLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="4"
+                                                emptySpanL="4"
+                                                emptySpanM="4"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label text="Date of promotion as an officer" />
+                                                    <Input id="idDateofPro" value="{path: 'LFCEncashHeaderMDL>/Dateofpromotion',type: 'sap.ui.model.type.Date',formatOptions:  {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" editable="false" />
+                                                    <Label text="My Savings / CC account No" />
+                                                    <Input id="idCCAccNo" value="{LFCEncashHeaderMDL>/Accountno}" editable="false" />
+                                                    <Label text="Home Town" />
+                                                    <Input id="idHomeTown" value="{LFCEncashHeaderMDL>/Hometown}" editable="false" />
+                                                    <Label text="Date of joining the Bank on probation as clerk / sub staff / Officer" />
+                                                    <Input id="idDateofJoin" value="{path: 'LFCEncashHeaderMDL>/DateJoining', type: 'sap.ui.model.type.Date',formatOptions:  {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" editable="false" />
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <f:SimpleForm
+                                                id="idApplForm"
+                                                editable="false"
+                                                layout="ColumnLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="4"
+                                                emptySpanL="4"
+                                                emptySpanM="4"
+                                                emptySpanS="0"
+                                                columnsXL="3"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label text="Application for" />
+                                                    <Input id="idAppliFor" value="{LFCEncashDetailsMDL>/ApplicationFor}" editable="false" />
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <ScrollContainer vertical="true">
+                                                <Table id="idParticularsTable" inset="false" growing="true" growingThreshold="10" items="{PMDL>/}" class="sapUiSizeCompact">
+                                                    <headerToolbar>
+                                                        <OverflowToolbar>
+                                                            <content>
+                                                                <Title text="" level="H2" />
+                                                            </content>
+                                                        </OverflowToolbar>
+                                                    </headerToolbar>
+                                                    <columns>
+                                                        <Column minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Particulars" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Start Date" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" width="8rem">
+                                                            <Text text="End Date" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <Text text="{PMDL>particulars}" />
+                                                                <Input id="idCurrApplDt" value="{path: 'PMDL>startDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true , UTC: true}}" editable="false" />
+                                                                <Input id="idCurrApplendDt" value="{path: 'PMDL>endDate', type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true , UTC: true}}" editable="false" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </ScrollContainer>
+
+                                            <ScrollContainer vertical="true">
+                                                <Table id="idDependents" inset="false" growing="true" growingThreshold="10" items="{DependentsMDL>/}" class="sapUiSizeCompact">
+                                                    <headerToolbar>
+                                                        <OverflowToolbar>
+                                                            <content>
+                                                                <Title text="Dependents" level="H2" />
+                                                                <ToolbarSpacer />
+                                                                <!-- <Button visible="{= ${oModel>/mode/create} || ${oModel>/mode/edit}}" id="idBtnSDelDpndnt" icon="sap-icon://delete" type="Accept" text="" press="onDeleteDependents" class="sapUiSizeCompact"/>
+                                                                <Button visible="{= ${oModel>/mode/create} || ${oModel>/mode/edit}}" id="idBtnSAddDpndnt" icon="sap-icon://add-contact" type="Accept" text="Add dependents" press="onAddDependents" class="sapUiSizeCompact"/> -->
+                                                            </content>
+                                                        </OverflowToolbar>
+                                                    </headerToolbar>
+                                                    <columns>
+                                                        <Column minScreenWidth="Phone" width="5rem" demandPopin="true">
+                                                            <Text text="Sr. No" />
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Dependent Name" />
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Relationship" />
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Age" />
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Income" />
+                                                        </Column>
+                                                        <!-- <Column demandPopin="true" hAlign="Center">
+                                                            <Text text="Attachment" />
+                                                        </Column> -->
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="File Attached" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <Text text="{DependentsMDL>SrNo}" />
+                                                                <Input value="{DependentsMDL>DependentsName}" editable="false" />
+                                                                <Input value="{DependentsMDL>Relationship}" editable="false" />
+                                                                <Input value="{DependentsMDL>Age}" editable="false" />
+                                                                <Input value="{DependentsMDL>Income}" editable="false" />
+                                                                <!-- <Button id="idDepAttchDnld" icon="sap-icon://download" type="Accept" text="" press="onDownmloadDepAttch" class="sapUiSizeCompact" /> -->
+                                                                <Link text="{DependentsMDL>Attach/FileName}" press="handleLinkDependentPress" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </ScrollContainer>
+                                            <ScrollContainer vertical="true">
+                                                <Table id="idCoPssngr" inset="false" growing="true" growingThreshold="10" items="{CoPassengerMDL>/}" class="sapUiSizeCompact">
+                                                    <headerToolbar>
+                                                        <OverflowToolbar>
+                                                            <content>
+                                                                <Title text="Copassengers" level="H2" />
+                                                                <ToolbarSpacer />
+                                                                <!-- <Button visible="{= ${oModel>/mode/create} || ${oModel>/mode/edit}}" id="idBtnSAddCopssngr" icon="sap-icon://add-contact" type="Accept" text="Add dependents" press="onAddDependents" class="sapUiSizeCompact"/> -->
+                                                            </content>
+                                                        </OverflowToolbar>
+                                                    </headerToolbar>
+                                                    <columns>
+                                                        <!-- <Column width="7%">
+                                                            <Text text="Sr. No" />
+                                                        </Column> -->
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Copassenger Name" />
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Relationship" />
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Age" />
+                                                        </Column>
+                                                        <!-- <Column demandPopin="true" hAlign="Center">
+                                                            <Text text="Attachment" />
+                                                        </Column> -->
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="File Attached" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <!-- <Text text="{oModel>SrNo}"/> -->
+                                                                <Input value="{CoPassengerMDL>DependentsName}" editable="false" />
+                                                                <Input value="{CoPassengerMDL>Relationship}" editable="false" />
+                                                                <Input value="{CoPassengerMDL>Age}" editable="false" />
+                                                                <!-- <Button id="idDepAttchDnldCoPssngr" icon="sap-icon://download" type="Accept" text="" press="onDownmloadCoppsnrAttch" class="sapUiSizeCompact" /> -->
+                                                                <Link text="{CoPassengerMDL>Attach/FileName}" press="handleLinkCoPssngrPress" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </ScrollContainer>
+                                            <f:SimpleForm
+                                                id="idSpouseForm"
+                                                editable="false"
+                                                layout="ResponsiveLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="4"
+                                                emptySpanL="4"
+                                                emptySpanM="4"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label ></Label>
+                                                    <Label text="Spouse Working in BOM" />
+                                                    <Input id="idSlctSpouse"  width="30%" value="{LFCEncashDetailsMDL>/SpouseWork}" editable="false" />
+                                                    <Label text="PF Number" />
+                                                    <Input id="idPrevLeav2" value="{LFCEncashDetailsMDL>/SpouseWorkBom}" editable="false" width="30%"/>
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <f:SimpleForm
+                                                id="idEligibleAmt"
+                                                editable="false"
+                                                layout="ColumnLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="4"
+                                                emptySpanL="4"
+                                                emptySpanM="4"
+                                                emptySpanS="0"
+                                                columnsXL="3"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label text="Eligible Distance" />
+                                                    <Input id="idEligDist" editable="false" value="{LFCEncash2DetailsMDL>/EligibleDistance}" />
+                                                    <!-- <Label text="Eligible Amount" />
+                                                    <Input id="idEligAmt" editable="false" value="{LFCEncash2DetailsMDL>/EligibleAmount}" /> -->
+                                                    <Label text="Salary Amount" />
+                                                    <Input id="idSalAmt" editable="false" value="{LFCEncash2DetailsMDL>/LfcSalary}" />
+                                                    <Label text="Eligible Amount" />
+                                                    <Input id="idEligAmt" editable="false" value="{LFCEncash2DetailsMDL>/EligibleAmount}" />
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <ScrollContainer vertical="true">
+                                                <Table id="idLFCEncashment" visible="true" inset="false" growing="true" growingThreshold="10" class="sapUiSizeCompact">
+                                                    <headerToolbar>
+                                                        <OverflowToolbar>
+                                                            <content>
+                                                                <Title text="LFC Enacashment" level="H2" />
+                                                                <ToolbarSpacer />
+                                                            </content>
+                                                        </OverflowToolbar>
+                                                    </headerToolbar>
+                                                    <columns>
+                                                        <!-- <Column width="7%">
+                                                            <Text text="Sr. No" />
+                                                        </Column> -->
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="LFC Encashment Amount" />
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Total LFC Encashment Amount" />
+                                                        </Column>
+                                                        <Column demandPopin="true" hAlign="Begin" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Tax Slab" />
+                                                        </Column>
+                                                        <Column demandPopin="true" hAlign="End" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="LFC Tax Amount" />
+                                                        </Column>
+                                                        <Column demandPopin="true" hAlign="End" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Net LFC Encashment Amount" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <!-- <Text text="{oModel>SrNo}"/> -->
+                                                                <Input value="{LFCEncash2DetailsMDL>/LfcEncashAmt}" editable="false" />
+                                                                <Input value="{LFCEncash2DetailsMDL>/LfcEncashTotAmt}" editable="false" />
+                                                                <Input value="{LFCEncash2DetailsMDL>/LfcTaxSlab}" editable="false" />
+                                                                <Input value="{LFCEncash2DetailsMDL>/LfcTaxAmt}" editable="false" />
+                                                                <Input value="{LFCEncash2DetailsMDL>/LfcNetAmt}" editable="false" />
+                                                                <!-- <u:FileUploader id="idDepFileUploaderCo" visible="{= ${oModel>/mode/create} || ${oModel>/mode/edit}}" icon="sap-icon://attachment" name="myFileUpload" fileType="pdf,jpg" iconOnly="true" change=" handleAttachmentCopssngr" tooltip="Upload your file" /> -->
+                                                                <!-- <Button visible="{= ${oModel>/mode/view}}" width='30%' id="idDepAttchDnldCo" icon="sap-icon://download" type="Accept" text="" press="onDownmloadCoppsnrAttch" class="sapUiSizeCompact"/> -->
+                                                                <!-- <Text text="filename"/> -->
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </ScrollContainer>
+
+                                            <ScrollContainer vertical="true">
+                                                <Table id="idPLEncashment" visible="true" inset="false" growing="true" growingThreshold="10" class="sapUiSizeCompact">
+                                                    <headerToolbar>
+                                                        <OverflowToolbar>
+                                                            <content>
+                                                                <Title text="PL Encashment" level="H2" />
+                                                                <ToolbarSpacer />
+                                                            </content>
+                                                        </OverflowToolbar>
+                                                    </headerToolbar>
+                                                    <columns>
+                                                        <!-- <Column width="7%">
+                                                            <Text text="Sr. No" />
+                                                        </Column> -->
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="PL Encashment Amount" />
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="PL Encashment Days" />
+                                                        </Column>
+                                                        <Column demandPopin="true" hAlign="End" minScreenWidth="Phone" width="8rem"> 
+                                                            <Text text="Total PL Encashment Amount" />
+                                                        </Column>
+                                                        <Column demandPopin="true" hAlign="End" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Tax Slab" />
+                                                        </Column>
+                                                        <Column demandPopin="true" hAlign="End" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="PL Tax Amount" />
+                                                        </Column>
+                                                        <Column demandPopin="true" hAlign="End" minScreenWidth="Phone" width="8rem">
+                                                            <Text text="Net PL Encashment Amount" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <!-- <Text text="{oModel>SrNo}"/> -->
+                                                                <Input value="{LFCEncash2DetailsMDL>/PlEncashAmt}" editable="false" />
+                                                                <Input value="{LFCEncash2DetailsMDL>/PlLeaveDays}" editable="false" />
+                                                                <Input value="{LFCEncash2DetailsMDL>/PlEncashTotAmt}" editable="false" />
+                                                                <Input value="{LFCEncash2DetailsMDL>/PlTaxSlab}" editable="false" />
+                                                                <Input value="{LFCEncash2DetailsMDL>/PlTaxAmt}" editable="false" />
+                                                                <Input value="{LFCEncash2DetailsMDL>/PlNetAmt}" editable="false" />
+                                                                <!-- <u:FileUploader id="idDepFileUploerCo" visible="{= ${oModel>/mode/create} || ${oModel>/mode/edit}}" icon="sap-icon://attachment" name="myFileUpload" fileType="pdf,jpg" iconOnly="true" change=" handleAttachmentCopssngr" tooltip="Upload your file" /> -->
+                                                                <!-- <Button visible="{= ${oModel>/mode/view}}" width='30%' id="idDetchDnldCo" icon="sap-icon://download" type="Accept" text="" press="onDownmloadCoppsnrAttch" class="sapUiSizeCompact"/> -->
+                                                                <!-- <Text text="filename"/> -->
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </ScrollContainer>
+
+                                            <f:SimpleForm
+                                                id="idTotAmt"
+                                                layout="ResponsiveLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="4"
+                                                emptySpanL="4"
+                                                emptySpanM="4"
+                                                emptySpanS="0"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label text="Total Amount" />
+                                                    <Input id="idTotalAmt" editable="false" value="{LFCEncash2DetailsMDL>/TotalAmt}" width="45%" />
+                                                    <!-- <Label text="Attachment" visible="{oGlobalModel>/DownVisible}" /> -->
+                                                    <!-- <Button visible="{oGlobalModel>/DownVisible}" width='30%' icon="sap-icon://download" id="idReqAttchDnld" type="Accept" text="" press="onDownmloadLFCAttch" class="sapUiSizeCompact" /> -->
+                                                    <Label text="Attachment" />
+                                                    <Link text="{LFCEncash2DetailsMDL>/Attach/FileName}" press="handleLinkEncashPress"/>
+                                                    <u:FileUploader  visible="{oGlobalModel>/UpVisible}" id="idReqFileUploader" icon="sap-icon://attachment" name="myFileUpload" fileType="pdf,jpg,jpeg" iconOnly="true" change="handleAttachment" tooltip="Upload your file" buttonOnly="true"/>
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <f:SimpleForm
+                                                id="idDeclaration"
+                                                layout="ResponsiveLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="4"
+                                                emptySpanL="4"
+                                                emptySpanM="4"
+                                                emptySpanS="0"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <VBox>
+                                                        <CheckBox  text="1. I confirm my block option irrevocable as declared earlier is Two years/ Four years." id="idCheckBoxlDeclar" editable="{oGlobalModel>/SubmitVisible}" valueState="Information" wrapping="true" selected="false" />
+                                                        <Text
+                                                         wrapping="true" text="2. I propose to undertake the journey to the following places under LFC/Home Town facility by Rail/Bus/ Air or through Travel Agency, I am aware that in the bill from the travel agency the travel expenses management charges, lodging and boarding sightseeing expenses etc. (as the case may be) will have to be mentioned separately."
+                                                        />
+                                                        <Text wrapping="true" text="3. The Above mentioned persons will travel with me under LFC/ Home Town Facility. Or the following persons are eligible for LFC/LTC encashment." />
+                                                        <Text wrapping="true"
+                                                            text="4. I hereby declare that my Wife/Husband is not an employee of our bank/is an employee of the bank, but has not availed / 
+                                                            will not avail the facility for myself/dependent children during the block for which I have applied for the facility and I further declare that the above named 
+                                                            family members (except spouse) are not gainfully employed and are fully dependent on me. The monthly income of my father mother does not exceed as per Bank rules."
+                                                        />
+                                                        <Text wrapping="true" text="5. I am aware that I am entitled to encash Privilege leave maximum for thirty days in every four years." />
+                                                        <Text wrapping="true" text="6. I agree to submit the LFC/Home Town Facility bill with full details of the journey to you for necessary sanction within 15 days (for officers) within 30 days (for award staff) of resuming duties after availing the leave." />
+                                                        <Text wrapping="true"  text="7. I hereby authorize the bank to deduct / recover the advance taken by me against LFC/Hometown facility bill from my salary, in case I fail to submit within the stipulated period as per clause no. 6 above." />
+                                                        <Text wrapping="true" text="8. I undertake to produce necessary railway ticket Nos., bus tickets, train no., / date of purchase of tickets and any other information in support of my claim." />
+                                                        <Text
+                                                           wrapping="true" text="9. At the time of submitting the LFC/Home town bill to you, I undertake to refund immediately the excess amount of advance availed. If I fail to do so, I hereby authorize the Bank to recover / deduct from my immediate next salary the amount of advance, if any, over and above the bill sanctioned."
+                                                        />
+                                                    </VBox>
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <!-- <footer>
+                    <Bar design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="{oGlobalModel>/SubmitVisible}" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/CancelVisible}" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                 <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button visible="{oGlobalModel>/SubmitVisible}" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="iosButtonSpacing" />
+                            <Button visible="{oGlobalModel>/CancelVisible}" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="iosButtonSpacing" />
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

@@ -1,0 +1,537 @@
+<mvc:View controllerName="zpromoadmin.controller.InterScale"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+
+
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Create a Promotion Process" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                </headerContent>
+                <Button type="Accept" icon="sap-icon://nav-back" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{PromotionReqMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                <Button type="Accept" icon="sap-icon://nav-back" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{PromotionReqMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+
+
+                <Bar>
+                    <contentMiddle>
+                        <Button text="{i18n>create_promotion}" width="250px" class="sapUiSizeCompact"></Button>
+                    </contentMiddle>
+                </Bar>
+                <Button text="{i18n>promotion_process}" width="450px" class="sapUiSizeCompact"></Button>
+                <ComboBox id="idPromotion">
+                    <core:Item key="Sub Staff" text="Sub Staff" />
+                    <core:Item key="Clerk" text="Clerk" />
+                    <core:Item key="Officer" text="Officer" />
+                </ComboBox>
+                <Button text="{i18n>But_go}" type="Accept" width="50px" press="_onGo"></Button>
+
+                <!-- Substaff form -->
+
+                <VBox class="sapUiSmallMargin">
+                    <f:SimpleForm id="subStaffForm" editable ="false" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" visible="false" singleContainerFullSize="false">
+                        <f:content>
+                            <Label text="{i18n>sub_staff}" required="true"></Label>
+                            <DateRangeSelection id="DRS2" change="handleChangeDate"/>
+                            <Label text="{i18n>cutOff}" required="true"></Label>
+                            <DatePicker id="idDate1"/>
+
+                            <Label text="{i18n>staff_cat}" required="true"></Label>
+                            <ComboBox id="idType">
+                                <core:Item key="SUBSTF" text="Sub Staff"/>
+                                <core:Item key="P.T.S." text="PTS"/>
+                            </ComboBox>
+
+                            <Button text="To" type="Transparent"></Button>
+                            <Button text="Clerk" type="Emphasized"></Button>
+
+                            <Label text="{i18n>lb_education}"></Label>
+                            <ComboBox id="idEdu">
+                                <core:Item key="empty" text=""/>
+                                <core:Item key="SSC" text="SSC"/>
+                                <core:Item key="HSC" text="HSC"/>
+                                <core:Item key="Graduate" text="Graduate"/>
+                            </ComboBox>
+                            <Text text="{i18n>eq_above}"></Text>
+
+                            <Label text="{i18n>min_active}" required="true"></Label>
+                             <Input id="idMinActive"  placeholder="No of years" change="NumberValidation"></Input>
+                                    <ComboBox id="idMinActiveMonth" placeholder="Months" >
+                                        <core:Item key="0" text="0"/>
+                                        <core:Item key="1" text="1"/>
+                                        <core:Item key="2" text="2"/>
+                                        <core:Item key="3" text="3"/>
+                                        <core:Item key="4" text="4"/>
+                                        <core:Item key="5" text="5"/>
+                                        <core:Item key="6" text="6"/>
+                                        <core:Item key="7" text="7"/>
+                                        <core:Item key="8" text="8"/>
+                                        <core:Item key="9" text="9"/>
+                                        <core:Item key="10" text="10"/>
+                                        <core:Item key="11" text="11"/>
+                                    </ComboBox>
+
+                            <!-- <ComboBox id="idMinActive">
+                                <core:Item key="1" text="1"/>
+                                <core:Item key="2" text="2"/>
+                                <core:Item key="3" text="3"/>
+                                <core:Item key="4" text="4"/>
+                                <core:Item key="5" text="5"/>
+                                <core:Item key="6" text="6"/>
+                                <core:Item key="7" text="7"/>
+                                <core:Item key="8" text="8"/>
+                                <core:Item key="9" text="9"/>
+                                <core:Item key="10" text="10"/>
+                                <core:Item key="11" text="11"/>
+                                <core:Item key="12" text="12"/>
+                                <core:Item key="13" text="13"/>
+                                <core:Item key="14" text="14"/>
+                                <core:Item key="15" text="15"/>
+                            </ComboBox>
+                            <Text text="{i18n>year}"></Text> -->
+
+                            <Label text="{i18n>res_service}"></Label>
+                             <Input id="idResService" placeholder="No of years" change="NumberValidation"></Input>
+                                    <ComboBox id="idResServiceMonth" placeholder="Months" >
+                                        <core:Item key="0" text="0"/>
+                                        <core:Item key="1" text="1"/>
+                                        <core:Item key="2" text="2"/>
+                                        <core:Item key="3" text="3"/>
+                                        <core:Item key="4" text="4"/>
+                                        <core:Item key="5" text="5"/>
+                                        <core:Item key="6" text="6"/>
+                                        <core:Item key="7" text="7"/>
+                                        <core:Item key="8" text="8"/>
+                                        <core:Item key="9" text="9"/>
+                                        <core:Item key="10" text="10"/>
+                                        <core:Item key="11" text="11"/>
+                                    </ComboBox>
+
+                            <!-- <ComboBox id="idResService">
+                                <core:Item key="1" text="1"/>
+                                <core:Item key="2" text="2"/>
+                                <core:Item key="3" text="3"/>
+                                <core:Item key="4" text="4"/>
+                                <core:Item key="5" text="5"/>
+                                <core:Item key="6" text="6"/>
+                                <core:Item key="7" text="7"/>
+                                <core:Item key="8" text="8"/>
+                                <core:Item key="9" text="9"/>
+                                <core:Item key="10" text="10"/>
+                                <core:Item key="11" text="11"/>
+                                <core:Item key="12" text="12"/>
+                                <core:Item key="13" text="13"/>
+                                <core:Item key="14" text="14"/>
+                                <core:Item key="15" text="15"/>
+                            </ComboBox> -->
+                            <!-- <Text text="{i18n>year}"></Text> -->
+
+                            <Label text="{i18n>factor}"></Label>
+                            <!-- <Input id="idExService" placeholder="No of years"></Input>
+                           -->
+                            <Input id="idExService"  placeholder="No of years" change="NumberValidation"></Input>
+                                    <ComboBox id="idExServiceMonth" placeholder="Months" >
+                                        <core:Item key="0" text="0"/>
+                                        <core:Item key="1" text="1"/>
+                                        <core:Item key="2" text="2"/>
+                                        <core:Item key="3" text="3"/>
+                                        <core:Item key="4" text="4"/>
+                                        <core:Item key="5" text="5"/>
+                                        <core:Item key="6" text="6"/>
+                                        <core:Item key="7" text="7"/>
+                                        <core:Item key="8" text="8"/>
+                                        <core:Item key="9" text="9"/>
+                                        <core:Item key="10" text="10"/>
+                                        <core:Item key="11" text="11"/>
+                                    </ComboBox>
+
+                           
+                            <Label text="{i18n>channel}" required="true"></Label>
+                            <ComboBox id="idChannel">
+                                <core:Item key="Merit" text="Merit"/>
+                                <core:Item key="Seniority" text="Seniority"/>
+                            </ComboBox>
+
+                            <Label text="{i18n>test}"></Label>
+                            <ComboBox id="idTest">
+                                <core:Item key="Y" text="Yes" />
+                                <core:Item key="N" text="No" />
+                            </ComboBox>
+                            <Label text="{i18n>interview}"></Label>
+                            <ComboBox id="idInter">
+                                <core:Item key="Y" text="Yes" />
+                                <core:Item key="N" text="No" />
+                            </ComboBox>
+
+                            <Label text="{i18n>no_of_post}"></Label>
+                            <Input id="idNoPost" type="Number" placeholder="Vacancy"></Input>
+                        </f:content>
+
+                    </f:SimpleForm>
+                </VBox>
+
+                <!-- Clerk Form -->
+
+                <VBox class="sapUiSmallMargin">
+                    <f:SimpleForm editable="true" id="clerkForm" layout="ResponsiveGridLayout" labelSpanXL="2" labelSpanL="2" labelSpanM="2" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" visible="false" singleContainerFullSize="false" class="sapUiSizeCompact">
+                        <f:content>
+                            <Label text="{i18n>promo_process}" required="true"></Label>
+                            <DateRangeSelection id="DRS5" change="handleChangeDate" />
+                            <Label text="{i18n>cutOff}" required="true"></Label>
+                            <DatePicker id="idPick" />
+
+                            <Label text="{i18n>staff_cat}" ></Label>
+                            <Text text="{i18n>clerk}"></Text>
+                            <Button text="To" type="Emphasized"></Button>
+                            <Text text="{i18n>JMGS1}"></Text>
+
+                            <Label text="{i18n>channel}" required="true"></Label>
+                            <ComboBox id="idCh">
+                                <core:Item key="Merit" text="Merit"/>
+                                <core:Item key="Seniority" text="Seniority"/>
+                            </ComboBox>
+
+                            <Label text="{i18n>lb_education}"></Label>
+
+                            <!-- <ComboBox id="idEdu2">
+                                <core:Item key="empty" text=""/>
+                                <core:Item key="JIIB" text="JIIB"/>
+                                <core:Item key="CAIIB" text="CAIIB"/>
+                            </ComboBox> -->
+                            <layout:VerticalLayout>
+                                <Text text=""/>
+                                <layout:HorizontalLayout>
+                                    <CheckBox id="idEdu2_1" text="General" width="120px" />
+                                    <Text text="{i18n>masp}: " width="50px"></Text>
+                                    <Input id="idMaspYear1" width="100px" placeholder="No of years" change="NumberValidation"></Input>
+                                    <Text text="" width="20px"/>
+                                    <ComboBox id="idMaspYear1_Month" placeholder="Months" width="100px">
+                                        <core:Item key="0" text="0"/>
+                                        <core:Item key="1" text="1"/>
+                                        <core:Item key="2" text="2"/>
+                                        <core:Item key="3" text="3"/>
+                                        <core:Item key="4" text="4"/>
+                                        <core:Item key="5" text="5"/>
+                                        <core:Item key="6" text="6"/>
+                                        <core:Item key="7" text="7"/>
+                                        <core:Item key="8" text="8"/>
+                                        <core:Item key="9" text="9"/>
+                                        <core:Item key="10" text="10"/>
+                                        <core:Item key="11" text="11"/>
+                                    </ComboBox>
+                                </layout:HorizontalLayout>
+
+
+                                <layout:HorizontalLayout>
+                                    <CheckBox id="idEdu2_2" text="JAIIB" width="120px" />
+                                    <Text text="{i18n>masp}: " width="50px"></Text>
+                                    <Input id="idMaspYear2" width="100px" placeholder="No of years" change="NumberValidation"></Input>
+                                    <Text text="" width="20px"/>
+                                    <ComboBox id="idMaspYear2_Month" placeholder="Months" width="100px">
+                                        <core:Item key="0" text="0"/>
+                                        <core:Item key="1" text="1"/>
+                                        <core:Item key="2" text="2"/>
+                                        <core:Item key="3" text="3"/>
+                                        <core:Item key="4" text="4"/>
+                                        <core:Item key="5" text="5"/>
+                                        <core:Item key="6" text="6"/>
+                                        <core:Item key="7" text="7"/>
+                                        <core:Item key="8" text="8"/>
+                                        <core:Item key="9" text="9"/>
+                                        <core:Item key="10" text="10"/>
+                                        <core:Item key="11" text="11"/>
+                                    </ComboBox>
+                                </layout:HorizontalLayout>
+
+
+                                <layout:HorizontalLayout>
+                                    <CheckBox id="idEdu2_3" text="CAIIB" width="120px" />
+                                    <Text text="{i18n>masp}: " width="50px"></Text>
+                                    <Input id="idMaspYear3" width="100px" placeholder="No of years" change="NumberValidation"></Input>
+                                    <Text text="" width="20px"/>
+                                    <ComboBox id="idMaspYear3_Month" placeholder="Months" width="100px">
+                                        <core:Item key="0" text="0"/>
+                                        <core:Item key="1" text="1"/>
+                                        <core:Item key="2" text="2"/>
+                                        <core:Item key="3" text="3"/>
+                                        <core:Item key="4" text="4"/>
+                                        <core:Item key="5" text="5"/>
+                                        <core:Item key="6" text="6"/>
+                                        <core:Item key="7" text="7"/>
+                                        <core:Item key="8" text="8"/>
+                                        <core:Item key="9" text="9"/>
+                                        <core:Item key="10" text="10"/>
+                                        <core:Item key="11" text="11"/>
+                                    </ComboBox>
+                                </layout:HorizontalLayout>
+
+                            </layout:VerticalLayout>
+
+
+                            <Label text="{i18n>factor}" required="true"></Label>
+                            <Input id="idInpFactor" placeholder="No of years" change="NumberValidation"></Input>
+                            <ComboBox id="idInpFactor_Month" placeholder="Months">
+                                <core:Item key="0" text="0"/>
+                                <core:Item key="1" text="1"/>
+                                <core:Item key="2" text="2"/>
+                                <core:Item key="3" text="3"/>
+                                <core:Item key="4" text="4"/>
+                                <core:Item key="5" text="5"/>
+                                <core:Item key="6" text="6"/>
+                                <core:Item key="7" text="7"/>
+                                <core:Item key="8" text="8"/>
+                                <core:Item key="9" text="9"/>
+                                <core:Item key="10" text="10"/>
+                                <core:Item key="11" text="11"/>
+                            </ComboBox>
+
+                            <Label text="{i18n>residual}" required="true"></Label>
+                            <Input id="idRes" placeholder="No of years" change="NumberValidation"></Input>
+                            <ComboBox id="idRes_Month" placeholder="Months">
+                                <core:Item key="0" text="0"/>
+                                <core:Item key="1" text="1"/>
+                                <core:Item key="2" text="2"/>
+                                <core:Item key="3" text="3"/>
+                                <core:Item key="4" text="4"/>
+                                <core:Item key="5" text="5"/>
+                                <core:Item key="6" text="6"/>
+                                <core:Item key="7" text="7"/>
+                                <core:Item key="8" text="8"/>
+                                <core:Item key="9" text="9"/>
+                                <core:Item key="10" text="10"/>
+                                <core:Item key="11" text="11"/>
+                            </ComboBox>
+
+                            <Label text="{i18n>test}"></Label>
+                            <ComboBox id="idTest2">
+                                <core:Item key="Y" text="Yes" />
+                                <core:Item key="N" text="No" />
+                            </ComboBox>
+                            <Label text="{i18n>interview}"></Label>
+                            <ComboBox id="idInter2">
+                                <core:Item key="Y" text="Yes" />
+                                <core:Item key="N" text="No" />
+                            </ComboBox>
+
+                            <Label text="{i18n>no_of_post}"></Label>
+                            <Input id="idPost" type="Number" placeholder="Vacancy"></Input>
+                        </f:content>
+
+                    </f:SimpleForm>
+                </VBox>
+
+                <!-- Officer -->
+
+
+                <VBox class="sapUiSmallMargin">
+                    <f:SimpleForm editable="true" id="officerForm" layout="ResponsiveGridLayout" labelSpanXL="2" labelSpanL="2" labelSpanM="2" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" visible="false" singleContainerFullSize="false" class="sapUiSizeCompact">
+                        <f:content>
+                            <Label text="{i18n>inter_scale}" required="true"></Label>
+                            <DateRangeSelection id="DRS4" change="handleChangeDate" />
+
+                            <Label text="{i18n>staff_cat}" required="true"></Label>
+                            <ComboBox id="idOfficerCat">
+                                <core:Item key="JMGS I" text="JMGS I"/>
+                                <core:Item key="MMGS II " text="MMGS II "/>
+                                <core:Item key="MMGS III " text="MMGS III "/>
+                                <core:Item key="SMGS IV" text="SMGS IV"/>
+                                <core:Item key="SMGS V" text="SMGS V"/>
+                                <core:Item key="TEGS VI" text="TEGS VI"/>
+                                <core:Item key="TEGS VII" text="TEGS VII"/>
+                                <core:Item key="TEGS VIII" text="TEGS VIII"/>
+
+                            </ComboBox>
+                            <Button text="To" type="Emphasized" ></Button>
+                            <ComboBox id="idOfficerToCat">
+                                <core:Item key="JMGS I" text="JMGS I"/>
+                                <core:Item key="MMGS II " text="MMGS II "/>
+                                <core:Item key="MMGS III " text="MMGS III "/>
+                                <core:Item key="SMGS IV" text="SMGS IV"/>
+                                <core:Item key="SMGS V" text="SMGS V"/>
+                                <core:Item key="TEGS VI" text="TEGS VI"/>
+                                <core:Item key="TEGS VII" text="TEGS VII"/>
+                                <core:Item key="TEGS VIII" text="TEGS VIII"/>
+
+                            </ComboBox>
+
+                            <Label text="{i18n>cutOff}" required="true"></Label>
+                            <DatePicker id="idDatePick" />
+
+                            <Label text="{i18n>apar_marks}"></Label>
+                            <Input id="idAparMarks" type="Number" placeholder="No of years"></Input>
+
+                            <Label text="{i18n>min_avg}"></Label>
+                            <Input id="idMinAvg" type="Number" placeholder=">=75"></Input>
+
+                            <Label text="{i18n>min_apar_marks}"></Label>
+                            <Input id="idMinAparMarks" type="Number" placeholder="Please enter marks"></Input>
+
+                            <Label text="{i18n>residual_year}" required="true"></Label>
+                            <Input id="idResYear" type="Number" placeholder="Years" change="NumberValidation"></Input>
+                            <ComboBox id="idResYear_Month" placeholder="Months">
+                                <core:Item key="0" text="0"/>
+                                <core:Item key="1" text="1"/>
+                                <core:Item key="2" text="2"/>
+                                <core:Item key="3" text="3"/>
+                                <core:Item key="4" text="4"/>
+                                <core:Item key="5" text="5"/>
+                                <core:Item key="6" text="6"/>
+                                <core:Item key="7" text="7"/>
+                                <core:Item key="8" text="8"/>
+                                <core:Item key="9" text="9"/>
+                                <core:Item key="10" text="10"/>
+                                <core:Item key="11" text="11"/>
+                            </ComboBox>
+
+                            <Label text="{i18n>masp_yr}" required="true"></Label>
+                            <Input id="idMaspYr" type="Number" placeholder="Years" change="NumberValidation"></Input>
+                            <ComboBox id="idMaspYr_Month" placeholder="Months">
+                                <core:Item key="0" text="0"/>
+                                <core:Item key="1" text="1"/>
+                                <core:Item key="2" text="2"/>
+                                <core:Item key="3" text="3"/>
+                                <core:Item key="4" text="4"/>
+                                <core:Item key="5" text="5"/>
+                                <core:Item key="6" text="6"/>
+                                <core:Item key="7" text="7"/>
+                                <core:Item key="8" text="8"/>
+                                <core:Item key="9" text="9"/>
+                                <core:Item key="10" text="10"/>
+                                <core:Item key="11" text="11"/>
+                            </ComboBox>
+
+                            <Label text="{i18n>semi_urban}" required="true"></Label>
+                            <Input id="idSemiUrban" type="Number" placeholder="Years" change="NumberValidation"></Input>
+                            <ComboBox id="idSemiUrban_Month" placeholder="Months">
+                                <core:Item key="0" text="0"/>
+                                <core:Item key="1" text="1"/>
+                                <core:Item key="2" text="2"/>
+                                <core:Item key="3" text="3"/>
+                                <core:Item key="4" text="4"/>
+                                <core:Item key="5" text="5"/>
+                                <core:Item key="6" text="6"/>
+                                <core:Item key="7" text="7"/>
+                                <core:Item key="8" text="8"/>
+                                <core:Item key="9" text="9"/>
+                                <core:Item key="10" text="10"/>
+                                <core:Item key="11" text="11"/>
+                            </ComboBox>
+
+                            <Label text="{i18n>rural_service}" required="true"></Label>
+                            <Input id="idRural" type="Number" placeholder="Years" change="NumberValidation"></Input>
+                            <ComboBox id="idRural_Month" placeholder="Months">
+                                <core:Item key="0" text="0"/>
+                                <core:Item key="1" text="1"/>
+                                <core:Item key="2" text="2"/>
+                                <core:Item key="3" text="3"/>
+                                <core:Item key="4" text="4"/>
+                                <core:Item key="5" text="5"/>
+                                <core:Item key="6" text="6"/>
+                                <core:Item key="7" text="7"/>
+                                <core:Item key="8" text="8"/>
+                                <core:Item key="9" text="9"/>
+                                <core:Item key="10" text="10"/>
+                                <core:Item key="11" text="11"/>
+                            </ComboBox>
+
+
+                            <Label text="{i18n>channel}" required="true"></Label>
+                            <ComboBox id="idChannel2">
+                                <core:Item key="Merit" text="Merit"/>
+                                <core:Item key="Seniority" text="Seniority"/>
+                            </ComboBox>
+
+                            <Label text="{i18n>test}"></Label>
+                            <ComboBox id="idTest1">
+                                <core:Item key="Y" text="Yes" />
+                                <core:Item key="N" text="No" />
+                            </ComboBox>
+
+                            <Label text="{i18n>interview}"></Label>
+                            <ComboBox id="idInter1">
+                                <core:Item key="Y" text="Yes" />
+                                <core:Item key="N" text="No" />
+                            </ComboBox>
+
+                            <Label text="{i18n>group_disc}"></Label>
+                            <ComboBox id="idGroupDis">
+                                <core:Item key="Y" text="Yes" />
+                                <core:Item key="N" text="No" />
+                            </ComboBox>
+
+                            <Label text="{i18n>no_of_post}"></Label>
+                            <Input id="idNoOfPost" type="Number" placeholder="Vacancy"></Input>
+
+                        </f:content>
+
+                    </f:SimpleForm>
+                </VBox>
+
+                <Toolbar >
+                    <ToolbarSpacer/>
+                    <Button text="{i18n>but_save}" press="_onSave" type="Default"></Button>
+
+                    <Button text="{i18n>but_add}" press="_onAdd" type="Default"></Button>
+
+
+                </Toolbar>
+                <!-- Table  -->
+                <VBox class="sapUiSmallMargin">
+                    <Table id="idPromo" growing="true" growingThreshold="20" items="{PromExamCenterModel>/results}" class="sapUiSizeCompact">
+
+                        <headerToolbar>
+                            <Toolbar id="idToolbar" design="Auto">
+                                <Title id="idTitle" text="Search for a promotion process"></Title>
+                                <ToolbarSpacer ></ToolbarSpacer>
+                                <Label text="Choose Date Range"></Label>
+                                <!-- <DateRangeSelection id="DRS6" change="handleChangeDate" valueState="Error" width="180px"/> -->
+                            <DatePicker id="DP1" placeholder="From Date" width="180px" class="sapUiSmallMarginBottom"/>
+
+                                 <DatePicker id="DP2" placeholder="To Date" width="180px" class="sapUiSmallMarginBottom"/>
+                                      <Button text="Go" press="_onAdd1" type="Default"></Button>
+                            </Toolbar>
+                        </headerToolbar>
+                        <columns>
+
+
+                            <Column demandPopin="true">
+                                <Text text="Promotion Process"></Text>
+                            </Column>
+
+                            <Column demandPopin="true">
+                                <Text text="From"></Text>
+                            </Column>
+
+                            <Column demandPopin="true">
+                                <Text text="To"></Text>
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem type="Navigation" press="onItemPress">
+                                <cells>
+                                    <Text text="{PromExamCenterModel>ScaleFrom}"></Text>
+                                    <Text text="{PromExamCenterModel>PromStartDate}"></Text>
+                                    <Text text="{PromExamCenterModel>PromEndDate}"></Text>
+                                </cells>
+
+                            </ColumnListItem>
+
+                        </items>
+
+                    </Table>
+                </VBox>
+
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>
+
+      

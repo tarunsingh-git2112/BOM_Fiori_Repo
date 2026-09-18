@@ -1,0 +1,124 @@
+<mvc:View
+    controllerName="zpayrolapproval.controller.SaladvAppr"
+    xmlns:mvc="sap.ui.core.mvc" xmlns:uxap="sap.uxap"
+    displayBlock="true" xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+>
+    <Shell id="shell"> 
+    
+        <App id="app">
+            <pages>
+                <Page id="page" title="{i18n>SalALLOWANCEAPPR}">
+                   <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" navigate="onNavigate">
+     <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}"  />
+             
+            </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text id="idempAppId"   />	
+            </HBox>
+            
+            
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped"  class="sapMTextBold" />		
+            </uxap:snappedContent>
+           <!-- <uxap:actions>
+                    <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser"></Button>
+                    <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser"></Button>
+                </uxap:actions> -->
+
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation"   />
+                </HBox>
+        <HBox >
+          <Text text="{i18n>Accountno}" />
+				<Text id="idAccount"   />
+                </HBox>
+              </VBox>
+        </FlexBox>
+        <FlexBox justifyContent="End" alignItems="End">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Zone}" />
+				<Text id="idZone"   />
+                </HBox>
+        
+                <HBox >
+				<Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"   />
+                </HBox>
+                </VBox>
+        </FlexBox>
+        </HBox>
+           </uxap:headerContent>
+             <uxap:sections>
+  
+
+     <uxap:ObjectPageSection title = "{i18n>SalAllowance}" titleUppercase="false" >
+    <uxap:subSections>
+    <uxap:ObjectPageSubSection title = "{i18n>SalAllowance}" >
+    <uxap:blocks>
+    <VBox >
+    
+                   <f:SimpleForm editable="true" id="SalAdvForm" layout="ColumnLayout" 
+                                            labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="10" adjustLabelSpan="true" 
+                                            emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" 
+                                            columnsM="2" singleContainerFullSize="false" class="sapUiSizeCompact">
+                                                <f:content>
+                                                   <Label text="Applying for Month" required="true"/>
+                                                    <DatePicker id="idAppMonth" editable="false" 
+                                                        valueFormat="MM-yyyy" value="{path:'odataModel>/MonthYear'}" displayFormat="MM-y" />
+                                                    <!-- <Label text="Last Month Net Salary ({SalAdvCreateLocalMDL>/LastSalaryMonth})"/> -->
+                                                    <Label text="Last Month Net Salary"/>
+                                                    <Input id="idLastMonthSal" value="{odataModel>/LastSalary}" editable="false"/>
+                                                    <Label text="Existing Deduction"/>
+                                                    <Input id="idExistingDeduction" value="{odataModel>/ExistDeduction}" editable="false"/>
+                                                    <Label text="Existing Gross"/>
+                                                    <Input id="idExistingGross" value="{odataModel>/ExistGross}" editable="false"/>
+                                                    <Label text="Maximum Advance Allowed"/>
+                                                    <Input id="idMaxAdvSalaryAllow" value="{odataModel>/MaxAdvAllwd}" editable="false"/>
+                                                    <Label text="Salary Advance Requested" required="true"/>
+                                                    <Input id="idSalAdv" value="{odataModel>/ReqstAdvSalary}" editable="false"/>
+                                                    <Label text="Reason" required="true"/>
+                                                    <TextArea id="idReason" placeholder="Enter Text" growing="true" growingMaxLines="7" editable="false"
+                                                        value="{odataModel>/Reason}" width="100%" rows="3" maxLength="250" change="onActionSalReason"/>
+                                                </f:content>
+                                            </f:SimpleForm>
+                                            </VBox>
+     </uxap:blocks>
+    
+    </uxap:ObjectPageSubSection>
+    
+    </uxap:subSections>
+    
+    </uxap:ObjectPageSection>
+
+     </uxap:sections>
+           </uxap:ObjectPageLayout>
+                <footer>
+                   <OverflowToolbar>
+				<ToolbarSpacer/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/> 
+                       	</OverflowToolbar>
+                </footer>
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

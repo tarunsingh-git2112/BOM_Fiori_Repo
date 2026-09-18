@@ -1,0 +1,312 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zasliabreq",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "e1207ee2-573c-4be3-945d-57e9d7ffedba"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZAL_GW_ASSETS_LIABILITIES_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+				"sap.suite.ui.generic.template": {},
+				"sap.ui.comp": {},
+				"sap.ui.generic.app": {},
+				"sap.ui.table": {},
+				"sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zasliabreq.i18n.i18n"
+        }
+      },
+			"oDataModel": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {}
+			},
+			"oGlobalModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"preload": false
+			}
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zasliabreq.view",
+        "async": true,
+        "viewPath": "zasliabreq.view"
+      },
+      "routes":
+    [
+				{
+					"name": "Mainview",
+					"pattern": "",
+					"target": [
+						"Mainview"
+					]
+				},
+				{
+					"name": "Land",
+					"pattern": "Land/:sPernr:/:sReqId:/:sBegda:/:sEndda:",
+					"target": [
+						"Land"
+					]
+				},
+				{
+					"name": "Sources",
+					"pattern": "Sources/:sPernr:/:sReqId:/:sBegda:/:sEndda:",
+					"target": [
+						"Sources"
+					]
+				},
+				{
+					"name": "Vehical",
+					"pattern": "Vehical/:sPernr:/:sReqId:/:sBegda:/:sEndda:",
+					"target": [
+						"Vehical"
+					]
+				},
+				{
+					"name": "Insurence",
+					"pattern": "Insurence/:sPernr:/:sReqId:/:sBegda:/:sEndda:",
+					"target": [
+						"Insurence"
+					]
+				},
+				{
+					"name": "Jewellery",
+					"pattern": "Jewellery/:sPernr:/:sReqId:/:sBegda:/:sEndda:",
+					"target": [
+						"Jewellery"
+					]
+				},
+				{
+					"name": "Shares",
+					"pattern": "Shares/:sPernr:/:sReqId:/:sBegda:/:sEndda:",
+					"target": [
+						"Shares"
+					]
+				},
+				{
+					"name": "Deposit",
+					"pattern": "Deposit/:sPernr:/:sReqId:/:sBegda:/:sEndda:",
+					"target": [
+						"Deposit"
+					]
+				},
+				{
+					"name": "Articles",
+					"pattern": "Articles/:sPernr:/:sReqId:/:sBegda:/:sEndda:",
+					"target": [
+						"Articles"
+					]
+				},
+				{
+					"name": "Credit",
+					"pattern": "Credit/:sPernr:/:sReqId:/:sBegda:/:sEndda:",
+					"target": [
+						"Credit"
+					]
+				},
+				{
+					"name": "Loans",
+					"pattern": "Loans/:sPernr:/:sReqId:/:sBegda:/:sEndda:",
+					"target": [
+						"Loans"
+					]
+				},
+				{
+					"name": "Family",
+					"pattern": "Family/:sPernr:/:sReqId:/:sBegda:/:sEndda:",
+					"target": [
+						"Family"
+					]
+				},
+				{
+					"name": "Earnings",
+					"pattern": "Earnings/:sPernr:/:sReqId:/:sBegda:/:sEndda:",
+					"target": [
+						"Earnings"
+					]
+				},
+				{
+					"name": "Summary",
+					"pattern": "Summary/:sPernr:/:sReqId:/:sBegda:/:sEndda:",
+					"target": [
+						"Summary"
+					]
+				}
+			],
+      "targets": 
+     {
+				"Mainview": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Mainview",
+					"viewName": "Mainview"
+				},
+				"Land": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Land",
+					"viewName": "Land"
+				},
+				"Sources": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Sources",
+					"viewName": "Sources"
+				},
+				"Vehical": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Vehical",
+					"viewName": "Vehical"
+				},
+				"Insurence": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Insurence",
+					"viewName": "Insurence"
+				},
+				"Jewellery": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Jewellery",
+					"viewName": "Jewellery"
+				},
+				"Shares": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Shares",
+					"viewName": "Shares"
+				},
+				"Deposit": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Deposit",
+					"viewName": "Deposit"
+				},
+				"Articles": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Articles",
+					"viewName": "Articles"
+				},
+				"Credit": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Credit",
+					"viewName": "Credit"
+				},
+				"Loans": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Loans",
+					"viewName": "Loans"
+				},
+				"Family": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Family",
+					"viewName": "Family"
+				},
+				"Earnings": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Earnings",
+					"viewName": "Earnings"
+				},
+				"Summary": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Summary",
+					"viewName": "Summary"
+				}
+			}
+    },
+    "rootView": {
+      "viewName": "zasliabreq.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

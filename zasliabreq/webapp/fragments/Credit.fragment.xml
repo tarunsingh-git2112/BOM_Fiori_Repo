@@ -1,0 +1,55 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+<Panel>
+        <ScrollContainer vertical="true">
+            <Table id="idTable" inset="true" items="{oViewModel>/CreditCard/results}" growing="true" growingThreshold="50" mode="SingleSelectLeft" selectionChange="onTableRowSelect">
+                <headerToolbar>
+                        <OverflowToolbar>
+                            <content>
+                                <Title text="Credit Card Details" level="H2"/>
+                                    </content>
+                                    <ToolbarSpacer />
+                                    <Button id="idModifyBtn" visible="{oModle>/setVisible}" text="Modify" enabled="false"  press="handleModifySelectedItem" icon="sap-icon://edit" type="Accept"/>
+                                <Button id="idDeleteItem" visible="{oModle>/setVisible}" text="Delete" press="onDeleteItem" enabled="false"  icon="sap-icon://delete" type="Reject"/>
+                                                                                                
+                        </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                        <Text text = "Name Of Bank" wrapping="true"></Text>
+                    </Column>
+                    <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                        <Text text = "Credit Limit"  wrapping="true"></Text>
+                    </Column>
+                    <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                        <Text text = "Balance Outstanding" wrapping="true" ></Text>
+                    </Column>
+                    <Column demandPopin="true" width="8rem" minScreenWidth="Phone">
+                        <Text text = "Date of Expiry"  wrapping="true"></Text>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Inactive" >
+                        <cells>
+                            <Input maxLength="20" editable="false" value="{oViewModel>BankName}" width="8rem"></Input>
+                            <Input maxLength="20" editable="false" value="{oViewModel>CreditLimit}" width="8rem"></Input> 
+                            <Input maxLength="12" editable="false" value="{oViewModel>OutstandBalance}" width="8rem"></Input> 
+                            <DatePicker value="{path: 'oViewModel>ExpiryDate', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}" displayFormat="dd/MM/yyyy" editable="false" width="8rem"/> 
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </ScrollContainer>           
+    </Panel>
+
+
+</core:FragmentDefinition>

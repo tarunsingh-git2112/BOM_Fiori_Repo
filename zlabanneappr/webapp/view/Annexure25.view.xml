@@ -1,0 +1,68 @@
+<mvc:View controllerName="zlabanneappr.controller.Annexure25"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" title="Annexure25" showHeader="true">
+                <content>
+                    <Title textAlign="Center" width="100%" text="(Proforma for sending compliance report by Regional Offices to H.O., HRM Dept. under Employment Exchange (Compulsory Notification of Vacancies) Act, 1959)" />
+                    <Text text="" width="30%" />
+                    <VBox>
+                        <Text textAlign="Center" width="100%" text="BANK OF MAHARASHTRA" class="sapUiTinyMarginBegin" />
+                    </VBox>
+                    <Text textAlign="Center" text="{Annexure25>/ZoneText}" id="idZone" width="100%" class=" sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+                </content>
+                <FlexBox justifyContent="SpaceBetween">
+                    <Text text="The Dy. General Manager," class="SpaceBetween" />
+                    <ObjectStatus id="idDate" text="Date: {path:'Annexure25>/LetterDate',type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" class="sapUiNoMarginBottom sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                </FlexBox>
+                <VBox>    
+                    <Text text="Bank of Maharashtra," />
+                    <Text text="Head Office,'Lokmangal' " />
+                    <Text text="1501, Shivajinagar, Pune 411005." />
+                    <Text text="Sir/Madam," class="sapUiSmallMarginTop sapUiTinyMarginBottom" />
+                </VBox>
+                <HBox>
+                    <Label text="Sub:-Compliance of the provisions of the Employment Exchange (Compulsory Notification of Vacancies) Act, 1959,for the half year ended on  " wrapping="true" wrappingType="Hyphenated" class="sapUiTinyMarginBegin sapUiTinyMarginBottom" />
+                    <DatePicker id="idDate4" editable="false" width="70%" class="sapUiTinyMarginBegin" value="{path: 'Annexure25>/CompliDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                </HBox>
+                <FlexBox>
+                    <Text text="We hereby confirm having submitted Form ER-I under the Employment Exchange (Compulsory Notification of Vacancies) Act, 1959, for the past two quarters, i.e. as on " class="sapUiTinyMarginBegin " />
+                    <DatePicker id="idDate1"  value="{path: 'Annexure25>/CompliDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="8rem" editable="false" class="sapUiTinyMarginBegin sapUiNoMarginBottom" />
+                </FlexBox>
+                <Text text="to all the local employment exchanges concerned." class="sapUiTinyMarginBegin" />
+                <HBox>
+                    <Text text="We also confirm having submitted Form ER-II under the Employment Exchange (Compulsory Notification of Vacancies) Act, 1959, for the biannual year ended " class="sapUiTinyMarginBegin " />
+                    <DatePicker id="idDate2"  value="{path: 'Annexure25>/CompliDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="8rem" editable="false" class="sapUiTinyMarginBegin sapUiNoMarginBottom" />
+                    <Text text="as on " class="sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+                </HBox>
+                <DatePicker id="idDate3"  value="{path: 'Annexure25>/CompliDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="8rem" editable="false" class="sapUiTinyMarginBegin sapUiNoMarginBottom" />
+                <Text text="to all the employment exchanges concerned" class="sapUiTinyMarginBegin " />
+                <VBox>
+                    <Text textAlign="Right" width="100%" text="Yours faithfully," />
+                    <Text textAlign="Right" width="100%" text="Zonal Head" />
+                    <Text textAlign="Right" width="100%" text="{Annexure25>/ZoneText}" />
+                </VBox>
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="{oGlobalModel>/PreviewStatus}" id="idPreview"  type="Ghost" text="Preview" press="onPressPreview" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/ApproverStatus}" id="idBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/rejectedStatus}" id="idBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

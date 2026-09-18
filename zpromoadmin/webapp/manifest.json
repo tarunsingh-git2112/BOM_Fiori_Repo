@@ -1,0 +1,226 @@
+{
+  "_version": "1.32.0",
+  "sap.app": {
+    "id": "zpromoadmin",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZPR_GW_PROMOTIONS_ADMIN_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "PromotionReqOData": {
+        "uri": "/sap/opu/odata/sap/ZPR_GW_PROMOTIONS_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "probation": {
+        "uri": "/sap/opu/odata/sap/ZPR_GW_PROBATION_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ValueHelpData": {
+        "uri": "/sap/opu/odata/sap/ZCDS_C_HR_PERNR_F4_CDS",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.97.2",
+      "libs": {
+        "sap.ui.core": {},
+        "sap.m": {},
+        "sap.ui.layout": {},
+        "sap.f": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zpromoadmin.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "oGlobalModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {},
+        "preload": false
+      },
+      "PromotionReqOData": {
+        "dataSource": "PromotionReqOData",
+        "preload": true
+      },
+      "ValueHelpData": {
+        "dataSource": "ValueHelpData",
+        "preload": true
+      },
+      "probation": {
+        "dataSource": "probation",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "zpromoadmin.view",
+        "controlAggregation": "beginColumnPages",
+        "controlId": "layout",
+        "bypassed": {
+          "target": "master"
+        }
+      },
+      "routes": [
+        {
+          "name": "master",
+          "pattern": "",
+          "target": "master"
+        },
+        {
+          "pattern": "exeLunch",
+          "name": "exeLunch",
+          "target": [
+            "master",
+            "exeLunch"
+          ]
+        },
+        {
+          "pattern": "inconvAllow",
+          "name": "inconvAllow",
+          "target": [
+            "master",
+            "inconvAllow"
+          ]
+        },
+        {
+          "pattern": "salaryAdv",
+          "name": "salaryAdv",
+          "target": [
+            "master",
+            "salaryAdv"
+          ]
+        },
+        {
+          "pattern": "admitCard",
+          "name": "admitCard",
+          "target": [
+            "master",
+            "admitCard"
+          ]
+        },
+        {
+          "pattern": "probationList",
+          "name": "probationList",
+          "target": [
+            "master",
+            "probationList"
+          ]
+        },
+        {
+          "pattern": "ProbationReview/{EmployeeId}",
+          "name": "ProbationReview",
+          "target": [
+            "master",
+            "ProbationReview"
+          ]
+        }
+      ],
+      "targets": {
+        "master": {
+          "viewLevel": 0,
+          "viewId": "master",
+          "viewName": "Master"
+        },
+        "exeLunch": {
+          "viewName": "InterScale",
+          "viewId": "exeLunch",
+          "controlAggregation": "midColumnPages"
+        },
+        "inconvAllow": {
+          "viewName": "Grievance",
+          "controlAggregation": "midColumnPages"
+        },
+        "salaryAdv": {
+          "viewName": "panel",
+          "controlAggregation": "midColumnPages"
+        },
+        "admitCard": {
+          "viewName": "AdmitCard",
+          "controlAggregation": "midColumnPages"
+        },
+        "probationList": {
+          "viewName": "ProbationList",
+          "controlAggregation": "midColumnPages"
+        },
+        "ProbationReview": {
+          "viewName": "ProbationReview",
+          "viewId": "ProbationReview",
+          "controlAggregation": "midColumnPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zpromoadmin.view.View1",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    }
+  }
+}

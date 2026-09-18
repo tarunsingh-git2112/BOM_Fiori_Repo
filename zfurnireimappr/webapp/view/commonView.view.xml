@@ -1,0 +1,158 @@
+<mvc:View controllerName="zfurnireimappr.controller.commonView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m" displayBlock="true"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+    <App id="app">
+        <pages>
+            <Page id="page" title="Common Form" showNavButton="false" navButtonPress="onPressBack" showHeader="true">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleNameL" text="Name:" class="sapUiSmallMarginEnd"/>
+                                    <Title id="TitleName" text="{oLocalMDL>/Name}" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1L" text="Name:" class="sapUiSmallMarginEnd"/>
+                                        <Title id="TitleName1" text="{oLocalMDL>/Name}" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePFL" text="PF Number:" wrapping="true" class="sapUiSmallMarginEnd"/>
+                                <Title id="TitlePF" text="{oLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1L" text="PF Number:" wrapping="true" class="sapUiSmallMarginEnd"/>
+                                <Title id="TitlePF1" text="{oLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre: {oLocalMDL>/CadreName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            <ObjectStatus id="ObjectStatus2" text="Branch: {oLocalMDL>/BranchName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                        </FlexBox>
+
+                        <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus3" text="Department: {oLocalMDL>/Department}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            <ObjectStatus id="ObjectStatus4" text="Zone: {oLocalMDL>/ZoneName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection title="APPLICATION" showTitle="true" visible="true">
+                            <uxap:subSections >
+                                <uxap:ObjectPageSubSection title="APPLICATION">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm id="SimpleForm1" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                                                <f:content>
+                                                    <Label />
+                                                    <Label text="Current Attempts" visible="true"/>
+                                                    <Input value="{oLocalMDL>/CurrentAttempts}" visible="true" editable="false"/>
+
+                                                    <Label text="Eligible Amount" visible="true"/>
+                                                    <Input value="{oLocalMDL>/EligibleAmount}" visible="true" editable="false"/>
+
+                                                    <Label text="Availed Amount" visible="true"/>
+                                                    <Input value="{oLocalMDL>/AvailedAmount}" visible="true" editable="false"/>
+
+                                                    <Label text="Available Balance" visible="true"/>
+                                                    <Input value="{oLocalMDL>/AvailableBalance}" visible="true" editable="false"/>
+
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <Text text="{i18n>Dear}" class="sapUiSmallMarginTop sapUiSmallMarginBottom" />
+
+                                            <HBox>
+                                                <Text text="{i18n>Terms}" wrapping="false" class="sapUiSmallMarginBegin sapUiTinyMarginTop sapUiNoMarginEnd" />
+                                                <Input id="idCirNo" value="{oLocalMDL>/CircularNo}" width="11rem" editable="false" class="sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                                                <Text text="{i18n>Dated}" wrapping="false" class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiNoMarginEnd" />
+                                                <!-- <DatePicker id="idCirDate" required="true" dateValue="{oLocalMDL>/CircularDate}" width="9rem" editable="false" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" /> -->
+                                                <Input value="{path:'oLocalMDL>/CircularDate', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="9rem" editable="false" class="sapUiTinyMarginBegin sapUiTinyMarginEnd"/>
+                                                <Text text="{i18n>Provide}" wrapping="false" class="sapUiTinyMarginTop sapUiTinyMarginEnd"/>
+                                            </HBox>
+
+                                            <Text text="I would like to furnish my details as under:" class="sapUiSmallMarginTop sapUiNoMarginEnd sapUiSmallMarginBegin sapUiSmallMarginBottom" />
+
+                                            <f:SimpleForm id="SimpleForm2" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                                                <f:content>
+                                                    <Label />
+                                                    <Label text="Date of Joining" visible="true"/>
+                                                    <Input value="{path:'oLocalMDL>/DateOfJoin', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" visible="true" editable="false"/>
+                                                    <!-- <DatePicker dateValue="{oLocalMDL>/DateOfJoin}" visible="true" editable="false"/> -->
+
+
+                                                    <Label text="Date of Confirmation" visible="true"/>
+                                                    <Input value="{path:'oLocalMDL>/DateOfConfirm', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" visible="true" editable="false"/>
+                                                    <!-- <DatePicker dateValue="{oLocalMDL>/DateOfConfirm}" visible="true" editable="false"/> -->
+
+
+                                                    <Label text="Date of Superannuation" visible="true"/>
+                                                    <Input value="{path:'oLocalMDL>/DateOfSuperann', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" visible="true" editable="false"/>
+                                                    <!-- <DatePicker dateValue="{oLocalMDL>/DateOfSuperann}" visible="true" editable="false"/> -->
+
+
+                                                    <Label text="Date of Promotion" visible="true"/>
+                                                    <Input value="{path:'oLocalMDL>/DateOfPromotion', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" visible="true" editable="false"/>
+                                                    <!-- <DatePicker dateValue="{oLocalMDL>/DateOfPromotion}" visible="true" editable="false"/> -->
+
+
+                                                    <Label text="Present Posting" visible="true"/>
+                                                    <Input value="{oLocalMDL>/PresentPosting}" visible="true" editable="false"/>
+
+                                                    <Label text="Date of Exit" visible="true"/>
+                                                    <DatePicker value="{path: 'oLocalMDL>/DateOfExit', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" visible="{oGlobalModel>/VRS}" editable="false"/>
+                                                    <!-- <DatePicker dateValue="{oLocalMDL>/DateOfExit}" visible="{oGlobalModel>/VRS}" editable="false"/> -->
+
+                                                    <Label text="Basic Amount (Rs.)" visible="true"/>
+                                                    <Input value="{oLocalMDL>/Basic}" visible="true" editable="false"/>
+
+                                                    <Label text="Place of Residence (City)" visible="true"/>
+                                                    <Input value="{oLocalMDL>/PlaceOfResd}" visible="true" editable="false"/>
+
+                                                    <Label text="Status of Residence" visible="true"/>
+                                                    <Input value="{oLocalMDL>/StatusOfResd}" visible="true" editable="false"/>
+
+                                                    <Label text="Email ID" visible="true"/>
+                                                    <Input value="{oLocalMDL>/Emailid}" visible="true" editable="false"/>
+
+                                                    <Label text="Mobile Number" visible="true"/>
+                                                    <Input value="{oLocalMDL>/Mobileno}" visible="true" editable="false"/>
+
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </VBox>
+
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                    <Bar design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idNext" type="Emphasized" text="Next" press="onPressNext" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

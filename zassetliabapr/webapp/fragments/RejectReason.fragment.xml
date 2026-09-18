@@ -1,0 +1,17 @@
+<Dialog contentHeight="200px" contentWidth="600px" title="Reject Reason" xmlns:f="sap.ui.layout.form" xmlns="sap.m" xmlns:core="sap.ui.core">
+    <buttons>
+        <Button id="cancelBtn" text="Close" />
+    </buttons>
+    <VBox class="sapUiMediumMargin">
+       
+        <!-- <HBox>
+            <Text textAlign="Left" text="Date" />
+            <Text text=": {rejectModel>/date}" />
+        </HBox>
+        <Label /> -->
+        <HBox>
+            <Text textAlign="Left" text="Reason" />
+            <Text text=": {rejectModel>/rejectReason}" />
+        </HBox>
+    </VBox>
+</Dialog>

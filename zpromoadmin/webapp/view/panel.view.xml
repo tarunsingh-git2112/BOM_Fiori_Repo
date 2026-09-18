@@ -1,0 +1,353 @@
+<mvc:View controllerName="zpromoadmin.controller.panel"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    >
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Panel Creation" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                </headerContent>
+                <Button type="Accept" icon="sap-icon://nav-back" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{PromotionReqMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                <Button type="Accept" icon="sap-icon://nav-back" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{PromotionReqMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+
+                <IconTabBar id="idIconTabBar" select="onFilterSelect" class="sapUiResponsiveContentPadding">
+
+                    <items>
+                        <IconTabFilter count="" text="Panel Creation" key="All">
+                            <f:SimpleForm >
+                                <f:content>
+                                    <Label text="{i18n>process}"></Label>
+
+                                    <Select id="idSelect" showSecondaryValues= "true" items="{PromotionProcess>/results}">
+                                        <core:ListItem text="{PromotionProcess>newStartDate} ({PromotionProcess>ScaleFrom})" additionalText="{PromotionProcess>newEndDate} ({PromotionProcess>ScaleTo})"/>
+
+                                    </Select>
+                                    <Label text="{i18n>crt_panel}"></Label>
+
+                                    <CheckBox id="idExtBox" text="{i18n>ext}" select ="_onChange" />
+
+                                </f:content>
+
+                            </f:SimpleForm>
+
+                            <VBox class="sapUiSmallMargin">
+
+                                <Table id="idIntPanel" items="{PanelCreationModel>/results}" class="sapUiSizeCompact">
+
+                                    <headerToolbar>
+                                        <Toolbar id="idToolbar" design="Auto">
+                                            <Title id="idTitle" text="{i18n>int_panel}"></Title>
+                                            <ToolbarSpacer ></ToolbarSpacer>
+                                            <Button id="idAdd" text="Add" press="_onValueHelp" icon="sap-icon://add"></Button>
+
+                                            <Label text="{i18n>search_panel}"></Label>
+                                            <Input id="idPernrF4" width="30%" showValueHelp="true" valueHelpRequest="_onValueHelp"></Input>
+
+                                        </Toolbar>
+                                    </headerToolbar>
+                                    <columns>
+
+
+                                        <Column demandPopin="true">
+                                            <Text text="Emp Id"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="Name"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="Designation"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="Branch"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="PF No."></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="Mobile number"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="Email Id"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text=""></Text>
+                                        </Column>
+
+                                    </columns>
+
+                                    <items>
+                                        <ColumnListItem >
+                                            <cells>
+                                                <Text text="{PanelCreationModel>Pernr}"></Text>
+                                                <Text text="{PanelCreationModel>EmployeeName}"></Text>
+                                                <Text text="{PanelCreationModel>Designation}"></Text>
+                                                <Text text="{PanelCreationModel>PresentBranch}"></Text>
+                                                <Text text="{PanelCreationModel>Pernr}"></Text>
+                                                <Text text="{PanelCreationModel>MobNumber}"></Text>
+                                                <Text text="{PanelCreationModel>OfcEmailId}"></Text>
+                                                <Button text="" press="_onDelete" icon="sap-icon://delete"></Button>
+                                            </cells>
+
+                                        </ColumnListItem>
+
+                                    </items>
+
+                                </Table>
+
+                                <Button id="idConfirm" text="Confirm" press="_confirm" visible="false"></Button>
+
+                            </VBox>
+
+                            <VBox class="sapUiSmallMargin">
+
+                                <Table id="idExtPanel" visible="false" growing="true" growingThreshold="20" items="{PanelExtModel>/results}" class="sapUiSizeCompact">
+
+                                    <headerToolbar>
+                                        <Toolbar id="idToolbar1" design="Auto">
+                                            <Title id="idTitle1" text="{i18n>ext_panel}"></Title>
+                                            <ToolbarSpacer ></ToolbarSpacer>
+                                            <Button text="Add" press="_onAddRow" icon="sap-icon://add"></Button>
+
+
+                                        </Toolbar>
+                                    </headerToolbar>
+                                    <columns>
+
+
+                                        <!-- <Column demandPopin="true">
+                                            <Text text="Emp Id"></Text>
+                                        </Column> -->
+
+                                        <Column demandPopin="true">
+                                            <Text text="Name"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="Designation"></Text>
+                                        </Column>
+
+                                        <!-- <Column demandPopin="true">
+                                            <Text text="Branch"></Text>
+                                        </Column> -->
+
+                                        <!-- <Column demandPopin="true">
+                                            <Text text="PF No."></Text>
+                                        </Column> -->
+
+                                        <Column demandPopin="true">
+                                            <Text text="Mobile number"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="Email Id"></Text>
+                                        </Column>
+
+                                        <Column>
+                                            <Text text="Organisation"></Text>
+                                        </Column>
+
+                                    </columns>
+
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <!-- <Input id="idPernr1F4" value="{PanelExtModel>Pernr}" width="80px"></Input> -->
+                                                <Input value="{PanelExtModel>EmployeeName}"></Input>
+                                                <Input value="{PanelExtModel>Designation}"></Input>
+                                                <!-- <Input value="{PanelExtModel>PresentBranch}"></Input> -->
+                                                <!-- <Input value="{PanelExtModel>Pernr}"></Input> -->
+                                                <Input value="{PanelExtModel>MobNumber}"></Input>
+                                                <Input value="{PanelExtModel>OfcEmailId}"></Input>
+                                                <Input value="{PanelExtModel>Organisation}"></Input>
+                                                <Button text="" press="_onDelRow" icon="sap-icon://delete"></Button>
+                                            </cells>
+
+                                        </ColumnListItem>
+
+                                    </items>
+
+                                </Table>
+
+
+                            </VBox>
+
+                            <Toolbar>
+                                <ToolbarSpacer ></ToolbarSpacer>
+                                <Button text="Submit" type="Emphasized" press="_onSubmit"></Button>
+                            </Toolbar>
+
+                        </IconTabFilter>
+                        <IconTabSeparator />
+
+                        <IconTabFilter count="" text="Panel Search List" key="Ok">
+                            <VBox class="sapUiSmallMargin">
+
+                                <f:SimpleForm title="Search of Panel">
+                                    <f:content>
+                                        <Label text="By Name"></Label>
+                                        <Input id="idPernrName"></Input>
+                                        <Label text="By Date " required="true"></Label>
+                                        <!-- <DateRangeSelection id="idDateRange"></DateRangeSelection> -->
+                                        <DatePicker id="DP1" placeholder="From Date" class="sapUiSmallMarginBottom"/>
+                                        <DatePicker id="DP2" placeholder="To Date" class="sapUiSmallMarginBottom"/>
+                                        <Label text="By Employee Id"></Label>
+                                        <Input id="idEmp" showValueHelp="true" valueHelpRequest="_onValueHelp"></Input>
+                                        <Button text="Search" press="_onPanelSearch"></Button>
+                                    </f:content>
+
+                                </f:SimpleForm>
+
+                            </VBox>
+
+                            <VBox class="sapUiSmallMargin">
+                                <Table id="idPanelSearch" items="{PanelDetails>/results}" class="sapUiSizeCompact">
+
+                                    <headerToolbar>
+                                        <Toolbar id="idToolbarSearch" design="Auto">
+
+
+                                        </Toolbar>
+                                    </headerToolbar>
+                                    <columns>
+
+
+                                        <Column demandPopin="true">
+                                            <Text text="{i18n>prom_start}"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="{i18n>prom_end}"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="{i18n>panel_type}"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="{i18n>panel_code}"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="Employee Id"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="{i18n>panel_name}"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="{i18n>panel_desg}"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="{i18n>panel_mobile}"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="{i18n>org}"></Text>
+                                        </Column>
+
+                                        <Column demandPopin="true">
+                                            <Text text="Email"></Text>
+                                        </Column>
+
+                                    </columns>
+
+                                    <items>
+                                        <ColumnListItem >
+                                            <cells>
+                                                <Text text="{
+                                                   path:  'PanelDetails>PromStartDate',
+                                                   type:'sap.ui.model.type.DateTime',
+                                                   formatOptions:{
+                                                      pattern: 'yyyy-MM-dd' 
+                                                   }
+                                                  }"></Text>
+                                                <Text text="{
+                                                   path:  'PanelDetails>PromEndDate',
+                                                   type:'sap.ui.model.type.DateTime',
+                                                   formatOptions:{
+                                                      pattern: 'yyyy-MM-dd' 
+                                                   }
+                                                  }"></Text>
+                                                <Text text="{PanelDetails>PanelType}"></Text>
+                                                <Text text="{PanelDetails>PanelCode}"></Text>
+                                                <Text text="{PanelDetails>Pernr}"></Text>
+                                                <Text text="{PanelDetails>PanelName}"></Text>
+                                                <Text text="{PanelDetails>PanelDesignation}"></Text>
+                                                <Text text="{PanelDetails>PanelMobile}"></Text>
+                                                <Text text="{PanelDetails>Organisation}"></Text>
+                                                <Text text="{PanelDetails>PanelEmail}"></Text>
+                                            </cells>
+
+                                        </ColumnListItem>
+
+                                    </items>
+
+                                </Table>
+
+                            </VBox>
+
+                        </IconTabFilter>
+
+
+                        <IconTabSeparator />
+
+
+                        <IconTabFilter count="" text="Panel Invitation" key="panelInvite">
+
+                            <f:SimpleForm editable="false" layout="ResponsiveGridLayout" title="" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="1" emptySpanL="1" emptySpanM="1" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false">
+                                <f:content>
+                                    <Label text="PF Number" />
+                                    <!-- <Input id="idSwitchPernr" type="Text" placeholder="Enter PF Number" showSuggestion="false" valueHelpRequest="onValueHelpWithSuggestionsRequested" showValueHelp="true" value="" valueHelpOnly="true"/> -->
+
+                                    <MultiInput id="multiInput" placeholder="For internal panel invite" suggestionItems="{
+				path: 'PromotionMultiInputMDL>/results',
+				sorter: { path: 'PromotionMultiInputMDL>Key' }
+			}" showValueHelp="true" showSuggestion="true" valueHelpRequest="handleValueHelp">
+                                        <core:Item key="{PromotionMultiInputMDL>Key}" text="{PromotionMultiInputMDL>Key}" />
+                                    </MultiInput>
+
+                                </f:content>
+                            </f:SimpleForm>
+                            <f:SimpleForm editable="false" layout="ResponsiveGridLayout" title="" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="1" emptySpanL="1" emptySpanM="1" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false">
+                                <f:content>
+                                    <Label text="Email Id" />
+                                    <!-- <Input id="idSwitchEmail" type="Text" placeholder="Enter Email Id" value="" /> -->
+                                    <MultiInput id="multiInputEmailId" placeholder="For external panel invite" suggestionItems="{
+				path: 'PromotionMultiInputEmailMDL>/results',
+				sorter: { path: 'PromotionMultiInputEmailMDL>Key' }
+			}" showValueHelp="true" showSuggestion="true" valueHelpRequest="handleValueHelpEmail">
+                                        <core:Item key="{PromotionMultiInputEmailMDL>Key}" text="{PromotionMultiInputEmailMDL>Key}" />
+                                    </MultiInput>
+
+                                </f:content>
+                            </f:SimpleForm>
+                            <OverflowToolbar>
+                                <ToolbarSpacer/>
+                                <Button text="Submit" press="onPressSubmit" type="Accept"></Button>
+                            </OverflowToolbar>
+
+                        </IconTabFilter>
+
+                    </items>
+
+                </IconTabBar>
+
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

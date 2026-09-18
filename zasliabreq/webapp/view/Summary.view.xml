@@ -1,0 +1,175 @@
+<mvc:View
+   controllerName="zasliabreq.controller.Summary"
+   xmlns:mvc="sap.ui.core.mvc"
+   displayBlock="true"
+   xmlns="sap.m"
+   xmlns:tnt="sap.tnt"
+   xmlns:uxap="sap.uxap"
+   xmlns:layout="sap.ui.layout"
+   xmlns:f="sap.ui.layout.form"
+   xmlns:u="sap.ui.unified"
+   xmlns:t="sap.ui.table"
+   xmlns:core="sap.ui.core"
+   xmlns:footerbar="sap.ushell.ui.footerbar"
+   >
+      <Shell id="shell">
+        <App >
+            <pages> 
+               <Page  showHeader="true" title="Summary" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                 <headerContent>
+                     <Toolbar>
+                        <MenuButton text="Navigation">
+                           <menu>
+                              <Menu>
+                                 <MenuItem text="Main View"  press="onPressMain" />
+                                 <MenuItem text="Land"  press="onPressLand"/>
+                                 <MenuItem text="Vehicle"  press="onPressVeh" />
+                                 <MenuItem text="Insurance"  press="onPressIns" />
+                                 <MenuItem text="Jewellery"  press="onPressJew"/>
+                                 <MenuItem text="Shares"  press="onPressShares" />
+                                 <MenuItem text="Deposits"  press="onPressDep" />
+                                 <MenuItem text="Articles"  press="onPressArt"/>
+                                 <MenuItem text="Credit Card"  press="onPressCredit" />
+                                 <MenuItem text="Loans"  press="onPressLoans" />
+                                 <MenuItem text="Family"  press="onPressFamily"/>
+                                 <MenuItem text="Spouse Earning"  press="onPressEar" />
+                                 <MenuItem text="Sources"  press="onPressSources" />	
+                              </Menu>
+                           </menu>
+                        </MenuButton>
+                           <Button visible="true"  type="Emphasized" press="onInstructionPopup" icon="sap-icon://message-information" class="sapUiSizeCompact"/>
+                           <Button visible="false" type="Emphasized" text="Same as Last year" press="onSameLastYearPressed" class="sapUiSizeCompact" />
+                     </Toolbar>
+		            </headerContent>
+       
+                  <ScrollContainer height='20rem' vertical='true'>
+                     <Table id="idTable" inset="true" selectionChange="onTableRowSelect" items="{oViewModel>/Summary1/results}">
+                        <headerToolbar>
+                           <OverflowToolbar>
+                              <content>
+                                 <Title text="Part I" level="H2" />
+                              </content>
+                           </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+                           <Column demandPopin="true" width="8em" minScreenWidth="Phone">
+                              <Text text = "Asset and Liability Name" ></Text>
+                           </Column>
+                           <Column demandPopin="true" width="8em" minScreenWidth="Phone">
+                              <Text text = "Last FY Value" ></Text>
+                           </Column>
+                           <Column demandPopin="true" width="8em" minScreenWidth="Phone">
+                              <Text text = "Current FY Value" ></Text>
+                           </Column>
+                           <Column demandPopin="true" width="8em" minScreenWidth="Phone">
+                              <Text text = "Increase/Decrease Asset Value" ></Text>
+                           </Column>
+                        </columns>
+                        <items>
+                           <ColumnListItem type="Inactive" >
+                              <cells>
+                                 <Input editable="false" value="{oViewModel>AssetLiabilityName}"></Input>
+                                 <Input editable="false" value="{oViewModel>LastFyValue}"></Input>
+                                 <Input editable="false" value="{oViewModel>ThisFyValue}"></Input>
+                                 <Input editable="false" value="{oViewModel>ProfitLoss}"></Input>
+                              </cells>
+                           </ColumnListItem>
+                        </items>
+                     </Table>
+                  </ScrollContainer>
+
+                  <ScrollContainer vertical='true'>
+                     <Table id="idTable1" inset="true" selectionChange="onTableRowSelect" items="{oViewModel>/Summary2/results}">
+                        <headerToolbar>
+                           <OverflowToolbar>
+                              <content>
+                                 <Title text="Part II" level="H2"/>
+                              </content>
+                           </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+                           <Column demandPopin="true" width="8em">
+                           <Text text = "Asset and Liability Name" ></Text>
+                           </Column>
+                           <Column demandPopin="true" width="8em">
+                           <Text text = "Last FY Value" ></Text>
+                           </Column>
+                           <Column demandPopin="true" width="8em">
+                           <Text text = "Current FY Value" ></Text>
+                           </Column>
+                           <Column demandPopin="true" width="8em">
+                           <Text text = "Increase/Decrease Asset Value" ></Text>
+                           </Column>
+                        </columns>
+                        <items>
+                           <ColumnListItem type="Inactive" >
+                              <cells>
+                                 <Input editable="false" value="{oViewModel>AssetLiabilityName}"></Input>
+                                 <Input editable="false" value="{oViewModel>LastFyValue}"></Input>
+                                 <Input id="idFYV" editable="true" type="Number" value="{oViewModel>ThisFyValue}" change="onchange"></Input>
+                                 <Input id="idind" editable="false" value="{oViewModel>ProfitLoss}"></Input>
+                              </cells>
+                           </ColumnListItem>
+                        </items>
+                     </Table>
+                  </ScrollContainer>
+
+                  <Text text="*Note : In Part II, Enter the total amount of fresh loans (if availed) for creation of asset during the period for which the statement is submitted, else enter '0')" class="sapUiMediumMarginBegin" wrapping="true"/>
+   
+                  <ScrollContainer height='20rem' vertical='true'>
+                     <Table id="idTable2" inset="true" selectionChange="onTableRowSelect" items="{oViewModel>/Summary3/results}">
+                        <headerToolbar>
+                           <OverflowToolbar>
+                              <content>
+                                 <Title text="Part III" level="H2" />
+                              </content>
+                           </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+                           <Column demandPopin="true" width="8em">
+                              <Text text = "Asset and Liability Name" ></Text>
+                           </Column>
+
+                           <Column demandPopin="true" width="8em">
+                              <Text text = "Last FY Value" ></Text>
+                           </Column>
+
+                           <Column demandPopin="true" width="8em">
+                              <Text text = "Current FY Value" ></Text>
+                           </Column>
+
+                           <Column demandPopin="true" width="8em">
+                              <Text text = "Increase/Decrease Asset Value" ></Text>
+                           </Column>
+                        </columns>
+                        <items>
+                           <ColumnListItem type="Inactive" >
+                              <cells>
+                                 <Input editable="false" value="{oViewModel>AssetLiabilityName}"></Input>
+                                 <Input editable="false" value="{oViewModel>LastFyValue}"></Input>
+                                 <Input editable="false" value="{oViewModel>ThisFyValue}"></Input>
+                                 <Input editable="false" value="{oViewModel>ProfitLoss}"></Input>
+                              </cells>
+                           </ColumnListItem>
+                        </items>
+                     </Table>
+                  </ScrollContainer>
+
+                  <!-- <Panel class="sapUiMediumMarginBegin"> -->
+                     <Text text="I {oGlobalModel>/Ename} solemnly declare that all the information provided by me is true to the best of my knowledge and belief. I will be solely responsible for the descripencies in information, if any." class="sapUiMediumMarginBegin" wrapping="true"></Text>	
+                     <CheckBox id="idChkBox" text="I accept" select="onSelectCheckBox"></CheckBox>
+                  <!-- </Panel> -->
+                  <footer>
+                     <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <Button id="idBack" visible="true"  type="Accept" text="Back" press="onPressBack" icon="sap-icon://close-command-field" class="sapUiSizeCompact"/>
+                        <content>
+                           <ToolbarSpacer />
+                           <Button id="idBtnSubmit" visible="true" enabled="false"  type="Emphasized" text="Submit" press="onSubmit"  class="sapUiSizeCompact"/>
+                        </content>
+                     </OverflowToolbar>
+                  </footer>   
+               </Page>
+            </pages>
+        </App>
+      </Shell>
+</mvc:View>

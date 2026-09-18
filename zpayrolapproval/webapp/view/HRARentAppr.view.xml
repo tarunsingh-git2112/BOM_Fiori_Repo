@@ -1,0 +1,150 @@
+<mvc:View controllerName="zpayrolapproval.controller.HRARentAppr"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+    
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="HRA - Rent Receipt Request Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+               
+                <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" navigate="onNavigate" preserveHeaderStateOnScroll="false" alwaysShowContentHeader="false" useIconTabBar="true" headerContentPinnable="true" isChildPage="true">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="_IDGenObjectPageDynamicHeaderTitle1">
+                           
+                            <uxap:expandedHeading>
+                                <FlexBox id="_IDGenFlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="_IDGenTitle1" text="Name: {RentReceiptHRACreateLocalMDL>/Name}"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:expandedContent>
+                                <Title id="_IDGenTitle2" text="PF Number: {RentReceiptHRACreateLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="_IDGenTitle3" text="PF Number: {RentReceiptHRACreateLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <FlexBox id="_IDGenFlexBox2" justifyContent="SpaceBetween">
+                            <ObjectStatus id="_IDGenObjectStatus1" text="Cadre: {RentReceiptHRACreateLocalMDL>/CadreText} ({RentReceiptHRACreateLocalMDL>/CadreCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            <ObjectStatus id="_IDGenObjectStatus2" text="Zone: {RentReceiptHRACreateLocalMDL>/ZoneText} ({RentReceiptHRACreateLocalMDL>/ZoneCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+
+                        </FlexBox>
+
+                        <FlexBox id="_IDGenFlexBox3" justifyContent="SpaceBetween">
+                            <ObjectStatus id="_IDGenObjectStatus3" text="Account No: {RentReceiptHRACreateLocalMDL>/AccountNo} ({RentReceiptHRACreateLocalMDL>/AccountType})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            <ObjectStatus id="_IDGenObjectStatus4" text="Branch: {RentReceiptHRACreateLocalMDL>/BranchName} ({RentReceiptHRACreateLocalMDL>/BranchCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                        </FlexBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+
+
+                        <uxap:ObjectPageSection id="_IDGenObjectPageSection1" title = "" titleUppercase="true">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="_IDGenObjectPageSubSection1">
+
+                                    <uxap:blocks>
+                                        <VBox id="_IDGenVBox1">
+
+                                            <Panel id="_IDGenPanel1">
+
+                                                <!-- <f:SimpleForm editable="true" id="SalAdvForm" layout="ColumnLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2" singleContainerFullSize="false" class="sapUiSizeCompact">  -->
+                                                <f:SimpleForm editable="true" id="OwnHRAForm" layout="ColumnLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="true" class="sapUiSizeCompact">
+
+                                                    <f:content>
+
+
+                                                      <Label id="_IDGenLabel3" text="Accommodation Type" required="true"/>
+                                                        <!-- <Input id="idacctype" value="{RentReceiptHRACreateLocalMDL>/AccomType}" /> -->
+                                                          <ComboBox id="idaccomtype" items="{ATypeModel>/Data}" selectedKey="{RentReceiptHRACreateLocalMDL>/AccomType}" change="handleTypechange" editable="false">
+															<core:Item key="{ATypeModel>key}" text="{ATypeModel>text}"/>
+														</ComboBox>
+                                                        <Label id="_IDGenLabel1" text="Start Date" required="true" />
+                                                        <DatePicker id="idstartdate" valueFormat="yyyy-MM-dd"  displayFormat="dd.MM.yyyy" value="{path:'RentReceiptHRACreateLocalMDL>/StartDate',type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}" editable="false"/>
+
+                                                        <Label id="_IDGenLabel2" text="End Date" required="true"/>
+                                                        <DatePicker id="idenddate" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" change="onActionSalDate" value="{path:'RentReceiptHRACreateLocalMDL>/EndDate',type: 'sap.ui.model.type.Date', formatOptions: {style:'medium', strictParsing: true}}" editable="false"/>
+                                                        <Label text ="City Category" />
+                                                        <Input id = "idcitycat" visible="{VisibleModel>/visible}" editable="false" />
+                                                        <Label id="_IDGenLabel4" text="" required="true" visible="{VisibleModel>/visible}"/>
+                                                        <Input  value="{RentReceiptHRACreateLocalMDL>/BasicPqp}" visible="{VisibleModel>/visible}" editable="false"></Input>
+                                                        
+                                                        <Label id="_IDGenLabel5" text="Quarter Rent Deduction"  visible="{VisibleModel>/visible}"/>
+                                                        <Input id="idhelpers" value="{RentReceiptHRACreateLocalMDL>/QuaRentDed}" liveChange="onhandledhelp" visible="{VisibleModel>/visible}" editable="false"/>
+                                                        <Label id="_IDGenLabel6" text="Rent Receipt Amount" visible="{VisibleModel>/visible}"/>
+                                                        <Input id="idhelpcost" value="{RentReceiptHRACreateLocalMDL>/RentRecptAmt}" liveChange="onhandledcost" visible="{VisibleModel>/visible}" editable="false"/>
+                                                        <Label id="_IDGenLabel7" text="B=(Rent Receipt Amount - Quarter Rent Deduction )" visible="{VisibleModel>/visible}"/>
+                                                        <Input id="idtotfurval" value="{RentReceiptHRACreateLocalMDL>/DeducAmt}" liveChange="onhandledvalue" visible="{VisibleModel>/visible}" editable="false"/>
+                                                        <Label id="_IDGenLabel8" text="Final Amount (Lower of A and B)" visible="{VisibleModel>/visible}"/>
+                                                        <Input id="idfurhire" value="{RentReceiptHRACreateLocalMDL>/FinalAmt}" liveChange="onhandledcharge" visible="{VisibleModel>/visible}" editable="false"/>
+                                                        <Label id="_IDGenLabel9" text="Landlord's Name" visible="{VisibleModel>/visible}"/>
+                                                        <Input id="idname" value="{RentReceiptHRACreateLocalMDL>/LandlordsName}" liveChange="onchangename" visible="{VisibleModel>/visible}" editable="false"/>
+                                                        <Label id="_IDGenLabel10" text="Landlord's Address" visible="{VisibleModel>/visible}"/>
+                                                        <Input id="idaddress" value="{RentReceiptHRACreateLocalMDL>/LandlordAdd}" visible="{VisibleModel>/visible}" editable="false"/>
+                                                        <Label id="_IDGenLabel11" text="PAN of Landlord" visible="{VisibleModel>/visible}"/>
+                                                        <Input id="idpan" value="{RentReceiptHRACreateLocalMDL>/PanLandlord}" maxLength="10" liveChange="onchangepan" visible="{VisibleModel>/visible}" editable="false"/>
+                                                        
+                                                       
+                                                       
+                                                        <Label id="_IDGenLabel15" text="Reason"  required="true" visible="{VisibleModel>/visible}"/>
+                                                        <!-- <Input id="idreason" value="{RentReceiptHRACreateLocalMDL>/DeclLandlord}" editable="false" /> -->
+                                                        <TextArea id="idReason" placeholder="Enter Text" growing="true" growingMaxLines="7" value="{RentReceiptHRACreateLocalMDL>/ReqReason}" width="100%" rows="3" maxLength="250" enabled="false" visible="{VisibleModel>/visible}"/>
+                                                      
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                                <VBox id="_IDBox" visible="{VisibleModel>/visible}">
+                                               <CheckBox  selected="true" text="HRA to be Tax Exempt" id="idcheckbox" select="onChangecheck" enabled="false"/>   
+                                               <CheckBox  wrapping="true"  text="Declaration provided by landlord" selected="true" id="idcheck" select="onChangeBox" enabled="false"/>
+                                              </VBox>            
+                                        </Panel>
+                                       <Table id="idAttachTable" inset="true"  items="{AttachModel>/}" visible="{VisibleModel>/visible}">
+                    <headerToolbar>
+                            <OverflowToolbar>
+                                <content>
+                                    <!-- <Title text="{i18n>Attachments}" level="H2"/> -->
+                                        </content>
+                            </OverflowToolbar>
+                        </headerToolbar>
+                    <columns>
+                    <Column demandPopin="true">
+                    <Text text = "{i18n>FileName}" ></Text>
+                    </Column>
+                    
+                    </columns>
+                    <items>
+                    <ColumnListItem type="Inactive" >
+                    <cells>
+                    <Link text="{AttachModel>FileName}" press="handleLinkPress"></Link>
+                    
+                    </cells>
+                    </ColumnListItem>
+                    </items>
+                    </Table>
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+                   
+                </uxap:sections>
+            </uxap:ObjectPageLayout>
+           <footer>
+                   <OverflowToolbar>
+				<ToolbarSpacer/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/> 
+                       	</OverflowToolbar>
+                </footer>
+        </Page>
+    </pages>
+</App>
+</mvc:View>
+
+
+

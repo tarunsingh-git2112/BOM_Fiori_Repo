@@ -1,0 +1,450 @@
+<mvc:View 
+    controllerName="zprobationreq.controller.Main"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form">
+    <Page 
+        id="page" 
+        title="{i18n>title}" 
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        busy="{mainView>/busyPage}"
+        busyIndicatorDelay="{mainView>/delayPage}">
+        <uxap:ObjectPageLayout 
+            id="objectPageLayout" 
+            busy="{mainView>/busyObjectPage}"
+            busyIndicatorDelay="{mainView>/delayObjectPage}"
+            showTitleInHeaderContent="true"
+            useIconTabBar="true"
+            navigate="onChangeSection">
+            <uxap:headerTitle>
+                <uxap:ObjectPageDynamicHeaderTitle 
+                    id="ObjectPageDynamicHeaderTitle">
+                    <uxap:expandedHeading>
+                        <FlexBox 
+                            id="FlexBoxExpandedHeading" 
+                            wrap="Wrap" 
+                            fitContainer="true" 
+                            alignItems="Center">
+                            <Title 
+                                id="TitleExapandedHeading" 
+                                text="{headerData>/Name}" 
+                                wrapping="true" 
+                                class="sapUiTinyMarginEnd sapUiTinyMarginTop"/>
+                        </FlexBox>
+                    </uxap:expandedHeading>
+
+                    <uxap:snappedHeading>
+                        <FlexBox 
+                            id="FlexBoxSnappedHeading"
+                            wrap="Wrap" 
+                            fitContainer="true" 
+                            alignItems="Center">
+                            <FlexBox 
+                                id="FlexBoxSnappedHeadingConent"
+                                wrap="NoWrap" 
+                                fitContainer="true" 
+                                alignItems="Center" 
+                                class="sapUiTinyMarginEnd">
+                                <!-- <f:Avatar id="AvatarSnappedHeading" 
+                                    initials="DK"
+                                    displaySize="S"
+                                    class="sapUiTinyMarginEnd"/> -->
+                                <layout:VerticalLayout 
+                                    id="headingVerticalLayout">
+                                    <Title
+                                        id="TitleSnappedHeading" 
+                                        text="{headerData>/Name}" 
+                                        wrapping="true" 
+                                        class="sapUiTinyMarginEnd"/>
+                                    <ObjectStatus 
+                                        id="snappedHeadingPernr"
+                                        title="Personnel Number"
+                                        text="{headerData>/Pernr}" />
+                                </layout:VerticalLayout>
+                            </FlexBox>
+                        </FlexBox>
+                    </uxap:snappedHeading>
+
+                    <uxap:expandedContent>
+                        <ObjectStatus 
+                            id="expandedContentPernr"
+                            title="Personnel Number"
+                            text="{headerData>/Pernr}" />
+                    </uxap:expandedContent>
+
+                    <!-- <uxap:snappedContent>
+                        <ObjectStatus 
+                            title="Personnel Number"
+                            text="{Pernr}" />
+                    </uxap:snappedContent> -->
+
+                    <uxap:actions>
+                        <uxap:ObjectPageHeaderActionButton 
+                            id="HeaderTitleActionsSwithUser" 
+                            icon="sap-icon://group" 
+                            text="Switch User" 
+                            hideText="false" 
+                            tooltip="Switch User" 
+                            type="Transparent" 
+                            press="onPressSwitchUser"
+                            class= "sapUiNoMarginBegin" />
+                        <uxap:ObjectPageHeaderActionButton 
+                            id="HeaderTitleActionsSelf" 
+                            icon="sap-icon://employee" 
+                            text="Self" 
+                            hideText="false" 
+                            tooltip="Self" 
+                            type="Emphasized" 
+                            press="onPressSelfUser" />
+                    </uxap:actions>
+
+                </uxap:ObjectPageDynamicHeaderTitle>
+            </uxap:headerTitle>
+            <uxap:headerContent>
+                <FlexBox 
+                    id="FlexBoxHeaderContent" 
+                    wrap="Wrap" 
+                    fitContainer="true" 
+                    alignItems="Stretch">
+                    
+                    <layout:VerticalLayout 
+                        id="vertivalLayoutZone"
+                        class="sapUiTinyMarginEnd">
+                        <ObjectStatus 
+                            id="objectStatusZone"
+                            title="Zone"
+                            text="{headerData>/ZoneText} ({headerData>/ZoneCode})" />
+                        <ObjectStatus 
+                            id="objectStatusBranch"
+                            title="Branch"
+                            text="{headerData>/BranchText} ({headerData>/BranchCode})"  />
+                    </layout:VerticalLayout>
+                    <layout:VerticalLayout 
+                        id="verticalLayoutCadre"
+                        class="sapUiSmallMarginBeginEnd">
+                        <ObjectStatus 
+                            id="objectStatusCadre"
+                            title="Cadre"
+                            text="{headerData>/CadreText} ({headerData>/CadreCode})" />    
+                        <ObjectStatus 
+                            id="objectStatusPosition"
+                            title="Position"
+                            text="{headerData>/PositionText} ({headerData>/PositionCode})" />
+                    </layout:VerticalLayout>
+                </FlexBox>
+            </uxap:headerContent>
+            <uxap:headerContent>
+                        <FlexBox id="idMob" >
+                            <ObjectStatus id="ObjectStatus1" text="Zone: {headerData>/ZoneText} ({headerData>/ZoneCode})" />
+                        </FlexBox>
+                        <FlexBox id="idMob1" >
+                            <ObjectStatus id="ObjectStatus2" text="Branch: {headerData>/BranchText} ({headerData>/BranchCode})" />
+                        </FlexBox>
+                    
+                        <FlexBox id="idMob2" >
+                            <ObjectStatus id="ObjectStatus3" text="Cadre: {headerData>/CadreText} ({headerData>/CadreCode})" />
+                        </FlexBox>
+                        <FlexBox id="idMob3" >
+                            <ObjectStatus id="ObjectStatus4" text="Position: {headerData>/PositionText} ({headerData>/PositionCode})" />
+                        </FlexBox>
+            </uxap:headerContent>
+            <uxap:sections>
+                <uxap:ObjectPageSection 
+                    id="objectPageSectionSelfEvaluation"
+                    title="Self Evaluation" 
+                    titleUppercase="false">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection 
+                            id="objectPageSubSectionSelfEvaluation" 
+                            busy="{mainView>/busySectionSelfEvaluation}"
+                            busyIndicatorDelay="{mainView>/delaySectionSelfEvaluation}"
+                            title="Self Evaluation"
+                            titleUppercase="false">
+                            <uxap:blocks>
+                                <VBox 
+                                    id="vBoxSelfEval">
+                                    <form:SimpleForm
+                                        id="SelfEvalForm"
+                                        editable="true"
+                                        layout="ResponsiveGridLayout"
+                                        labelSpanXL="3"
+                                        labelSpanL="3"
+                                        labelSpanM="3"
+                                        labelSpanS="12"
+                                        adjustLabelSpan="true"
+                                        emptySpanXL="4"
+                                        emptySpanL="4"
+                                        emptySpanM="4"
+                                        emptySpanS="0"
+                                        columnsXL="1"
+                                        columnsL="1"
+                                        columnsM="1"
+                                        singleContainerFullSize="true">
+                                        <form:content>
+                                            <Label 
+                                                id="labelSelfImprove" 
+                                                text="Areas of Self Improvement" />
+                                            <TextArea 
+                                                id="textAreaSelfImprove"
+                                                value="{formSelfEvalData>/SelfImporveAreas}" 
+                                                required="true" 
+                                                growing="true" 
+                                                maxLength="300" 
+                                                editable="{mainView>/inputEditable}"
+                                                showExceededText="true" 
+                                                valueLiveUpdate="true" 
+                                                valueStateText="{i18n>vsErrorMsg}" 
+                                                valueState="{= ${formSelfEvalData>/SelfImporveAreas}.length > 300 ? 'Error' : 'None' }" />
+                                            <Label 
+                                                id="labelFutureExpectations"
+                                                text="Future Expectations" />
+                                            <TextArea 
+                                                id="textAreaFutureExpectations"
+                                                value="{formSelfEvalData>/FutureExpectations}" 
+                                                required="true" 
+                                                growing="true" 
+                                                maxLength="300" 
+                                                editable="{mainView>/inputEditable}"
+                                                showExceededText="true" 
+                                                valueLiveUpdate="true" 
+                                                valueStateText="{i18n>vsErrorMsg}" 
+                                                valueState="{= ${formSelfEvalData>/FutureExpectations}.length > 300 ? 'Error' : 'None' }" />
+                                        </form:content>
+                                    </form:SimpleForm>
+
+                                    <MessageStrip 
+                                        id="idMessageuploadDP" 
+                                        text="Filetypes .PDF, .JPG and .JPEG" 
+                                        type="Information" 
+                                        showIcon="true" 
+                                        visible="true" 
+                                        showCloseButton="false" />
+
+                                    <UploadCollection
+                                        id="UploadCollection"
+                                        busy="{mainView>/busySelfEvalAttachment}"
+                                        busyIndicatorDelay="{mainView>/delaySelfEvalAttachment}"
+                                        maximumFilenameLength="60"
+                                        maximumFileSize="10"
+                                        multiple="true"
+                                        sameFilenameAllowed="false"
+                                        instantUpload="false"
+                                        fileType="pdf,jpg,jpeg,png"
+                                        noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                        change="onAttachmentPress"
+                                        fileDeleted="onFileDeleted"
+                                        filenameLengthExceed="onFilenameLengthExceed"
+                                        fileSizeExceed="onFileSizeExceed"
+                                        typeMissmatch="onTypeMissmatch"
+                                        uploadComplete="onUploadComplete"
+                                        beforeUploadStarts="onBeforeUploadStarts"
+                                        uploadButtonInvisible="{mainView>/attachBtnInvisible}"
+                                        items="{formSelfEvalData>/Attachments/results/}">
+                                        <items>
+                                            <UploadCollectionItem
+                                                id="uploadCollectionItem"
+                                                documentId="UploadCollection"
+                                                press="onattachItemOpen" 
+                                                fileName="{FileName}"
+                                                deletePress="onDeleteFileItem" 
+                                                selected="true">
+                                            </UploadCollectionItem>
+                                        </items>
+                                    </UploadCollection>
+                                </VBox>
+                            </uxap:blocks>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+                <uxap:ObjectPageSection 
+                    id="objectPageSectionRequestList" 
+                    title="Request History"
+                    titleUppercase="false"
+                    >
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection 
+                            id="objectPageSubSectionRequestList" 
+                            title="Request History"
+                            busy="{mainView>/busySectionRequestHistory}"
+                            busyIndicatorDelay="{mainView>/delaySectionRequestHistory}"
+                            titleUppercase="false"
+                            >
+                            <uxap:blocks>
+                                 <ScrollContainer vertical="true">
+                                    <Table 
+                                        id="tableRequestList" 
+                                        inset="false" 
+                                        class="sapUiSizeCompact" 
+                                        items="{probationRequestData>/}">
+                                        <columns>
+                                            <Column 
+                                                id="ColumnRequestId" 
+                                                demandPopin="true" 
+                                                width="10rem">
+                                                <Text 
+                                                    id="TextRequestId" 
+                                                    text="Request ID" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                id="ColumnProbationType" 
+                                                demandPopin="true" 
+                                                width="8rem">
+                                                <Text 
+                                                    id="TextProbationAction" 
+                                                    text="Probation Action" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                id="ColumnProbationEndDate" 
+                                                demandPopin="true" 
+                                                width="8rem">
+                                                <Text 
+                                                    id="TextProbationEndDate" 
+                                                    text="End of Probation" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                id="ColumnRequestDate" 
+                                                demandPopin="true" 
+                                                width="8rem">
+                                                <Text 
+                                                    id="TextRequestDate" 
+                                                    text="Request Date" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                id="ColumnCurPendingPernr" 
+                                                demandPopin="true" 
+                                                width="8rem">
+                                                <Text 
+                                                    id="TextCurPendingPernr" 
+                                                    text="Pending with PF No." 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                id="ColumnConfirmationStatus" 
+                                                demandPopin="true" 
+                                                width="8rem">
+                                                <Text 
+                                                    id="TextConfirmationStatus" 
+                                                    text="Request Status" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                id="columnReportingStatus"
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="8rem">
+                                                <Text 
+                                                    id="textReportingStatus"
+                                                    text="Reporting Authority Status (Pernr)" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                id="columnReviewingStatus"
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="8rem">
+                                                <Text 
+                                                    id="textReviewingStatus"
+                                                    text="Reviewing Authority Status (Pernr)" 
+                                                    wrapping="true" />
+                                            </Column>
+                                            <Column 
+                                                id="columnAcceptingStatus"
+                                                minScreenWidth="Phone" 
+                                                demandPopin="true" 
+                                                width="8rem">
+                                                <Text 
+                                                    id="textAcceptingStatus"
+                                                    text="Accepting Authority Status (Pernr)" 
+                                                    wrapping="true" />
+                                            </Column>
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem 
+                                                id="columnListItemRequestList"
+                                                type="Navigation" 
+                                                press="onPressRequest">
+                                                <cells>
+                                                    
+                                                    <Text 
+                                                        id="CellTextRequestId" 
+                                                        text="{probationRequestData>RequestId}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        id="CellTextProbationType" 
+                                                        text="{probationRequestData>AcceptingJudgement}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        id="CellTextProbationEndDate" 
+                                                        text="{path: 'probationRequestData>ProbationActionDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', strictParsing: true , UTC: true}}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        id="CellTextRequestDate" 
+                                                        text="{path: 'probationRequestData>Erdat', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', strictParsing: true , UTC: true}}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        id="CellTextCurPendingPernr" 
+                                                        text="{probationRequestData>ApproverCurrentPernr}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        id="CellTextConfirmationStatus" 
+                                                        text="{probationRequestData>ConfirmationStatus}" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        id="CellReportingStatus" 
+                                                        text="{probationRequestData>ReportingStatus} ({probationRequestData>ReportingPernr})"  
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        id="CellReviewingStatus" 
+                                                        text="{probationRequestData>ReviewingStatus} ({probationRequestData>ReviewingPernr})" 
+                                                        wrapping="true" />
+                                                    <Text 
+                                                        id="CellAcceptingStatus" 
+                                                        text="{probationRequestData>AcceptingStatus} ({probationRequestData>AcceptingPernr})" 
+                                                        wrapping="true" />
+                                                    
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+                            </uxap:blocks>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+            </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <footer>
+            <Bar 
+                id="barFooter" 
+                design="Auto">
+                <contentMiddle />
+                <contentRight>
+                    <Button 
+                        id="idBtnSubmit" 
+                        type="Accept" 
+                        text="Submit" 
+                        press="onPressSubmit" 
+                        class="sapUiSizeCompact" 
+                        enabled="{mainView>/actionBtnEnabled}"
+                        visible="{mainView>/actionBtnVisible}" />
+                    <Button 
+                        id="idBtnCancel" 
+                        type="Reject" 
+                        text="Cancel" 
+                        press="onPressCancel" 
+                        class="sapUiSizeCompact" 
+                        enabled="{mainView>/actionBtnEnabled}"
+                        visible="{mainView>/actionBtnVisible}" />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

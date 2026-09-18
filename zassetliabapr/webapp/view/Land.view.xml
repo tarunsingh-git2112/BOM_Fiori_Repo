@@ -1,0 +1,202 @@
+<mvc:View xmlns:tnt="sap.tnt"
+    controllerName="zassetliabapr.controller.Land"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout" 
+	 xmlns:h="sap.ui.commons"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <Shell id="shell">
+        <App >
+            <pages>
+               
+                <Page  showHeader="true" title="Land and Building Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+         <!-- <headerContent>
+          <Button visible="false"  type="Emphasized" text="Same as Last year" press="onSameLastYearPressed"  class="sapUiSizeCompact"/>
+         </headerContent> -->
+                         <headerContent>
+                        <Toolbar>
+                        <!-- <ToolbarSpacer/> -->
+       	                    <MenuButton text="Navigation">
+			                    <menu>
+				                    <Menu>
+                                        <MenuItem text="Land and Building"  press="onPressLand" />
+                                        <MenuItem text="Loans"  press="onPressLoans"/>
+                                        <MenuItem text="Vehicle"  press="onPressVeh" />
+                                        <MenuItem text="Insurance"  press="onPressIns" />
+                                        <MenuItem text="Jewellery"  press="onPressJew"/>
+                                        <MenuItem text="Shares"  press="onPressShares" />
+                                        <MenuItem text="Deposits"  press="onPressDep" />
+                                        <MenuItem text="Articles"  press="onPressArt"/>
+                                        <MenuItem text="Credit Card"  press="onPressCredit" />
+                                        <MenuItem text="Loans"  press="onPressLoans" />
+                                        <MenuItem text="Family"  press="onPressFamily"/>
+                                        <MenuItem text="Spouse Earning"  press="onPressEar" />
+                                        <MenuItem text="Sources"  press="onPressSources" />
+                                        <MenuItem text="Summary"  press="onPressSumm"/>			
+				                    </Menu>
+			                    </menu>
+		                    </MenuButton>
+                                    <!-- <Button visible="true"  type="Emphasized" press="onInstructionPopup" icon="sap-icon://message-information" class="sapUiSizeCompact"/> -->
+                                    <!-- <Button visible="true" type="Emphasized" text="Same as Last year" press="onSameLastYearPressed" class="sapUiSizeCompact" /> --> 
+                        </Toolbar>
+		        </headerContent>
+
+         <VBox >
+           <f:SimpleForm visible="false"  editable="true"  layout="ColumnLayout" 
+           labelSpanXL="4"
+			labelSpanL="4"
+			labelSpanM="12"
+			labelSpanS="12"
+			emptySpanXL="0"
+			emptySpanL="0"
+			emptySpanM="0"
+			emptySpanS="0"
+			columnsXL="2"
+			columnsL="2"
+			columnsM="2"
+		 adjustLabelSpan="true" 
+         singleContainerFullSize="true" class="sapUiSizeCompact">
+         <f:content>
+         
+                 
+                
+                	<core:Title text="Land and Building Information" />
+                    <Label text="Location of Land/Building" />
+                  <ComboBox id="idLocation"   >
+                   <core:Item key="" text=""/>
+                          </ComboBox>                         
+                <Label text="{i18n>MunicipleNo}" />
+                  <Input id="idMunicipleNo" value=""   liveChange="onShiftChange" />                        
+                <Label text="Registered Owner of Property" />
+                  <Input id="idRegisteredd" value=""  />                 
+                   <Label text="Extent of Ownership %" />
+                 <Input id="idOwenership" value=""   /> 
+                  <Label text="Total Area of Land" />
+                  <Input id="idTotalArea" value=""   />  
+                  <Label text="Classification" />
+                  <ComboBox id="idClasification"  >
+                   <core:Item key="" text=""/>
+                          </ComboBox>                  
+                        <Label text="Date of Acquiring / Purchase"></Label>  
+                        <Input id="iddateofAcq"></Input>  
+                        
+                        <core:Title />
+                         <Label text="How Aquired"></Label>  
+                         <ComboBox id="idAquired"  >
+                     <core:Item key="" text=""/>
+                          </ComboBox>   
+                         <Label text="Price/Market Value"></Label>  
+                        <Input id="idmPrice" ></Input>  
+                        
+                         <Label text="Source of Fund if Purchase"></Label>  
+                        <Input id="idSource" ></Input>  
+                         <Label text="Pincode"></Label>  
+                        <Input id="idPincode" ></Input>  
+                         <Label text="Properties inherited"></Label>  
+                        <ComboBox id="idProperties"  >
+                     <core:Item key="" text=""/>
+                          </ComboBox>             
+                         <Label text="Property is purchased with partial contribution"></Label>  
+                        <ComboBox id="idPropertyCon"  >
+                     <core:Item key="" text=""/>
+                          </ComboBox> 
+                         <Label text="property with partial contribution"></Label>  
+                        <Input id="idpartial"></Input>  
+                          <Label />
+                          <Text ></Text>
+                          
+                         <Button text="Add" id="idAddBtn" visible="true" type="Default" press="onPressAdd" ></Button> 
+                             <Button text="Update" id="idUpdateBtn" visible="false" type="Default" press="onPressUpdate" ></Button> 
+                                <Button text="Cancel" id="idCancelBtn" visible="false" type="Default" press="OnPressCancel" ></Button> 
+                        
+                     
+                             </f:content>
+                    </f:SimpleForm>
+               <!-- <FlexBox  alignItems="End" justifyContent="End">    
+ <Button text="Save" type="Default" press="onpressSubmit"></Button> 
+</FlexBox>       -->
+
+        <core:Fragment fragmentName="zassetliabapr.fragments.Land" type="XML"/>
+
+
+                </VBox>
+
+                                <Panel id="idAttachpanel" headerText="Attachments" visible="true">
+                                    <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                                       <columns>
+                                          <Column demandPopin="true">
+                                             <Text text="{i18n>File Name}" />
+                                          </Column>
+                                       </columns>
+                                       <items>
+                                          <ColumnListItem>
+                                             <cells>
+                                                <Link text="{AttachModel>FileName}" press="handleLinkPress" />
+                                             </cells>
+                                          </ColumnListItem>
+                                       </items>
+                                    </Table>
+                                </Panel>
+                                 <footer >
+                                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                                    <Button id="idLBack" visible="true"  type="Accept" text="Back" press="onPressBack" icon="sap-icon://sys-back" class="sapUiSizeCompact"/>  
+                                    <ToolbarSpacer/>
+                                          <Button id="idLanRejRe" visible="false" type="Reject" text="Reject Reason" press="onPressRejectReason" class="sapUiSizeCompact" />
+                                          <Button visible="true" id="bLanApp" type="Accept" text="Approve" press="onApprove"  icon="sap-icon://employee-approvals" class="sapUiSizeCompact"/>
+                                          <Button visible="true"   id="bLanRej" type="Reject" text="Reject" press="onReject" icon="sap-icon://employee-rejections"  class="sapUiSizeCompact"/>
+                                          <Button id="idLBtnNext" visible="true"  type="Accept" text="Next" press="onPressNext" icon="sap-icon://open-command-field" class="sapUiSizeCompact"/>
+                                          </OverflowToolbar>
+                                 </footer>
+             </Page>
+            <Page visible="false">
+
+            <Dialog id="diaNotesAtt" title="Rejection Comment">
+               <content>
+                  <f:Form>
+                     <f:layout>
+                        <f:ResponsiveGridLayout columnsL="1"
+                           columnsM="1">
+                        </f:ResponsiveGridLayout>
+                     </f:layout>
+
+                     <f:formContainers>
+                        <f:FormContainer>
+                           <f:FormElement>
+                              <TextArea id="taAttNotesLand" 
+                                 maxLength="400" visible="true" liveChange="fnlivechange"
+                                 enabled="true">
+                              </TextArea>
+
+
+
+                           </f:FormElement>
+                        </f:FormContainer>
+                     </f:formContainers>
+                  </f:Form>
+               </content>
+
+               <buttons>
+                  <Button id="bSaveNoteAtt" text="{i18N>SaveAtt}"
+                     icon="sap-icon://save" visible="true" press="bSaveNoteAtt"
+                     class="agreebtn">
+                  </Button>
+
+                  <Button id="bCloseNoteAtt" text="{i18N>CloseAtt}"
+                     icon="sap-icon://sys-cancel" visible="true" press="bCloseNoteAtt"
+                     class="closebtn">
+                  </Button>
+               </buttons>
+            </Dialog>
+	         </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

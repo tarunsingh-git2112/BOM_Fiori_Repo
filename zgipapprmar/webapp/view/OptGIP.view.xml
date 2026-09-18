@@ -1,0 +1,390 @@
+<mvc:View
+    controllerName="zgipapprmar.controller.OptGIP"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Opt Group Insurance policy" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <uxap:ObjectPageLayout
+                    id="ObjectPageLayout"
+                    navigate="onChangeSection"
+                    showTitleInHeaderContent="true"
+                    alwaysShowContentHeader="false"
+                    useIconTabBar="true"
+                    preserveHeaderStateOnScroll="false"
+                    headerContentPinnable="true"
+                    isChildPage="true"
+                    enableLazyLoading="false"
+                >
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <!-- <FlexBox id="FlexBoxSwitchUser"> -->
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {OptGIPHeaderMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {OptGIPHeaderMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {OptGIPHeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {OptGIPHeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre: {OptGIPHeaderMDL>/CadreDesc}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus2" text="Branch: {OptGIPHeaderMDL>/BranchName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox id="FlexBox22" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus3" text="Position: {OptGIPHeaderMDL>/Zposition}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus4" text="Zone: {OptGIPHeaderMDL>/ZoneName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox id="FlexBox23" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus5" text="Account No: {OptGIPHeaderMDL>/AccountNo}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus6" text="Date of Joining: {path:'OptGIPHeaderMDL>/Doj', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" title="Opt GIP" visible="true">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="idObjectPageSubSection" visible="false">
+                                    <Button id="idNew" type="Accept" text="New User" press="onPressNew" />
+                                    <Button id="idExist" type="Accept" text="Exist User" press="onPressExist" />
+                                </uxap:ObjectPageSubSection>
+
+                                <uxap:ObjectPageSubSection title="Insurance Details" id="idObjectPageSubSection1" visible="true">
+                                    <Panel id="idpanel1">
+                                        <f:SimpleForm
+                                            id="form1"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="4"
+                                            labelSpanL="4"
+                                            labelSpanM="4"
+                                            labelSpanS="4"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="2"
+                                            emptySpanL="2"
+                                            emptySpanM="2"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                        >
+                                            <Label text="Year" />
+                                            <Input id="idYear" value="{OptGIPHeaderMDL>/Zyear}" editable="false" />
+                                            <Label text="Applicant Name" />
+                                            <Input id="idAppName" value="{OptGIPHeaderMDL>/ApplName}" editable="true" />
+                                            <Label text="Date of Birth" />
+                                            <DatePicker id="idADOB"
+    change="onDOBChange"
+    value="{path: 'OptGIPHeaderMDL>/AppDob', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                                            <Label text="Gender" />
+                                            <ComboBox id="idGender" valueState="None" selectedKey="{OptGIPHeaderMDL>/AppGender}" change="OnchangePolicy" >
+                                                <core:Item key="Male" text="Male" />
+                                                <core:Item key="Female" text="Female" />
+                                            </ComboBox>
+                                            <Label text="Employee Status" />
+                                            <Input id="idAppStatus" value="{OptGIPHeaderMDL>/EmployeeStatus}"  editable="false" />
+                                            <Label text="Policy Type" required="true" />
+                                            <ComboBox id="idPolicy" valueState="None" selectedKey="{OptGIPHeaderMDL>/PolicyType}" change="OnchangePolicy" >
+                                                <core:Item key="Self" text="Self / Pensioner" />
+                                                <core:Item key="Spouse" text="Self / Pensioner + Spouse" />
+                                                <core:Item key="Child" text="Self / Pensioner + Spouse + 2 Childrens" />
+                                                <core:Item key="Parents" text="Self / Pensioner + Spouse + 2 Childrens + 2 Parents" />
+                                                <core:Item key="SelfParent" text="Self / Pensioner + 2 Parents" />
+                                            </ComboBox>
+                                            <Label text="Sum Insured" required="true" />
+                                            <ComboBox id="idSum" valueState="None" change="InsDetchange" selectedKey="{OptGIPHeaderMDL>/SumInsured}" >
+                                                <core:Item key="100000" text="100000" />
+                                                <core:Item key="200000" text="200000" />
+                                                <core:Item key="300000" text="300000" />
+                                                <core:Item key="400000" text="400000" />
+                                                <core:Item key="500000" text="500000" />
+                                                <core:Item key="600000" text="600000" />
+                                                <core:Item key="700000" text="700000" />
+                                                <core:Item key="800000" text="800000" />
+                                                <core:Item key="900000" text="900000" />
+                                                <core:Item key="1000000" text="1000000" />
+                                            </ComboBox>
+                                            <Label text="Premium (Incl. GST)" />
+                                            <Input id="idPremiumInclGST1" value="{oPremiumModel>/PremAmt}"  editable="false" />
+                                        </f:SimpleForm>
+                                    </Panel>
+                                </uxap:ObjectPageSubSection>
+
+                                <uxap:ObjectPageSubSection id="idObjectPageSubSection2" title="Depandant Details" visible="true">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel id="idPanel2">
+                                                <t:Table id="idDependants" rowSelectionChange="onSelRow" selectionMode="MultiToggle" rows="{oDepModel>/}" class="sapUiSizeCompact" enableSelectAll="false" visibleRowCountMode="Auto">
+                                                    <t:extension>
+                                                        <OverflowToolbar />
+                                                    </t:extension>
+
+                                                    <t:columns>
+                                                        <t:Column width="14rem" autoResizable="true">
+                                                            <Label text="Depandant Name" />
+                                                            <t:template>
+                                                                <Text text="{oDepModel>DependentName}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Relation" />
+                                                            <t:template>
+                                                                <Text text="{oDepModel>Relation}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Gender" />
+                                                            <t:template>
+                                                                <Text text="{oDepModel>Gender}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Date of Birth" />
+                                                            <t:template>
+                                                                <Text text="{path: 'oDepModel>Birthdate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Physically Challenged" />
+                                                            <t:template>
+                                                                <Text text="{oDepModel>PhysicalChallenged}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                    </t:columns>
+                                                </t:Table>
+                                            </Panel>
+
+                                            <Panel>
+                                                <VBox>
+                                                    <Title text="Add Dependant Details" level="H2" />
+                                                </VBox>
+                                                <ScrollContainer vertical="true">
+                                                    <Table id="idDependantsTable" inset="false" items="{oDepModel1>/}" mode="SingleSelectLeft" growing="true" visible="true" sticky="ColumnHeaders">
+                                                        <headerToolbar>
+                                                            <OverflowToolbar>
+                                                                <content>
+                                                                    
+                                                                    <ToolbarSpacer />
+                                                                    <Button id="idAddLOP" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddItem" />
+                                                                    <Button id="idDeleteLOP" text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteItem" />
+                                                                </content>
+                                                            </OverflowToolbar>
+                                                        </headerToolbar>
+                                                        <columns>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                                <Text text="Depandant Name" wrapping="true"/>
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                                <Text text="Relation" wrapping="true"/>
+                                                            </Column>
+                                                            <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                                <Text text="Gender" wrapping="true"/>
+                                                            </Column>
+                                                            <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                                <Text text="Date of Birth" wrapping="true"/>
+                                                            </Column>
+                                                            <!-- <Column demandPopin="true" minScreenWidth="Tablet" width="6rem">
+                                                                <Text text="Physically Challenged" />
+                                                            </Column> -->
+                                                        </columns>
+                                                        <items>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Input id="idDepName1" value="{oDepModel1>DependentName}" editable="true" width="10rem"/>
+                                                                    <!-- <Input id="idDepRel1" value="{oDepModel1>Relation}" editable="true"  width="8rem"/> -->
+                                                                    <ComboBox id="idDepRel1" value="{oDepModel1>Relation}" width="8rem">
+                                                                        <core:Item key="Father" text="Father" />
+                                                                        <core:Item key="Mother" text="Mother" />
+                                                                        <core:Item key="Father-in-law" text="Father-in-Law" />
+                                                                        <core:Item key="Mother-in-law" text="Mother-in-Law" />
+                                                                    </ComboBox>
+                                                                    <!-- <Input id="idDepGen1" value="{oDepModel1>Gender}" editable="true"/> -->
+                                                                    <ComboBox id="idDepGen1" value="{oDepModel1>Gender}" width="8rem">
+                                                                        <core:Item key="Male" text="Male" />
+                                                                        <core:Item key="Female" text="Female" />
+                                                                    </ComboBox>
+                                                                    <DatePicker id="idDepBirth1" value="{path: 'oDepModel1>Birthdate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="8rem"/>
+                                                                    <!-- <ComboBox id="idDepPhy1" value="{oDepModel1>PhysicalChallenged}"  width="100%">
+                                                                        <core:Item key="Yes" text="Yes" />
+                                                                        <core:Item key="No" text="No" />
+                                                                    </ComboBox> -->
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                        </items>
+                                                    </Table>
+                                                </ScrollContainer>
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+
+                                <uxap:ObjectPageSubSection title="Personal Details" id="idObjectPageSubSection3" visible="true">
+                                    <Panel id="idpanel3">
+                                        <VBox>
+                                            <f:SimpleForm
+                                                id="form3"
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="4"
+                                                labelSpanS="4"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="2"
+                                                emptySpanL="2"
+                                                emptySpanM="2"
+                                                emptySpanS="0"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label text="Mobile" />
+                                                    <Input id="idmobile" value="{OptGIPHeaderMDL>/PersMobile}" required="true" type="Number" change="OnChangeMob" maxLength="10" />
+                                                    <Label text="Mail ID" />
+                                                    <Input id="idmail" value="{OptGIPHeaderMDL>/PersEmail}" type="Email" change="OnChangeEmail" />
+                                                    <Label text="Address" />
+                                                    <Input id="idAddress" value="{OptGIPHeaderMDL>/Address}" type="Text"  />
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </VBox>
+                                    </Panel>
+                                </uxap:ObjectPageSubSection>
+                                <uxap:ObjectPageSubSection title="Nominee Details" id="idObjectPageSubSection5" visible="true">
+                                    <Panel id="idpanel4">
+                                        <VBox>
+                                            <f:SimpleForm
+                                                id="form5"
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="4"
+                                                labelSpanS="4"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="2"
+                                                emptySpanL="2"
+                                                emptySpanM="2"
+                                                emptySpanS="0"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label text="Name" />
+                                                    <Input id="idName2" value="{OptGIPHeaderMDL>/NomineeName}" type="Text" maxLength="60"  />
+                                                    <Label text="Relationship" />
+                                                    <Input id="idRelationship" value="{OptGIPHeaderMDL>/NomRelation}" type="Text"  />
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </VBox>
+                                    </Panel>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection1" titleUppercase="false" title="OPT History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection1" title="OPT History" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <ScrollContainer vertical="true">
+                                            <Table id="idHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{OptGIPHistory>/}" mode="SingleSelectLeft" selectionChange="onPressItem" >
+                                                <columns>
+                                                    <Column id="col" width="12rem" minScreenWidth="Phone">
+                                                        <Text text="Request ID" wrapping="true"/>
+                                                    </Column>
+                                                    <Column id="Col1" width="8rem" minScreenWidth="Phone" demandPopin="true">
+                                                        <Text id="Text2" text="PF Number" wrapping="true"/>
+                                                    </Column>
+                                                    <Column width="8rem" minScreenWidth="Phone" >
+                                                        <Text text="Policy Type" wrapping="true"/>
+                                                    </Column>
+                                                    <Column width="8rem" minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Sum Insured" wrapping="true"/>
+                                                    </Column>
+                                                    <Column width="8rem" minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Premium" wrapping="true"/>
+                                                    </Column>
+                                                    <Column id="Col4" minScreenWidth="Phone" width="8rem" demandPopin="true">
+                                                        <Text text="Claim Status" wrapping="true"/>
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem id="ColumnListItem1">
+                                                        <cells>
+                                                            <Link text="{path:'OptGIPHistory>Reqid'}" press="onpdfpress" width="12rem"/>
+                                                            <Text text="{OptGIPHistory>Pernr}" wrapping="false" width="8rem"/>
+                                                            <Text text="{OptGIPHistory>PolicyType}" wrapping="true"  width="8rem"/>
+                                                            <Text text="{OptGIPHistory>SumInsured}" wrapping="true"  width="8rem"/>
+                                                            <Text text="{OptGIPHistory>PremiumIncgst}" wrapping="true"  width="8rem"/>
+                                                            <!-- <Text text="{OptGIPHistory>Amount}" wrapping="false" />
+                                                            <Text text="{path:'OptGIPHistory>SanctionDate', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" /> -->
+                                                            <Text text="{OptGIPHistory>ClaimStatus}" wrapping="true"  width="8rem"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </ScrollContainer>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <!-- <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button enabled="{OptGIPHeaderMDL>/submitEnable}" id="idSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" />
+                            <Button visible="false" id="idHistoryBtnCancel" type="Reject" text="Cancel" press="onPressHistoryCancel" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                 <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button enabled="{OptGIPHeaderMDL>/submitEnable}" id="idSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" />
+                            <Button visible="false" id="idHistoryBtnCancel" type="Reject" text="Cancel" press="onPressHistoryCancel" class="sapUiSizeCompact" />
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

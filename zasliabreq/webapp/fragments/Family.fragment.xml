@@ -1,0 +1,67 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+<Panel>
+    <ScrollContainer vertical="true">
+      <Table id="idTable" inset="true" items="{oViewModel>/FamilyLiability/results}" mode="SingleSelectLeft" selectionChange="onTableRowSelect">
+        <headerToolbar>
+                <OverflowToolbar>
+                    <content>
+                        <Title text="Family Liabilities Details" level="H2"/>
+                            </content>
+                            <ToolbarSpacer />
+                     <Button id="idModifyBtn" text="Modify" enabled="false"  press="handleModifySelectedItem" icon="sap-icon://edit" type="Accept"/>
+                        <Button id="idDeleteItem" text="Delete" press="onDeleteItem" enabled="false" visible="true" icon="sap-icon://delete" type="Reject"/>
+                                                                                        
+                </OverflowToolbar>
+            </headerToolbar>
+      <columns>
+      
+      <Column demandPopin="true" width="8em">
+      <Text text = "Type" ></Text>
+      </Column>
+       <Column demandPopin="true" width="8em">
+      <Text text = "Others" ></Text>
+      </Column>
+      <Column demandPopin="true" width="8em">
+      <Text text = "Description" ></Text>
+      </Column>
+
+      <Column demandPopin="true" width="8em">
+      <Text text = "Amount" ></Text>
+      </Column>
+       <Column demandPopin="true" width="8em">
+      <Text text = "Account No" ></Text>
+      </Column>
+    
+
+
+      </columns>
+      <items>
+      <ColumnListItem type="Inactive" >
+      <cells>
+    
+       <Input editable="false" value="{oViewModel>LiabilityType}"/>
+        <Input editable="false" value="{oViewModel>OtherLiability}"/>
+     <Input editable="false" value="{oViewModel>LiabilityDesc}"/>
+      <Input editable="false" value="{oViewModel>LiabilityAmt}"/>
+       <Input editable="false" value="{oViewModel>AccountNo}" />
+      
+      
+      </cells>
+      </ColumnListItem>
+      </items>
+      </Table>	
+    </ScrollContainer>		
+    </Panel>
+
+
+</core:FragmentDefinition>

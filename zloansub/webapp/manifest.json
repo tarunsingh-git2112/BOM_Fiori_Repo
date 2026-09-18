@@ -1,0 +1,227 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zloansub",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/Zpy_gw_society_subs_srv/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "VpfOData": {
+        "uri": "/sap/opu/odata/sap/ZPY_GW_VPF_REQUESTOR_SRV",
+        "type": "OData",
+        "settings": {
+            "odataVersion": "2.0",
+            "localUri": "localService/metadata.xml"
+        }
+      },
+      "UnionOData": {
+        "uri": "/sap/opu/odata/sap/Zpy_gw_union_subs_srv",
+        "type": "OData",
+        "settings": {
+            "odataVersion": "2.0",
+            "localUri": "localService/metadata.xml"
+        }
+      },
+      "LoanOData": {
+        "uri": "/sap/opu/odata/sap/ZPY_GW_LOAN_DEDUCTION_SRV",
+        "type": "OData",
+        "settings": {
+            "odataVersion": "2.0",
+            "localUri": "localService/metadata.xml"
+        }
+      },
+      "ValueHelpData": {
+        "uri": "/sap/opu/odata/sap/ZCDS_C_HR_PERNR_F4_CDS",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      }
+
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+         "sap.ui.layout": {},
+        "sap.f": {}
+
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zloansub.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+       "oGlobalModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {},
+        "preload": false
+      },
+      "VpfOData": {
+        "dataSource": "VpfOData",
+        "preload": true
+      },
+      "unionSubModel": {
+        "uri": "model/unionSubModel.json",
+        "type": "sap.ui.model.json.JSONModel"
+      },
+      "UnionGlobalModel": {
+        "dataSource": "UnionOData",
+        "type":"sap.ui.model.odata.ODataModel",
+        "preload": false,
+        "settings": {}
+      },
+      "LoanGlobalModel": {
+        "dataSource": "LoanOData",
+        "preload": false,
+        "settings": {}
+      },
+      "ValueHelpData": {
+        "dataSource": "ValueHelpData",
+        "preload": true
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "controlAggregation": "beginColumnPages",
+        "viewPath": "zloansub.view",
+         "controlId": "layout",
+        "bypassed": {
+            "target": "master"
+        }
+
+      },
+      "routes": [
+        {
+          "name": "master",
+          "pattern": "",
+          "target": "master"
+        },
+        {
+            "pattern": "vpf",
+            "name": "vpf",
+            "target": [
+                "master",
+                "vpf"
+            ]
+        },
+        {
+            "pattern": "society",
+            "name": "society",
+            "target": [
+                "master",
+                "society"
+            ]
+        },
+        {
+            "pattern": "union",
+            "name": "union",
+            "target": [
+                "master",
+                "union"
+            ]
+        },
+        {
+            "pattern": "loan",
+            "name": "loan",
+            "target": [
+                "master",
+                "loan"
+            ]
+        }
+      ],
+      "targets": {
+         "master": {
+            "viewLevel": 0,
+            "viewId": "master",
+            "viewName": "Master"
+        },
+        "vpf": {
+            "viewName": "Vpf",
+            "viewId": "vpf",
+            "controlAggregation": "midColumnPages"
+        },
+        "society": {
+            "viewName": "Society",
+            "viewId": "society",
+            "controlAggregation": "midColumnPages"
+        },
+        "union": {
+            "viewName": "Union",
+            "viewId": "union",
+            "controlAggregation": "midColumnPages"
+        },
+        "loan": {
+            "viewName": "Loan",
+            "viewId": "loan",
+            "controlAggregation": "midColumnPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zloansub.view.View1",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    },
+    "flexBundle": false
+
+  }
+}

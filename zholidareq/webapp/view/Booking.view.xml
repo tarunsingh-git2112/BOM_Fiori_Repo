@@ -1,0 +1,398 @@
+<mvc:View
+    controllerName="zholidareq.controller.Booking"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+    xmlns:a="sap.f"
+>
+    <App id="App">
+        <pages>
+            <Page id="Page" title="Book a Hotel" showHeader="true" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding" showNavButton="true" navButtonPress="onPressBack">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <a:Avatar src="{HotelMDL>/HotelUrl}" displaySize="S" displayShape="Square" />
+                                <!-- <image src="{HotelMDL>/HotelUrl}" displaySize="Custom" customDisplaySize="250px" displayShape="Square" /> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Hotel Name :  {HotelMDL>/HotelName}" wrapping="true" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox2" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBox3" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Hotel Name :  {HotelMDL>/HotelName}" wrapping="true" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="Hotel ID : {HotelMDL>/HotelId}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="Hotel ID : {HotelMDL>/HotelId}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox4" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Hotel Address:{HotelMDL>/HotelAddress},{HotelMDL>/HotelCity}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus3" text="Parking:{HotelMDL>/Parking}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox id="FlexBox5" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus2" text="Hotel District/State:{HotelMDL>/HotelDistrict},{HotelMDL>/HotelState}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus4" text="Swimming Pool:{HotelMDL>/HownerGst} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox id="FlexBox6" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus6" text="No of Rooms:{HotelMDL>/NoOfRoom} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus5" text="Gym:{HotelMDL>/Gym}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox id="FlexBox7" justifyContent="SpaceBetween">
+                            <VBox>
+                                <ObjectStatus id="ObjectStatus7" text="Sports Area:{HotelMDL>/SportsArea}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                                <ObjectStatus id="ObjectStatus8" text="Cafeteria:{HotelMDL>/Cafeteria}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            </VBox>
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection1">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection1">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <FlexBox justifyContent="Center">
+                                                <u:Calendar id="calendar" disabledDates="{CalMDL>/results}" specialDates="{CalMDL>/results}" >
+                                                    <u:disabledDates>
+                                                        <u:DateRange startDate="{CalMDL>start}" endDate="{CalMDL>end}" class="ClassFontChange" />
+                                                    </u:disabledDates>
+                                                    <u:specialDates>
+                                                        <u:DateTypeRange startDate="{CalMDL>start}" endDate="{CalMDL>end}" />
+                                                    </u:specialDates>
+                                                </u:Calendar>
+                                            </FlexBox>
+                                            <Panel >
+                                            <!-- Desktop device handling  -->
+                                                <Bar id="idDes" visible="true">
+                                                    <contentLeft>
+                                                        <Label />
+                                                        <Label text="Check-In Date" required="true" />
+                                                        <DatePicker
+                                                            id="idCheckIn"
+                                                            value="{path: 'BookingMDL>/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"
+                                                            class="sapUiTinyMarginEnd"
+                                                            width="15%"
+                                                            minDate="{BookingMDL>/minDateCheckIn}"
+                                                            maxDate="{BookingMDL>/maxDateCheckIn}"
+                                                            change="onchangeCheckIn"
+                                                        >
+                                                            <!--  -->
+                                                            <!--   minDate="{BookingMDL>/minDateCheckIn}" -->
+                                                            <!--  -->
+                                                        </DatePicker>
+                                                        <Label />
+                                                        <Label />
+                                                        <Label text="Check-Out Date" required="true" />
+                                                        <DatePicker
+                                                            id="idCheckOut"
+                                                            value="{path: 'BookingMDL>/EndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"
+                                                            class="sapUiTinyMarginEnd"
+                                                            width="15%"
+                                                            minDate="{BookingMDL>/minDateCheckOut}"
+                                                            maxDate="{BookingMDL>/maxDateCheckOut}"
+                                                            change="onchangeCheckOut"
+                                                        />
+                                                        <Label />
+                                                        <Label />
+                                                        <Label text="Room Type" />
+                                                        <ComboBox items="{RoomTypeMDL>/}" selectedKey="{BookingMDL>/RoomType}" width="15%">
+                                                            <items>
+                                                                <core:Item text="{RoomTypeMDL>Key}" key="{RoomTypeMDL>Key}" />
+                                                            </items>
+                                                        </ComboBox>
+                                                        <Label />
+                                                        <Label />
+                                                        <Button id="idBtnSearch" text="Search" icon="sap-icon://search" press="onPressSearch" type="Accept" class="sapUiSizeCozy" />
+                                                    </contentLeft>
+                                                    <contentRight />
+                                                </Bar>
+                                                <!-- Mobile device handling  -->
+                                                <f:SimpleForm id="idPhone" visible="false">
+                                                    <!-- <contentLeft> -->
+                                                        <Label />
+                                                        <Label text="Check-In Date" required="true" />
+                                                        <DatePicker
+                                                            id="idCheckIn1"
+                                                            value="{path: 'BookingMDL>/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"
+                                                            class="sapUiTinyMarginEnd"
+                                                            width="50%"
+                                                            minDate="{BookingMDL>/minDateCheckIn}"
+                                                            maxDate="{BookingMDL>/maxDateCheckIn}"
+                                                            change="onchangeCheckIn1"
+                                                        >
+                                                            <!--  -->
+                                                            <!--   minDate="{BookingMDL>/minDateCheckIn}" -->
+                                                            <!--  -->
+                                                        </DatePicker>
+                                                        <Label />
+                                                        <Label />
+                                                        <Label text="Check-Out Date" required="true" />
+                                                        <DatePicker
+                                                            id="idCheckOut1"
+                                                            value="{path: 'BookingMDL>/EndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"
+                                                            class="sapUiTinyMarginEnd"
+                                                            width="50%"
+                                                            minDate="{BookingMDL>/minDateCheckOut}"
+                                                            maxDate="{BookingMDL>/maxDateCheckOut}"
+                                                            change="onchangeCheckOut2"
+                                                        />
+                                                        <Label />
+                                                        <Label />
+                                                        <Label text="Room Type" />
+                                                        <ComboBox items="{RoomTypeMDL>/}" selectedKey="{BookingMDL>/RoomType}" width="50%">
+                                                            <items>
+                                                                <core:Item text="{RoomTypeMDL>Key}" key="{RoomTypeMDL>Key}" />
+                                                            </items>
+                                                        </ComboBox>
+                                                        <Label />
+                                                        <Label />
+                                                        <Button id="idBtnSearch1" text="Search" icon="sap-icon://search" press="onPressSearch" type="Accept" class="sapUiSizeCozy" />
+                                                    <!-- </contentLeft>
+                                                    <contentRight /> -->
+                                                </f:SimpleForm>
+
+                                                <t:Table id="idRoomList" class="sapUiSizeCompact" rows="{RoomListMDL>/}" selectionMode="Single" visibleRowCount="10" visibleRowCountMode="Fixed" rowSelectionChange="onSelRow" enableSelectAll="false" enableCellFilter="true" selectionBehavior="Row">
+                                                    <t:extension>
+                                                        <OverflowToolbar />
+                                                    </t:extension>
+
+                                                    <t:columns>
+                                                        <t:Column width="5rem" autoResizable="true">
+                                                            <Label text="Room ID" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>RoomId}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="6rem" autoResizable="true">
+                                                            <Label text="Room Area" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>RoomCarpetArea}" wrapping="true" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="6rem" autoResizable="true">
+                                                            <Label text="Room Type" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>RoomType}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="7rem" autoResizable="true">
+                                                            <Label text="Base Amount" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>BaseAmount}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="4rem" autoResizable="true">
+                                                            <Label text="CGST" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>Cgst}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="4rem" autoResizable="true">
+                                                            <Label text="SGST" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>Sgst}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="4rem" autoResizable="true">
+                                                            <Label text="IGST" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>Igst}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="7rem" autoResizable="true">
+                                                            <Label text="Room Status" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>RoomStatus}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="9rem" autoResizable="true">
+                                                            <Label text="Occupants Allowed" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>RoomOccupantsLimit}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Amenity 1" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>Amenity1}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Amenity 2" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>Amenity2}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Amenity 3" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>Amenity3}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="4rem" autoResizable="true">
+                                                            <Label text="Wifi" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>Wifi}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                        <t:Column width="10rem" autoResizable="true">
+                                                            <Label text="Complimentary Food" />
+                                                            <t:template>
+                                                                <Text text="{RoomListMDL>CompliFood}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                    </t:columns>
+                                                </t:Table>
+                                            </Panel>
+                                            <Panel id="idRoomInfo" visible="false">
+                                                <f:SimpleForm
+                                                    id="idRoomDetails"
+                                                    title="Selected Room Details"
+                                                    layout="ResponsiveGridLayout"
+                                                    labelSpanXL="4"
+                                                    labelSpanL="4"
+                                                    labelSpanM="4"
+                                                    labelSpanS="4"
+                                                    adjustLabelSpan="false"
+                                                    emptySpanXL="2"
+                                                    emptySpanL="2"
+                                                    emptySpanM="2"
+                                                    emptySpanS="0"
+                                                    columnsXL="1"
+                                                    columnsL="1"
+                                                    columnsM="1"
+                                                    singleContainerFullSize="false"
+                                                    editable="false"
+                                                >
+                                                    <f:content>
+                                                        <Label text="Requester Name" />
+                                                        <Input value="{BookingMDL>/RequesterName}" width="50%" editable="false" />
+                                                        <Label text="Room No" />
+                                                        <Input value="{BookingMDL>/RoomId}" width="50%" editable="false" />
+                                                        <Label text="Check-In Date" />
+                                                        <Input value="{path: 'BookingMDL>/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="50%" editable="false" />
+                                                        <Label text="Check-Out Date" />
+                                                        <Input value="{path: 'BookingMDL>/EndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="50%" editable="false" />
+                                                        <Label text="Room Type" />
+                                                        <Input value="{BookingMDL>/RoomType}" width="50%" editable="false" />
+                                                        <Label text="Occupants Allowed" />
+                                                        <Input value="{BookingMDL>/RoomOccupantsLimit}" width="50%" editable="false" />
+                                                        <Label text="Total Amount(Incl. GST)" />
+                                                        <Input value="{BookingMDL>/TotalAmount}" width="50%" editable="false" />
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                            </Panel>
+                                            <Panel>
+                                                <f:SimpleForm
+                                                    id="idDependants"
+                                                    title="Dependants"
+                                                    layout="ColumnLayout"
+                                                    labelSpanXL="4"
+                                                    labelSpanL="4"
+                                                    labelSpanM="4"
+                                                    labelSpanS="4"
+                                                    adjustLabelSpan="false"
+                                                    emptySpanXL="2"
+                                                    emptySpanL="2"
+                                                    emptySpanM="2"
+                                                    emptySpanS="0"
+                                                    columnsXL="2"
+                                                    columnsL="2"
+                                                    columnsM="2"
+                                                    singleContainerFullSize="false"
+                                                    visible="false"
+                                                >
+                                                    <f:content>
+                                                        <Label id="idD1" text="Dependant Name 1" visible="false" />
+                                                        <Input id="id1" value="{BookingMDL>/Dependent1}" visible="false" change="onChangeD1" width="50%" />
+                                                        <Label id="idD2" text="Dependant Name 2" visible="false" />
+                                                        <Input id="id2" value="{BookingMDL>/Dependent2}" visible="false" change="onChangeD2" width="50%" />
+                                                        <Label id="idD3" text="Dependant Name 3" visible="false" />
+                                                        <Input id="id3" value="{BookingMDL>/Dependent3}" visible="false" change="onChangeD3" width="50%" />
+                                                        <Label id="idD4" text="Dependant Name 4" visible="false" />
+                                                        <Input id="id4" value="{BookingMDL>/Dependent4}" visible="false" change="onChangeD4" width="50%" />
+                                                        <Label id="idD5" text="Dependant Name 5" visible="false" />
+                                                        <Input id="id5" value="{BookingMDL>/Dependent5}" visible="false" change="onChangeD5" width="50%" />
+                                                        <Label id="idD6" text="Dependant Name 6" visible="false" />
+                                                        <Input id="id6" value="{BookingMDL>/Dependent6}" visible="false" change="onChangeD6" width="50%" />
+                                                        <Label id="idD7" text="Dependant Name 7" visible="false" />
+                                                        <Input id="id7" value="{BookingMDL>/Dependent7}" visible="false" change="onChangeD7" width="50%" />
+                                                        <Label id="idD8" text="Dependant Name 8" visible="false" />
+                                                        <Input id="id8" value="{BookingMDL>/Dependent8}" visible="false" change="onChangeD8" width="50%" />
+                                                        <Label id="idD9" text="Dependant Name 9" visible="false" />
+                                                        <Input id="id9" value="{BookingMDL>/Dependent9}" visible="false" change="onChangeD9" width="50%" />
+                                                        <!-- <Label id="idD10" text="Dependant Name" visible="false"/>
+                                                        <Input id="id10" value="" visible="false"/> -->
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                            </Panel>
+
+                                            <Panel>
+                                                <UploadCollection
+                                                    id="UploadCollection"
+                                                    maximumFilenameLength="50"
+                                                    maximumFileSize="10"
+                                                    multiple="false"
+                                                    sameFilenameAllowed="true"
+                                                    instantUpload="false"
+                                                    fileType="pdf,jpg"
+                                                    noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                    change="onChange"
+                                                    fileDeleted="onFileDeleted"
+                                                    filenameLengthExceed="onFilenameLengthExceed"
+                                                    fileSizeExceed="onFileSizeExceed"
+                                                    typeMissmatch="onTypeMissmatch"
+                                                    uploadComplete="onUploadComplete"
+                                                    beforeUploadStarts="onBeforeUploadStarts"
+                                                    uploadEnabled="true"
+                                                    visible="false"
+                                                />
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <!-- <footer>
+                    <OverflowToolbar class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button text="Submit" id="idSubmit" type="Emphasized" press="onPressSubmit" visible="false" />
+                        </content>
+                    </OverflowToolbar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button text="Submit" id="idSubmit" type="Emphasized" press="onPressSubmit" visible="{oGlobalModel>/Submit}" />
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

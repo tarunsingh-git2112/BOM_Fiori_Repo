@@ -1,0 +1,426 @@
+<mvc:View controllerName="zadminauthapar.controller.AuthorityMapping"
+    xmlns:mvc="sap.ui.core.mvc" 
+    displayBlock="true" 
+    xmlns="sap.m" 
+    xmlns:uxap="sap.uxap" 
+    xmlns:t="sap.ui.table"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" title="Authority Mapping" showHeader="true" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding"  busy="{ViewModel>/busyPage}" busyIndicatorDelay="{ViewModel>/delayPage}" >
+                <uxap:ObjectPageLayout id="idObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="true" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:actions>
+                                <Text id="idAppYear" text="Appraisal Year" />
+                                <Button text="{AppraisalYearMDL>/AppYear}" press="handleSelectDialogPress" type="Transparent" />
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {HeaderMDL>/Name}" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {HeaderMDL>/Name}" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title text="PF Number: {HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF Number: {HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <!-- <uxap:headerContent >
+                        <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                            <ObjectStatus text="Cadre: {HeaderMDL>/CadreText} {HeaderMDL>/CadreCode}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus text="Branch: {HeaderMDL>/BranchText} {HeaderMDL>/BranchCode}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                    </uxap:headerContent> -->
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection  id="officer" title="Officers Authority Mapping">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Officers Authority Mapping">
+                                    <!-- <VBox> -->
+                                        <!-- <Panel> -->
+                                            <t:Table
+                                                id="idAuthMapping"
+                                                rows="{OfficersAuthorityMappingMDL>/}"
+                                                class="sapUiSizeCompact"
+                                                enableSelectAll="true"
+                                                visibleRowCountMode="Interactive"
+                                                minAutoRowCount="10"
+                                                busy="{ViewModel>/AuthorityMappingBusy}"
+                                                busyIndicatorDelay="{ViewModel>/AuthorityMappingBusyDelay}"
+                                                enableBusyIndicator="{ViewModel>/AuthorityMappingBusy}"
+                                                selectionMode="MultiToggle"
+                                                selectionBehavior="RowSelector"
+                                                enableColumnReordering="false"
+                                                fixedColumnCount="2"
+                                                threshold="100"
+                                                rowSelectionChange="onRowSelection"
+                                            >
+                                                <t:extension>
+                                                    <!-- <Title text="" /> -->
+                                                    <OverflowToolbar id="OverflowToolbar">
+                                                        <content>
+                                                            <ToolbarSpacer />
+                                                            <Button id="idExcel" text="Export" icon="sap-icon://excel-attachment" type="Accept" press="onpressOfficerExport"/>
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </t:extension>
+                                                <t:rowSettingsTemplate>
+                                                    <t:RowSettings highlight="{OfficersAuthorityMappingMDL>RowHighlight}" />
+                                                </t:rowSettingsTemplate>
+                                                <t:columns>
+                                                    <t:Column width="6rem" autoResizable="true" filterProperty="Status">
+                                                                <Label text="Request Status" textAlign="Center" width="100%"/>
+                                                        <t:template>
+                                                            <Text text="{OfficersAuthorityMappingMDL>Status}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column id="idAppraiseePf" width="6rem" autoResizable="true" filterProperty="Pernr">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="PF No" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{OfficersAuthorityMappingMDL>Pernr}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true" filterProperty="Name" headerSpan="8">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Name" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{OfficersAuthorityMappingMDL>Name}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" filterProperty="ZoneText">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Zone" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{OfficersAuthorityMappingMDL>ZoneText}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" filterProperty="Branch" >
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Branch Code" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{OfficersAuthorityMappingMDL>Branch}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                     <t:Column width="10rem" autoResizable="true" filterProperty="BranchText">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Branch" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{OfficersAuthorityMappingMDL>BranchText}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" filterProperty="CadreCode" >
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Cadre Code" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{OfficersAuthorityMappingMDL>CadreCode}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" filterProperty="CadreDesignation">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Cadre" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{OfficersAuthorityMappingMDL>CadreDesignation}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" filterProperty="SubGroupText" visible="false">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Grade/Scale" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{OfficersAuthorityMappingMDL>SubGroupText}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true" filterProperty="PositionText">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Position" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{OfficersAuthorityMappingMDL>PositionText}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column id="idReportingPf" width="10rem" autoResizable="true" headerSpan="2" filterProperty="ReportingPernr">
+                                                        <t:multiLabels>
+                                                            <Label text="Reporting Authority" textAlign="Center" width="100%"/>
+                                                            <Label text="PF No." textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Input value="{OfficersAuthorityMappingMDL>ReportingPernr}" valueState="{OfficersAuthorityMappingMDL>ReportingValueState}" change="onChangeReportingAuthPF" showValueHelp="true" valueHelpRequest="onPressValueHelp" editable="{OfficersAuthorityMappingMDL>Editable}" type="Number"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true" filterProperty="ReportingName">
+                                                        <t:multiLabels>
+                                                            <Label text="Reporting Authority" textAlign="Center" width="100%"/>
+                                                            <Label text="Name" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text id="idReportingAuthName" text="{OfficersAuthorityMappingMDL>ReportingName}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column id="idReviewingPf" width="10rem" autoResizable="true" headerSpan="2" filterProperty="ReviewingPernr">
+                                                        <t:multiLabels>
+                                                            <Label text="Reviewing Authority" textAlign="Center" width="100%"/>
+                                                            <Label text="PF No." textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Input value="{OfficersAuthorityMappingMDL>ReviewingPernr}" valueState="{OfficersAuthorityMappingMDL>ReviewingValueState}" change="onChangeReviewingAuthPF" showValueHelp="true"  valueHelpRequest="onPressValueHelp" editable="{OfficersAuthorityMappingMDL>Editable}" type="Number"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true" filterProperty="ReviewingName">
+                                                        <t:multiLabels>
+                                                            <Label text="Reviewing Authority" textAlign="Center" width="100%"/>
+                                                            <Label text="Name" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{OfficersAuthorityMappingMDL>ReviewingName}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column id="idAcceptingPf" width="10rem" autoResizable="true" headerSpan="2" filterProperty="AcceptingPernr">
+                                                        <t:multiLabels>
+                                                            <Label text="Accepting Authority" textAlign="Center" width="100%"/>
+                                                            <Label text="PF No." textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Input value="{OfficersAuthorityMappingMDL>AcceptingPernr}" valueState="{OfficersAuthorityMappingMDL>AcceptingValueState}" change="onChangeAcceptingAuthPF" showValueHelp="true"  valueHelpRequest="onPressValueHelp" editable="{OfficersAuthorityMappingMDL>Editable}" type="Number"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true" filterProperty="AcceptingName">
+                                                        <t:multiLabels>
+                                                            <Label text="Accepting Authority" textAlign="Center" width="100%"/>
+                                                            <Label text="Name" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{OfficersAuthorityMappingMDL>AcceptingName}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                            </t:Table>
+                                        <!-- </Panel> -->
+                                    <!-- </VBox> -->
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="awardStaff" title="Award Staff Authority Mapping">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Award Staff Authority Mapping" >
+                                    <!-- <VBox> -->
+                                        <!-- <Panel> -->
+                                            <t:Table
+                                                id="idAuthMapping2"
+                                                rows="{AwardStaffAuthorityMappingMDL>/}"
+                                                class="sapUiSizeCompact"
+                                                enableSelectAll="true"
+                                                visibleRowCountMode="Interactive"
+                                                minAutoRowCount="15"
+                                                busy="{ViewModel>/AwardStaffAuthorityMappingBusy}"
+                                                busyIndicatorDelay="{ViewModel>/AuthorityMappingBusyDelay}"
+                                                enableBusyIndicator="{ViewModel>/AwardStaffAuthorityMappingBusy}"
+                                                selectionMode="MultiToggle"
+                                                selectionBehavior="RowSelector"
+                                                enableColumnReordering="false"
+                                                fixedColumnCount="2"
+                                                threshold="100"
+                                                rowSelectionChange="onRowSelection"
+                                            >
+                                                <t:extension>
+                                                    <!-- <Title text="" /> -->
+                                                    <OverflowToolbar id="OverflowToolbar2">
+                                                        <content>
+                                                            <ToolbarSpacer />
+                                                            <Button text="Export" icon="sap-icon://excel-attachment" type="Accept" press="onpressAwardStaffExport"/>
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </t:extension>
+                                                <t:rowSettingsTemplate>
+                                                    <t:RowSettings highlight="{AwardStaffAuthorityMappingMDL>RowHighlight}" />
+                                                </t:rowSettingsTemplate>
+                                                <t:columns>
+                                                    <t:Column width="6rem" autoResizable="true" filterProperty="Status">
+                                                                <Label text="Request Status" textAlign="Center" width="100%"/>
+                                                        <t:template>
+                                                            <Text text="{AwardStaffAuthorityMappingMDL>Status}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column id="idAppraiseePf2" width="6rem" autoResizable="true" filterProperty="Pernr">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="PF No" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{AwardStaffAuthorityMappingMDL>Pernr}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true" filterProperty="Name" headerSpan="8">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Name" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{AwardStaffAuthorityMappingMDL>Name}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" filterProperty="ZoneText">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Zone" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{AwardStaffAuthorityMappingMDL>ZoneText}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" filterProperty="Branch">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Branch Code" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{AwardStaffAuthorityMappingMDL>Branch}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" filterProperty="BranchText">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Branch" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{AwardStaffAuthorityMappingMDL>BranchText}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" filterProperty="CadreCode" >
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Cadre Code" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{AwardStaffAuthorityMappingMDL>CadreCode}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" filterProperty="CadreDesignation">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Cadre" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{AwardStaffAuthorityMappingMDL>CadreDesignation}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" filterProperty="SubGroupText" visible="false">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Grade/Scale" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{AwardStaffAuthorityMappingMDL>SubGroupText}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true" filterProperty="PositionText">
+                                                        <t:multiLabels>
+                                                                <Label text="Appraisee" textAlign="Center" width="100%"/>
+                                                                <Label text="Position" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{AwardStaffAuthorityMappingMDL>PositionText}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column id="idRatingPf" width="10rem" autoResizable="true" headerSpan="2" filterProperty="RatingPernr">
+                                                        <t:multiLabels>
+                                                            <Label text="Rating Authority" textAlign="Center" width="100%"/>
+                                                            <Label text="PF No." textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Input value="{AwardStaffAuthorityMappingMDL>RatingPernr}" valueState="{AwardStaffAuthorityMappingMDL>RatingValueState}" change="onChangeRatingAuthPF" showValueHelp="true" valueHelpRequest="onPressValueHelp" editable="{AwardStaffAuthorityMappingMDL>Editable}" type="Number"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true" filterProperty="RatingName">
+                                                        <t:multiLabels>
+                                                            <Label text="Rating Authority" textAlign="Center" width="100%"/>
+                                                            <Label text="Name" textAlign="Center" width="100%"/>
+                                                        </t:multiLabels>
+                                                        <t:template>
+                                                            <Text text="{AwardStaffAuthorityMappingMDL>RatingName}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                            </t:Table>
+                                        <!-- </Panel> -->
+                                    <!-- </VBox> -->
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                <OverflowToolbar asyncMode="true">
+                    <CheckBox id="idDeclare" text="I declare that the extent guidelines / circular of the Bank regarding selection of authorities for APAR of officers are followed as above for applicable Branch / Department / Zone.">
+                            <layoutData>
+                                <OverflowToolbarLayoutData shrinkable="true" priority="NeverOverflow" />
+                            </layoutData>
+                        </CheckBox>
+                        <ToolbarSpacer></ToolbarSpacer>
+                        <Button     
+                            id="idBtnSave" 
+                            type="Accept" 
+                            text="Save" 
+                            press="onPressSubmit" 
+                            class="sapUiSizeCompact" 
+                            visible="{ViewModel>/ButtonVisible}">
+                            <layoutData>
+                                <OverflowToolbarLayoutData shrinkable="false" priority="NeverOverflow" />
+                            </layoutData>
+                        </Button>
+                        <Button 
+                            id="idBtnSubmit" 
+                            type="Accept" 
+                            text="Submit" 
+                            press="onPressSubmit" 
+                            class="sapUiSizeCompact" 
+                            visible="{ViewModel>/ButtonVisible}">
+                            <layoutData>
+                                <OverflowToolbarLayoutData shrinkable="false" priority="NeverOverflow" />
+                            </layoutData>
+                        </Button>
+                </OverflowToolbar>
+                    <!-- <Bar id="bar" design="Auto">
+                        <contentLeft>
+                            <CheckBox id="idDeclare" text="I declare that the extant guildlines / circular of the Bank regarding selection of authorities for APAR of officers are followed as above for applicable Branch / Deptartment, ______ Zone."/>
+                        </contentLeft>
+                        <contentRight>
+                            <Button id="idBtnSave" type="Accept" text="Save" press="onPressSubmit" class="sapUiSizeCompact" visible="{ViewModel>/ButtonVisible}" />
+                            <Button id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" visible="{ViewModel>/ButtonVisible}" />
+                            <Button id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" visible="{ViewModel>/ButtonVisible}" />
+                        </contentRight>
+                    </Bar> -->
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

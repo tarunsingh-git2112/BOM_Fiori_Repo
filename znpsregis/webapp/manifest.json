@@ -1,0 +1,165 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "znpsregis",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "40bca9cc-ccac-4f9e-bb56-7296e8f7d01f"
+    },
+    "dataSources": {
+			"mainService": {
+				"uri": "/sap/opu/odata/sap/ZNPS_GW_SUBSCRIBER_REG_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"exitEmployeeService": {
+				"uri": "/sap/opu/odata/sap/ZNPS_GW_EXIT_EMPLOYEE_REG_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			}
+		}
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+				"sap.suite.ui.generic.template": {},
+				"sap.ui.comp": {},
+				"sap.ui.generic.app": {},
+				"sap.ui.table": {},
+				"sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "znpsregis.i18n.i18n"
+        }
+      },
+      "": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {}
+			},
+			"exitEmployeeService": {
+				"dataSource": "exitEmployeeService",
+				"preload": true,
+				"settings": {}
+			},
+			"oGlobalModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"preload": false
+			}
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "controlAggregation": "beginColumnPages",
+				"clearControlAggregation": false,
+				"controlId": "layout",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "znpsregis.view",
+        "bypassed": {
+					"target": "Master"
+				}
+      },
+      "routes": [
+        {
+					"name": "Master",
+					"pattern": "",
+					"target": "Master"
+				},
+				{
+					"pattern": "Registration",
+					"name": "Registration",
+					"target": [
+						"Master",
+						"Registration"
+					]
+				},
+				{
+					"pattern": "Exitemployeeform",
+					"name": "Exitemployeeform",
+					"target": [
+						"Master",
+						"Exitemployeeform"
+					]
+				}
+      ],
+      "targets": {
+				"Master": {
+					"viewLevel": 0,
+					"viewId": "Master",
+					"viewName": "Master"
+				},
+				"Registration": {
+					"viewName": "Registration",
+					"viewId": "Registration",
+					"controlAggregation": "midColumnPages"
+				},
+				"Exitemployeeform": {
+					"viewName": "Exitemployeeform",
+					"viewId": "Exitemployeeform",
+					"controlAggregation": "midColumnPages"
+				}
+			}
+    },
+    "rootView": {
+      "viewName": "znpsregis.view.View1",
+      "type": "XML",
+      "id": "View1",
+      "async": true
+    }
+  }
+}

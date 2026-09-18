@@ -1,0 +1,78 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+     xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+     xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+<Panel>
+    <ScrollContainer vertical="true">
+      <Table id="idTable" inset="true" items="{MainAppModel>/LoanLiability/results}" mode="None" selectionChange="onTableRowSelect">
+        <headerToolbar>
+            <OverflowToolbar>
+              <content>
+                <Title text="Loan/Liability Details" level="H2"/>
+              </content>
+              <ToolbarSpacer />
+                <!-- <Button id="idModifyBtn" text="Modify" enabled="false"  press="handleModifySelectedItem" icon="sap-icon://edit" type="Accept"/>
+                <Button id="idDeleteItem" text="Delete" press="onDeleteItem" enabled="false" visible="true" icon="sap-icon://delete" type="Reject"/> -->
+            </OverflowToolbar>
+          </headerToolbar>
+      <columns>
+        <Column demandPopin="true" width="8em">
+        <Text text = "Type of Loan" ></Text>
+        </Column>
+        <Column demandPopin="true" width="8em">
+        <Text text = "Loan Liability" ></Text>
+        </Column>
+        <Column demandPopin="true" width="8em">
+        <Text text = "Account No" ></Text>
+        </Column>
+        <Column demandPopin="true" width="8em">
+        <Text text = "Description" ></Text>
+        </Column>
+        <Column demandPopin="true" width="8em">
+        <Text text = "Facilities where Officer is a Guarantor" ></Text>
+        </Column>
+        <Column demandPopin="true" width="8em">
+        <Text text = "Name of the Actual Borrower" ></Text>
+        </Column>
+        <Column demandPopin="true" width="8em">
+        <Text text = "Amount Sanctioned" ></Text>
+        </Column>
+        <Column demandPopin="true" width="8em">
+        <Text text = "Balance Outstanding" ></Text>
+        </Column>
+        <Column demandPopin="true" width="8em">
+        <Text text = "Loan amount repaid through salary deductions"></Text>
+        </Column>
+        <Column demandPopin="true" width="12em">
+        <Text text = "Additional repayment towards loan other than salary deductions"></Text>
+        </Column>
+      </columns>
+      <items>
+      <ColumnListItem type="Inactive" >
+      <cells>
+       <Input editable="false" value="{MainAppModel>Type}"></Input>
+       <Input editable="false" value="{MainAppModel>LoanLiabilityType}"></Input>
+      <Input  editable="false" value="{MainAppModel>AccountNo}"></Input>
+      <Input editable="false" value="{MainAppModel>Description}"></Input>
+      <Input editable="false" value="{MainAppModel>FacilitiesOfficer}"></Input>
+      <Input editable="false" value="{MainAppModel>ActualBorrower}"></Input>
+      <Input editable="false" value="{MainAppModel>SanctionedAmount}"></Input>
+      <Input editable="false" value="{MainAppModel>OutstandingBalance}"></Input> 
+      <Input  editable="false" value="{MainAppModel>LoanAmountPaid}"></Input> 
+      <Input  editable="false" value="{MainAppModel>AdditionalRepayment}"></Input>
+      </cells>
+      </ColumnListItem>
+      </items>
+      </Table>
+    </ScrollContainer>
+    </Panel>
+
+
+</core:FragmentDefinition>

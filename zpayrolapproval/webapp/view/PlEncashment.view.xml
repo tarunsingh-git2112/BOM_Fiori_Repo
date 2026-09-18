@@ -1,0 +1,132 @@
+<mvc:View controllerName="zpayrolapproval.controller.PlEncashment"
+  xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:uxap="sap.uxap"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:semantic="sap.f.semantic">
+  <App id="app">
+  
+    <pages>
+    
+    <Page id="page" title="PL Encashment" class="sapUiSizeCozy" navButtonPress="onPressNavbutton" showNavButton="true">
+        <headerContent>
+          <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+        </headerContent>
+        <uxap:ObjectPageLayout useIconTabBar="true" id="ObjectPageLayout" navigate="onChangeSection" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+          <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+              <uxap:expandedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <Title text="Name: {oEncashmentMDL>/Name}"/>
+                </FlexBox>
+              </uxap:expandedHeading>
+              <uxap:snappedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                    <Title text="Name: {oEncashmentMDL>/Name}" class="color"/>
+                  </FlexBox>
+                </FlexBox>
+              </uxap:snappedHeading>
+              <uxap:expandedContent>
+                <Title text="PF NUMBER: {oEncashmentMDL>/Pernr}" wrapping="true"/>
+              </uxap:expandedContent>
+              <uxap:snappedContent>
+                <Title text="PF NUMBER: {oEncashmentMDL>/Pernr}" wrapping="true"/>
+              </uxap:snappedContent>
+              <uxap:actions>
+              </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+          </uxap:headerTitle>
+          <uxap:headerContent>
+            <HBox justifyContent="SpaceBetween">
+              <FlexBox justifyContent="SpaceBetween">
+                <VBox >
+                  <HBox >
+                    <Text text="Designation: {oEncashmentMDL>/CadreText}" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Branch: {oEncashmentMDL>/ZbranchText}" />
+                  </HBox>
+                </VBox>
+              </FlexBox>
+              <FlexBox justifyContent="End" alignItems="End">
+                <VBox >
+
+                  <HBox >
+                    <Text text="Zone: {oEncashmentMDL>/ZzoneText}" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Account No: {oEncashmentMDL>/Accountno}" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Account Type: {oEncashmentMDL>/Accounttype}" />
+                  </HBox>
+                </VBox>
+              </FlexBox>
+            </HBox>
+          </uxap:headerContent>
+          <uxap:sections>
+            <uxap:ObjectPageSection id="idRequest" showTitle="true" title="Create Request">
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection id="idSub1">
+                  <f:SimpleForm editable="true" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" adjustLabelSpan="true" singleContainerFullSize="true" class="sapUiSizeCozy">
+                    <f:content>
+                      <Label text="Festival"></Label>
+                        <Input value="{oEncashmentMDL>/Festival}" editable="false" />
+                      <Label text="Application Date"/>
+                      <!-- <DatePicker id="idAplDate" editable="false" displayFormat="dd/MM/yyyy" value="{ path: 'oEncashmentMDL>/ApplMonYear', formatter: 'zplencashdonate.model.formatter.dateFormat'}"></DatePicker> -->
+                      <DatePicker id="idAplDate" editable="false" displayFormat="dd/MM/yyyy" valueFormat="dd/MM/yyyy" dateValue="{oEncashmentMDL>/ApplMonYear}"></DatePicker>
+
+                      <Label text="Number of PL" id="idPL"/>
+                      <Input value="{oEncashmentMDL>/NoOfPl}" editable="false" type="Number" />
+                      <Label text="Gross Amount" id="idGross"/>
+                      <Input value="{oEncashmentMDL>/GrossAmt}" editable="false" type="Number"/>
+                      <Label text="Net Amount Credited" id="idNetAmount" />
+                      <Input value="{oEncashmentMDL>/NetCrdAmt}" editable="false" type="Number" id="idInputNet"/>
+                      <Label text="Encashment Amount" id="idEncash" />
+                      <Input value="{oEncashmentMDL>/EncashAmt}" editable="false" type="Number" id="idEncashAmount" />
+                      <Label text="Tax on Encashment Amount" id="idTaxAmt" />
+                      <Input value="{oEncashmentMDL>/TaxAmt}" editable="false" type="Number" id="idTaxAmount"/>
+                      <Label text="Net PL Encashment Amount" id="idNetPlAmt" />
+                      <Input value="{oEncashmentMDL>/NetPlAmt}" editable="false" type="Number" id="idNetPlAmount"/>
+                      <Label text="Reason" />
+                      <TextArea id="idReason" value="{oEncashmentMDL>/Reason}" editable="false"></TextArea>
+                    </f:content>
+                  </f:SimpleForm>
+                </uxap:ObjectPageSubSection>
+                <uxap:ObjectPageSubSection id="idSub2">
+                   <Table id="idAttachTable" inset="true"  items="{AttachmentModel>/}">
+                    <columns>
+                    <Column demandPopin="true">
+                    <Text text = "FileName" ></Text>
+                    </Column>
+                    </columns>
+                    <items>
+                    <ColumnListItem type="Inactive" >
+                    <cells>
+                    <Link text="{AttachmentModel>FileName}" press="handleLinkPress"></Link>
+                    </cells>
+                    </ColumnListItem>
+                    </items>
+                    </Table>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+          </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <footer>
+          <Bar design="Auto">
+            <contentRight>
+              <Button id="idApprove" text="{i18n>Approve}" type="Emphasized" press="onPressApprove"/>
+              <Button id="idReject" text="{i18n>Reject}" type="Emphasized" press="onPressReject" />
+            </contentRight>
+          </Bar>
+        </footer>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>

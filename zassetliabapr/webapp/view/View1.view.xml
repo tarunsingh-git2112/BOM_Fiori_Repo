@@ -1,0 +1,271 @@
+<mvc:View
+  controllerName="zassetliabapr.controller.View1"
+  xmlns:mvc="sap.ui.core.mvc"
+  displayBlock="true" 	
+  xmlns:ui="sap.ui.table" 
+  xmlns:core="sap.ui.core"
+  xmlns="sap.m" 
+  xmlns:uxap="sap.uxap" 
+  xmlns:f="sap.ui.layout.form"
+  >
+    <Page >
+   
+      <uxap:ObjectPageLayout id="ObjectPageLayout" 	useIconTabBar="true" enableLazyLoading="true" upperCaseAnchorBar="false" showTitleInHeaderContent="true" navigate="fnNavigate">
+        <uxap:headerTitle>
+          <uxap:ObjectPageDynamicHeaderTitle id="idheader">
+            <uxap:expandedHeading>
+              <Title  id="idName" text="Name: {AppListModel>/Ename}" wrapping="true"/>
+            </uxap:expandedHeading>
+            <uxap:snappedHeading>
+              <FlexBox fitContainer="true" alignItems="Center">
+              </FlexBox>
+            </uxap:snappedHeading>
+            <uxap:expandedContent>              
+            </uxap:expandedContent>
+            <uxap:snappedContent>
+              <Title   text="Name: {AppListModel>/Ename}" class="abc" wrapping="true"/>
+            </uxap:snappedContent>
+            <uxap:actions>
+            </uxap:actions>
+          </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+      	<uxap:headerContent>
+          <FlexBox wrap="Wrap" id="idHeaderContent" justifyContent="SpaceBetween">
+            <ObjectStatus id="idCadre" title="Cader" text="{AppListModel>/CadreAbbreviation}({AppListModel>/CadreCode})" />
+            <ObjectStatus id="idZone" title="Zone" text="{AppListModel>/ZzoneText}({AppListModel>/Zbzone})"/>
+          </FlexBox>
+          <FlexBox justifyContent="SpaceBetween">
+            <ObjectStatus id="idAccNo" title="Account Number" text="{AppListModel>/Bankn}"/>
+            <ObjectStatus id="idBranch" title="Branch" text="{AppListModel>/ZbranchText}({AppListModel>/Zbbranch})" />
+          </FlexBox>
+	      </uxap:headerContent>   
+      <uxap:sections>
+        <uxap:ObjectPageSection title = "ALM Approver" id="opsPage1">
+          <uxap:subSections >
+            <uxap:ObjectPageSubSection title="{i18n>ALM Request List}">
+              <Panel>
+                <f:SimpleForm 
+                    id="idPhoneVis"
+                    layout="ResponsiveLayout"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="12"
+                    labelSpanS="12"
+                    adjustLabelSpan="false"
+                    emptySpanXL="3"
+                    emptySpanL="3"
+                    emptySpanM="3"
+                    emptySpanS="0"
+                    columnsXL="1"
+                    columnsL="1"
+                    columnsM="1"
+                    singleContainerFullSize="false"
+                    class="sapUxAPObjectPageSubSectionAlignContent"
+                    visible="false">  
+                    <VBox>
+                    <SearchField id="idftrP1" width="100%" placeholder="Zone" liveChange="onLiveSearchTableP1"></SearchField>
+                    <SearchField id="idftrP2" width="100%" placeholder="Branch" liveChange="onLiveSearchTableP1"></SearchField>	
+                    <SearchField id="idftrP3" width="100%" placeholder="Cadre" liveChange="onLiveSearchTableP1"></SearchField>
+                    <SearchField id="idftrP4" width="100%" placeholder="PF number" liveChange="onLiveSearchTableP1" visible="false"></SearchField>
+                    <MultiInput width="100%" 
+                      placeholder="Search PF No."
+                      id="idftrP6" 
+                      showSuggestion="true"
+                      suggest="handleSuggest"
+                      showTableSuggestionValueHelp="true"
+                      valueHelpRequest="handleValueHelpP1"
+                      maxTokens="2000"
+                    >
+                    </MultiInput>
+                      <Button id="idGoButtonP" text="Go" type="Emphasized" press="onLiveSearchTableP1" class="sapUiSizeCompact sapUiSmallMarginBegin"/>
+                      <DatePicker id="idftrP5" width="100%" placeholder="Submission date" change="onLiveSearchTableP1"/>
+                   </VBox>
+                </f:SimpleForm>
+                <ScrollContainer vertical="true">
+                  <Table id="idApprTable" inset="false" items="{AppListModel>/PendingList/results}" growing="true" growingThreshold="1000" sticky="ColumnHeaders" mode="MultiSelect" selectionChange="fnSelectedItem">
+                    <headerToolbar>
+                      <OverflowToolbar>
+                        <content>
+                          <SearchField id="idftr1" width="15%" placeholder="Zone" liveChange="onLiveSearchTable"></SearchField>
+                          <SearchField id="idftr2" width="15%" placeholder="Branch" liveChange="onLiveSearchTable"></SearchField>	
+                          <SearchField id="idftr3" width="15%" placeholder="Cadre" liveChange="onLiveSearchTable"></SearchField>
+                          <SearchField id="idftr4" width="15%" placeholder="PF number" liveChange="onLiveSearchTable" visible="false"></SearchField>
+                          <MultiInput width="20%" 
+                            placeholder="Search PF No."
+                            id="idftr6" 
+                            showSuggestion="true"
+                            suggest="handleSuggest"
+                            showTableSuggestionValueHelp="true"
+                            valueHelpRequest="handleValueHelp"
+                            maxTokens="2000"
+                          >
+                          </MultiInput>
+                            <Button id="idGoButton" text="Go" type="Emphasized" press="onLiveSearchTable" class="sapUiSizeCompact sapUiSmallMarginBegin"/>
+                            <DatePicker id="idftr5" width="20%" placeholder="Submission date" change="onLiveSearchTable"/>
+                        </content>
+                      </OverflowToolbar>
+                    </headerToolbar>
+                      <columns>
+                          <Column minScreenWidth="Phone" demandPopin="true" width="15rem">
+                            <Text text = "Rg Code" wrapping="true"></Text>
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true" width="15rem">
+                            <Text text = "Region Name" wrapping="true"></Text>
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true" width="15rem">
+                            <Text text = "Br Code" wrapping="true"></Text>
+                          </Column>
+                          <Column demandPopin="true" minScreenWidth="Phone" width="15rem">
+                            <Text text = "Branch Name" wrapping="true"></Text>
+                          </Column>
+                          <Column demandPopin="true" minScreenWidth="Phone" width="15rem">
+                            <Text text = "Cd Code" wrapping="true"></Text>
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true" width="15rem">
+                            <Text text = "Cadre Name" wrapping="true"></Text>
+                          </Column>
+                          <Column demandPopin="true" minScreenWidth="Phone" width="15rem">
+                            <Text text = "PF No" wrapping="true"></Text>
+                          </Column>
+                          <Column demandPopin="true"  minScreenWidth="Phone" width="15rem">
+                            <Text text = "Name" wrapping="true"></Text>
+                          </Column>
+                          <Column demandPopin="true"  minScreenWidth="Phone" width="15rem">
+                            <Text text = "Submission Date" wrapping="true"></Text>
+                          </Column>
+                          <Column demandPopin="true"  minScreenWidth="Phone" width="15rem">
+                            <Text text = "Request No" wrapping="true"></Text>
+                          </Column>
+                        </columns>
+                      <items>
+                        <ColumnListItem type="Navigation" press="onPress">
+                          <cells>
+                            <Text text="{AppListModel>Zbzone}" wrapping="true" width="15rem"></Text>
+                            <Text text="{AppListModel>ZzoneText}" wrapping="true" width="15rem"></Text>
+                            <Text text="{AppListModel>Zbbranch}" wrapping="true" width="15rem"></Text>
+                            <Text text="{AppListModel>ZbranchText}" wrapping="true" width="15rem"></Text>
+                            <Text text="{AppListModel>CadreCode}" wrapping="true" width="15rem"></Text>
+                            <Text text="{AppListModel>Designation}" wrapping="true" width="15rem"></Text>
+                            <Text text="{AppListModel>Pernr}" wrapping="true" width="15rem"></Text>
+                            <Text text="{path:'AppListModel>Ename'}" wrapping="true" width="15rem"></Text>    
+                            <Text text="{path:'AppListModel>RequestedOnDate'}" wrapping="true" width="15rem"></Text>    
+                            <Text text="{path:'AppListModel>Reqid'}" wrapping="true" width="15rem"></Text>
+                          </cells>
+                        </ColumnListItem>
+                      </items>
+                  </Table>
+                </ScrollContainer>
+              </Panel>
+            </uxap:ObjectPageSubSection>
+          </uxap:subSections >
+        </uxap:ObjectPageSection>
+
+    <uxap:ObjectPageSection id="opsPage2">
+      <uxap:subSections >
+        <uxap:ObjectPageSubSection title="History" visible="{=${oGlobalModel>/CurrentApprovalLevel} === 3 ? true : false}">
+          <Panel>
+              <ScrollContainer vertical="true">
+                <Table id="idApprTable1" inset="false" growing="true" sticky="ColumnHeaders" items="{AppListModel1>/ApprovedList/results}" mode="None"  selectionChange="fnSelectedItem">
+                  <headerToolbar>
+                    <OverflowToolbar>
+                      <content>
+                        <SearchField id="idnftr1" width="15%" placeholder="Zone" liveChange="onLiveSearchTable1"></SearchField>
+                        <SearchField id="idnftr2" width="15%" placeholder="Branch" liveChange="onLiveSearchTable1"></SearchField>	
+                        <SearchField id="idnftr3" width="15%" placeholder="Cadre" liveChange="onLiveSearchTable1"></SearchField>
+                        <SearchField id="idnftr4" width="15%" placeholder="PF number" liveChange="onLiveSearchTable1"></SearchField>
+                        <DatePicker id="idnftr5" width="20%" placeholder="Submission date" change="onLiveSearchTable1"/> 
+                        <!-- <ToolbarSpacer />
+                        <SearchField id="idlivesearch" width="30%" liveChange="onLiveSearchTable"></SearchField> -->
+                      </content>
+                    </OverflowToolbar>
+                  </headerToolbar>
+                  <columns>
+                    <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                      <Text text = "Reject Req" wrapping="true"></Text>
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                      <Text text = "Rg Code" wrapping="true"></Text>
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                      <Text text = "Region Name" wrapping="true"></Text>
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                      <Text text = "Br Code" wrapping="true"></Text>
+                    </Column>
+                    <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                      <Text text = "Branch Name" wrapping="true"></Text>
+                    </Column>
+                    <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                      <Text text = "Cd Code" wrapping="true"></Text>
+                    </Column>
+                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                      <Text text = "Cadre Name" wrapping="true"></Text>
+                    </Column>
+                    <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                      <Text text = "PF No" wrapping="true"></Text>
+                    </Column>
+                    <Column demandPopin="true"  minScreenWidth="Phone" width="10rem">
+                      <Text text = "Name" wrapping="true"></Text>
+                    </Column>
+                    <Column demandPopin="true"  minScreenWidth="Phone" width="10rem">
+                      <Text text = "Submission Date" wrapping="true"></Text>
+                    </Column>
+                    <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                      <Text text = "Request No" wrapping="true"></Text>
+                    </Column>
+                  </columns>
+                  <items>
+                    <ColumnListItem >
+                      <cells>
+                        <Button text="Reject" visible="{=${AppListModel1>CurrentApprovalLevel} === 0}" press="fnRejPress"></Button> 
+                        <Text text="{AppListModel1>Zbzone}" wrapping="true"></Text>
+                        <Text text="{AppListModel1>ZzoneText}" wrapping="true"></Text>
+                        <Text text="{AppListModel1>Zbbranch}" wrapping="true"></Text>
+                        <Text text="{AppListModel1>ZbranchText}" wrapping="true"></Text>
+                        <Text text="{AppListModel1>CadreCode}" wrapping="true"></Text>
+                        <Text text="{AppListModel1>Designation}" wrapping="true"></Text>
+                        <Text text="{AppListModel1>Pernr}" wrapping="true"></Text>
+                        <Text text="{path:'AppListModel1>Ename'}" wrapping="true"></Text>    
+                        <Text text="{path:'AppListModel1>RequestedOnDate'}" wrapping="true">
+                        </Text>    
+                        <!-- <DatePicker dateValue="{path: 'AppListModel>RequestedOnDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}"
+                        valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy" editable="false"/> -->
+                        <Text text="{path:'AppListModel1> '}" wrapping="true"></Text>
+                      </cells>
+                    </ColumnListItem>
+                  </items>
+                </Table>
+              </ScrollContainer>
+            </Panel>
+        </uxap:ObjectPageSubSection>
+      </uxap:subSections>
+      </uxap:ObjectPageSection>
+      </uxap:sections>  
+    
+      </uxap:ObjectPageLayout>
+        <!-- <footer>
+          <Bar design="Auto">
+            <contentLeft>
+              <Label id="lReqId" text="{}"/>
+            </contentLeft>
+            <contentMiddle />
+            <contentRight>
+              <Button id="btnApp" type="Emphasized" text="Approve" press="fnonApprove" class="sapUiSizeCompact" />
+              <Button id="btnRej" type="Reject" text="Reject" press="fnonReject" enabled="true" class="sapUiSizeCompact" />
+            </contentRight>
+          </Bar>
+        </footer>  -->
+        <footer>
+        <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+            <content>
+              <Label id="lReqId" text="{}"/>
+            </content>
+            <content>
+            <ToolbarSpacer />
+              <Button id="btnApp" type="Emphasized" text="Approve" press="fnonApprove" class="sapUiSizeCompact" />
+              <Button id="btnRej" type="Reject" text="Reject" press="fnonReject" enabled="true" class="sapUiSizeCompact" />
+        </content>
+    </OverflowToolbar>
+</footer>
+      </Page>               
+</mvc:View>

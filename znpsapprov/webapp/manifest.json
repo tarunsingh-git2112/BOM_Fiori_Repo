@@ -1,0 +1,151 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "znpsapprov",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "4cb53f20-a837-47d3-ae58-b63355e7d8ac"
+    },
+    "dataSources": {
+			"mainService": {
+				"uri": "/sap/opu/odata/sap/ZNPS_GW_SUBS_REG_APPROVER_SRV/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			}
+		}
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+				"sap.ui.core": {},
+				"sap.f": {},
+				"sap.suite.ui.generic.template": {},
+				"sap.ui.comp": {},
+				"sap.ui.generic.app": {},
+				"sap.ui.table": {},
+				"sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "znpsapprov.i18n.i18n"
+        }
+      },
+      "": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {}
+			}
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "znpsapprov.view",
+        "async": true,
+        "viewPath": "znpsapprov.view"
+      },
+      "routes": [
+       {
+					"name": "RouteView1",
+					"pattern": ":?query:",
+					"target": [
+						"TargetView1"
+					]
+				},
+				{
+					"name": "npsapprdetails",
+					"pattern": "npsapprdetails/{RequestId}/{Pernr}/{NpsType}",
+					"target": [
+						"npsapprdetails"
+					]
+				},
+				{
+					"name": "npsapprattachdetails",
+					"pattern": "npsapprattachdetails/{RequestId}/{Pernr}/{Name}",
+					"target": [
+						"npsapprattachdetails"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "View1",
+					"viewName": "View1"
+				},
+				"npsapprdetails": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "npsapprdetails",
+					"viewName": "npsapprdetails"
+				},
+				"npsapprattachdetails": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "npsapprattachdetails",
+					"viewName": "npsapprattachdetails"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "znpsapprov.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

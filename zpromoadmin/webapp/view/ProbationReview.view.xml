@@ -1,0 +1,127 @@
+<mvc:View controllerName="zpromoadmin.controller.ProbationReview"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+    >
+
+    <App id="app">
+        <pages>
+            <Page id="page" showNavButton="true" navButtonPress="onNavBack" showHeader="true" title="Probation Application Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <VBox class="sapUiSmallMargin">
+                    <f:SimpleForm id="SimpleFormChange354" editable="true" layout="ResponsiveGridLayout" title="Probation detail" labelSpanXL="6" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                        <f:content>
+                            <Label text="Employee number" />
+                            <Input id="name" editable="false" value="{ProbationRevLocalMDL>/EmployeeId}">
+                            <layoutData>
+                                    <l:GridData span="XL3 L2 M2 S4" />
+                                </layoutData>
+                            </Input>
+                            <Label text="Promotion process date" />
+                            <Input editable="false" value="{
+				                                                    path: 'ProbationRevLocalMDL>/PromStartDate',
+			                	                                    type: 'sap.ui.model.type.Date',
+				                                                    formatOptions: {
+				            	                                    style: 'medium'
+				                                                        }
+		                    	                                    }">
+                                <layoutData>
+                                    <l:GridData span="XL3 L2 M2 S4" />
+                                </layoutData>
+                            </Input>
+                            <Label text="to" labelFor="idInp1">
+                                <layoutData>
+                                    <l:GridData span="XL1 L2 M2 S4" />
+                                </layoutData>
+                            </Label>
+                            <Input id='idInp1' editable="false" value="{
+				                                                    path: 'ProbationRevLocalMDL>/PromEndDate',
+			                	                                    type: 'sap.ui.model.type.Date',
+				                                                    formatOptions: {
+				            	                                    style: 'medium'
+				                                                        }
+		                    	                                    }">
+                                <layoutData>
+                                    <l:GridData span="XL2 L2 M2 S4" />
+                                </layoutData>
+                            </Input>
+                            <Label text="Probation start date" />
+                            <Input editable="false" value="{
+				                                                    path: 'ProbationRevLocalMDL>/ProbStartDate',
+			                	                                    type: 'sap.ui.model.type.Date',
+				                                                    formatOptions: {
+				            	                                    style: 'medium'
+				                                                        }
+		                    	                                    }">
+                                <layoutData>
+                                    <l:GridData span="XL3 L2 M2 S4" />
+                                </layoutData>
+                            </Input>
+                            <!-- <Input value="{City}" /> -->
+                            <Label text="Probation end date" />
+                            <Input editable="false" value="{
+				                                                    path: 'ProbationRevLocalMDL>/ProbEndDate',
+			                	                                    type: 'sap.ui.model.type.Date',
+				                                                    formatOptions: {
+				            	                                    style: 'medium'
+				                                                        }
+		                    	                                    }">
+                                <layoutData>
+                                    <l:GridData span="XL3 L2 M2 S4" />
+                                </layoutData>
+                            </Input>
+                            <Label text="Probation Status" />
+                            <Input editable="false" value="{ProbationRevLocalMDL>/ProbStatusText}">
+                                <layoutData>
+                                    <l:GridData span="XL3 L2 M2 S4" />
+                                </layoutData>
+                            </Input>
+                        </f:content>
+                    </f:SimpleForm>
+                    <f:SimpleForm editable="true" title= "Probation review by supervisor" id="idApprvr1" layout="ColumnLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="1" singleContainerFullSize="false" class="sapUiSizeCompact">
+                        <f:content>
+
+                            <!-- <RadioButtonGroup id="ApprvrRadioGrp" selectedIndex="2"> -->
+
+                            <RadioButton id="idGood" select='goodProbRate' visible="true" text="Good"></RadioButton>
+                            <RadioButton id="idPoor" select='poorProbRate' visible="true" text="Poor"></RadioButton>
+                            <RadioButton id="idAverage" select='averageProbRate' visible="{= ${PromotionReqLocalMDL>/CurrentApproverLevel}==='1'}" text="Average"></RadioButton>
+
+                            <!-- </RadioButtonGroup>  -->
+
+
+                        </f:content>
+                    </f:SimpleForm>
+                    <f:SimpleForm editable="true" title= "Comments" id="idApprvr2">
+                        <f:content>
+                        <VBox>
+                            <TextArea id="idApprvrComments" height="100%" maxLength="80" width="50%" value="" liveChange="handleLiveChange" />
+                            <Button visible="true" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact"/>
+                        </VBox>
+                        </f:content>
+                    </f:SimpleForm>
+                    <!-- <Label text="Comments"/> -->
+
+
+                </VBox>
+                <footer>
+                    <Bar design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <!-- <Button visible="true" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact"/> -->
+                            <!-- <Button visible="true" id="idBtnDownload" type="Default" text="Download" press="onPressDownload" class="sapUiSizeCompact"/> -->
+                            <!-- <Button visible="true" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact"/>  -->
+                        </contentRight>
+                    </Bar>
+                </footer>
+
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>
