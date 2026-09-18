@@ -1,0 +1,17 @@
+{
+    "TileData": [
+        {
+            "header": "Complaint Desk Officer",
+            "icon": "sap-icon://customer-briefing",
+            "Semantic": "LegalComplaint",
+            "Action": "lookup",
+            "group": "legal"
+        },
+        {
+            "header": "Compliance Dept. Declaration",
+            "icon": "sap-icon://write-new-document",
+            "Semantic": "Legal",
+            "Action": "CPLDLDesk"
+        }
+    ]
+}
