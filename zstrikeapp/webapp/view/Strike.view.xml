@@ -1,0 +1,118 @@
+<mvc:View xmlns:uxap="sap.uxap" controllerName="zstrikeapp.controller.Strike" xmlns:smartForm="sap.ui.comp.smartform"
+    xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core"
+    xmlns:smartField="sap.ui.comp.smartfield" displayBlock="true" xmlns="sap.m">
+    <Shell id="shell">
+        <App>
+            <pages>
+                <Page id="page" showNavButton="true" navButtonPress="onPressNavbutton">
+                    <!-- <content /> -->
+                    <uxap:ObjectPageLayout upperCaseAnchorBar="false" showTitleInHeaderContent="true">
+                        <uxap:headerTitle>
+                            <uxap:ObjectPageDynamicHeaderTitle>
+                                <uxap:expandedHeading>
+                                    <Title id="idEmpApptext" text="{i18n>EmployeeName}" class="sapMTextBold" />
+                                </uxap:expandedHeading>
+                                <uxap:expandedContent>
+                                    <HBox>
+                                        <Text text="{i18n>PFNumber}" />
+                                        <Text id="idempAppId" />
+                                    </HBox>
+                                </uxap:expandedContent>
+                                <uxap:snappedContent>
+                                    <Text text="{i18n>EmployeeName}" class="sapMTextBold" />
+                                    <Text id="idEmpApptextsnapped" class="sapMTextBold" />
+                                </uxap:snappedContent>
+                                <!-- <uxap:actions>
+                    <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' press="onPressSwitchUser"></Button>
+                    <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser"></Button>
+                </uxap:actions> -->
+                            </uxap:ObjectPageDynamicHeaderTitle>
+                        </uxap:headerTitle>
+                        <uxap:headerContent>
+                            <FlexBox fitContainer="true" alignItems="Center">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="{i18n>Designation}" />
+                                        <Text id="idDesignation" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="{i18n>BankBranchCode}" />
+                                        <Text id="idBankBranchCode" />
+                                        <Text id="idbranch" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </uxap:headerContent>
+
+                        <uxap:sections>
+                            <uxap:ObjectPageSection title="{i18n>SrikeDetails}" titleUppercase="false">
+                                <uxap:subSections>
+                                    <uxap:ObjectPageSubSection>
+                                        <uxap:blocks>
+                                            <VBox>
+                                                <f:SimpleForm id="SimpleFormChange354" editable="true"
+                                                    layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3"
+                                                    labelSpanM="3" labelSpanS="12" adjustLabelSpan="false"
+                                                    emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0"
+                                                    columnsXL="1" columnsL="1" columnsM="1"
+                                                    singleContainerFullSize="false">
+                                                    <f:content>
+                                                        <Label text="{i18n>StrikeType}" required="true" />
+                                                        <Input id="idStrikeinput" editable="false" />
+                                                        <Label text="{i18n>StartDate}" required="true" />
+                                                        <DatePicker id="idStartDate" valueFormat="dd.MM.yyyy"
+                                                            displayFormat="dd.MM.yyyy" editable="false"
+                                                            change="handleChange" class="sapUiTinyMarginEnd" />
+                                                        <Label text="{i18n>EndDate}" required="true" />
+                                                        <DatePicker id="idEndDate" valueFormat="dd.MM.yyyy"
+                                                            displayFormat="dd.MM.yyyy" editable="false"
+                                                            change="handleChange" class="sapUiTinyMarginEnd" />
+                                                        <Label text="{i18n>UnionName}" />
+                                                        <Input id="idUnioninput" editable="false" />
+                                                        <Label text="{i18n>StrikeParticipate}" />
+                                                        <CheckBox id="idstrikecheck" selected="true" editable="false" />
+                                                        <Label text="{i18n>Praticipation}" />
+                                                        <Select id="idparticipateselect" items="{ParticipateModel>/}"
+                                                            change="handlePartchange">
+                                                            <core:Item key="{ParticipateModel>key}"
+                                                                text="{ParticipateModel>Text}" />
+                                                        </Select>
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                                <FlexBox height="100px" alignItems="Center" justifyContent="Center">
+                                                    <HBox items="{DateModel>/}" id="idHbox" visible="false">
+                                                        <CheckBox text="{DateModel>value}"
+                                                            select="onCheckboxselected" />
+                                                    </HBox>
+                                                </FlexBox>
+                                                <FlexBox>
+                                                    <VBox>
+                                                        <RadioButton id="idCheckBox1"
+                                                            text="I hereby declare that during the period of strike I will remain in Head Quarter." />
+                                                        <RadioButton id="idCheckBox2"
+                                                            text="I hereby declare that during the period of strike I will be Out of Station." />
+                                                    </VBox>
+                                                </FlexBox>
+                                            </VBox>
+                                        </uxap:blocks>
+                                    </uxap:ObjectPageSubSection>
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+                        </uxap:sections>
+                    </uxap:ObjectPageLayout>
+                    <footer>
+                        <OverflowToolbar>
+                            <ToolbarSpacer />
+                            <Button id="idsubmit" text="{i18n>Submit}" type="Accept" icon="sap-icon://sys-enter-2"
+                                press="onAcceptPress" visible="false" />
+                            <Button id="idupdate" text="{i18n>Update}" type="Accept" icon="sap-icon://add-document"
+                                press="onUpdatePress" visible="false" />
+                            <Button id="idcacel" text="{i18n>Cancel}" type="Reject" icon="sap-icon://cancel"
+                                press="onCancelPress" visible="false" />
+                        </OverflowToolbar>
+                    </footer>
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>
