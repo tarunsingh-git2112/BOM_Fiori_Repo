@@ -69,7 +69,7 @@ sap.ui.define(
           iLoginPernr = Number(sLoginUserId.substr(1, sLoginUserId.length));
         }
         else {
-          iLoginPernr = 33343;
+          iLoginPernr = 23456;
           // iLoginPernr = 25464;
           // iLoginPernr = 13226;
         }

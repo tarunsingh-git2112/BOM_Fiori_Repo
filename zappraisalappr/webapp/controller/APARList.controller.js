@@ -75,8 +75,8 @@ sap.ui.define(
                     //  iPernr = 32471;   // Approver non budgetery added by Ram 
                     // iPernr = 24532;
                     // iPernr = 22441;
-                    iPernr = 33343;
-                    // iPernr = 33343;
+                    //iPernr = 33343;
+                     //iPernr = 25153;
                 }
                 that.getView().byId("idExitFull").setVisible(false);
 
@@ -611,14 +611,14 @@ sap.ui.define(
 
                     var RequestId = encodeURIComponent(ReqId);
 
-                    this.getOwnerComponent().getRouter().navTo("APAR", {
+                    this.getView().getModel("oGlobalModel").setProperty("/NavParams",{
                         RequestId: RequestId,
                         Pernr: Pernr,
                         FiscalYearBegda: FiscalYearBegda,
                         FiscalYearEndda: FiscalYearEndda,
                         sLoginAuthority: sLoginAuthority       // to get lgin authority type - reporting/reviewing/accepting to differentiate if 2 authority types have same pernr - 23.06.2023
                     });
-
+                    this.getOwnerComponent().getRouter().navTo("APAR");
                     this.getView().getModel("oGlobalModel").setProperty("/Layout", "TwoColumnsMidExpanded");
                     this.getView().getModel("oGlobalModel").setProperty("/RepList", "Emphasized");
                     this.getView().getModel("oGlobalModel").setProperty("/APAR", "Transparent");
@@ -631,13 +631,13 @@ sap.ui.define(
                     var FiscalYearEndda = Obj.FiscalYearEndda.toJSON().slice(0, FYEndDate.toJSON().indexOf("."));
 
                     var RequestId = encodeURIComponent(ReqId);
-
-                    this.getOwnerComponent().getRouter().navTo("AwardStaff", {
-                        RequestId: RequestId,
+                       this.getView().getModel("oGlobalModel").setProperty("/NavParams",{
+                        RequestId: ReqId,
                         Pernr: Pernr,
                         FiscalYearBegda: FiscalYearBegda,
                         FiscalYearEndda: FiscalYearEndda
                     });
+                    this.getOwnerComponent().getRouter().navTo("AwardStaff")
 
                     this.getView().getModel("oGlobalModel").setProperty("/Layout", "TwoColumnsMidExpanded");
                     this.getView().getModel("oGlobalModel").setProperty("/APAR", "Emphasized");
