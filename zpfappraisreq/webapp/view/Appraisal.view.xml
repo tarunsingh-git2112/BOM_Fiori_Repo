@@ -1,32 +1,33 @@
-<mvc:View
-    controllerName="zpfappraisreq.controller.Appraisal"
-    xmlns:mvc="sap.ui.core.mvc"
-    displayBlock="true"
-    xmlns="sap.m"
-    xmlns:uxap="sap.uxap"
-    xmlns:layout="sap.ui.layout"
-    xmlns:core="sap.ui.core"
-    xmlns:f="sap.ui.layout.form"
-    xmlns:u="sap.ui.unified"
-    xmlns:t="sap.ui.table"
-    xmlns:commons="sap.suite.ui.commons"
-    xmlns:footerbar="sap.ushell.ui.footerbar"
->
-  <App id="app">
+<mvc:View controllerName="zpfappraisreq.controller.Appraisal" xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m" xmlns:uxap="sap.uxap" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form" xmlns:u="sap.ui.unified" xmlns:t="sap.ui.table" xmlns:commons="sap.suite.ui.commons"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+    <App id="app">
         <pages>
-            <Page id="Page" title="Appraisal for Officers"  showHeader="true" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding" busy="{ViewModel>/busyPage}" busyIndicatorDelay="{ViewModel>/delayPage}">
+            <Page id="Page" title="Appraisal for Officers" showHeader="true"
+                class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding" busy="{ViewModel>/busyPage}"
+                busyIndicatorDelay="{ViewModel>/delayPage}">
                 <headerContent>
-                    <Button id="idDownload" text="Download/Preview" type='Transparent' class="sapUiSizeCompact" press="onPressdownload" />
-                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
-                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
-                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                    <Button id="idDownload" text="Download/Preview" type='Transparent' class="sapUiSizeCompact"
+                        press="onPressdownload" />
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen"
+                        tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen"
+                        press="handleExitFullScreen" tooltip="Exit Full Screen Mode"
+                        enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column"
+                        visible="{= ${device>/system/phone} ? true : false }" />
                 </headerContent>
-                <uxap:ObjectPageLayout id="idObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="true" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                <uxap:ObjectPageLayout id="idObjectPageLayout" showTitleInHeaderContent="true"
+                    alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="true"
+                    headerContentPinnable="true" isChildPage="true" enableLazyLoading="false"
+                    navigate="onChangeSection">
                     <uxap:headerTitle>
                         <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
                             <uxap:actions>
-                                <Text id="idAppYear" text="Appraisal Year" wrapping="true"/>
-                                <Button id="idButt" text="{AppraisalYearMDL>/AppYear}" press="handleSelectDialogPress" type="Transparent" />
+                                <Text id="idAppYear" text="Appraisal Year" wrapping="true" />
+                                <Button id="idButt" text="{AppraisalYearMDL>/AppYear}" press="handleSelectDialogPress"
+                                    type="Transparent" />
                             </uxap:actions>
                             <uxap:expandedHeading>
                                 <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
@@ -35,7 +36,8 @@
                             </uxap:expandedHeading>
                             <uxap:snappedHeading>
                                 <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
-                                    <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                    <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center"
+                                        class="sapUiTinyMarginEnd">
                                         <Title id="TitleName1" text="Name: {HeaderMDL>/Name}" wrapping="true" />
                                     </FlexBox>
                                 </FlexBox>
@@ -118,51 +120,46 @@
 
                     <uxap:headerContent>
                         <FlexBox justifyContent="SpaceBetween">
-                            <Text id="idAppYearMob" text="Appraisal Year" wrapping="true" visible="false"/>
-                            <Button id="idButMob" text="{AppraisalYearMDL>/AppYear}" press="handleSelectDialogPress" type="Transparent" visible="false"/>
+                            <Text id="idAppYearMob" text="Appraisal Year" wrapping="true" visible="false" />
+                            <Button id="idButMob" text="{AppraisalYearMDL>/AppYear}" press="handleSelectDialogPress"
+                                type="Transparent" visible="false" />
                         </FlexBox>
                     </uxap:headerContent>
 
                     <uxap:sections>
                         <uxap:ObjectPageSection id="myInformation" title="My Information" titleUppercase="false">
                             <uxap:subSections>
-                                <uxap:ObjectPageSubSection id="OjectPageSubSection1" title="My Information" titleUppercase="false" >
+                                <uxap:ObjectPageSubSection id="OjectPageSubSection1" title="My Information"
+                                    titleUppercase="false">
                                     <VBox>
                                         <Panel>
-                                            <f:SimpleForm
-                                                id="idPersonalInformation"
-                                                title="Personal Information"
-                                                layout="ColumnLayout"
-                                                labelSpanXL="4"
-                                                labelSpanL="3"
-                                                labelSpanM="3"
-                                                labelSpanS="12"
-                                                adjustLabelSpan="true"
-                                                emptySpanXL="0"
-                                                emptySpanL="4"
-                                                emptySpanM="0"
-                                                emptySpanS="0"
-                                                columnsXL="2"
-                                                columnsL="2"
-                                                columnsM="2"
-                                                singleContainerFullSize="true"
-                                                editable="false"
+                                            <f:SimpleForm id="idPersonalInformation" title="Personal Information"
+                                                layout="ColumnLayout" labelSpanXL="4" labelSpanL="3" labelSpanM="3"
+                                                labelSpanS="12" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="4"
+                                                emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2"
+                                                singleContainerFullSize="true" editable="false"
                                                 busy="{ViewModel>/BusyPersonalInfo}"
-                                                busyIndicatorDelay="{ViewModel>/BusyDelayPersonalInfo}"
-                                            >
+                                                busyIndicatorDelay="{ViewModel>/BusyDelayPersonalInfo}">
                                                 <f:content>
                                                     <Label text="Employee Name" />
                                                     <Input value="{PersonalInfoMDL>/Name}" editable="false" />
                                                     <Label text="Zone" />
-                                                    <Input value="{PersonalInfoMDL>/ZoneText} ({PersonalInfoMDL>/ZoneCode})" editable="false" />
+                                                    <Input
+                                                        value="{PersonalInfoMDL>/ZoneText} ({PersonalInfoMDL>/ZoneCode})"
+                                                        editable="false" />
                                                     <Label text="Date of Birth" />
-                                                    <Input value="{path: 'PersonalInfoMDL>/BirthDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" editable="false" />
+                                                    <Input
+                                                        value="{path: 'PersonalInfoMDL>/BirthDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                        editable="false" />
                                                     <Label text="Caste" />
-                                                    <Input value="{PersonalInfoMDL>/CasteText} ({PersonalInfoMDL>/CasteCode})" editable="false" />
+                                                    <Input
+                                                        value="{PersonalInfoMDL>/CasteText} ({PersonalInfoMDL>/CasteCode})"
+                                                        editable="false" />
                                                     <Label text="Ex-Serviceman" />
                                                     <Input value="{PersonalInfoMDL>/ExServiceman}" editable="false" />
                                                     <Label text="Present Designation" />
-                                                    <Input value="{PersonalInfoMDL>/CadreDesignation}" editable="false" />
+                                                    <Input value="{PersonalInfoMDL>/CadreDesignation}"
+                                                        editable="false" />
                                                     <!-- <Label text="Educational Qualification" />
                                                     <Input value="" editable="false" />Scale (Since)
                                                     <Label text="JAIIB Completed" />
@@ -170,21 +167,30 @@
                                                     <!-- <Label text="Working under Reporting Official Since" />
                                                     <Input value="{PersonalInfoMDL>/}" editable="false" /> -->
                                                     <Label text="Joined bank as" />
-                                                    <Input value="{PersonalInfoMDL>/JoinedCadreDesignation} ({PersonalInfoMDL>/JoinedCadreCode})" editable="false" />
+                                                    <Input
+                                                        value="{PersonalInfoMDL>/JoinedCadreDesignation} ({PersonalInfoMDL>/JoinedCadreCode})"
+                                                        editable="false" />
                                                     <!-- <Label text="Disciplinary Action taken" />
                                                     <Input value="" editable="false" /> -->
                                                     <Label text="Branch" />
-                                                    <Input value="{PersonalInfoMDL>/BranchText} ({PersonalInfoMDL>/Branch})" editable="false" />
+                                                    <Input
+                                                        value="{PersonalInfoMDL>/BranchText} ({PersonalInfoMDL>/Branch})"
+                                                        editable="false" />
                                                     <Label text="Department" />
                                                     <Input value="{PersonalInfoMDL>/SubareaText}" editable="false" />
                                                     <Label text="Age (as on 31/03/2022)" />
-                                                    <Input value="{PersonalInfoMDL>/AgeYears} Years and {PersonalInfoMDL>/AgeMonths} Months" editable="false" />
+                                                    <Input
+                                                        value="{PersonalInfoMDL>/AgeYears} Years and {PersonalInfoMDL>/AgeMonths} Months"
+                                                        editable="false" />
                                                     <Label text="Official Email ID" />
                                                     <Input value="{PersonalInfoMDL>/EmailOffcial}" editable="false" />
                                                     <Label text="Physically Handicaped" />
-                                                    <Input value="{PersonalInfoMDL>/PhysicalHandicap}" editable="false" />
+                                                    <Input value="{PersonalInfoMDL>/PhysicalHandicap}"
+                                                        editable="false" />
                                                     <Label text="Scale (Since)" />
-                                                    <Input value="{PersonalInfoMDL>/CadreAbbreviation} ({path: 'PersonalInfoMDL>/DesignationSince', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}})" editable="false" />
+                                                    <Input
+                                                        value="{PersonalInfoMDL>/CadreAbbreviation} ({path: 'PersonalInfoMDL>/DesignationSince', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}})"
+                                                        editable="false" />
                                                     <!-- <Label text="Since" />
                                                     <Input value="" editable="false" /> -->
                                                     <!-- <Label text="Professional Qualification" />
@@ -194,9 +200,13 @@
                                                     <!-- <Label text="Since" />
                                                     <Input value="" editable="false" /> -->
                                                     <Label text="Current Role (Since)" />
-                                                    <Input value="{PersonalInfoMDL>/CurrentAssignmentText} ({path: 'PersonalInfoMDL>/CurrentAssignmentDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}})" editable="false" />
+                                                    <Input
+                                                        value="{PersonalInfoMDL>/CurrentAssignmentText} ({path: 'PersonalInfoMDL>/CurrentAssignmentDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}})"
+                                                        editable="false" />
                                                     <Label text="Joined bank on" />
-                                                    <Input value="{path: 'PersonalInfoMDL>/JoinedDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" editable="false" />
+                                                    <Input
+                                                        value="{path: 'PersonalInfoMDL>/JoinedDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                        editable="false" />
                                                     <!-- <Label text="Since" />
                                                     <Input value="" editable="false" /> -->
                                                     <!-- <Label text="Details of Disciplinary Action" />
@@ -206,19 +216,12 @@
                                         </Panel>
 
                                         <Panel>
-                                            <t:Table
-                                                id="idQualification"
-                                                rows="{QualificationMDL>/}"
-                                                class="sapUiSizeCompact"
-                                                enableSelectAll="false"
-                                                selectionMode="None"
-                                                visibleRowCount="5"
-                                                visibleRowCountMode="Interactive"
+                                            <t:Table id="idQualification" rows="{QualificationMDL>/}"
+                                                class="sapUiSizeCompact" enableSelectAll="false" selectionMode="None"
+                                                visibleRowCount="5" visibleRowCountMode="Interactive"
                                                 busy="{ViewModel>/BusyQualification}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayQualification}"
-                                                enableBusyIndicator="{ViewModel>/BusyQualification}"
-                                                editable="false"
-                                            >
+                                                enableBusyIndicator="{ViewModel>/BusyQualification}" editable="false">
                                                 <t:extension>
                                                     <Title text="Qualification Details" />
                                                     <OverflowToolbar />
@@ -233,25 +236,31 @@
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Completion Year" />
                                                         <t:template>
-                                                            <Text text="{path: 'QualificationMDL>Endda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'QualificationMDL>Endda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="15rem" autoResizable="true">
                                                         <Label text="Course Name" />
                                                         <t:template>
-                                                            <Text text="{QualificationMDL>CourseText} ({QualificationMDL>CourseCode})" wrapping="false" />
+                                                            <Text
+                                                                text="{QualificationMDL>CourseText} ({QualificationMDL>CourseCode})"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="20rem" autoResizable="true">
                                                         <Label text="Specialisation Details" />
                                                         <t:template>
-                                                            <Text text="{QualificationMDL>Specialisation}" wrapping="false" />
+                                                            <Text text="{QualificationMDL>Specialisation}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Institute" />
                                                         <t:template>
-                                                            <Text text="{QualificationMDL>Institute}" wrapping="false" />
+                                                            <Text text="{QualificationMDL>Institute}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                 </t:columns>
@@ -259,19 +268,11 @@
                                         </Panel>
 
                                         <Panel>
-                                            <t:Table 
-                                                id="idPromotion" 
-                                                rows="{PromotionMDL>/}" 
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                selectionMode="None"
-                                                visibleRowCount="5"
-                                                visibleRowCountMode="Interactive"
-                                                busy="{ViewModel>/BusyPromotion}" 
+                                            <t:Table id="idPromotion" rows="{PromotionMDL>/}" class="sapUiSizeCompact"
+                                                enableSelectAll="false" selectionMode="None" visibleRowCount="5"
+                                                visibleRowCountMode="Interactive" busy="{ViewModel>/BusyPromotion}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayPromotion}"
-                                                enableBusyIndicator="{ViewModel>/BusyPromotion}"
-                                                editable="false"
-                                            >
+                                                enableBusyIndicator="{ViewModel>/BusyPromotion}" editable="false">
                                                 <t:extension>
                                                     <Title text="Promotion Details" />
                                                     <OverflowToolbar />
@@ -292,13 +293,17 @@
                                                     <t:Column width="20rem" autoResizable="true">
                                                         <Label text="Cadre" />
                                                         <t:template>
-                                                            <Text text="{PromotionMDL>CadreText} ({PromotionMDL>CadreCode})" wrapping="false" />
+                                                            <Text
+                                                                text="{PromotionMDL>CadreText} ({PromotionMDL>CadreCode})"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="20rem" autoResizable="true">
                                                         <Label text="Effective Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'PromotionMDL>EffectiveDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'PromotionMDL>EffectiveDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                 </t:columns>
@@ -306,19 +311,11 @@
                                         </Panel>
 
                                         <Panel>
-                                            <t:Table
-                                                id="idTransfer"
-                                                rows="{TransferMDL>/}"
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                selectionMode="None"
-                                                visibleRowCount="5"
-                                                visibleRowCountMode="Interactive"
-                                                busy="{ViewModel>/BusyTransfer}"
+                                            <t:Table id="idTransfer" rows="{TransferMDL>/}" class="sapUiSizeCompact"
+                                                enableSelectAll="false" selectionMode="None" visibleRowCount="5"
+                                                visibleRowCountMode="Interactive" busy="{ViewModel>/BusyTransfer}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayTransfer}"
-                                                enableBusyIndicator="{ViewModel>/BusyTransfer}"
-                                                editable="false"
-                                            >
+                                                enableBusyIndicator="{ViewModel>/BusyTransfer}" editable="false">
                                                 <t:extension>
                                                     <Title text="Longest Tenure in FY" />
                                                     <OverflowToolbar />
@@ -333,19 +330,25 @@
                                                     <t:Column width="20rem" autoResizable="true">
                                                         <Label text="Position" />
                                                         <t:template>
-                                                            <Text text="{TransferMDL>PositionText} ({TransferMDL>PositionCode})" wrapping="false" />
+                                                            <Text
+                                                                text="{TransferMDL>PositionText} ({TransferMDL>PositionCode})"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Scale" />
                                                         <t:template>
-                                                            <Text text="{TransferMDL>CadreText} ({TransferMDL>CadreCode})" wrapping="false" />
+                                                            <Text
+                                                                text="{TransferMDL>CadreText} ({TransferMDL>CadreCode})"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="15rem" autoResizable="true">
                                                         <Label text="Branch" />
                                                         <t:template>
-                                                            <Text text="{TransferMDL>BranchText} ({TransferMDL>BranchCode})" wrapping="false" />
+                                                            <Text
+                                                                text="{TransferMDL>BranchText} ({TransferMDL>BranchCode})"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <!-- <t:Column width="10rem" autoResizable="true">
@@ -357,7 +360,9 @@
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Effective Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'TransferMDL>TransferDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'TransferMDL>TransferDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                 </t:columns>
@@ -365,19 +370,12 @@
                                         </Panel>
 
                                         <Panel>
-                                            <t:Table 
-                                                id="idTraining" 
-                                                rows="{TrainingDetailsMDL>/}" 
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                selectionMode="None"
-                                                visibleRowCount="5"
-                                                visibleRowCountMode="Interactive"
-                                                busy="{ViewModel>/BusyTraining}" 
+                                            <t:Table id="idTraining" rows="{TrainingDetailsMDL>/}"
+                                                class="sapUiSizeCompact" enableSelectAll="false" selectionMode="None"
+                                                visibleRowCount="5" visibleRowCountMode="Interactive"
+                                                busy="{ViewModel>/BusyTraining}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayTraining}"
-                                                enableBusyIndicator="{ViewModel>/BusyTraining}"
-                                                editable="false"
-                                            >
+                                                enableBusyIndicator="{ViewModel>/BusyTraining}" editable="false">
                                                 <t:extension>
                                                     <Title text="Training Details" />
                                                     <OverflowToolbar />
@@ -392,7 +390,8 @@
                                                     <t:Column width="20rem" autoResizable="true">
                                                         <Label text="Course Name" />
                                                         <t:template>
-                                                            <Text text="{TrainingDetailsMDL>CourseName}" wrapping="true" />
+                                                            <Text text="{TrainingDetailsMDL>CourseName}"
+                                                                wrapping="true" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
@@ -404,7 +403,8 @@
                                                     <t:Column width="20rem" autoResizable="true">
                                                         <Label text="Institute" />
                                                         <t:template>
-                                                            <Text text="{TrainingDetailsMDL>Institute}" wrapping="true" />
+                                                            <Text text="{TrainingDetailsMDL>Institute}"
+                                                                wrapping="true" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
@@ -459,71 +459,60 @@
                                             </t:Table>
                                         </Panel> -->
 
-                                         <Panel>
-    <t:Table
-        id="idTrainingNeedInformation"
-        rows="{TrainingNeedMDL>/}"
-        class="sapUiSizeCompact"
-        enableSelectAll="false"
-        selectionMode="None"
-        visibleRowCount="6"
-        visibleRowCountMode="Interactive"
-        busy="{ViewModel>/BusyTrainingNeed}"
-        busyIndicatorDelay="{ViewModel>/BusyDelayTrainingNeed}"
-        enableBusyIndicator="{ViewModel>/BusyTrainingNeed}"
-        editable="false"
-    >
-        <t:extension>
-            <OverflowToolbar>
-                <Title text="Training Need" />
-                <content>
-                    <ToolbarSpacer />
-                </content>
-            </OverflowToolbar>
-        </t:extension>
-        <t:columns>
-            
-            <t:Column width="20rem" autoResizable="true">
-                <Label text="Training Category" />
-                <t:template>
-                    <Input type="Text" value="{TrainingNeedMDL>Category}" editable="false" showValueHelp="true" valueHelpOnly="true" width="100%" />
-                </t:template>
-            </t:Column>
+                                        <Panel>
+                                            <t:Table id="idTrainingNeedInformation" rows="{TrainingNeedMDL>/}"
+                                                class="sapUiSizeCompact" enableSelectAll="false" selectionMode="None"
+                                                visibleRowCount="6" visibleRowCountMode="Interactive"
+                                                busy="{ViewModel>/BusyTrainingNeed}"
+                                                busyIndicatorDelay="{ViewModel>/BusyDelayTrainingNeed}"
+                                                enableBusyIndicator="{ViewModel>/BusyTrainingNeed}" editable="false">
+                                                <t:extension>
+                                                    <OverflowToolbar>
+                                                        <Title text="Training Need" />
+                                                        <content>
+                                                            <ToolbarSpacer />
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </t:extension>
+                                                <t:columns>
 
-            
-            <t:Column width="20rem" autoResizable="true">
-                <Label text="Training Sub Category" />
-                <t:template>
-                    <Input type="Text" value="{TrainingNeedMDL>SubCategory}" editable="false" showValueHelp="true" valueHelpOnly="true" width="100%" />
-                </t:template>
-            </t:Column>
+                                                    <t:Column width="20rem" autoResizable="true">
+                                                        <Label text="Training Category" />
+                                                        <t:template>
+                                                            <Input type="Text" value="{TrainingNeedMDL>Category}"
+                                                                editable="false" showValueHelp="true"
+                                                                valueHelpOnly="true" width="100%" />
+                                                        </t:template>
+                                                    </t:Column>
 
-           
-            <!-- <t:Column width="40%" autoResizable="true">
+
+                                                    <t:Column width="20rem" autoResizable="true">
+                                                        <Label text="Training Sub Category" />
+                                                        <t:template>
+                                                            <Input type="Text" value="{TrainingNeedMDL>SubCategory}"
+                                                                editable="false" showValueHelp="true"
+                                                                valueHelpOnly="true" width="100%" />
+                                                        </t:template>
+                                                    </t:Column>
+
+
+                                                    <!-- <t:Column width="40%" autoResizable="true">
                 <Label text="Recommendation" />
                 <t:template>
                     <Input type="Text" value="{TrainingNeedMDL>Suggestion}" editable="false" showValueHelp="false" width="100%" />
                 </t:template>
             </t:Column> -->
-        </t:columns>
-    </t:Table>
-</Panel>
-                                        
+                                                </t:columns>
+                                            </t:Table>
+                                        </Panel>
+
 
                                         <Panel>
-                                            <t:Table 
-                                                id="idHealth" 
-                                                rows="{HealthMDL>/}" 
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                selectionMode="None"
-                                                visibleRowCount="5"
-                                                visibleRowCountMode="Interactive" 
-                                                busy="{ViewModel>/BusyHealth}" 
+                                            <t:Table id="idHealth" rows="{HealthMDL>/}" class="sapUiSizeCompact"
+                                                enableSelectAll="false" selectionMode="None" visibleRowCount="5"
+                                                visibleRowCountMode="Interactive" busy="{ViewModel>/BusyHealth}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayHealth}"
-                                                enableBusyIndicator="{ViewModel>/BusyHealth}"
-                                                editable="false"
-                                            >
+                                                enableBusyIndicator="{ViewModel>/BusyHealth}" editable="false">
                                                 <t:extension>
                                                     <Title text="Health Details" />
                                                     <OverflowToolbar />
@@ -538,13 +527,17 @@
                                                     <t:Column width="30rem" autoResizable="true">
                                                         <Label text="Decription" />
                                                         <t:template>
-                                                            <Text text="{HealthMDL>SubtypeText} - {HealthMDL>ResultText}" wrapping="false" />
+                                                            <Text
+                                                                text="{HealthMDL>SubtypeText} - {HealthMDL>ResultText}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
-                                                     <t:Column width="15rem" autoResizable="true">
+                                                    <t:Column width="15rem" autoResizable="true">
                                                         <Label text="Examination Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'HealthMDL>ExaminationDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'HealthMDL>ExaminationDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                 </t:columns>
@@ -552,28 +545,21 @@
                                         </Panel>
 
                                         <Panel>
-                                            <t:Table 
-                                                id="idLeave" 
-                                                rows="{LeaveMDL>/}" 
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                selectionMode="None"
-                                                visibleRowCount="5"
-                                                visibleRowCountMode="Interactive"
-                                                busy="{ViewModel>/BusyLeave}" 
+                                            <t:Table id="idLeave" rows="{LeaveMDL>/}" class="sapUiSizeCompact"
+                                                enableSelectAll="false" selectionMode="None" visibleRowCount="5"
+                                                visibleRowCountMode="Interactive" busy="{ViewModel>/BusyLeave}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayLeave}"
-                                                enableBusyIndicator="{ViewModel>/BusyLeave}"
-                                                editable="false"
-                                            >
+                                                enableBusyIndicator="{ViewModel>/BusyLeave}" editable="false">
                                                 <t:extension>
-                                                    <Title text="Leave Details"/>
+                                                    <Title text="Leave Details" />
                                                     <OverflowToolbar />
                                                 </t:extension>
                                                 <t:columns>
                                                     <t:Column width="20rem" autoResizable="true">
                                                         <Label text="Leave Type" />
                                                         <t:template>
-                                                            <Text text="{LeaveMDL>AbsenceQuotaTypeText}" wrapping="false" />
+                                                            <Text text="{LeaveMDL>AbsenceQuotaTypeText}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
@@ -593,19 +579,12 @@
                                         </Panel>
 
                                         <Panel>
-                                            <t:Table
-                                                id="idDisciplinary"
-                                                rows="{DisciplinaryMDL>/}"
-                                                class="sapUiSizeCompact"
-                                                enableSelectAll="false" 
-                                                selectionMode="None"
-                                                visibleRowCount="5"
-                                                visibleRowCountMode="Interactive"
+                                            <t:Table id="idDisciplinary" rows="{DisciplinaryMDL>/}"
+                                                class="sapUiSizeCompact" enableSelectAll="false" selectionMode="None"
+                                                visibleRowCount="5" visibleRowCountMode="Interactive"
                                                 busy="{ViewModel>/BusyDisciplinary}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayDisciplinary}"
-                                                enableBusyIndicator="{ViewModel>/BusyDisciplinary}"
-                                                editable="false"
-                                            >
+                                                enableBusyIndicator="{ViewModel>/BusyDisciplinary}" editable="false">
                                                 <t:extension>
                                                     <Title text="Disciplinary Action" />
                                                     <OverflowToolbar />
@@ -620,25 +599,31 @@
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="CVO Perception" />
                                                         <t:template>
-                                                            <Text text="{DisciplinaryMDL>CVOPerception}" wrapping="false" />
+                                                            <Text text="{DisciplinaryMDL>CVOPerception}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="15rem" autoResizable="true">
                                                         <Label text="Chargesheet / Memorandum Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'DisciplinaryMDL>MemorandumDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'DisciplinaryMDL>MemorandumDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="15rem" autoResizable="true">
                                                         <Label text="Case Status" />
                                                         <t:template>
-                                                            <Text text="{DisciplinaryMDL>CaseStatus}" wrapping="false" />
+                                                            <Text text="{DisciplinaryMDL>CaseStatus}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Final Order Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'DisciplinaryMDL>FinalOrderDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'DisciplinaryMDL>FinalOrderDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                 </t:columns>
@@ -652,21 +637,15 @@
                         <uxap:ObjectPageSection id="budgetary" title="Budgetary" showTitle="true" visible="false">
                             <uxap:subSections>
 
-                                <uxap:ObjectPageSubSection id="idKRABUD" title="KRA" > 
+                                <uxap:ObjectPageSubSection id="idKRABUD" title="KRA">
                                     <VBox>
                                         <Panel visible="{ViewModel>/TableVisibility/KRAforBo}">
-                                            <t:Table 
-                                                id="idKRABo" 
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                selectionMode="None"
-                                                visibleRowCount="10"
-                                                visibleRowCountMode="Interactive"
-                                                busy="{ViewModel>/BusyKRABo}" 
+                                            <t:Table id="idKRABo" class="sapUiSizeCompact" enableSelectAll="false"
+                                                selectionMode="None" visibleRowCount="10"
+                                                visibleRowCountMode="Interactive" busy="{ViewModel>/BusyKRABo}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayKRABo}"
                                                 enableBusyIndicator="{ViewModel>/BusyKRABo}"
-                                                rowSelectionChange="expandCollapseSelection" 
-                                            >
+                                                rowSelectionChange="expandCollapseSelection">
                                                 <t:extension>
                                                     <!-- <Title text="KRA for BO (50)" /> -->
                                                     <OverflowToolbar />
@@ -686,7 +665,8 @@
                                                     </t:Column>
 
                                                     <t:Column width="25rem" autoResizable="true">
-                                                        <Label text="Sub Parameters" visible="{ViewModel>/ShowSubParameter}"/>
+                                                        <Label text="Sub Parameters"
+                                                            visible="{ViewModel>/ShowSubParameter}" />
                                                         <t:template>
                                                             <Text text="{SubParameterDesc}" wrapping="false" />
                                                         </t:template>
@@ -697,7 +677,7 @@
                                                         <t:template>
                                                             <Text text="{MaxMarks}" wrapping="false" />
                                                         </t:template>
-                                                    </t:Column>                                                   
+                                                    </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Branch" />
                                                         <t:template>
@@ -707,19 +687,24 @@
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Job Role" />
                                                         <t:template>
-                                                            <Text text="{JobRoleText} ({JobRoleCode})" wrapping="false" />
+                                                            <Text text="{JobRoleText} ({JobRoleCode})"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Start Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'JobRoleBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'JobRoleBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="End Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'JobRoleEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'JobRoleEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
@@ -754,25 +739,17 @@
                                                     </t:Column>
                                                 </t:columns>
                                             </t:Table>
-                                          </Panel>
+                                        </Panel>
 
-                                          
-                                    <!-- Added on 30-04-2026 by Ram -->
-                                     <Panel visible="{ViewModel>/TableVisibility/KRAforBo2}">
-                                            <t:Table 
-                                                id="idKRABo2" 
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                enableGrouping="true"
-                                                groupBy="idKRAParameterColumn"
-                                                selectionMode="None"
-                                                visibleRowCount="{ViewModel>/NonBudKRATableLength}"
-                                                visibleRowCountMode="Interactive"
-                                                busy="{ViewModel>/BusyKRABo}" 
+
+                                        <!-- Added on 30-04-2026 by Ram -->
+                                        <Panel visible="{ViewModel>/TableVisibility/KRAforBo2}">
+                                            <t:Table id="idKRABo2" class="sapUiSizeCompact" enableSelectAll="false"
+                                                enableGrouping="true" groupBy="idKRAParameterColumn"
+                                                selectionMode="None" visibleRowCount="{ViewModel>/NonBudKRATableLength}"
+                                                visibleRowCountMode="Interactive" busy="{ViewModel>/BusyKRABo}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayKRABo}"
-                                                enableBusyIndicator="{ViewModel>/BusyKRABo}"
-                                                rows = "{KRAForZoHoMDL>/}"
-                                            >
+                                                enableBusyIndicator="{ViewModel>/BusyKRABo}" rows="{KRAForZoHoMDL>/}">
                                                 <t:extension>
                                                     <!-- <Title text="KRA for ZO / HO (30)" /> -->
                                                     <OverflowToolbar />
@@ -788,14 +765,17 @@
                                                     <t:Column width="35rem" autoResizable="true">
                                                         <Label text="Parameters" />
                                                         <t:template>
-                                                            <Text text="{KRAForZoHoMDL>ParameterDescription}" wrapping="false" />
+                                                            <Text text="{KRAForZoHoMDL>ParameterDescription}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
 
-                                                     <t:Column width="35rem" autoResizable="true">
-                                                        <Label text="Sub Parameters" visible="{ViewModel>/ShowSubParameter}" />
+                                                    <t:Column width="35rem" autoResizable="true">
+                                                        <Label text="Sub Parameters"
+                                                            visible="{ViewModel>/ShowSubParameter}" />
                                                         <t:template>
-                                                            <Text text="{KRAForZoHoMDL>SubParameterDesc}" wrapping="false" />
+                                                            <Text text="{KRAForZoHoMDL>SubParameterDesc}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
 
@@ -814,13 +794,17 @@
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Branch Start Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'KRAForZoHoMDL>BranchBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'KRAForZoHoMDL>BranchBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Branch End Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'KRAForZoHoMDL>BranchEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'KRAForZoHoMDL>BranchEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
@@ -832,34 +816,29 @@
                                                     <t:Column width="10rem" autoResizable="true" visible="false">
                                                         <Label text="Marks Allotted" />
                                                         <t:template>
-                                                            <Text text="{KRAForZoHoMDL>MarksAlloted}" wrapping="false" />
+                                                            <Text text="{KRAForZoHoMDL>MarksAlloted}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                 </t:columns>
                                             </t:Table>
                                         </Panel>
 
-                                    <!-- end -->
+                                        <!-- end -->
 
-                                     
+
                                     </VBox>
                                 </uxap:ObjectPageSubSection>
 
-                                <uxap:ObjectPageSubSection id="idBusinessDimensionBUD"  title="Business Dimensions"> 
+                                <uxap:ObjectPageSubSection id="idBusinessDimensionBUD" title="Business Dimensions">
                                     <VBox>
-                                        <Panel visible="{ViewModel>/TableVisibility/KRAforZmBm}" >
-                                            <t:Table 
-                                                id="idKRAZmBm" 
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                selectionMode="None"
-                                                visibleRowCount="10"
-                                                visibleRowCountMode="Interactive"
-                                                busy="{ViewModel>/BusyKRAZmBm}" 
+                                        <Panel visible="{ViewModel>/TableVisibility/KRAforZmBm}">
+                                            <t:Table id="idKRAZmBm" class="sapUiSizeCompact" enableSelectAll="false"
+                                                selectionMode="None" visibleRowCount="10"
+                                                visibleRowCountMode="Interactive" busy="{ViewModel>/BusyKRAZmBm}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayKRAZmBm}"
                                                 enableBusyIndicator="{ViewModel>/BusyKRAZmBm}"
-                                                rowSelectionChange="expandCollapseSelection"  
-                                                >
+                                                rowSelectionChange="expandCollapseSelection">
                                                 <t:extension>
                                                     <!-- <Title text="KRA for ZM / BM (80)" /> -->
                                                     <OverflowToolbar />
@@ -878,7 +857,7 @@
                                                         </t:template>
                                                     </t:Column>
 
-                                                     <t:Column width="25rem" autoResizable="true">
+                                                    <t:Column width="25rem" autoResizable="true">
                                                         <Label text="Sub Parameters" />
                                                         <t:template>
                                                             <Text text="{SubParameterDesc}" wrapping="false" />
@@ -889,9 +868,10 @@
                                                         <Label text="Max Marks" />
                                                         <t:template>
                                                             <!-- <Text text="{MaxMarks}" wrapping="false" /> -->
-                                                            <Text text="{= (${ParameterCode} === 'GVSCHM' || ${ParameterCode} === 'DCP') ? '' : ${MaxMarks} }"/>
+                                                            <Text
+                                                                text="{= (${ParameterCode} === 'GVSCHM' || ${ParameterCode} === 'DCP') ? '' : ${MaxMarks} }" />
                                                         </t:template>
-                                                    </t:Column>                                                   
+                                                    </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Branch" />
                                                         <t:template>
@@ -901,19 +881,24 @@
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Job Role" />
                                                         <t:template>
-                                                            <Text text="{JobRoleText} ({JobRoleCode})" wrapping="false" />
+                                                            <Text text="{JobRoleText} ({JobRoleCode})"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Start Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'JobRoleBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'JobRoleBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="End Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'JobRoleEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'JobRoleEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
@@ -934,7 +919,7 @@
                                                             <Text text="{Actual}" wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
-                                                    <t:Column width="10rem" autoResizable="true" >
+                                                    <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Achievement %" />
                                                         <t:template>
                                                             <Text text="{Achievement}" wrapping="false" />
@@ -944,7 +929,8 @@
                                                         <Label text="Marks Alloted" />
                                                         <t:template>
                                                             <!-- <Text text="{MarksAlloted}" wrapping="false" /> -->
-                                                            <Text text="{= (${ParameterCode} === 'GVSCHM' || ${ParameterCode} === 'DCP') ? '' : ${MarksAlloted} }"/>
+                                                            <Text
+                                                                text="{= (${ParameterCode} === 'GVSCHM' || ${ParameterCode} === 'DCP') ? '' : ${MarksAlloted} }" />
                                                         </t:template>
                                                     </t:Column>
                                                 </t:columns>
@@ -952,18 +938,13 @@
                                         </Panel>
 
                                         <Panel visible="{ViewModel>/TableVisibility/BusinessDimforBo}">
-                                            <t:Table
-                                                id="idBusinessDimensionBo" 
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                selectionMode="None"
+                                            <t:Table id="idBusinessDimensionBo" class="sapUiSizeCompact"
+                                                enableSelectAll="false" selectionMode="None"
                                                 visibleRowCount="{ViewModel>/BusinessDimBoTableLength}"
-                                                visibleRowCountMode="Interactive"
-                                                busy="{ViewModel>/BusyBusinessDimBo}" 
+                                                visibleRowCountMode="Interactive" busy="{ViewModel>/BusyBusinessDimBo}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayBusinessDimBo}"
                                                 enableBusyIndicator="{ViewModel>/BusyBusinessDimBo}"
-                                                rows="{BusinessDimForBoMDL>/}" 
-                                            >
+                                                rows="{BusinessDimForBoMDL>/}">
                                                 <t:extension>
                                                     <!-- <Title text="Business Dimension for BO (30)" /> -->
                                                     <OverflowToolbar />
@@ -978,75 +959,81 @@
                                                     <t:Column width="20%" autoResizable="true">
                                                         <Label text="Parameters" />
                                                         <t:template>
-                                                            <Text text="{BusinessDimForBoMDL>ParameterDescription}" wrapping="false" />
+                                                            <Text text="{BusinessDimForBoMDL>ParameterDescription}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
 
-                                                       <t:Column width="20%" autoResizable="true">
+                                                    <t:Column width="20%" autoResizable="true">
                                                         <Label text="Sub Parameters" />
                                                         <t:template>
-                                                            <Text text="{BusinessDimForBoMDL>SubParameterDesc}" wrapping="false" />
+                                                            <Text text="{BusinessDimForBoMDL>SubParameterDesc}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
 
                                                     <t:Column width="15%" autoResizable="true">
                                                         <Label text="Branch Text" />
                                                         <t:template>
-                                                            <Text text="{BusinessDimForBoMDL>BranchText}" wrapping="false" />
+                                                            <Text text="{BusinessDimForBoMDL>BranchText}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="15%" autoResizable="true">
                                                         <Label text="Branch Code" />
                                                         <t:template>
-                                                            <Text text="{BusinessDimForBoMDL>BranchCode}" wrapping="false" />
+                                                            <Text text="{BusinessDimForBoMDL>BranchCode}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10%" autoResizable="true">
                                                         <Label text="Branch Start Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'BusinessDimForBoMDL>BranchBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'BusinessDimForBoMDL>BranchBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10%" autoResizable="true">
                                                         <Label text="Branch End Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'BusinessDimForBoMDL>BranchEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'BusinessDimForBoMDL>BranchEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10%" autoResizable="true">
                                                         <Label text="Max. Marks" />
                                                         <t:template>
-                                                            <Text text="{BusinessDimForBoMDL>MaxMarks}" wrapping="false" />
+                                                            <Text text="{BusinessDimForBoMDL>MaxMarks}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="20%" autoResizable="true">
                                                         <Label text="Marks Alloted" />
                                                         <t:template>
-                                                            <Text text="{BusinessDimForBoMDL>MarksAlloted}" wrapping="false" /> 
+                                                            <Text text="{BusinessDimForBoMDL>MarksAlloted}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                 </t:columns>
                                             </t:Table>
                                         </Panel>
-            
+
                                     </VBox>
                                 </uxap:ObjectPageSubSection>
 
-                                <uxap:ObjectPageSubSection id="idManagerialDimensionBUD" title="Managerial Dimension" >
+                                <uxap:ObjectPageSubSection id="idManagerialDimensionBUD" title="Managerial Dimension">
                                     <VBox>
                                         <Panel visible="{ViewModel>/TableVisibility/ManagerialDimforZmBmBo}">
-                                            <t:Table 
-                                                id="idManagerialDimensionZmBmBo" 
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                selectionMode="None"
+                                            <t:Table id="idManagerialDimensionZmBmBo" class="sapUiSizeCompact"
+                                                enableSelectAll="false" selectionMode="None"
                                                 visibleRowCount="{ViewModel>/ManagerialDimZmBmBoTableLength}"
                                                 visibleRowCountMode="Interactive"
-                                                busy="{ViewModel>/BusyManagerialDimZmBmBo}" 
+                                                busy="{ViewModel>/BusyManagerialDimZmBmBo}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayManagerialDimZmBmBo}"
                                                 enableBusyIndicator="{ViewModel>/BusyManagerialDimZmBmBo}"
-                                                rows="{ManagerialDimForZmBmBoMDL>/}"
-                                            >
+                                                rows="{ManagerialDimForZmBmBoMDL>/}">
                                                 <t:extension>
                                                     <!-- <Title text="Managerial Dimension for ZM / BM / BO (20)" /> -->
                                                     <OverflowToolbar />
@@ -1061,43 +1048,53 @@
                                                     <t:Column width="35rem" autoResizable="true">
                                                         <Label text="Various Attributes" />
                                                         <t:template>
-                                                            <Text text="{ManagerialDimForZmBmBoMDL>ParameterDescription}" wrapping="false" />
+                                                            <Text
+                                                                text="{ManagerialDimForZmBmBoMDL>ParameterDescription}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
-                                                     <t:Column width="15rem" autoResizable="true">
+                                                    <t:Column width="15rem" autoResizable="true">
                                                         <Label text="Branch Text" />
                                                         <t:template>
-                                                            <Text text="{ManagerialDimForZmBmBoMDL>BranchText}" wrapping="false" />
+                                                            <Text text="{ManagerialDimForZmBmBoMDL>BranchText}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
-                                                     <t:Column width="15rem" autoResizable="true">
+                                                    <t:Column width="15rem" autoResizable="true">
                                                         <Label text="Branch Code" />
                                                         <t:template>
-                                                            <Text text="{ManagerialDimForZmBmBoMDL>BranchCode}" wrapping="false" />
+                                                            <Text text="{ManagerialDimForZmBmBoMDL>BranchCode}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Branch Start Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'ManagerialDimForZmBmBoMDL>BranchBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'ManagerialDimForZmBmBoMDL>BranchBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Branch Start End" />
                                                         <t:template>
-                                                            <Text text="{path: 'ManagerialDimForZmBmBoMDL>BranchEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'ManagerialDimForZmBmBoMDL>BranchEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Maximum Marks" />
                                                         <t:template>
-                                                            <Text text="{ManagerialDimForZmBmBoMDL>MaxMarks}" wrapping="false" />
+                                                            <Text text="{ManagerialDimForZmBmBoMDL>MaxMarks}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true" visible="false">
                                                         <Label text="Marks Achieved" />
                                                         <t:template>
-                                                            <Text text="{ManagerialDimForZmBmBoMDL>MarksAlloted}" wrapping="false" />
+                                                            <Text text="{ManagerialDimForZmBmBoMDL>MarksAlloted}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                 </t:columns>
@@ -1108,25 +1105,20 @@
                             </uxap:subSections>
                         </uxap:ObjectPageSection>
 
-                         <uxap:ObjectPageSection id="nonBudgetary" title="Non-Budgetary" showTitle="true" visible="false">
+                        <uxap:ObjectPageSection id="nonBudgetary" title="Non-Budgetary" showTitle="true"
+                            visible="false">
                             <uxap:subSections>
 
-                                <uxap:ObjectPageSubSection id="idKRANBUD" title="KRA" > 
+                                <uxap:ObjectPageSubSection id="idKRANBUD" title="KRA">
                                     <VBox>
-                                         <!-- Added by ram on 08-05-2026 -->
-                                           <Panel visible="{ViewModel>/TableVisibility/KRAforBo}">
-                                            <t:Table 
-                                                id="idKRABo3" 
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                selectionMode="None"
-                                                visibleRowCount="10"
-                                                visibleRowCountMode="Interactive"
-                                                busy="{ViewModel>/BusyKRABo}" 
+                                        <!-- Added by ram on 08-05-2026 -->
+                                        <Panel visible="{ViewModel>/TableVisibility/KRAforBo}">
+                                            <t:Table id="idKRABo3" class="sapUiSizeCompact kraTableGrid"
+                                                enableSelectAll="false" selectionMode="None" visibleRowCount="10"
+                                                visibleRowCountMode="Interactive" busy="{ViewModel>/BusyKRABo}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayKRABo}"
                                                 enableBusyIndicator="{ViewModel>/BusyKRABo}"
-                                                rowSelectionChange="expandCollapseSelection" 
-                                            >
+                                                rowSelectionChange="expandCollapseSelection">
                                                 <t:extension>
                                                     <!-- <Title text="KRA for BO (50)" /> -->
                                                     <OverflowToolbar />
@@ -1146,7 +1138,8 @@
                                                     </t:Column>
 
                                                     <t:Column width="25rem" autoResizable="true">
-                                                        <Label text="Sub Parameters" visible="{ViewModel>/ShowSubParameter}"/>
+                                                        <Label text="Sub Parameters"
+                                                            visible="{ViewModel>/ShowSubParameter}" />
                                                         <t:template>
                                                             <Text text="{SubParameterDesc}" wrapping="false" />
                                                         </t:template>
@@ -1156,9 +1149,10 @@
                                                         <Label text="Max Marks" />
                                                         <t:template>
                                                             <!-- <Text text="{MaxMarks}" wrapping="false" /> -->
-                                                            <Text text="{= (${ParameterCode} === 'GVSCHM' || ${ParameterCode} === 'DCP' || ${ParameterCode} === 'DEPO') ? '' : ${MaxMarks} }"/>
+                                                            <Text
+                                                                text="{= (${ParameterCode} === 'GVSCHM' || ${ParameterCode} === 'DCP' || ${ParameterCode} === 'DEPO') ? '' : ${MaxMarks} }" />
                                                         </t:template>
-                                                    </t:Column>                                                   
+                                                    </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Branch" />
                                                         <t:template>
@@ -1168,19 +1162,24 @@
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Job Role" />
                                                         <t:template>
-                                                            <Text text="{JobRoleText} ({JobRoleCode})" wrapping="false" />
+                                                            <Text text="{JobRoleText} ({JobRoleCode})"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Start Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'JobRoleBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'JobRoleBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="End Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'JobRoleEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'JobRoleEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
@@ -1211,31 +1210,24 @@
                                                         <Label text="Marks Alloted" />
                                                         <t:template>
                                                             <!-- <Text text="{MarksAlloted}" wrapping="false" /> -->
-                                                            <Text text="{= (${ParameterCode} === 'GVSCHM' || ${ParameterCode} === 'DCP' || ${ParameterCode} === 'DEPO') ? '' : ${MarksAlloted} }"/>
+                                                            <Text
+                                                                text="{= (${ParameterCode} === 'GVSCHM' || ${ParameterCode} === 'DCP' || ${ParameterCode} === 'DEPO') ? '' : ${MarksAlloted} }" />
                                                         </t:template>
                                                     </t:Column>
                                                 </t:columns>
                                             </t:Table>
-                                          </Panel>
+                                        </Panel>
 
 
-                                         <!-- End -->
+                                        <!-- End -->
 
                                         <Panel visible="{ViewModel>/TableVisibility/KRAforZoHo}">
-                                            <t:Table 
-                                                id="idKRAZoHo" 
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                enableGrouping="true"
-                                                groupBy="idKRAParameterColumn"
-                                                selectionMode="None"
-                                                visibleRowCount="{ViewModel>/NonBudKRATableLength}"
-                                                visibleRowCountMode="Interactive"
-                                                busy="{ViewModel>/BusyKRAZoHo}" 
+                                            <t:Table id="idKRAZoHo" class="sapUiSizeCompact" enableSelectAll="false"
+                                                enableGrouping="true" groupBy="idKRAParameterColumn"
+                                                selectionMode="None" visibleRowCount="{ViewModel>/NonBudKRATableLength}"
+                                                visibleRowCountMode="Interactive" busy="{ViewModel>/BusyKRAZoHo}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayKRAZoHo}"
-                                                enableBusyIndicator="{ViewModel>/BusyKRAZoHo}"
-                                                rows = "{KRAForZoHoMDL>/}"
-                                            >
+                                                enableBusyIndicator="{ViewModel>/BusyKRAZoHo}" rows="{KRAForZoHoMDL>/}">
                                                 <t:extension>
                                                     <!-- <Title text="KRA for ZO / HO (30)" /> -->
                                                     <OverflowToolbar />
@@ -1251,14 +1243,17 @@
                                                     <t:Column width="35rem" autoResizable="true">
                                                         <Label text="Parameters" />
                                                         <t:template>
-                                                            <Text text="{KRAForZoHoMDL>ParameterDescription}" wrapping="false" />
+                                                            <Text text="{KRAForZoHoMDL>ParameterDescription}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
 
-                                                     <t:Column width="35rem" autoResizable="true">
-                                                        <Label text="Sub Parameters" visible="{ViewModel>/ShowSubParameter}" />
+                                                    <t:Column width="35rem" autoResizable="true">
+                                                        <Label text="Sub Parameters"
+                                                            visible="{ViewModel>/ShowSubParameter}" />
                                                         <t:template>
-                                                            <Text text="{KRAForZoHoMDL>SubParameterDesc}" wrapping="false" />
+                                                            <Text text="{KRAForZoHoMDL>SubParameterDesc}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
 
@@ -1277,13 +1272,17 @@
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Branch Start Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'KRAForZoHoMDL>BranchBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'KRAForZoHoMDL>BranchBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Branch End Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'KRAForZoHoMDL>BranchEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'KRAForZoHoMDL>BranchEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
@@ -1295,7 +1294,8 @@
                                                     <t:Column width="10rem" autoResizable="true" visible="false">
                                                         <Label text="Marks Allotted" />
                                                         <t:template>
-                                                            <Text text="{KRAForZoHoMDL>MarksAlloted}" wrapping="false" />
+                                                            <Text text="{KRAForZoHoMDL>MarksAlloted}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                 </t:columns>
@@ -1304,21 +1304,17 @@
                                     </VBox>
                                 </uxap:ObjectPageSubSection>
 
-                                <uxap:ObjectPageSubSection id="idBusinessDimensionNBUD"  title="Business Dimensions" > 
+                                <uxap:ObjectPageSubSection id="idBusinessDimensionNBUD" title="Business Dimensions">
                                     <VBox>
                                         <Panel visible="{ViewModel>/TableVisibility/BusinessDimensionforZoHo}">
-                                            <t:Table 
-                                                id="idBusinessDimensionZoHo" 
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                selectionMode="None"
+                                            <t:Table id="idBusinessDimensionZoHo" class="sapUiSizeCompact"
+                                                enableSelectAll="false" selectionMode="None"
                                                 visibleRowCount="{ViewModel>/BusinessDimZoHoTableLength}"
                                                 visibleRowCountMode="Interactive"
-                                                busy="{ViewModel>/BusyBusinessDimZoHo}" 
+                                                busy="{ViewModel>/BusyBusinessDimZoHo}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayBusinessDimZoHo}"
                                                 enableBusyIndicator="{ViewModel>/BusyBusinessDimZoHo}"
-                                                rows="{BusinessDimForZoHoMDL>/}"
-                                            >
+                                                rows="{BusinessDimForZoHoMDL>/}">
                                                 <t:extension>
                                                     <!-- <Title text="Business Dimension for ZO / HO (50)" /> -->
                                                     <OverflowToolbar />
@@ -1333,74 +1329,81 @@
                                                     <t:Column width="25rem" autoResizable="true">
                                                         <Label text="Parameters" />
                                                         <t:template>
-                                                            <Text text="{BusinessDimForZoHoMDL>ParameterDescription}" wrapping="false" />
+                                                            <Text text="{BusinessDimForZoHoMDL>ParameterDescription}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
 
-                                                      <t:Column width="25rem" autoResizable="true">
-                                                        <Label text="Sub Parameters" visible="{ViewModel>/ShowSubParameter}" />
+                                                    <t:Column width="25rem" autoResizable="true">
+                                                        <Label text="Sub Parameters"
+                                                            visible="{ViewModel>/ShowSubParameter}" />
                                                         <t:template>
-                                                            <Text text="{BusinessDimForZoHoMDL>SubParameterDesc}" wrapping="false" />
+                                                            <Text text="{BusinessDimForZoHoMDL>SubParameterDesc}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
 
                                                     <t:Column width="15rem" autoResizable="true">
                                                         <Label text="Branch Text" />
                                                         <t:template>
-                                                            <Text text="{BusinessDimForZoHoMDL>BranchText}" wrapping="false" />
+                                                            <Text text="{BusinessDimForZoHoMDL>BranchText}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="15rem" autoResizable="true">
                                                         <Label text="Branch Code" />
                                                         <t:template>
-                                                            <Text text="{BusinessDimForZoHoMDL>BranchCode}" wrapping="false" />
+                                                            <Text text="{BusinessDimForZoHoMDL>BranchCode}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Branch Start Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'BusinessDimForZoHoMDL>BranchBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'BusinessDimForZoHoMDL>BranchBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Branch End Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'BusinessDimForZoHoMDL>BranchEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'BusinessDimForZoHoMDL>BranchEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Max Marks" />
                                                         <t:template>
-                                                            <Text text="{BusinessDimForZoHoMDL>MaxMarks}" wrapping="false" />
+                                                            <Text text="{BusinessDimForZoHoMDL>MaxMarks}"
+                                                                wrapping="false" />
                                                         </t:template>
-                                                    </t:Column>  
-                                                      <t:Column width="10rem" autoResizable="true" >
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Marks Alloted" />
                                                         <t:template>
-                                                            <Text text="{BusinessDimForZoHoMDL>MarksAlloted}" wrapping="false" />
+                                                            <Text text="{BusinessDimForZoHoMDL>MarksAlloted}"
+                                                                wrapping="false" />
                                                         </t:template>
-                                                    </t:Column>                                               
+                                                    </t:Column>
                                                 </t:columns>
                                             </t:Table>
                                         </Panel>
                                     </VBox>
                                 </uxap:ObjectPageSubSection>
 
-                                <uxap:ObjectPageSubSection id="idManagerialDimensionNBUD" title="Managerial Dimension" >
+                                <uxap:ObjectPageSubSection id="idManagerialDimensionNBUD" title="Managerial Dimension">
                                     <VBox>
                                         <Panel visible="{ViewModel>/TableVisibility/ManagerialDimforZoHo}">
-                                            <t:Table 
-                                                id="idManagerialDimensionZoHo" 
-                                                class="sapUiSizeCompact" 
-                                                enableSelectAll="false" 
-                                                selectionMode="None"
+                                            <t:Table id="idManagerialDimensionZoHo" class="sapUiSizeCompact"
+                                                enableSelectAll="false" selectionMode="None"
                                                 visibleRowCount="{ViewModel>/ManagerialDimZoHoTableLength}"
                                                 visibleRowCountMode="Interactive"
-                                                busy="{ViewModel>/BusyManagerialDimZoHo}" 
+                                                busy="{ViewModel>/BusyManagerialDimZoHo}"
                                                 busyIndicatorDelay="{ViewModel>/BusyDelayManagerialDimZoHo}"
                                                 enableBusyIndicator="{ViewModel>/BusyManagerialDimZoHo}"
-                                                rows="{ManagerialDimForZoHoMDL>/}"
-                                            >
+                                                rows="{ManagerialDimForZoHoMDL>/}">
                                                 <t:extension>
                                                     <!-- <Title text="Managerial Dimension for ZO / HO (20)" /> -->
                                                     <OverflowToolbar />
@@ -1415,43 +1418,52 @@
                                                     <t:Column width="35rem" autoResizable="true">
                                                         <Label text="Various Attributes" />
                                                         <t:template>
-                                                            <Text text="{ManagerialDimForZoHoMDL>ParameterDescription}" wrapping="false" />
+                                                            <Text text="{ManagerialDimForZoHoMDL>ParameterDescription}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
-                                                     <t:Column width="15rem" autoResizable="true">
+                                                    <t:Column width="15rem" autoResizable="true">
                                                         <Label text="Branch Text" />
                                                         <t:template>
-                                                            <Text text="{ManagerialDimForZoHoMDL>BranchText}" wrapping="false" />
+                                                            <Text text="{ManagerialDimForZoHoMDL>BranchText}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
-                                                     <t:Column width="15rem" autoResizable="true">
+                                                    <t:Column width="15rem" autoResizable="true">
                                                         <Label text="Branch Code" />
                                                         <t:template>
-                                                            <Text text="{ManagerialDimForZoHoMDL>BranchCode}" wrapping="false" />
+                                                            <Text text="{ManagerialDimForZoHoMDL>BranchCode}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Branch Start Date" />
                                                         <t:template>
-                                                            <Text text="{path: 'ManagerialDimForZoHoMDL>BranchBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'ManagerialDimForZoHoMDL>BranchBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Branch Start End" />
                                                         <t:template>
-                                                            <Text text="{path: 'ManagerialDimForZoHoMDL>BranchEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                            <Text
+                                                                text="{path: 'ManagerialDimForZoHoMDL>BranchEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true">
                                                         <Label text="Maximum Marks" />
                                                         <t:template>
-                                                            <Text text="{ManagerialDimForZoHoMDL>MaxMarks}" wrapping="false" />
+                                                            <Text text="{ManagerialDimForZoHoMDL>MaxMarks}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                     <t:Column width="10rem" autoResizable="true" visible="false">
                                                         <Label text="Marks Achieved" />
                                                         <t:template>
-                                                            <Text text="{ManagerialDimForZoHoMDL>MarksAlloted}" wrapping="false" />
+                                                            <Text text="{ManagerialDimForZoHoMDL>MarksAlloted}"
+                                                                wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
                                                 </t:columns>
@@ -1462,37 +1474,29 @@
 
                             </uxap:subSections>
                         </uxap:ObjectPageSection>
-                        
+
                         <uxap:ObjectPageSection id="selfAppraisal" title="Self Appraisal" titleUppercase="false">
                             <uxap:subSections>
-                                <uxap:ObjectPageSubSection id="OjectPageSubSection4" title="Self Appraisal" titleUppercase="false">
+                                <uxap:ObjectPageSubSection id="OjectPageSubSection4" title="Self Appraisal"
+                                    titleUppercase="false">
                                     <VBox>
 
                                         <Panel>
-                                            <f:SimpleForm
-                                                id="idSelfAppraisal"
-                                                title="Self-Appraisal"
-                                                layout="ColumnLayout"
-                                                labelSpanXL="4"
-                                                labelSpanL="3"
-                                                labelSpanM="3"
-                                                labelSpanS="12"
-                                                adjustLabelSpan="true"
-                                                emptySpanXL="0"
-                                                emptySpanL="4"
-                                                emptySpanM="0"
-                                                emptySpanS="0"
-                                                columnsXL="1"
-                                                columnsL="1"
-                                                columnsM="1"
-                                                singleContainerFullSize="true"
-                                                busy="{ViewModel>/BusySelfAppraisalSum}"
-                                                busyIndicatorDelay="{ViewModel>/BusyDelaySelfAppraisalSum}"
-                                            >
+                                            <f:SimpleForm id="idSelfAppraisal" title="Self-Appraisal"
+                                                layout="ColumnLayout" labelSpanXL="4" labelSpanL="3" labelSpanM="3"
+                                                labelSpanS="12" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="4"
+                                                emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+                                                singleContainerFullSize="true" busy="{ViewModel>/BusySelfAppraisalSum}"
+                                                busyIndicatorDelay="{ViewModel>/BusyDelaySelfAppraisalSum}">
                                                 <f:content>
                                                     <Label text="Highlights of my Performance during the year" />
-                                                    <TextArea id="idHighlights" value="{SelfAppraisalSumMDL>/PerformanceHighlights}" maxLength="500" growing="true" cols="50" showExceededText="true" valueLiveUpdate="true" editable="{SelfAppraisalSumMDL>/Editable}" valueState="{= ${SelfAppraisalSumMDL>/PerformanceHighlights}.length > 500 ? 'Error' : 'None' }"/>
-                                                </f:content>
+                                                    <TextArea id="idHighlights"
+                                                        value="{SelfAppraisalSumMDL>/PerformanceHighlights}"
+                                                        maxLength="500" growing="true" cols="50" showExceededText="true"
+                                                        valueLiveUpdate="true"
+                                                        editable="{SelfAppraisalSumMDL>/Editable}"
+                                                        valueState="{= ${SelfAppraisalSumMDL>/PerformanceHighlights}.length > 500 ? 'Error' : 'None' }" />
+                                                    </f:content>
                                             </f:SimpleForm>
                                         </Panel>
                                         <Panel>

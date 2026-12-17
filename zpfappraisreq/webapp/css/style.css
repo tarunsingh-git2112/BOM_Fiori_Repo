@@ -1,1 +1,8 @@
-/* Enter your custom styles here */
+.kraTableGrid .sapUiTableCell,
+.kraTableGrid .sapUiTableCol {
+    border-right: 1px solid #d3d3d3 !important;
+}
+
+.kraTableGrid .sapUiTableCell {
+    border-bottom: 1px solid #d3d3d3 !important;
+}
