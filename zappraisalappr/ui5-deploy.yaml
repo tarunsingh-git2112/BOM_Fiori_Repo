@@ -24,7 +24,7 @@ builder:
           name: ZAPPRAISALAPPR
           description: Performance Appraisal Appr
           package: ZBOM_FIORI
-          transport: S4DK927992
+          transport: S4DK928326
         exclude:
           - /test/
           - /localService/
