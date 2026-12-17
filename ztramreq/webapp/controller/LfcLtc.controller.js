@@ -1598,6 +1598,17 @@ sap.ui.define([
                 payload.ActualLeaveEd = that.PfcMDL.Leave[0].To;
                 payload.ActualLeavePer = that.PfcMDL.Leave[0].Leave;
 
+                // Validate PL Encashment against PL Balance
+                var iPLEncashment = parseFloat(payload.PrivilegeLeavEncash) || 0;
+                var iPLBalance = parseFloat(payload.PlBalance) || 0;
+
+                if (iPLEncashment > iPLBalance) {
+                sap.m.MessageBox.error(
+                       "Privilege Leave Encashment cannot be greater than Privilege Leave Balance."
+                       );
+                           return;
+                }
+
                 if (this.getView().byId("idCheckBoxlDeclar").getSelected() == false) {
                     sap.m.MessageBox.error("Select the declaration");
                 } else if (this.PfcMDL.SpouseWorkBom == 'Yes' && that.getView().byId("idPrevLeav2").getValue() == "") {
