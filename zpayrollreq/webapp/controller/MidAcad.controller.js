@@ -503,8 +503,11 @@ sap.ui.define([
                         this.getView().byId("idnoofchild").setValue("");
                         return;
                     }
-                    // var totamount = parseFloat(nChild * this.calamount).toFixed(2);
+                    // S4DK928511 -- Updated frontend logic to calculate the total allowance based on child count while retaining existing validations.
+                    var totamount = parseFloat(nChild * this.calamount).toFixed(2);
                     this.onCreateReqValidate();
+                    this.getView().getModel("midAcadCreateLocalMDL")
+                            .setProperty("/Amount", totamount);
                     // this.getView().byId("idamount").setValue(totamount);
                     // this.getView().getModel("midAcadCreateLocalMDL").setProperty("/Amount", totamount); 
                 }

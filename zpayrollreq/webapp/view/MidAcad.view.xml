@@ -105,7 +105,7 @@
                                                     <Label text="No of Child" required="true" />
                                                     <Input id="idnoofchild" value="{midAcadCreateLocalMDL>/NoofChild}" liveChange="onhandledchild" maxLength="2" />
                                                     <Label text="Amount" />
-                                                    <Input id="idamount" value="1650" editable="false" />
+                                                    <Input id="idamount" value="{midAcadCreateLocalMDL>/Amount}" editable="false" />
 
                                                     <Label text="Reason" required="true" />
                                                     <TextArea id="idReason" placeholder="Enter Text" growing="true" value="{midAcadCreateLocalMDL>/Reason}" width="100%" rows="3" maxLength="40" change="onActionSalReason" />
