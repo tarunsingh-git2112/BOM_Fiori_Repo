@@ -57,7 +57,7 @@ sap.ui.define(
           iPernr = Number(sLoginUserId.substr(1, sLoginUserId.length));
         }
         else {
-          iPernr = 33343;
+          iPernr = 23456;
           // iPernr = 25464;
           // iPernr = 13226;
           // iPernr = 23177;

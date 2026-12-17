@@ -86,16 +86,26 @@ sap.ui.define(
         var sLoginUserId = sap.ushell.Container.getService("UserInfo").getUser().getId();
         if (sLoginUserId !== 'DEFAULT_USER') {
           iLoginPernr = Number(sLoginUserId.substr(1, sLoginUserId.length));
-        }
-        else {
-           iLoginPernr = 33343;
+        } else {
+          //iLoginPernr = 25153;
           // iLoginPernr = 33308;
           // iLoginPernr = 14295;
           // iLoginPernr = 20150; 
           // iLoginPernr = 24532; 
         }
 
-
+        var oArgs = this.getView().getModel("oGlobalModel").getProperty("/NavParams");
+        if (!oArgs) {
+          this.getOwnerComponent().getRouter().navTo("APARList");
+          return;
+        }
+        sReqId = oArgs.RequestId;
+        iPernr = parseInt(oArgs.Pernr);
+        FYStartDate = oArgs.FiscalYearBegda;
+        FYEndDate = oArgs.FiscalYearEndda;
+        sLoginAuthority = oArgs.sLoginAuthority;
+        FYStartDate = oArgs.FiscalYearBegda;
+FYEndDate = oArgs.FiscalYearEndda;
         sReqId = oEvent.getParameter('arguments').RequestId,
           iPernr = oEvent.getParameter('arguments').Pernr,
           FYStartDate = oEvent.getParameter('arguments').FiscalYearBegda,
@@ -676,8 +686,7 @@ sap.ui.define(
             title: "Success",
             actions: [MessageBox.Action.OK],
             emphasizedAction: sap.m.MessageBox.Action.OK,
-            onClose: function () {
-            }
+            onClose: function () {}
           });
         } else {
           var sMsg = "Error occured at backend: unable to update";
@@ -762,8 +771,7 @@ sap.ui.define(
           ViewModel.setProperty("/Marks", true);
           ViewModel.setProperty("/Comments", true);
           ViewModel.setProperty("/uploadButtonInvisible", false);
-        }
-        else {
+        } else {
           ViewModel.setProperty("/Marks", false);
           ViewModel.setProperty("/Comments", false);
           that.getView().byId("idSave").setEnabled(false);

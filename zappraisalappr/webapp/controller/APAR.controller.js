@@ -126,7 +126,7 @@ sap.ui.define(
                     iLoginPernr = Number(sLoginUserId.substr(1, sLoginUserId.length));
                 }
                 else {
-                     iLoginPernr = 15440;
+                     //iLoginPernr = 25153;
                     // iLoginPernr = 20150;
                     // iLoginPernr = 30840;
                     // iLoginPernr = 25517;
@@ -138,13 +138,24 @@ sap.ui.define(
                      //iLoginPernr = 32471;
                     // iLoginPernr = 22940;
                 }
-
-                sReqId = oEvent.getParameter('arguments').RequestId;
-                iPernr = parseInt(oEvent.getParameter('arguments').Pernr);
-                FYStartDate = oEvent.getParameter('arguments').FiscalYearBegda;
-                FYEndDate = oEvent.getParameter('arguments').FiscalYearEndda;
-                sLoginAuthority = oEvent.getParameter('arguments').sLoginAuthority;
-                that.getView().byId("idExitFull").setVisible(false);
+                 var oArgs = this.getView().getModel("oGlobalModel").getProperty("/NavParams");
+if (!oArgs) {
+    this.getOwnerComponent().getRouter().navTo("APARList");
+    return;
+}
+sReqId = oArgs.RequestId;
+iPernr = parseInt(oArgs.Pernr);
+FYStartDate = oArgs.FiscalYearBegda;
+FYEndDate = oArgs.FiscalYearEndda;
+sLoginAuthority = oArgs.sLoginAuthority;
+ FYStartDate = oArgs.FiscalYearBegda;
+FYEndDate = oArgs.FiscalYearEndda;
+                // sReqId = oEvent.getParameter('arguments').RequestId;
+                // iPernr = parseInt(oEvent.getParameter('arguments').Pernr);
+                // FYStartDate = oEvent.getParameter('arguments').FiscalYearBegda;
+                // FYEndDate = oEvent.getParameter('arguments').FiscalYearEndda;
+                // sLoginAuthority = oEvent.getParameter('arguments').sLoginAuthority;
+                // that.getView().byId("idExitFull").setVisible(false);
 
                 // that.getView().byId("ObjectPageLayout").getSections("ObjectPageSection1").setProperty("/indexOfSection", -1);
 
